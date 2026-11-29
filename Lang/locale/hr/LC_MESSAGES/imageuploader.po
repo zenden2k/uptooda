@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:39+0300\n"
+"POT-Creation-Date: 2026-11-29 16:13+0300\n"
 "PO-Revision-Date: 2025-03-20 05:43+0000\n"
 "Last-Translator: Sergey Svistunov <zenden2k@gmail.com>\n"
 "Language-Team: Croatian <https://hosted.weblate.org/projects/image-uploader/"
@@ -221,6 +221,7 @@ msgid "Access:"
 msgstr "Pristup:"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:36
+#: ../Source/ServerListTool/ServerCheckerListView.cpp:25
 #, fuzzy
 #| msgid "Specify account..."
 msgid "Account"
@@ -233,10 +234,11 @@ msgid "Account and server settings..."
 msgstr "Postavke poslužitelja %s"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:705
+#: ../Source/ServerListTool/ServersChecker.cpp:81
 msgid "Account is not enabled"
 msgstr "Račun nije omogućen"
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:248
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
 msgid "Account with such name already exists."
 msgstr ""
 
@@ -290,6 +292,12 @@ msgstr ""
 #, fuzzy
 #| msgid "Specify account..."
 msgid "Add account..."
+msgstr "Odredite račun..."
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
+#, fuzzy
+#| msgid "Specify account..."
+msgid "Add an account"
 msgstr "Odredite račun..."
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:211
@@ -382,7 +390,7 @@ msgstr "Dodaj vodeni pečat"
 msgid "Adding directory as server"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
 #, fuzzy
 #| msgid "Additional settings"
 msgid "Additional options..."
@@ -552,7 +560,7 @@ msgstr "Jeste li sigurni da želite obrisati profil '%s' ?"
 msgid "Are you sure you want to delete the file '%s' from the server?"
 msgstr "Jeste li sigurni da želite obrisati profil '%s' ?"
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:386
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:393
 #, fuzzy, c-format
 #| msgid "Are you sure you want to delete profile '%s'?"
 msgid "Are you sure you want to delete this account from %s's internal list?"
@@ -596,7 +604,7 @@ msgstr "Zvučne datoteke"
 msgid "Audio source:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:441
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:448
 msgid "Authenticated successfully."
 msgstr ""
 
@@ -726,7 +734,7 @@ msgstr ""
 msgid "Cancel"
 msgstr "Poništi"
 
-#: ../Source/Video/DirectshowFrameGrabber.cpp:246
+#: ../Source/Video/DirectshowFrameGrabber.cpp:249
 #: ../Source/Video/DirectshowFrameGrabber2.cpp:232
 msgid ""
 "Cannot connect filters (format probably is not supported).\n"
@@ -849,6 +857,10 @@ msgstr ""
 msgid "Change width:"
 msgstr "Promjeni širinu:"
 
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
+msgid "Check anonymously"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
 #, fuzzy
 #| msgid "Process images before upload"
@@ -858,6 +870,10 @@ msgstr "Obradi slike prije slanja"
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
 msgid "Check for Updates"
 msgstr "Provjera ažuriranja"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
+msgid "Check with accounts"
+msgstr ""
 
 #: ../Source/Core/FileTypeCheckTask.cpp:30
 #: ../Source/Core/FileTypeCheckTask.cpp:36
@@ -1204,16 +1220,20 @@ msgstr ""
 msgid "Copy to the clipboard:"
 msgstr "Kopiraj u međuspremnik"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+msgid "Correct video aspect ratio"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
 msgid "Could not add server."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:447
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:454
 msgid "Could not authenticate. Please try again."
 msgstr "Could not authenticate. PLease try again."
 
-#: ../Source/Video/AvcodecFrameGrabber.cpp:212
+#: ../Source/Video/AvcodecFrameGrabber.cpp:196
 #, fuzzy
 #| msgid "Could not find links in the given text!"
 msgid "Could not find a video stream."
@@ -1293,6 +1313,12 @@ msgstr "Kreiraj sličice"
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:318
 msgid "Creating new thumbnail preset"
 msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+#, fuzzy
+#| msgid "%s server settings"
+msgid "Credentials and server settings"
+msgstr "Postavke poslužitelja %s"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
 msgid "Crop"
@@ -1535,8 +1561,8 @@ msgstr "Unos proizvoljnog teksta:"
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:202
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:74
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:747
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:239
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:248
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:246
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:134
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:174
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:191
@@ -1654,11 +1680,11 @@ msgstr "Neuspješno učitavanje popisa mape."
 msgid "Failed to load folder list."
 msgstr "Neuspješno učitavanje popisa mape."
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:455
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
 msgid "Failed to logout."
 msgstr ""
 
-#: ../Source/Video/VideoGrabber.cpp:75
+#: ../Source/Video/VideoGrabber.cpp:77
 #, fuzzy, c-format
 #| msgid "Failed to load folder list."
 msgid "Failed to open video file '%s'."
@@ -2328,7 +2354,7 @@ msgstr ""
 msgid "Logging in..."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:237
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:244
 #, fuzzy
 #| msgid "Login:"
 msgid "Login"
@@ -2346,7 +2372,7 @@ msgstr "Pristup:"
 msgid "Logout"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:455
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
 msgid "Logout successfully."
 msgstr ""
 
@@ -2534,7 +2560,7 @@ msgstr "U redu"
 msgid "Older than 30 days"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
 msgid "Open containing folder"
 msgstr ""
 
@@ -3164,6 +3190,10 @@ msgstr "Traženje slika..."
 msgid "Secured connection:"
 msgstr "Odaberi akciju:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+msgid "Seek to keyframes only"
+msgstr ""
+
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
 #, fuzzy
 #| msgid "Select folder"
@@ -3267,6 +3297,10 @@ msgstr ""
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:97
 msgid "Server not chosen"
 msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Server settings"
+msgstr "Postavke poslužitelja"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:802
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:1040
@@ -3424,8 +3458,8 @@ msgid "Show tray icon"
 msgstr "Pokaži statusnu ikonu"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:61
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:343
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:453
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:350
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:460
 msgid "Sign in..."
 msgstr ""
 
@@ -3635,7 +3669,7 @@ msgstr ""
 msgid "Thanks to:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:238
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:245
 #, c-format
 msgid "The field '%s' cannot be empty."
 msgstr ""
@@ -4321,7 +4355,7 @@ msgstr "msek"
 msgid "multiple files"
 msgstr "Više datoteka"
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:208
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr ""
 
@@ -4474,9 +4508,6 @@ msgstr ""
 
 #~ msgid "File not found."
 #~ msgstr "Datoteka nije pronađena."
-
-#~ msgid "Server settings"
-#~ msgstr "Postavke poslužitelja"
 
 #~ msgid ""
 #~ "Would you like to grab frames from this video?\n"

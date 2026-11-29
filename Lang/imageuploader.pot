@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: imageuploader\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-28 15:39+0300\n"
+"POT-Creation-Date: 2026-11-29 16:13+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -221,7 +221,7 @@ msgstr ""
 msgid "Account is not enabled"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:248
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
 msgid "Account with such name already exists."
 msgstr ""
 
@@ -270,13 +270,13 @@ msgstr ""
 msgid "Add Menu Item"
 msgstr ""
 
-#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
-msgid "Add an account"
-msgstr ""
-
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:870
 msgid "Add account..."
+msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
+msgid "Add an account"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:211
@@ -353,7 +353,7 @@ msgstr ""
 msgid "Adding directory as server"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
 msgid "Additional options..."
 msgstr ""
 
@@ -508,7 +508,7 @@ msgstr ""
 msgid "Are you sure you want to delete the file '%s' from the server?"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:386
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:393
 #, c-format
 msgid "Are you sure you want to delete this account from %s's internal list?"
 msgstr ""
@@ -549,7 +549,7 @@ msgstr ""
 msgid "Audio source:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:441
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:448
 msgid "Authenticated successfully."
 msgstr ""
 
@@ -679,7 +679,7 @@ msgstr ""
 msgid "Cancel"
 msgstr ""
 
-#: ../Source/Video/DirectshowFrameGrabber.cpp:246
+#: ../Source/Video/DirectshowFrameGrabber.cpp:249
 #: ../Source/Video/DirectshowFrameGrabber2.cpp:232
 msgid ""
 "Cannot connect filters (format probably is not supported).\n"
@@ -1138,11 +1138,11 @@ msgstr ""
 msgid "Could not add server."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:447
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:454
 msgid "Could not authenticate. Please try again."
 msgstr ""
 
-#: ../Source/Video/AvcodecFrameGrabber.cpp:212
+#: ../Source/Video/AvcodecFrameGrabber.cpp:196
 msgid "Could not find a video stream."
 msgstr ""
 
@@ -1453,8 +1453,8 @@ msgstr ""
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:202
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:74
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:747
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:239
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:248
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:246
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:134
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:174
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:191
@@ -1571,11 +1571,11 @@ msgstr ""
 msgid "Failed to load folder list."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:455
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
 msgid "Failed to logout."
 msgstr ""
 
-#: ../Source/Video/VideoGrabber.cpp:75
+#: ../Source/Video/VideoGrabber.cpp:77
 #, c-format
 msgid "Failed to open video file '%s'."
 msgstr ""
@@ -2215,7 +2215,7 @@ msgstr ""
 msgid "Logging in..."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:237
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:244
 msgid "Login"
 msgstr ""
 
@@ -2231,7 +2231,7 @@ msgstr ""
 msgid "Logout"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:455
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
 msgid "Logout successfully."
 msgstr ""
 
@@ -2410,7 +2410,7 @@ msgstr ""
 msgid "Older than 30 days"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
 msgid "Open containing folder"
 msgstr ""
 
@@ -3244,8 +3244,8 @@ msgid "Show tray icon"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:61
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:343
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:453
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:350
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:460
 msgid "Sign in..."
 msgstr ""
 
@@ -3441,7 +3441,7 @@ msgstr ""
 msgid "Thanks to:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:238
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:245
 #, c-format
 msgid "The field '%s' cannot be empty."
 msgstr ""
@@ -4088,7 +4088,7 @@ msgstr ""
 msgid "multiple files"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:208
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr ""
 
