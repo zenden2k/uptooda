@@ -362,9 +362,7 @@ int CVideoGrabberPage::GrabBitmaps(const CString& szFile )
         engine = VideoGrabber::veAvcodec;
     } else
 #endif
-    if (videoEngine == WtlGuiSettings::VideoEngineDirectshow) {
-        engine = VideoGrabber::veDirectShow;
-    } else if (videoEngine == WtlGuiSettings::VideoEngineDirectshow2) {
+    if (videoEngine == WtlGuiSettings::VideoEngineDirectshow2 || videoEngine == WtlGuiSettings::VideoEngineDirectshow) {
         engine = VideoGrabber::veDirectShow2;
     } else if (videoEngine == WtlGuiSettings::VideoEngineMediaFoundation) {
         engine = VideoGrabber::veMediaFoundation;
@@ -374,6 +372,8 @@ int CVideoGrabberPage::GrabBitmaps(const CString& szFile )
 
     videoGrabber_ = std::make_unique<VideoGrabber>();
     videoGrabber_->setFrameCount(NumOfFrames);
+    videoGrabber_->setSeekToKeyFrame(settings->VideoSettings.SeekToKeyFrame);
+    videoGrabber_->setCorrectAspectRatio(settings->VideoSettings.CorrectAspectRatio);
 
     videoGrabber_->setOnFrameGrabbed([this](auto && PH1, auto && PH2, auto && PH3){
         OnFrameGrabbed(std::forward<decltype(PH1)>(PH1), std::forward<decltype(PH2)>(PH2), std::forward<decltype(PH3)>(PH3));
@@ -450,6 +450,11 @@ void CVideoGrabberPage::optionsButtonClicked() {
     popupMenu.CreatePopupMenu();
     popupMenu.AppendMenu(MF_STRING, videoEngineMenu, TR("Video backend"));
     popupMenu.AppendMenu(MF_STRING | (deinterlace_ ? MF_CHECKED : MF_UNCHECKED), ID_DEINTERLACE, TR("Deinterlace"));
+    const auto& videoSettings = ServiceLocator::instance()->settings<WtlGuiSettings>()->VideoSettings;
+    popupMenu.AppendMenu(MF_STRING | (videoSettings.SeekToKeyFrame ? MF_CHECKED : MF_UNCHECKED), ID_SEEK_TO_KEY_FRAME,
+                         TR("Seek to keyframes only"));
+    popupMenu.AppendMenu(MF_STRING | (videoSettings.CorrectAspectRatio ? MF_CHECKED : MF_UNCHECKED),
+                         ID_CORRECT_ASPECT_RATIO, TR("Correct video aspect ratio"));
     popupMenu.AppendMenu(MF_STRING, ID_VIDEOSETTINGS, TR("Additional options..."));
     popupMenu.AppendMenu(MF_SEPARATOR);
     bool enableOpenFolderMenuItem = IuCoreUtils::DirectoryExists(W2U(snapshotsFolder_));
@@ -595,5 +600,17 @@ LRESULT CVideoGrabberPage::OnMenuVideoEngine(WORD wNotifyCode, WORD wID, HWND hW
     currentVideoEngine = index;
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     settings->VideoSettings.Engine = videoEngines_[index];
+    return 0;
+}
+
+LRESULT CVideoGrabberPage::onSeekToKeyFrame(WORD, WORD, HWND, BOOL&) {
+    auto& videoSettings = ServiceLocator::instance()->settings<WtlGuiSettings>()->VideoSettings;
+    videoSettings.SeekToKeyFrame = !videoSettings.SeekToKeyFrame;
+    return 0;
+}
+
+LRESULT CVideoGrabberPage::onCorrectAspectRatio(WORD, WORD, HWND, BOOL&) {
+    auto& videoSettings = ServiceLocator::instance()->settings<WtlGuiSettings>()->VideoSettings;
+    videoSettings.CorrectAspectRatio = !videoSettings.CorrectAspectRatio;
     return 0;
 }

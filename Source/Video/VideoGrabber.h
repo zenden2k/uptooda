@@ -20,6 +20,8 @@ public:
     void abort();
     bool isRunning() const;
     void setFrameCount(int frameCount);
+    void setSeekToKeyFrame(bool enabled);
+    void setCorrectAspectRatio(bool enabled);
     using FrameGrabbedCallback = std::function<void(const std::string&, int64_t, const std::shared_ptr<AbstractImage>&)>;
     using FinishCallback = std::function<void(bool)>;
     void setOnFrameGrabbed(FrameGrabbedCallback cb);
@@ -31,6 +33,8 @@ private:
     std::unique_ptr<AbstractFrameGrabber> createGrabber();
     VideoEngine videoEngine_;
     int frameCount_;
+    bool seekToKeyFrame_ = true;
+    bool correctAspectRatio_ = true;
     friend class VideoGrabberRunnable;
     std::unique_ptr<VideoGrabberRunnable> worker_;
     FrameGrabbedCallback onFrameGrabbed_;

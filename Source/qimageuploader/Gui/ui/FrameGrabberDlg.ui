@@ -102,6 +102,13 @@
     </layout>
    </item>
    <item>
+    <widget class="QCheckBox" name="correctAspectRatioCheckBox">
+     <property name="text">
+      <string>Correct video aspect ratio</string>
+     </property>
+    </widget>
+   </item>
+   <item>
     <widget class="MyListWidget" name="listWidget">
      <property name="showDropIndicator" stdset="0">
       <bool>false</bool>

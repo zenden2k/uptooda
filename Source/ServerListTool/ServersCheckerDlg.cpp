@@ -1,18 +1,20 @@
 #include "ServersCheckerDlg.h"
 
-#include "Gui/Dialogs/LogWindow.h"
-#include "Core/Utils/CoreUtils.h"
-#include "Gui/GuiTools.h"
-#include "Func/WinUtils.h"
-#include "Core/Utils/CryptoUtils.h"
-#include "Core/Upload/UploadManager.h"
-#include "ServersChecker.h"
 #include "Core/ServiceLocator.h"
 #include "Core/Settings/BasicSettings.h"
-#include "Gui/Components/MyFileDialog.h"
 #include "Core/Settings/WtlGuiSettings.h"
+#include "Core/Upload/UploadManager.h"
+#include "Core/Utils/CoreUtils.h"
+#include "Core/Utils/CryptoUtils.h"
+#include "Core/i18n/Translator.h"
 #include "Func/WebUtils.h"
+#include "Func/WinUtils.h"
+#include "Gui/Components/MyFileDialog.h"
+#include "Gui/Dialogs/LogWindow.h"
+#include "Gui/Dialogs/ServerParamsDlg.h"
 #include "Gui/Dialogs/SettingsPage.h"
+#include "Gui/GuiTools.h"
+#include "ServersChecker.h"
 
 namespace ServersListTool
 {
@@ -23,7 +25,6 @@ CServersCheckerDlg::CServersCheckerDlg(WtlGuiSettings* settings, UploadEngineMan
 {
     uploadEngineManager_ = uploadEngineManager;
     uploadManager_ = uploadManager;
-    engineList_ = engineList;
     contextMenuItemId = -1;
 }
 
@@ -39,10 +40,14 @@ LRESULT CServersCheckerDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARA
     SetIcon(icon_, TRUE);
     iconSmall_ .LoadIcon(MAKEINTRESOURCE(IDR_MAINFRAME),GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON), LR_DEFAULTCOLOR);
     SetIcon(iconSmall_, FALSE);
-    
+
+    model_.refreshRows(*settings_);
     listView_.Init();
 
-    withAccountsRadioButton_.SetCheck(BST_CHECKED);
+    TRC(IDC_CHECKWITHACCOUNTS, "Check with accounts");
+    TRC(IDC_CHECKANONYMOUSLY, "Check anonymously");
+    checkWithAccountsCheckBox_.SetCheck(BST_CHECKED);
+    checkAnonymouslyCheckBox_.SetCheck(BST_CHECKED);
     checkImageServersCheckBox_.SetCheck(BST_CHECKED);
     listView_.SetExtendedListViewStyle(LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER, LVS_EX_FULLROWSELECT | LVS_EX_DOUBLEBUFFER);
 
@@ -85,7 +90,7 @@ LRESULT CServersCheckerDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM l
     }
     LV_HITTESTINFO hti = {};
     hti.pt = ClientPoint;
-    listView_.HitTest(&hti);
+    listView_.SubItemHitTest(&hti);
 
     if (hti.iItem >= 0) {
         ServerData* sd = model_.getDataByIndex(hti.iItem);
@@ -93,6 +98,13 @@ LRESULT CServersCheckerDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM l
         if (sd) {
             CMenu menu;
             menu.CreatePopupMenu();
+            const UINT settingsFlags = MF_STRING | (isRunning() ? MF_GRAYED : MF_ENABLED);
+            menu.AppendMenu(settingsFlags, ID_EDIT_SERVER_SETTINGS,
+                            sd->IsAccountRow ? TR("Credentials and server settings") : TR("Server settings"));
+            if (!sd->IsAccountRow && sd->ued->NeedAuthorization == CUploadEngineData::naAvailable) {
+                menu.AppendMenu(settingsFlags, ID_ADD_ACCOUNT, TR("Add an account"));
+            }
+            menu.AppendMenu(MF_SEPARATOR);
             menu.AppendMenu(MF_STRING, ID_COPYDIRECTURL, _T("Copy direct url"));
             menu.EnableMenuItem(ID_COPYDIRECTURL, sd->directUrl().empty() ? MF_DISABLED : MF_ENABLED);
 
@@ -108,6 +120,55 @@ LRESULT CServersCheckerDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM l
     }
 
     return 0;
+}
+
+LRESULT CServersCheckerDlg::onServerSettings(WORD, WORD wID, HWND, BOOL&) {
+    showServerSettings(contextMenuItemId, wID == ID_ADD_ACCOUNT);
+    return 0;
+}
+
+LRESULT CServersCheckerDlg::onServerDoubleClick(int, LPNMHDR notification, BOOL&) {
+    LVHITTESTINFO hitTest = { };
+    hitTest.pt = reinterpret_cast<const NMITEMACTIVATE*>(notification)->ptAction;
+    const int rowIndex = listView_.SubItemHitTest(&hitTest);
+    if (rowIndex >= 0) {
+        showServerSettings(rowIndex, false);
+    }
+    return 0;
+}
+
+void CServersCheckerDlg::showServerSettings(int rowIndex, bool addAccount) {
+    const auto* row = model_.getDataByIndex(rowIndex);
+    if (!row || isRunning()) {
+        return;
+    }
+
+    using Mode = CServerParamsDlg::Mode;
+    auto mode = Mode::ANONYMOUS_SETTINGS;
+    if (addAccount || (row->IsAccountRow && row->ProfileName.empty())) {
+        mode = Mode::ADD_ACCOUNT;
+    } else if (row->IsAccountRow) {
+        mode = Mode::EDIT_ACCOUNT;
+    }
+
+    ServerProfile profile(row->ued->Name);
+    profile.setProfileName(row->ProfileName);
+    if (const auto* serverSettings = settings_->getServerSettings(profile)) {
+        profile.setFolder(serverSettings->defaultFolder);
+    }
+
+    CServerParamsDlg dlg(profile, uploadEngineManager_, mode);
+    const auto result = dlg.DoModal(m_hWnd);
+    if (result == IDOK) {
+        const auto updatedProfile = dlg.serverProfile();
+        settings_->getServerSettings(updatedProfile, true)->defaultFolder = updatedProfile.folder();
+    }
+    if (result == IDOK || result == CServerParamsDlg::ID_DELETEACCOUNT) {
+        model_.refreshRows(*settings_);
+        listView_.SetItemState(-1, 0, LVIS_SELECTED | LVIS_FOCUSED);
+        listView_.SetItemCount(static_cast<int>(model_.getCount()));
+        listView_.Invalidate();
+    }
 }
 
 void CServersCheckerDlg::validateSettings() {
@@ -130,6 +191,9 @@ void CServersCheckerDlg::validateSettings() {
 
 LRESULT CServersCheckerDlg::OnOK(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
+    if (isRunning()) {
+        return 0;
+    }
     try {
         validateSettings();
     } catch (const ValidationException& ex) {
@@ -144,9 +208,10 @@ LRESULT CServersCheckerDlg::OnOK(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*
     ::EnableWindow(GetDlgItem(IDOK), false);
     ::EnableWindow(GetDlgItem(IDCANCEL), false);
     GuiTools::ShowDialogItem(m_hWnd, IDC_STOPBUTTON, true);
+    checking_ = true;
 
-    bool useAccounts = withAccountsRadioButton_.GetCheck() == BST_CHECKED || alwaysWithAccountsRadioButton_.GetCheck() == BST_CHECKED;
-    bool onlyAccs = alwaysWithAccountsRadioButton_.GetCheck() == BST_CHECKED;
+    bool checkWithAccounts = checkWithAccountsCheckBox_.GetCheck() == BST_CHECKED;
+    bool checkAnonymously = checkAnonymouslyCheckBox_.GetCheck() == BST_CHECKED;
 
     bool checkImageServers = checkImageServersCheckBox_.GetCheck() == BST_CHECKED;
     bool checkFileServers = checkFileServersCheckBox_.GetCheck() == BST_CHECKED;
@@ -155,9 +220,10 @@ LRESULT CServersCheckerDlg::OnOK(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*
     serversChecker_->setCheckFileServers(checkFileServers);
     serversChecker_->setCheckImageServers(checkImageServers);
     serversChecker_->setCheckUrlShorteners(checkUrlShorteners);
-    serversChecker_->setOnlyAccs(onlyAccs);
-    serversChecker_->setUseAccounts(useAccounts);
+    serversChecker_->setCheckWithAccounts(checkWithAccounts);
+    serversChecker_->setCheckAnonymously(checkAnonymously);
     model_.resetData();
+    listView_.Invalidate();
 
     CString url = GuiTools::GetWindowText(GetDlgItem(IDC_TESTURLEDIT));
     std::string utf8Url = W2U(url);
@@ -217,19 +283,22 @@ void CServersCheckerDlg::stop()
 
 bool CServersCheckerDlg::isRunning() const
 {
-    return serversChecker_->isRunning();
+    return checking_;
 }
 
 void CServersCheckerDlg::processFinished() {
-    ServiceLocator::instance()->taskRunner()->runInGuiThread([this, wnd = m_hWnd] {
-        if (!GuiTools::CheckWindowPointer(wnd, this)) {
-            return;
-        };
-        ::EnableWindow(GetDlgItem(IDOK), true);
-        ::EnableWindow(GetDlgItem(IDCANCEL), true);
-        GuiTools::ShowDialogItem(m_hWnd, IDC_STOPBUTTON, false);
-        loadingAnimation_.ShowWindow(SW_HIDE);
-    });
+    ServiceLocator::instance()->taskRunner()->runInGuiThread(
+        [this, wnd = m_hWnd] {
+            if (!GuiTools::CheckWindowPointer(wnd, this) || !checking_ || serversChecker_->isRunning()) {
+                return;
+            }
+            checking_ = false;
+            ::EnableWindow(GetDlgItem(IDOK), true);
+            ::EnableWindow(GetDlgItem(IDCANCEL), true);
+            GuiTools::ShowDialogItem(m_hWnd, IDC_STOPBUTTON, false);
+            loadingAnimation_.ShowWindow(SW_HIDE);
+        },
+        true);
 }
 
 LRESULT CServersCheckerDlg::OnErrorLogButtonClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -241,7 +310,7 @@ LRESULT CServersCheckerDlg::OnErrorLogButtonClicked(WORD /*wNotifyCode*/, WORD /
 
 LRESULT CServersCheckerDlg::OnSkipAll(WORD /*wNotifyCode*/, WORD wID, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-    for (int i = 0; i < engineList_->count(); i++) {
+    for (size_t i = 0; i < model_.getCount(); i++) {
         ServerData* sd = model_.getDataByIndex(i);
         if (sd) {
             sd->skip = !sd->skip;

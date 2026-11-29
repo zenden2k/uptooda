@@ -50,14 +50,13 @@ class CServersCheckerDlg :
     public CDialogImpl<CServersCheckerDlg>, public CDialogResize<CServersCheckerDlg>, public CWinDataExchange<CServersCheckerDlg> {
 public:
     enum { IDD = IDD_SERVERSCHECKERDLG };
-    enum {
-        ID_COPYDIRECTURL = 13000, ID_COPYTHUMBURL, ID_COPYVIEWURL /*WM_TASKDISPATCHERMSG = WM_USER + 100*/
-    };
+    enum { ID_COPYDIRECTURL = 13000, ID_COPYTHUMBURL, ID_COPYVIEWURL, ID_EDIT_SERVER_SETTINGS, ID_ADD_ACCOUNT };
     CServersCheckerDlg(WtlGuiSettings *settings, UploadEngineManager* uploadEngineManager, UploadManager* uploadManager, CMyEngineList* engineList, std::shared_ptr<INetworkClientFactory> factory);
     BEGIN_MSG_MAP(CServersCheckerDlg)
         MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
         MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
         MESSAGE_HANDLER(WM_CONTEXTMENU, OnContextMenu)
+        NOTIFY_HANDLER(IDC_TOOLSERVERLIST, NM_DBLCLK, onServerDoubleClick)
         COMMAND_ID_HANDLER(IDOK, OnOK)
         COMMAND_ID_HANDLER(IDC_BUTTONSKIP, OnSkip)
         COMMAND_ID_HANDLER(IDC_BUTTONSKIPALL, OnSkipAll)
@@ -67,6 +66,8 @@ public:
         COMMAND_ID_HANDLER(ID_COPYDIRECTURL, OnCopyDirectUrl)
         COMMAND_ID_HANDLER(ID_COPYTHUMBURL, OnCopyThumbUrl)
         COMMAND_ID_HANDLER(ID_COPYVIEWURL, OnCopyViewUrl)
+        COMMAND_ID_HANDLER(ID_EDIT_SERVER_SETTINGS, onServerSettings)
+        COMMAND_ID_HANDLER(ID_ADD_ACCOUNT, onServerSettings)
         COMMAND_HANDLER(IDC_STOPBUTTON, BN_CLICKED, OnBnClickedStopButton)
         CHAIN_MSG_MAP(CDialogResize<CServersCheckerDlg>)
         REFLECT_NOTIFICATIONS()
@@ -83,13 +84,13 @@ public:
     END_DLGRESIZE_MAP()
 
     BEGIN_DDX_MAP(CServersCheckerDlg)
-        DDX_CONTROL_HANDLE(IDC_RADIOWITHACCS, withAccountsRadioButton_)
-        DDX_CONTROL_HANDLE(IDC_RADIOALWAYSACCS, alwaysWithAccountsRadioButton_)
-        DDX_CONTROL_HANDLE(IDC_CHECKIMAGESERVERS, checkImageServersCheckBox_)
-        DDX_CONTROL_HANDLE(IDC_CHECKFILESERVERS, checkFileServersCheckBox_)
-        DDX_CONTROL_HANDLE(IDC_CHECKURLSHORTENERS, checkUrlShortenersCheckBox_)
-        DDX_CONTROL(IDC_TOOLSERVERLIST, listView_)
-        DDX_CONTROL(IDC_ANIMATIONSTATIC, loadingAnimation_)
+    DDX_CONTROL_HANDLE(IDC_CHECKWITHACCOUNTS, checkWithAccountsCheckBox_)
+    DDX_CONTROL_HANDLE(IDC_CHECKANONYMOUSLY, checkAnonymouslyCheckBox_)
+    DDX_CONTROL_HANDLE(IDC_CHECKIMAGESERVERS, checkImageServersCheckBox_)
+    DDX_CONTROL_HANDLE(IDC_CHECKFILESERVERS, checkFileServersCheckBox_)
+    DDX_CONTROL_HANDLE(IDC_CHECKURLSHORTENERS, checkUrlShortenersCheckBox_)
+    DDX_CONTROL(IDC_TOOLSERVERLIST, listView_)
+    DDX_CONTROL(IDC_ANIMATIONSTATIC, loadingAnimation_)
     END_DDX_MAP()
 
     // Handler prototypes (uncomment arguments if needed):
@@ -117,19 +118,22 @@ private:
     Helpers::MyFileInfo sourceFileInfo_;
     UploadEngineManager* uploadEngineManager_;
     UploadManager* uploadManager_;
-    CMyEngineList* engineList_;
     ServersCheckerModel model_;
     CServerCheckerListView listView_;
 
     SimpleXml xml;
     CIcon icon_, iconSmall_;
-    CButton withAccountsRadioButton_, alwaysWithAccountsRadioButton_, checkImageServersCheckBox_,
+    CButton checkWithAccountsCheckBox_, checkAnonymouslyCheckBox_, checkImageServersCheckBox_,
         checkFileServersCheckBox_, checkUrlShortenersCheckBox_;
 
     std::unique_ptr<ServersChecker> serversChecker_;
     std::shared_ptr<INetworkClientFactory> networkClientFactory_;
     WtlGuiSettings* settings_;
     CProgressRingControl loadingAnimation_;
+    bool checking_ = false;
+    LRESULT onServerSettings(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
+    LRESULT onServerDoubleClick(int controlId, LPNMHDR notification, BOOL& handled);
+    void showServerSettings(int rowIndex, bool addAccount);
     void processFinished();
     void stop();
     bool isRunning() const;

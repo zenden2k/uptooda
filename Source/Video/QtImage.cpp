@@ -73,6 +73,23 @@ bool QtImage::isNull() const
     return img_.isNull();
 }
 
+int QtImage::getWidth() const {
+    return img_.width();
+}
+
+int QtImage::getHeight() const {
+    return img_.height();
+}
+
+bool QtImage::resize(int width, int height) {
+    auto image = img_.scaled(width, height, Qt::IgnoreAspectRatio, Qt::SmoothTransformation);
+    if (image.isNull()) {
+        return false;
+    }
+    img_ = std::move(image);
+    return true;
+}
+
 bool QtImage::saveToFile(const std::string &fileName) const
 {
     return img_.save(U2Q(fileName));

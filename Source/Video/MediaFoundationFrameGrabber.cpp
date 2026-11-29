@@ -20,25 +20,24 @@
 
 #pragma warning(disable:4127)  // Disable warning C4127: conditional expression is constant
 
-RECT CorrectAspectRatio(const RECT& src, const MFRatio& srcPAR);
-
-constexpr LONGLONG SEEK_TOLERANCE = 10000000;
-constexpr LONGLONG MAX_FRAMES_TO_SKIP = 10;
-
 class MFVideoFrame : public AbstractVideoFrame {
 public:
-    MFVideoFrame(unsigned char* data, unsigned int dataSize, int64_t time, int width, int height) {
+    MFVideoFrame(unsigned char* data, unsigned int dataSize, int64_t time, int width, int height,
+                 double pixelAspectRatio) {
         time_ = time;
         data_ = data;
         dataSize_ = dataSize;
         width_ = width;
         height_ = height;
+        setPixelAspectRatio(pixelAspectRatio);
         img_ = std::unique_ptr<AbstractImage>(AbstractImage::createImage());
         if (!img_) {
             return;
         }
         if (!img_->loadFromRawData(AbstractImage::dfRGB32bpp, width_, height_, data_, dataSize_,
-                reinterpret_cast<void*>(static_cast<INT_PTR>(width_ * 4)))) {
+                                   reinterpret_cast<void*>(static_cast<INT_PTR>(width_ * 4)))
+            || !correctImageAspectRatio(*img_)) {
+            img_.reset();
         }
     }
 
@@ -46,7 +45,7 @@ public:
     }
 
     bool saveToFile(const std::string& fileName) const override {
-        return img_->saveToFile(fileName);
+        return img_ && img_->saveToFile(fileName);
     }
 
     std::unique_ptr<AbstractImage> toImage() const override {
@@ -76,6 +75,8 @@ bool MediaFoundationFrameGrabber::open(const std::string& fileName)
     CComPtr<IMFAttributes> pAttributes;
 
     SafeRelease(&sourceReader_);
+    currentFrame_.reset();
+    seekTime_ = 0;
 
     // Configure the source reader to perform video processing.
     //
@@ -126,110 +127,57 @@ bool MediaFoundationFrameGrabber::open(const std::string& fileName)
 }
 
 bool MediaFoundationFrameGrabber::seek(int64_t time) {
-    HRESULT hr = S_OK;
-    BOOL bCanSeek = 0;
-
-    hr = canSeek(&bCanSeek);
-
-    if (FAILED(hr)) {
+    currentFrame_.reset();
+    seekTime_ = time;
+    BOOL canSeekSource = FALSE;
+    if (FAILED(canSeek(&canSeekSource)) || !canSeekSource) {
         return false;
     }
 
-    LONGLONG hnsTimeStamp = 0;
-    DWORD cSkipped = 0; // Number of skipped frames
-
-    if (bCanSeek && (time > 0)) {
-        PROPVARIANT var;
-        PropVariantInit(&var);
-
-        var.vt = VT_I8;
-        var.hVal.QuadPart = time;
-
-        hr = sourceReader_->SetCurrentPosition(GUID_NULL, var);
-
-        if (FAILED(hr)) {
-            return false;
-        }
-        return true;
-    }
-    return false;
+    PROPVARIANT var;
+    PropVariantInit(&var);
+    var.vt = VT_I8;
+    var.hVal.QuadPart = time;
+    return SUCCEEDED(sourceReader_->SetCurrentPosition(GUID_NULL, var));
 }
 
 AbstractVideoFrame* MediaFoundationFrameGrabber::grabCurrentFrame() {
     HRESULT hr = S_OK;
-    DWORD dwFlags = 0;
     BYTE* pBitmapData = NULL; // Bitmap data
     DWORD cbBitmapData = 0; // Size of data, in bytes
-    LONGLONG hnsTimeStamp = 0;
-    BOOL bCanSeek = FALSE; // Can the source seek?
-    DWORD cSkipped = 0; // Number of skipped frames
+    LONGLONG sampleTime = 0;
 
     CComPtr<IMFMediaBuffer> pBuffer;
-    IMFSample* pSample = NULL;
+    CComPtr<IMFSample> pSample;
 
-    // NOTE: Seeking might be inaccurate, depending on the container
-    //       format and how the file was indexed. Therefore, the first
-    //       frame that we get might be earlier than the desired time.
-    //       If so, we skip up to MAX_FRAMES_TO_SKIP frames.
-
-    while (1) {
-        IMFSample* pSampleTmp = NULL;
-
-        hr = sourceReader_->ReadSample(
-            (DWORD)MF_SOURCE_READER_FIRST_VIDEO_STREAM,
-            0,
-            NULL,
-            &dwFlags,
-            NULL,
-            &pSampleTmp);
-
+    // The source reader typically lands on the previous keyframe.
+    for (;;) {
+        CComPtr<IMFSample> sample;
+        DWORD flags = 0;
+        LONGLONG timestamp = 0;
+        hr = sourceReader_->ReadSample(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, nullptr, &flags, &timestamp, &sample);
         if (FAILED(hr)) {
-            goto done;
+            return nullptr;
         }
 
-        if (dwFlags & MF_SOURCE_READERF_ENDOFSTREAM) {
+        if (flags & (MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED | MF_SOURCE_READERF_NATIVEMEDIATYPECHANGED)) {
+            if (FAILED(getVideoFormat(&format_))) {
+                return nullptr;
+            }
+            pSample.Release();
+        }
+
+        if (sample) {
+            pSample = std::move(sample);
+            sampleTime = timestamp;
+            if (seekToKeyFrame_ || sampleTime >= seekTime_) {
+                break;
+            }
+        }
+
+        if (flags & MF_SOURCE_READERF_ENDOFSTREAM) {
             break;
         }
-
-        if (dwFlags & MF_SOURCE_READERF_CURRENTMEDIATYPECHANGED) {
-            // Type change. Get the new format.
-            hr = getVideoFormat(&format_);
-
-            if (FAILED(hr)) {
-                goto done;
-            }
-        }
-
-        if (pSampleTmp == NULL) {
-            continue;
-        }
-
-        // We got a sample. Hold onto it.
-
-        SafeRelease(&pSample);
-
-        pSample = pSampleTmp;
-        pSample->AddRef();
-
-        if (SUCCEEDED(pSample->GetSampleTime(&hnsTimeStamp))) {
-            // Keep going until we get a frame that is within tolerance of the
-            // desired seek position, or until we skip MAX_FRAMES_TO_SKIP frames.
-
-            // During this process, we might reach the end of the file, so we
-            // always cache the last sample that we got (pSample).
-
-            if ((cSkipped < MAX_FRAMES_TO_SKIP) && (hnsTimeStamp + SEEK_TOLERANCE < pos_)) {
-                SafeRelease(&pSampleTmp);
-
-                ++cSkipped;
-                continue;
-            }
-        }
-
-        SafeRelease(&pSampleTmp);
-
-        pos_ = hnsTimeStamp;
-        break;
     }
 
     if (pSample) {
@@ -253,8 +201,10 @@ AbstractVideoFrame* MediaFoundationFrameGrabber::grabCurrentFrame() {
 
         assert(cbBitmapData == (pitch * format_.imageHeightPels));
         if (cbBitmapData == pitch * format_.imageHeightPels) {
-            LONGLONG time = pos_ / 10000000;
-            currentFrame_ = std::make_unique<MFVideoFrame>(pBitmapData, cbBitmapData, time, format_.imageWidthPels, format_.imageHeightPels);
+            LONGLONG time = sampleTime / 10000000;
+            const double pixelAspectRatio = correctAspectRatio_ ? format_.PixelAspectRatio : 1.0;
+            currentFrame_ = std::make_unique<MFVideoFrame>(pBitmapData, cbBitmapData, time, format_.imageWidthPels,
+                                                           format_.imageHeightPels, pixelAspectRatio);
         }    
     } else {
         hr = MF_E_END_OF_STREAM;
@@ -265,7 +215,6 @@ done:
     if (pBitmapData) {
         pBuffer->Unlock();
     }
-    SafeRelease(&pSample);
     return currentFrame_.get();
 }
 
@@ -423,7 +372,7 @@ HRESULT MediaFoundationFrameGrabber::getVideoFormat(FormatInfo *pFormat)
     HRESULT hr = S_OK;
     UINT32  width = 0, height = 0;
     LONG lStride = 0;
-    MFRatio par = { 0 , 0 };
+    UINT32 parNumerator = 0, parDenominator = 0;
 
     FormatInfo& format = *pFormat;
 
@@ -455,22 +404,22 @@ HRESULT MediaFoundationFrameGrabber::getVideoFormat(FormatInfo *pFormat)
     // Get the stride to find out if the bitmap is top-down or bottom-up.
     lStride = (LONG)MFGetAttributeUINT32(pType, MF_MT_DEFAULT_STRIDE, 1);
 
-    format.bTopDown = (lStride > 0); 
+    format.bTopDown = (lStride > 0);
 
-    // Get the pixel aspect ratio. (This value might not be set.)
-    hr = MFGetAttributeRatio(pType, MF_MT_PIXEL_ASPECT_RATIO, (UINT32*)&par.Numerator, (UINT32*)&par.Denominator);
-    if (SUCCEEDED(hr) && (par.Denominator != par.Numerator))
-    {
-        RECT rcSrc = { 0, 0, static_cast<LONG>(width), static_cast<LONG>(height) };
-
-        format.rcPicture = CorrectAspectRatio(rcSrc, par);
+    if (FAILED(MFGetAttributeRatio(pType, MF_MT_PIXEL_ASPECT_RATIO, &parNumerator, &parDenominator)) || !parNumerator
+        || !parDenominator) {
+        CComPtr<IMFMediaType> nativeType;
+        UINT32 nativeWidth = 0, nativeHeight = 0;
+        parNumerator = parDenominator = 0;
+        // File sources generally expose a single native type for the stream.
+        if (SUCCEEDED(sourceReader_->GetNativeMediaType(MF_SOURCE_READER_FIRST_VIDEO_STREAM, 0, &nativeType))
+            && SUCCEEDED(MFGetAttributeSize(nativeType, MF_MT_FRAME_SIZE, &nativeWidth, &nativeHeight))
+            && nativeWidth == width && nativeHeight == height) {
+            MFGetAttributeRatio(nativeType, MF_MT_PIXEL_ASPECT_RATIO, &parNumerator, &parDenominator);
+        }
     }
-    else
-    {
-        // Either the PAR is not set (assume 1:1), or the PAR is set to 1:1.
-        SetRect(&format.rcPicture, 0, 0, width, height);
-    }
 
+    format.PixelAspectRatio = parNumerator && parDenominator ? static_cast<double>(parNumerator) / parDenominator : 1.0;
     format.imageWidthPels = width;
     format.imageHeightPels = height;
 
@@ -478,40 +427,6 @@ done:
     SafeRelease(&pType);
 
     return hr;
-}
-
-//-----------------------------------------------------------------------------
-// CorrectAspectRatio
-//
-// Converts a rectangle from the source's pixel aspect ratio (PAR) to 1:1 PAR.
-// Returns the corrected rectangle.
-//
-// For example, a 720 x 486 rect with a PAR of 9:10, when converted to 1x1 PAR,  
-// is stretched to 720 x 540. 
-//-----------------------------------------------------------------------------
-
-RECT CorrectAspectRatio(const RECT& src, const MFRatio& srcPAR)
-{
-    // Start with a rectangle the same size as src, but offset to the origin (0,0).
-    RECT rc = {0, 0, src.right - src.left, src.bottom - src.top};
-
-    if ((srcPAR.Numerator != 1) || (srcPAR.Denominator != 1))
-    {
-        // Correct for the source's PAR.
-
-        if (srcPAR.Numerator > srcPAR.Denominator)
-        {
-            // The source has "wide" pixels, so stretch the width.
-            rc.right = MulDiv(rc.right, srcPAR.Numerator, srcPAR.Denominator);
-        }
-        else if (srcPAR.Numerator < srcPAR.Denominator)
-        {
-            // The source has "tall" pixels, so stretch the height.
-            rc.bottom = MulDiv(rc.bottom, srcPAR.Denominator, srcPAR.Numerator);
-        }
-        // else: PAR is 1:1, which is a no-op.
-    }
-    return rc;
 }
 
 MediaFoundationInitializer::MediaFoundationInitializer() {

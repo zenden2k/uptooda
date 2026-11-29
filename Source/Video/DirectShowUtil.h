@@ -2,6 +2,7 @@
 #define IU_CORE_VIDEO_DIRECTSHOWUTIL_H
 
 #pragma once
+#include <optional>
 #include <string>
 #include "atlheaders.h"
 #define __AFX_H__ // little hack for avoiding __POSITION type redefinition
@@ -37,6 +38,8 @@ namespace DirectShowUtil {
     HRESULT GetPin(IBaseFilter* pFilter, PIN_DIRECTION dirrequired,  int iNum, IPin** ppPin);
     CComPtr<IPin>  GetInPin ( IBaseFilter* pFilter, int Num );
     CComPtr<IPin>  GetOutPin( IBaseFilter* pFilter, int Num );
+    std::optional<double> GetDisplayAspectRatio(const AM_MEDIA_TYPE& mediaType);
+    std::optional<double> GetSourceDisplayAspectRatio(IPin* inputPin, const std::string& fileName);
     GUID GuidFromString(const CString& guidStr);
     CComPtr<IBaseFilter> FindFilterByClassID(IGraphBuilder* graphBuilder, GUID classID);
     HRESULT SaveGraphFile(IGraphBuilder *pGraph, WCHAR *wszPath);

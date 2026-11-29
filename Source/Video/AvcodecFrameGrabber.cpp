@@ -21,6 +21,7 @@
 #include "AvcodecFrameGrabber.h"
 
 #include <boost/format.hpp>
+#include <limits>
 
 #include "Core/Images/AbstractImage.h"
 #include "Core/Utils/CoreUtils.h"
@@ -52,25 +53,14 @@ public :
         frame_ = nullptr;
     }
 
-    bool saveToFile(const std::string& fileName) const override {
-        std::unique_ptr<AbstractImage> img(AbstractImage::createImage());
-        if (!img) {
-            return false;
-        }
-        if (!img->loadFromRawData(AbstractImage::dfRGB888, width_, height_, data_, dataSize_,
-                reinterpret_cast<void*>(static_cast<intptr_t>(frame_->linesize[0])))) {
-            return false;
-        }
-        return img->saveToFile(fileName);
-    }
-
     std::unique_ptr<AbstractImage> toImage() const override {
         std::unique_ptr<AbstractImage> img(AbstractImage::createImage());
         if (!img) {
             return nullptr;
         }
         if (!img->loadFromRawData(AbstractImage::dfRGB888, width_, height_, data_, dataSize_,
-                reinterpret_cast<void*>(static_cast<intptr_t>(frame_->linesize[0])))) {
+                                  reinterpret_cast<void*>(static_cast<intptr_t>(frame_->linesize[0])))
+            || !correctImageAspectRatio(*img)) {
             return nullptr;
         }
         return img;
@@ -104,7 +94,6 @@ protected:
     int allocatedFrameHeight_;
     size_t allocatedBufferSize_;
     bool NeedStop;
-    bool SeekToKeyFrame;
     bool seekByBytes;
     std::unique_ptr<AvcodecVideoFrame> currentFrame_;
     int64_t duration_;
@@ -115,7 +104,6 @@ public:
 
     AvcodecFrameGrabberPrivate() {
         NeedStop = false;
-        SeekToKeyFrame = true;
         seekByBytes = false;
         img_convert_ctx = nullptr;
         currentFrame_ = nullptr;
@@ -146,10 +134,14 @@ public:
         return strBuf;
     }
 
-    static bool isImageCodec(AVCodecID codec)
-    {
-        return codec == AV_CODEC_ID_PNG
-            /* || codec == AV_CODEC_ID_MJPEG*/;
+    static int findVideoStream(const AVFormatContext* format) {
+        for (unsigned int index = 0; index < format->nb_streams; ++index) {
+            const AVCodecParameters* codecParameters = format->streams[index]->codecpar;
+            if (codecParameters->codec_type == AVMEDIA_TYPE_VIDEO && codecParameters->codec_id != AV_CODEC_ID_PNG) {
+                return static_cast<int>(index);
+            }
+        }
+        return -1;
     }
 
     static void checkReturnCode(int code, const std::string& msg) {
@@ -198,15 +190,7 @@ public:
         }
 
         // Find the first video stream
-        videoStream = -1;
-        for (size_t i = 0; i < pFormatCtx->nb_streams; i++) {
-            AVCodecParameters* codecpar = pFormatCtx->streams[i]->codecpar;
-            if (pFormatCtx->streams[i]->codecpar->codec_type == AVMEDIA_TYPE_VIDEO
-                    && !isImageCodec(codecpar->codec_id)) {
-                videoStream = i;
-                break;
-            }
-        }
+        videoStream = findVideoStream(pFormatCtx);
 
         if (videoStream == -1) {
             throw FrameGrabberException(_("Could not find a video stream."));
@@ -371,9 +355,67 @@ public:
         }
     }
 
-    bool seek(int64_t time) {
-        if (allocatedFrameWidth_ != pCodecCtx->width || allocatedFrameHeight_ != pCodecCtx->height) {
-            numBytes = av_image_get_buffer_size(AV_PIX_FMT_RGB24, pCodecCtx->width, pCodecCtx->height, 4) + 64;
+    bool seek(int64_t time, bool seekToKeyFrame, bool correctAspectRatio) {
+        currentFrame_.reset();
+        AVStream* stream = pFormatCtx->streams[videoStream];
+        const AVRational timeBase = { 1, AV_TIME_BASE };
+        int64_t startTime = pFormatCtx->start_time;
+        if (startTime == AV_NOPTS_VALUE) {
+            startTime = stream->start_time == AV_NOPTS_VALUE
+                ? 0
+                : av_rescale_q(stream->start_time, stream->time_base, timeBase);
+        }
+        const int64_t targetTime = time + startTime;
+        int64_t seekTarget = av_rescale_q(targetTime, timeBase, stream->time_base);
+        const bool seekByByteOffset = seekToKeyFrame && seekByBytes;
+        if (seekByByteOffset) {
+            const int64_t size = avio_size(pFormatCtx->pb);
+            seekTarget = static_cast<int64_t>(static_cast<double>(time) / duration_ * size);
+        }
+        const int res = avformat_seek_file(pFormatCtx, videoStream, (std::numeric_limits<int64_t>::min)(), seekTarget,
+                                           seekTarget, seekByByteOffset ? AVSEEK_FLAG_BYTE : 0);
+        if (res < 0) {
+            throw FrameGrabberException(
+                str(boost::format("avformat_seek_file failed to seek to position %1% seekByBytes %2%\n%3%") % seekTarget
+                    % seekByByteOffset % getFFmpegErrorMessage(res)));
+        }
+
+        avcodec_flush_buffers(pCodecCtx);
+
+        // Decode from the seek point so interframes have their reference frames.
+        int64_t timestamp;
+        for (;;) {
+            int ret = avcodec_receive_frame(pCodecCtx, pFrame);
+            if (ret == AVERROR(EAGAIN)) {
+                while ((ret = av_read_frame(pFormatCtx, &packet)) >= 0 && packet.stream_index != videoStream) {
+                    av_packet_unref(&packet);
+                }
+                ret = avcodec_send_packet(pCodecCtx, ret < 0 ? nullptr : &packet);
+                av_packet_unref(&packet);
+                if (ret < 0) {
+                    throw FrameGrabberException("Error sending a packet for decoding");
+                }
+                continue;
+            }
+            if (ret == AVERROR_EOF) {
+                return false;
+            }
+            if (ret < 0) {
+                throw FrameGrabberException("Error during decoding");
+            }
+
+            timestamp = pFrame->best_effort_timestamp;
+            const bool atTarget
+                = timestamp == AV_NOPTS_VALUE || av_compare_ts(timestamp, stream->time_base, targetTime, timeBase) >= 0;
+            if (seekToKeyFrame ? pFrame->key_frame != 0 : atTarget) {
+                break;
+            }
+        }
+
+        const int width = pFrame->width;
+        const int height = pFrame->height;
+        if (allocatedFrameWidth_ != width || allocatedFrameHeight_ != height) {
+            numBytes = av_image_get_buffer_size(AV_PIX_FMT_RGB24, width, height, 4) + 64;
             if (allocatedBufferSize_ < numBytes) {
                 delete[] buffer;
                 buffer = nullptr;
@@ -381,113 +423,31 @@ public:
                 allocatedBufferSize_ = numBytes;
                 memset(buffer, 0, numBytes);
             }
-            allocatedFrameWidth_ = pCodecCtx->width;
-            allocatedFrameHeight_ = pCodecCtx->height;
+            allocatedFrameWidth_ = width;
+            allocatedFrameHeight_ = height;
         }
-        av_image_fill_arrays(pFrameRGB->data, pFrameRGB->linesize, buffer + headerlen, AV_PIX_FMT_RGB24,
-                             pCodecCtx->width, pCodecCtx->height, 4);
+        av_image_fill_arrays(pFrameRGB->data, pFrameRGB->linesize, buffer + headerlen, AV_PIX_FMT_RGB24, width, height,
+                             4);
 
-        SeekToKeyFrame = true;
-
-        int64_t seek_target = time;
-        if (seek_target == 0) seek_target = 1;
-
-        AVRational rat = {1, AV_TIME_BASE};
-        //seekByBytes = true;
-        if (seekByBytes) {
-            uint64_t size = avio_size(pFormatCtx->pb);
-            seek_target = static_cast<int64_t>(static_cast<double>(seek_target) / ic->duration * size);
-        } else {
-            seek_target = av_rescale_q(seek_target, rat, pFormatCtx->streams[videoStream]->time_base);
+        const AVPixelFormat pixelFormat
+            = AbstractImage::factoryName() == "QtImage" ? AV_PIX_FMT_RGB24 : AV_PIX_FMT_BGR24;
+        img_convert_ctx
+            = sws_getCachedContext(img_convert_ctx, width, height, static_cast<AVPixelFormat>(pFrame->format), width,
+                                   height, pixelFormat, SWS_LANCZOS, nullptr, nullptr, nullptr);
+        if (!img_convert_ctx) {
+            throw FrameGrabberException("Cannot initialize the conversion context!");
         }
-        int res = avformat_seek_file(pFormatCtx, videoStream, 0, seek_target, seek_target,
-            seekByBytes ? AVSEEK_FLAG_BYTE : 0);
-        if (res < 0) {
-            std::string errMsg = getFFmpegErrorMessage(res);
-            throw FrameGrabberException(str(
-                boost::format("avformat_seek_file failed to seek to position %1% seekByBytes %2%\n%3%")
-                % seek_target % seekByBytes % errMsg));
+        sws_scale(img_convert_ctx, pFrame->data, pFrame->linesize, 0, height, pFrameRGB->data, pFrameRGB->linesize);
+
+        const int64_t frameTime
+            = timestamp == AV_NOPTS_VALUE ? time : av_rescale_q(timestamp, stream->time_base, timeBase) - startTime;
+        const int64_t displayTime = (std::max)(int64_t { 0 }, frameTime / AV_TIME_BASE);
+        currentFrame_
+            = std::make_unique<AvcodecVideoFrame>(pFrameRGB, pFrameRGB->data[0], numBytes, displayTime, width, height);
+        if (correctAspectRatio) {
+            const AVRational aspectRatio = av_guess_sample_aspect_ratio(pFormatCtx, stream, pFrame);
+            currentFrame_->setPixelAspectRatio(av_q2d(aspectRatio));
         }
-
-        avcodec_flush_buffers(pCodecCtx);
-        // FIXME:
-        bool isQt = AbstractImage::factoryName() == "QtImage";
-        AVPixelFormat pixelFormat = isQt ? AV_PIX_FMT_RGB24 : AV_PIX_FMT_BGR24;
-
-        int ret = 0;
-        while (av_read_frame(pFormatCtx, &packet) >= 0) {
-            // Is this a packet from the video stream?
-            if (packet.stream_index == videoStream) {
-                frameFinished = false;
-                //av_frame_unref(pFrame);
-
-                ret = avcodec_send_packet(pCodecCtx, &packet);
-                if (ret < 0) {
-                    av_packet_unref(&packet);
-                    throw FrameGrabberException("Error sending a packet for decoding");
-                }
-
-                ret = avcodec_receive_frame(pCodecCtx, pFrame);
-
-                if (ret == AVERROR(EAGAIN)) {
-                    av_packet_unref(&packet);
-                    continue;
-                }
-                if (ret == AVERROR_EOF) {
-                    av_packet_unref(&packet);
-                    return false;
-                }
-                if (ret < 0) {
-                    av_packet_unref(&packet);
-                    throw FrameGrabberException("Error during decoding");
-                }
-                frameFinished = true;
-
-                if (frameFinished) {
-
-                    //write_frame_to_file(pFrame, pCodecCtx->width,pCodecCtx->height,rand()%100);
-                    // Convert the image into YUV format that SDL uses
-                    if (img_convert_ctx == nullptr) {
-                        int w = pCodecCtx->width;
-                        int h = pCodecCtx->height;
-                        int dstWidth = w;
-                        int dstHeight = h;
-
-                        img_convert_ctx = sws_getCachedContext(img_convert_ctx, w, h, pCodecCtx->pix_fmt, dstWidth,
-                                                               dstHeight, pixelFormat, /*SWS_BICUBIC*/SWS_LANCZOS,
-                                                               nullptr, nullptr, nullptr);
-                        if (img_convert_ctx == nullptr) {
-                            av_packet_unref(&packet);
-                            throw FrameGrabberException("Cannot initialize the conversion context!");
-                        }
-                    }
-
-                    sws_scale(img_convert_ctx, pFrame->data, pFrame->linesize, 0, pCodecCtx->height,
-                              pFrameRGB->data, pFrameRGB->linesize);
-                    int64_t display_time = static_cast<int64_t>(static_cast<double>(av_rescale_q(
-                        pFrame->pts, pFormatCtx->streams[videoStream]->time_base, rat)) / static_cast<double>(AV_TIME_BASE));
-                    //pFrame->pkt_pts/ (double)AV_TIME_BASE;
-                    if (display_time <= 0) {
-                        display_time = static_cast<int64_t>(static_cast<double>(time) / static_cast<double>(AV_TIME_BASE));
-                    }
-
-                    if (display_time < 0) {
-                        display_time = 0;
-                    }
-
-
-                    currentFrame_ = std::make_unique<AvcodecVideoFrame>(pFrameRGB, pFrameRGB->data[0], numBytes, display_time,
-                                                          pCodecCtx->width, pCodecCtx->height);
-                    av_packet_unref(&packet);
-                    break;
-                }
-            }
-
-            // Free the packet that was allocated by av_read_frame
-            av_packet_unref(&packet);
-            memset(&packet, 0, sizeof(packet));
-        }
-
         return true;
     }
 
@@ -510,8 +470,31 @@ bool AvcodecFrameGrabber::open(const std::string& fileName) {
     return d_ptr->open(fileName);
 }
 
+std::optional<double> AvcodecFrameGrabber::probeDisplayAspectRatio(const std::string& fileName) {
+    AVFormatContext* format = nullptr;
+    if (avformat_open_input(&format, fileName.c_str(), nullptr, nullptr) < 0) {
+        return std::nullopt;
+    }
+
+    std::optional<double> displayAspectRatio;
+    if (avformat_find_stream_info(format, nullptr) >= 0) {
+        const int videoStream = AvcodecFrameGrabberPrivate::findVideoStream(format);
+        if (videoStream >= 0) {
+            AVStream* stream = format->streams[videoStream];
+            const AVCodecParameters* parameters = stream->codecpar;
+            const AVRational pixelAspectRatio = av_guess_sample_aspect_ratio(format, stream, nullptr);
+            if (pixelAspectRatio.num > 0 && pixelAspectRatio.den > 0 && parameters->height > 0
+                && parameters->width > 0) {
+                displayAspectRatio = av_q2d(pixelAspectRatio) * parameters->width / parameters->height;
+            }
+        }
+    }
+    avformat_close_input(&format);
+    return displayAspectRatio;
+}
+
 bool AvcodecFrameGrabber::seek(int64_t time) {
-    return d_ptr->seek(time);
+    return d_ptr->seek(time, seekToKeyFrame_, correctAspectRatio_);
 }
 
 AbstractVideoFrame* AvcodecFrameGrabber::grabCurrentFrame() {

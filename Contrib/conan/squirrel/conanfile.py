@@ -45,7 +45,6 @@ class SquirrelConan(ConanFile):
 
 
     def package_info(self):
-        self.cpp_info
         self.cpp_info.components["sqstdlib"].libs = ["sqstdlib"]      
         self.cpp_info.components["sqstdlib"].requires = ["Squirrel"]
         self.cpp_info.components["sqstdlib"].defines= ["_SQ64"]

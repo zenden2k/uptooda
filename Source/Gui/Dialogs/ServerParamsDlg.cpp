@@ -105,11 +105,13 @@ LRESULT CServerParamsDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, 
     for (const auto id : { IDC_BROWSESERVERFOLDERS, IDC_FOLDERLABEL, IDC_FOLDERNAMELABEL, IDC_FOLDERICON }) {
         GuiTools::ShowDialogItem(m_hWnd, id, m_ue->SupportsFolders);
     }
-    const bool canAuthorize = m_ue->NeedAuthorization != CUploadEngineData::naNotAvailable;
+    const bool canAuthorize
+        = mode_ != Mode::ANONYMOUS_SETTINGS && m_ue->NeedAuthorization != CUploadEngineData::naNotAvailable;
     for (const auto id : { IDC_LOGINLABEL, IDC_LOGINEDIT, IDC_PASSWORDLABEL, IDC_PASSWORDEDIT }) {
         GuiTools::ShowDialogItem(m_hWnd, id, canAuthorize);
     }
-    GuiTools::ShowDialogItem(m_hWnd, IDC_DOAUTH, m_ue->NeedAuthorization == CUploadEngineData::naAvailable);
+    GuiTools::ShowDialogItem(m_hWnd, IDC_DOAUTH,
+                             canAuthorize && m_ue->NeedAuthorization == CUploadEngineData::naAvailable);
 
     m_wndParamList.SubclassWindow(GetDlgItem(IDC_PARAMLIST));
     m_wndParamList.SetExtendedListStyle(PLS_EX_SHOWSELALWAYS | PLS_EX_SINGLECLICKEDIT);
@@ -133,7 +135,9 @@ LRESULT CServerParamsDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, 
         = initialSettings.authData.Login.empty() ? originalProfileName_ : initialSettings.authData.Login;
     SetDlgItemText(IDC_LOGINEDIT, Utf8ToWCstring(initialLogin));
     SetDlgItemText(IDC_PASSWORDEDIT, Utf8ToWCstring(initialSettings.authData.Password));
-    GuiTools::SetCheck(m_hWnd, IDC_DOAUTH, initialSettings.authData.DoAuth || mode_ != Mode::SETTINGS);
+    GuiTools::SetCheck(
+        m_hWnd, IDC_DOAUTH,
+        canAuthorize && (initialSettings.authData.DoAuth || mode_ == Mode::ADD_ACCOUNT || mode_ == Mode::EDIT_ACCOUNT));
     updateFolderLabel();
     updateControls();
     DlgResize_Init();
@@ -178,6 +182,9 @@ void CServerParamsDlg::createResources() {
 }
 
 bool CServerParamsDlg::authorizationEnabled() const {
+    if (mode_ == Mode::ANONYMOUS_SETTINGS) {
+        return false;
+    }
     return m_ue->NeedAuthorization == CUploadEngineData::naObligatory
         || (m_ue->NeedAuthorization == CUploadEngineData::naAvailable && GuiTools::GetCheck(m_hWnd, IDC_DOAUTH));
 }

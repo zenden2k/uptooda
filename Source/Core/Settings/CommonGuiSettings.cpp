@@ -194,6 +194,8 @@ void CommonGuiSettings::BindToManager() {
     video.nm_bind(VideoSettings, NumOfFrames);
     video.nm_bind(VideoSettings, JPEGQuality);
     video.nm_bind(VideoSettings, Engine);
+    video.nm_bind(VideoSettings, SeekToKeyFrame);
+    video.nm_bind(VideoSettings, CorrectAspectRatio);
 
     SettingsNode& screenRecording = mgr_["ScreenRecording"];
     screenRecording.nm_bind(ScreenRecordingSettings, Backend);

@@ -1,3 +1,4 @@
+#include "DirectShowUtil.h"
 #include "GrabFilter.h"
 
 #include <windows.h>
@@ -5,6 +6,22 @@
 #include <initguid.h>
 #include <strsafe.h>
 #include "Core/Logging.h"
+
+namespace {
+
+const BITMAPINFOHEADER* GetBitmapInfo(const AM_MEDIA_TYPE& mediaType) {
+    if (mediaType.pbFormat) {
+        if (mediaType.formattype == FORMAT_VideoInfo && mediaType.cbFormat >= sizeof(VIDEOINFOHEADER)) {
+            return &reinterpret_cast<const VIDEOINFOHEADER*>(mediaType.pbFormat)->bmiHeader;
+        }
+        if (mediaType.formattype == FORMAT_VideoInfo2 && mediaType.cbFormat >= sizeof(VIDEOINFOHEADER2)) {
+            return &reinterpret_cast<const VIDEOINFOHEADER2*>(mediaType.pbFormat)->bmiHeader;
+        }
+    }
+    return nullptr;
+}
+
+}
 
 CGrab::CGrab(): m_inputPin(nullptr), m_grabFilter(new CGrabFilter(nullptr, this)){
 }
@@ -55,27 +72,25 @@ int CGrabFilter::GetPinCount(){
 
 HRESULT CGrabFilter::Receive(IMediaSample* pSample) {
     CheckPointer(pSample, E_POINTER);
+    AM_MEDIA_TYPE* mediaType = nullptr;
+    if (pSample->GetMediaType(&mediaType) == S_OK && mediaType) {
+        m_mediaType = *mediaType;
+        DeleteMediaType(mediaType);
+    }
     if (m_callback && m_doGrab) {
         BYTE* data;
         m_doGrab = false;
         if (SUCCEEDED(pSample->GetPointer(&data))) {
-            BITMAPINFOHEADER* bih = nullptr;
-            if ((m_mediaType.formattype == FORMAT_VideoInfo) &&
-                (m_mediaType.cbFormat >= sizeof(VIDEOINFOHEADER)) &&
-                (m_mediaType.pbFormat != NULL))
-            {
-                auto vih = reinterpret_cast<VIDEOINFOHEADER*>(m_mediaType.pbFormat);
-                bih = &vih->bmiHeader;
-                BITMAPINFOHEADER *pbmi = HEADER(m_mediaType.Format());
+            if (const auto* bitmapInfo = GetBitmapInfo(m_mediaType)) {
                 REFERENCE_TIME tStart = 0, tStop = 0;
                 if (FAILED(pSample->GetTime(&tStart, &tStop))) {
                     LOG(ERROR) << "Unable to get sample time";
                 }
-                m_callback->OnDumpSample(m_segmentStart + tStart, data, pSample->GetActualDataLength(), bih);
-            }
-            else {
+                m_callback->onDumpSample(m_segmentStart + tStart, data, pSample->GetActualDataLength(), *bitmapInfo,
+                                         DirectShowUtil::GetDisplayAspectRatio(m_mediaType));
+            } else {
                 LOG(ERROR) << "Invalid media type";
-            } 
+            }
         }
         NotifyEvent(EC_COMPLETE, 0, 0);
     }
@@ -148,8 +163,7 @@ HRESULT CGrabInputPin::CheckMediaType(const CMediaType *pmt){
     if (*pmt->Type() != MEDIATYPE_Video) {
         return S_FALSE;
     }
-    if ((*pmt->FormatType() != FORMAT_VideoInfo) /*&&
-        (*pmt->FormatType() != FORMAT_VideoInfo2)*/) {
+    if (!GetBitmapInfo(*pmt)) {
         return S_FALSE;
     }
 

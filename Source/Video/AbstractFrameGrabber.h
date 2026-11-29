@@ -27,6 +27,8 @@ public:
      */
     virtual bool seek(int64_t time)=0;
 
+    void setSeekToKeyFrame(bool enabled);
+    void setCorrectAspectRatio(bool enabled);
     virtual AbstractVideoFrame* grabCurrentFrame()=0;
     virtual int64_t duration()=0;
     std::string error() const;
@@ -35,6 +37,9 @@ public:
 
 protected:
     std::string error_;
+    bool seekToKeyFrame_ = true;
+    bool correctAspectRatio_ = true;
+
 private:
     DISALLOW_COPY_AND_ASSIGN(AbstractFrameGrabber);
 };

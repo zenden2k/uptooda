@@ -26,6 +26,7 @@ public:
     virtual int getWidth() const;
     virtual int getHeight() const;
     virtual bool isNull() const = 0;
+    virtual bool resize(int width, int height) = 0;
     virtual bool loadFromRawData(DataFormat dt, int width, int height, uint8_t* data, size_t dataSize, void* parameter) = 0;
     std::string getSrcFormat() const;
     template<class T> static void registerFactory(const char* name) {

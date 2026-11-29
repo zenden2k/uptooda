@@ -30,23 +30,13 @@ DirectshowVideoFrame::DirectshowVideoFrame(unsigned char *data, size_t dataSize,
 }
 DirectshowVideoFrame::~DirectshowVideoFrame() = default;
 
-bool DirectshowVideoFrame::saveToFile(const std::string& fileName) const {
-    std::unique_ptr<AbstractImage> image(AbstractImage::createImage());
-    if (!image) {
-        return false;
-    }
-    if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_.get(), dataSize_, nullptr)) {
-        return false;
-    }
-    return image->saveToFile(fileName);
-}
-
 std::unique_ptr<AbstractImage> DirectshowVideoFrame::toImage() const {
     std::unique_ptr<AbstractImage> image(AbstractImage::createImage());
     if (!image) {
         return nullptr;
     }
-    if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_.get(), dataSize_, nullptr)) {
+    if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_.get(), dataSize_, nullptr)
+        || !correctImageAspectRatio(*image)) {
         image.reset();
     }
     return image;

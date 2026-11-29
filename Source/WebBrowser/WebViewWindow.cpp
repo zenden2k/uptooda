@@ -9,7 +9,7 @@
 #endif
 #include "WebBrowser/WTLBrowserView.h"
 
-CWebViewWindow::CWebViewWindow(): comInitializer_(COM_MULTI_THREADED){
+CWebViewWindow::CWebViewWindow(): comInitializer_(COM_SINGLE_THREADED) {
     isModal_ = false;
     messageLoopIsRunning_ = false;
     hWndClient_ = nullptr;
@@ -20,7 +20,6 @@ CWebViewWindow::~CWebViewWindow() = default;
 LRESULT CWebViewWindow::OnCreate(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
     icon_ = GuiTools::LoadBigIcon(IDR_MAINFRAME);
     iconSmall_ = GuiTools::LoadSmallIcon(IDR_MAINFRAME);
-
     SetIcon(icon_, TRUE);
     SetIcon(iconSmall_, FALSE);
 

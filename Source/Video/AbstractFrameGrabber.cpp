@@ -1,5 +1,13 @@
 #include "AbstractFrameGrabber.h"
 
+void AbstractFrameGrabber::setSeekToKeyFrame(bool enabled) {
+    seekToKeyFrame_ = enabled;
+}
+
+void AbstractFrameGrabber::setCorrectAspectRatio(bool enabled) {
+    correctAspectRatio_ = enabled;
+}
+
 std::string AbstractFrameGrabber::error() const {
     return error_;
 }

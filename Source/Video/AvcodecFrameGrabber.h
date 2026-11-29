@@ -15,6 +15,7 @@ public:
     AbstractVideoFrame* grabCurrentFrame() override;
     int64_t duration() override;
     std::optional<StreamInfo> getInfo() override;
+    static std::optional<double> probeDisplayAspectRatio(const std::string& fileName);
 
 protected:
     AvcodecFrameGrabberPrivate* const d_ptr;

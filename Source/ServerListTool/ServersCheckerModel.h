@@ -15,7 +15,7 @@
 
 class CUploadEngineData;
 class CMyEngineList;
-class UploadEngineManager;
+class BasicSettings;
 
 namespace ServersListTool {
 
@@ -30,6 +30,12 @@ public:
     std::atomic_bool finished;
     const CUploadEngineData* ued;
     int serverType;
+    int ServerNumber = 0;
+    bool IsAccountRow = false;
+    bool IsChildRow = false;
+    bool IsLastChild = false;
+    std::string ProfileName;
+
 protected:
     std::string directUrl_;
     std::string directUrlInfo_;
@@ -191,6 +197,7 @@ public:
     void notifyRowChanged(size_t row);
     ServerData* getDataByIndex(size_t row) const;
     void setOnRowChangedCallback(std::function<void(size_t)> callback);
+    void refreshRows(BasicSettings& settings);
     void resetData();
 protected:
     CMyEngineList* engineList_;

@@ -37,7 +37,7 @@ class UploadEngineManager;
 
 class CServerParamsDlg : public CCustomDialogIndirectImpl<CServerParamsDlg>, public CDialogResize<CServerParamsDlg> {
 public:
-    enum class Mode { SETTINGS, EDIT_ACCOUNT, ADD_ACCOUNT };
+    enum class Mode { SETTINGS, EDIT_ACCOUNT, ADD_ACCOUNT, ANONYMOUS_SETTINGS };
     enum { IDD = IDD_SERVERPARAMSDLG, ID_DELETEACCOUNT = 30 };
 
     CServerParamsDlg(const ServerProfile& serverProfile, UploadEngineManager* uploadEngineManager,

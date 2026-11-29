@@ -89,9 +89,3 @@ function ShortenUrl(url, options) {
 
     return 0;
 }
-
-function GetServerParamList() {
-    return {
-        token = { title = "Token", required = true }
-    };
-}

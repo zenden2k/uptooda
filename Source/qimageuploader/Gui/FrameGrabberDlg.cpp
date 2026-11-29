@@ -26,6 +26,7 @@ FrameGrabberDlg::FrameGrabberDlg(QString fileName, QWidget *parent) :
     ui->setupUi(this);
     ui->buttonBox->setStandardButtons(QDialogButtonBox::Cancel);
     ui->numOfFramesSpinBox->setValue(settings->VideoSettings.NumOfFrames);
+    ui->correctAspectRatioCheckBox->setChecked(settings->VideoSettings.CorrectAspectRatio);
     ui->stopButton->setVisible(false);
     ui->lineEdit->setText(fileName);
 
@@ -104,6 +105,7 @@ void FrameGrabberDlg::on_grabButton_clicked()
 
 
     grabber_->setVideoEngine(getVideoEngine());
+    grabber_->setCorrectAspectRatio(ui->correctAspectRatioCheckBox->isChecked());
 
     using namespace std::placeholders;
     grabber_->setOnFrameGrabbed(std::bind(&FrameGrabberDlg::frameGrabbed, this, _1, _2, _3));
@@ -166,6 +168,7 @@ void FrameGrabberDlg::onFinished()
 {
     auto settings = ServiceLocator::instance()->settings<QtGuiSettings>();
     settings->VideoSettings.NumOfFrames = ui->numOfFramesSpinBox->value();
+    settings->VideoSettings.CorrectAspectRatio = ui->correctAspectRatioCheckBox->isChecked();
     settings->VideoSettings.Engine = ui->comboBox->currentData().toString().toStdString();
 }
 

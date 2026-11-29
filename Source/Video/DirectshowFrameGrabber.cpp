@@ -62,15 +62,16 @@ public:
 
     std::mutex mutex_{};
     DirectshowFrameGrabberPrivate* directShowPrivate;
-    //CImgSavingThread* SavingThread;
-    //  CVideoGrabberPage* vg;
-    // Эти параметры устанавливаются главным потоком
+    // CImgSavingThread* SavingThread;
+    //   CVideoGrabberPage* vg;
+    // These parameters are set by the main thread.
     long Width;
     long Height;
-    bool Grab; // для избавления от дубликатов
-    //CEvent ImageProcessEvent;
+    double pixelAspectRatio_ = 1.0;
+    bool Grab; // Prevents duplicates.
+    // CEvent ImageProcessEvent;
     HANDLE BufferEvent;
-    LONGLONG prev; // не используется
+    LONGLONG prev; // Unused.
 
     // Fake out any COM ref counting
     STDMETHODIMP_(ULONG) AddRef() override;
@@ -99,6 +100,7 @@ public:
         currentFrame_.reset(frame);
     }
 
+    COMInitializer comInitializer { COM_MULTI_THREADED };
     CComPtr<ISampleGrabber> pGrabber;
     CComPtr<IBaseFilter> pSource;
     CComPtr<IBaseFilter> pASF;
@@ -115,6 +117,7 @@ public:
     CComPtr<IPin> pGrabPin;
     CComQIPtr<IObjectWithSite> pObjectWithSite;
     CSampleGrabberCB CB;
+    double pixelAspectRatio_ = 1.0;
     NoDirectVobSub graphBuilderCallback;
     VIDEOINFOHEADER vih{};
 
@@ -123,7 +126,7 @@ protected:
 };
 
 //
-// CallBack класс для SampleGrabbera
+// Sample Grabber callback class.
 //
 // this object is a SEMI-COM object, and can only be created statically.
 
@@ -148,19 +151,20 @@ STDMETHODIMP CSampleGrabberCB::QueryInterface(REFIID riid, void** ppv) {
     return E_NOINTERFACE;
 }
 
-// Не используется
+// Unused.
 //
 STDMETHODIMP CSampleGrabberCB::SampleCB(double SampleTime, IMediaSample* pSample) {
     return 0;
 }
 
-// Callback ф-ия вызываемая SampleGrabber-ом, в другом потоке
+// The Sample Grabber calls this method on a separate thread.
 //
 STDMETHODIMP CSampleGrabberCB::BufferCB(double SampleTime, BYTE* pBuffer, long BufferSize) {
     auto time = static_cast<LONGLONG>(SampleTime * 10000000);
     prev = time;
 
     auto* frame = new DirectshowVideoFrame(pBuffer, BufferSize, static_cast<int64_t>(SampleTime), Width, Height);
+    frame->setPixelAspectRatio(pixelAspectRatio_);
     directShowPrivate->setCurrentFrame(frame);
     Grab = false;
     return 0;
@@ -173,7 +177,6 @@ DirectshowFrameGrabber::DirectshowFrameGrabber() :
 _COM_SMARTPTR_TYPEDEF(ISampleGrabber, __uuidof(ISampleGrabber));
 
 bool DirectshowFrameGrabber::open(const std::string& fileName) {
-    thread_local COMInitializer comInitializer(COM_MULTI_THREADED);
     CString fileNameW = U2WC(fileName);
 
     HRESULT hr = 1;
@@ -275,6 +278,10 @@ bool DirectshowFrameGrabber::open(const std::string& fileName) {
         d_ptr->vih = *vih;
         d_ptr->CB.Width = vih->bmiHeader.biWidth;
         d_ptr->CB.Height = vih->bmiHeader.biHeight;
+        const auto displayAspectRatio = DirectShowUtil::GetSourceDisplayAspectRatio(d_ptr->pGrabPin, fileName);
+        d_ptr->pixelAspectRatio_ = displayAspectRatio && d_ptr->CB.Width > 0
+            ? *displayAspectRatio * d_ptr->CB.Height / d_ptr->CB.Width
+            : 1.0;
         FreeMediaType(mt);
     } else {
         LOG(ERROR) << "Invalid mediatype format";
@@ -335,12 +342,16 @@ bool DirectshowFrameGrabber::seek(int64_t time) {
     HRESULT hr;
     long EvCode = 0;
     d_ptr->setCurrentFrame(nullptr);
+    d_ptr->CB.pixelAspectRatio_ = correctAspectRatio_ ? d_ptr->pixelAspectRatio_ : 1.0;
 
     // set position
     REFERENCE_TIME Start = time;
     hr = d_ptr->pGrabber->SetOneShot(TRUE);
-    hr = d_ptr->pSeeking->SetPositions(&Start, AM_SEEKING_AbsolutePositioning | AM_SEEKING_SeekToKeyFrame, nullptr,
-                                       AM_SEEKING_NoPositioning);
+    DWORD seekFlags = AM_SEEKING_AbsolutePositioning;
+    if (seekToKeyFrame_) {
+        seekFlags |= AM_SEEKING_SeekToKeyFrame;
+    }
+    hr = d_ptr->pSeeking->SetPositions(&Start, seekFlags, nullptr, AM_SEEKING_NoPositioning);
     if (FAILED(hr)) {
         LOG(WARNING) << "pSeeking->SetPositions failed." << DirectShowUtil::GetMessageForHresult(hr);
     }

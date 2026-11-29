@@ -1,33 +1,27 @@
 #include "ServersChecker.h"
 
-#include "Core/Upload/UploadSession.h"
-#include "Core/Settings/BasicSettings.h"
-#include "Core/AppRuntimeInfo.h"
-#include "Core/Upload/FileUploadTask.h"
-#include "Core/Upload/UrlShorteningTask.h"
-#include "Core/Upload/UploadManager.h"
-#include "ServersCheckerModel.h"
-#include "Func/WinUtils.h"
-#include "Core/Utils/CryptoUtils.h"
-#include "ServerListTool/Helpers.h"
-#include "Core/ServiceLocator.h"
 #include "CheckShortUrlTask.h"
+#include "Core/AppRuntimeInfo.h"
+#include "Core/ServiceLocator.h"
+#include "Core/Settings/BasicSettings.h"
+#include "Core/Upload/FileUploadTask.h"
+#include "Core/Upload/UploadManager.h"
+#include "Core/Upload/UploadSession.h"
+#include "Core/Upload/UrlShorteningTask.h"
+#include "Core/Utils/CryptoUtils.h"
+#include "Core/i18n/Translator.h"
+#include "Func/WinUtils.h"
+#include "ServerListTool/Helpers.h"
+#include "ServersCheckerModel.h"
 
 namespace ServersListTool {
 
-ServersChecker::ServersChecker(ServersCheckerModel* model, UploadManager* uploadManager, std::shared_ptr<INetworkClientFactory> networkClientFactory) :
-    model_(model),
-    uploadManager_(uploadManager),
-    useAccounts_(true),
-    onlyAccs_(false),
-    checkImageServers_(true),
-    checkFileServers_(true),
-    checkURLShorteners_(true),
-    networkClientFactory_(std::move(networkClientFactory)),
-    linksToCheck_(0)
-{
+ServersChecker::ServersChecker(ServersCheckerModel* model, UploadManager* uploadManager,
+                               std::shared_ptr<INetworkClientFactory> networkClientFactory) :
+    model_(model), uploadManager_(uploadManager), checkWithAccounts_(true), checkAnonymously_(true),
+    checkImageServers_(true), checkFileServers_(true), checkURLShorteners_(true),
+    networkClientFactory_(std::move(networkClientFactory)) {
     needStop_ = false;
-    isRunning_ = false;
 
     fileDownloader_ = std::make_unique<CFileDownloader>(networkClientFactory_, AppRuntimeInfo::instance()->tempDirectory());
     fileDownloader_->setOnFileFinishedCallback([this](auto && ok, auto && statusCode, auto && downloadItem) {
@@ -37,14 +31,23 @@ ServersChecker::ServersChecker(ServersCheckerModel* model, UploadManager* upload
             std::forward<decltype(downloadItem)>(downloadItem)
         );
     });
+    fileDownloader_->setOnQueueFinishedCallback([this] {
+        std::lock_guard lock(completionMutex_);
+        processFinished();
+    });
+}
+
+ServersChecker::~ServersChecker() {
+    fileDownloader_->waitForFinished();
 }
 
 bool ServersChecker::start(const std::string& testFileName, const std::string& testUrl) {
-    linksToCheck_ = 0;
-    BasicSettings& Settings = *ServiceLocator::instance()->settings<BasicSettings>();
+    needStop_ = false;
+    auto* settings = ServiceLocator::instance()->basicSettings();
     GetFileInfo(U2W(testFileName), &m_sourceFileInfo);
     srcFileHash_ = IuCoreUtils::CryptoUtils::CalcMD5HashFromFile(testFileName);
     uploadSession_ = std::make_shared<UploadSession>(false);
+    uploadTaskUserDatas_.clear();
 
     using namespace std::placeholders;
     uploadSession_->addSessionFinishedCallback([this](auto && session) {
@@ -53,7 +56,7 @@ bool ServersChecker::start(const std::string& testFileName, const std::string& t
     int taskCount = 0;
     for (size_t i = 0; i < model_->getCount(); i++) {
         ServerData* item = model_->getDataByIndex(i);
-        if (item->skip) {
+        if (item->skip || (item->IsAccountRow ? !checkWithAccounts_ : !checkAnonymously_)) {
             continue;
         }
 
@@ -65,42 +68,23 @@ bool ServersChecker::start(const std::string& testFileName, const std::string& t
             continue;
         }
 
-        ServerSettingsStruct  ss;
-        auto serverIt = Settings.ServersSettings.find(ue->Name);
-        if (serverIt != Settings.ServersSettings.end()) {
-            std::map <std::string, ServerSettingsStruct>::const_iterator it = serverIt->second.begin();
-
-            if (!useAccounts_) {
-                if (it != serverIt->second.end()) {
-                    ss = it->second;
-                }
-            } else {
-                if (it != serverIt->second.end()) {
-                    if (it->first.empty()) {
-                        ++it;
-                        if (it != serverIt->second.end()) {
-                            ss = it->second;
-                        }
-                    } else {
-                        ss = it->second;
-                    }
-                }
-            }
-        }
-
-        if ((ue->NeedAuthorization == CUploadEngineData::naObligatory || (onlyAccs_ && ue->NeedAuthorization)) && ss.authData.Login.empty()) {
+        if (item->IsAccountRow && item->ProfileName.empty()) {
             item->setStatusText("No account is set");
-            model_->notifyRowChanged(i);
-            continue;
-        }
-        if (onlyAccs_ && !ue->NeedAuthorization) {
-            item->setStatusText("skipped");
             model_->notifyRowChanged(i);
             continue;
         }
         ServerProfile serverProfile(ue->Name);
         serverProfile.setShortenLinks(false);
-        serverProfile.setProfileName(ss.authData.Login);
+        serverProfile.setProfileName(item->ProfileName);
+        const auto* serverSettings = settings->getServerSettings(serverProfile);
+        if (item->IsAccountRow && (!serverSettings || !serverSettings->authData.DoAuth)) {
+            item->setStatusText(_("Account is not enabled"));
+            model_->notifyRowChanged(i);
+            continue;
+        }
+        if (serverSettings) {
+            serverProfile.setFolder(serverSettings->defaultFolder);
+        }
 
         std::shared_ptr<UploadTask> task;
         if (item->serverType == CUploadEngineData::TypeImageServer || item->serverType == CUploadEngineData::TypeFileServer) {
@@ -126,12 +110,15 @@ bool ServersChecker::start(const std::string& testFileName, const std::string& t
             taskCount++;
         }
     }
+    {
+        std::lock_guard lock(completionMutex_);
+        uploading_ = taskCount != 0;
+        if (!uploading_) {
+            processFinished();
+        }
+    }
     if (taskCount) {
-        isRunning_ = true;
         uploadManager_->addSession(uploadSession_);
-    } else {
-        isRunning_ = false;
-        processFinished();
     }
     return true;
 }
@@ -151,15 +138,16 @@ void ServersChecker::stop() {
 }
 
 bool ServersChecker::isRunning() const {
-    return isRunning_ || (fileDownloader_ && fileDownloader_->isRunning());
+    std::lock_guard lock(completionMutex_);
+    return uploading_ || pendingShortUrls_ != 0 || fileDownloader_->isRunning();
 }
 
-void ServersChecker::setUseAccounts(bool value) {
-    useAccounts_ = value;
+void ServersChecker::setCheckWithAccounts(bool value) {
+    checkWithAccounts_ = value;
 }
 
-void ServersChecker::setOnlyAccs(bool value) {
-    onlyAccs_ = value;
+void ServersChecker::setCheckAnonymously(bool value) {
+    checkAnonymously_ = value;
 }
 
 void ServersChecker::setCheckImageServers(bool value) {
@@ -219,9 +207,6 @@ void ServersChecker::onFileFinished(bool ok, int /*statusCode*/, const CFileDown
     }
 
     markServer(serverId);
-
-    --linksToCheck_;
-    processFinished();
 }
 
 void ServersChecker::checkShortUrl(UploadTask* task) {
@@ -232,6 +217,10 @@ void ServersChecker::checkShortUrl(UploadTask* task) {
     auto* userData = static_cast<UploadTaskUserData*>(task->userData());
     ServerData* data = model_->getDataByIndex(userData->rowIndex);
 
+    {
+        std::lock_guard lock(completionMutex_);
+        ++pendingShortUrls_;
+    }
     auto checkTask = std::make_shared<CheckShortUrlTask>(networkClientFactory_, task->uploadResult()->directUrl, urlTask->getUrl());
     checkTask->onTaskFinished.connect([this, rowIndex = userData->rowIndex, data](auto* task, bool ok) {
         if (ok) {
@@ -241,9 +230,13 @@ void ServersChecker::checkShortUrl(UploadTask* task) {
         data->stars[0] = ok ? 5 : 1;
         data->finished = true;
         markServer(rowIndex);
-        std::lock_guard<std::mutex> lk(scheduledTasksMutex_);
-        auto it = std::remove_if(scheduledTasks_.begin(), scheduledTasks_.end(), [task](auto&& a) { return a.get() == task; });
-        scheduledTasks_.erase(it, scheduledTasks_.end());
+        {
+            std::lock_guard<std::mutex> lk(scheduledTasksMutex_);
+            std::erase_if(scheduledTasks_, [task](const auto& scheduledTask) { return scheduledTask.get() == task; });
+        }
+        std::lock_guard lock(completionMutex_);
+        --pendingShortUrls_;
+        processFinished();
     });
     {
         std::lock_guard<std::mutex> lk(scheduledTasksMutex_);
@@ -258,7 +251,7 @@ void ServersChecker::onTaskFinished(UploadTask* task, bool ok) {
     auto* userData = static_cast<UploadTaskUserData*>(task->userData());
     size_t i = userData->rowIndex;
     ServerData& data = *model_->getDataByIndex(i);
-    if (task->status() == UploadTask::StatusStopped) {
+    if (needStop_ || task->status() == UploadTask::StatusStopped) {
         data.setStatusText(std::string());
         return;
     }
@@ -268,65 +261,45 @@ void ServersChecker::onTaskFinished(UploadTask* task, bool ok) {
         data.timeElapsed = std::chrono::duration_cast<std::chrono::milliseconds>(end - userData->startTime).count();
 
         if (task->type() == UploadTask::TypeFile) {
-            std::string imgUrl = result->getDirectUrl();
-            std::string thumbUrl = result->getThumbUrl();
-            std::string viewUrl = result->getDownloadUrl();
-            int nFilesToCheck = 0;
-            if (!imgUrl.empty()) {
-                ++linksToCheck_;
-                fileDownloader_->addFile(result->getDirectUrl(), reinterpret_cast<void*>(static_cast<intptr_t>(i * 10)));
-                nFilesToCheck++;
-                data.setDirectUrl(imgUrl);
-
-            } else {
-                if (!ue->ImageUrlTemplate.empty()) {
-                    /*if (!ue->UsingPlugin)
-                    m_CheckedServersMap[i].filesChecked++;*/
-                    data.setDirectUrlInfo("<empty>");
-                }
+            const std::string urls[] = { result->getDirectUrl(), result->getThumbUrl(), result->getDownloadUrl() };
+            if (!urls[0].empty()) {
+                data.setDirectUrl(urls[0]);
+            } else if (!ue->ImageUrlTemplate.empty()) {
+                data.setDirectUrlInfo("<empty>");
+            }
+            if (!urls[1].empty()) {
+                data.setThumbUrl(urls[1]);
+            } else if (!ue->ThumbUrlTemplate.empty()) {
+                data.setThumbUrlInfo("<empty>");
+            }
+            if (!urls[2].empty()) {
+                data.setViewUrl(urls[2]);
+            } else if (!ue->DownloadUrlTemplate.empty()) {
+                data.setViewUrlInfo("<empty>");
             }
 
-            if (!thumbUrl.empty()) {
-                nFilesToCheck++;
-                ++linksToCheck_;
-                fileDownloader_->addFile(result->getThumbUrl(), reinterpret_cast<void*>(static_cast<intptr_t>(i * 10 + 1)));
-
-                data.setThumbUrl(thumbUrl);
-            } else {
-                if (!ue->ThumbUrlTemplate.empty()) {
-                    /*if (!ue->UsingPlugin)
-                    m_CheckedServersMap[i].filesChecked++;*/
-                    data.setThumbUrlInfo("<empty>");
-                }
-            }
-
-            if (!viewUrl.empty()) {
-                nFilesToCheck++;
-                ++linksToCheck_;
-                fileDownloader_->addFile(result->getDownloadUrl(), reinterpret_cast<void*>(static_cast<intptr_t>(i * 10 + 2)));
-                data.setViewUrl(viewUrl);
-            } else {
-
-                if (!ue->DownloadUrlTemplate.empty()) {
-                    /*if (!ue->UsingPlugin)
-                    m_CheckedServersMap[i].filesChecked++;*/
-                    data.setViewUrlInfo("<empty>");
-                }
-
-            }
-            data.fileToCheck = nFilesToCheck;
-            fileDownloader_->start();
-            if (nFilesToCheck)
+            data.fileToCheck = static_cast<int>(
+                std::count_if(std::begin(urls), std::end(urls), [](const auto& url) { return !url.empty(); }));
+            if (data.fileToCheck) {
                 data.setStatusText("Checking links");
-            else {
-                data.finished = true;
+                model_->notifyRowChanged(i);
+                for (size_t fileId = 0; fileId < std::size(urls); ++fileId) {
+                    if (!urls[fileId].empty()) {
+                        fileDownloader_->addFile(urls[fileId], reinterpret_cast<void*>(i * 10 + fileId));
+                    }
+                }
+                fileDownloader_->start();
+                return;
             }
+            data.finished = true;
         } else if (task->type() == UploadTask::TypeUrl) {
             std::string shortURL = result->getDirectUrl();
             if (!shortURL.empty()) {
                 data.setDirectUrl(shortURL);
                 data.setStatusText("Checking short link");
+                model_->notifyRowChanged(i);
                 checkShortUrl(task);
+                return;
             } else {
                 data.finished = true;
                 data.setDirectUrlInfo("<empty>");
@@ -341,8 +314,9 @@ void ServersChecker::onTaskFinished(UploadTask* task, bool ok) {
 }
 
 void ServersChecker::onSessionFinished(UploadSession*) {
-    isRunning_ = false;
     LOG(INFO) << "Uploader has finished";
+    std::lock_guard lock(completionMutex_);
+    uploading_ = false;
     processFinished();
 }
 
@@ -400,7 +374,7 @@ void ServersChecker::markServer(size_t id)
 }
 
 void ServersChecker::processFinished() {
-    if (!isRunning_ && (!linksToCheck_ || !fileDownloader_ || !fileDownloader_->isRunning())) {
+    if (!uploading_ && pendingShortUrls_ == 0 && !fileDownloader_->isRunning()) {
         if (onFinishedCallback_) {
             onFinishedCallback_();
         }

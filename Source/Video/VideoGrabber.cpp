@@ -69,6 +69,8 @@ public:
 
         try {
             grabber = videoGrabber_->createGrabber();
+            grabber->setSeekToKeyFrame(videoGrabber_->seekToKeyFrame_);
+            grabber->setCorrectAspectRatio(videoGrabber_->correctAspectRatio_);
 
             if (!grabber->open(videoGrabber_->fileName_)) {
                 isRunning_ = false;
@@ -183,6 +185,14 @@ VideoGrabber::VideoEngine VideoGrabber::videoEngine() const {
 
 void VideoGrabber::setFrameCount(int frameCount) {
     frameCount_ = frameCount;
+}
+
+void VideoGrabber::setSeekToKeyFrame(bool enabled) {
+    seekToKeyFrame_ = enabled;
+}
+
+void VideoGrabber::setCorrectAspectRatio(bool enabled) {
+    correctAspectRatio_ = enabled;
 }
 
 void VideoGrabber::setOnFrameGrabbed(FrameGrabbedCallback cb) {

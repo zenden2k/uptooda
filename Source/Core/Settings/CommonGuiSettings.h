@@ -46,6 +46,8 @@ struct VideoSettingsStruct {
     int NumOfFrames;
     int JPEGQuality;
     std::string Engine;
+    bool SeekToKeyFrame = true;
+    bool CorrectAspectRatio = true;
 #ifndef IU_QT
     bool ShowMediaInfo;
     CString Font;
@@ -195,7 +197,6 @@ class CommonGuiSettings : public BasicSettings {
         
         inline static std::vector<std::string> VideoEngines = {
 #ifdef _WIN32
-            VideoEngineDirectshow,
             VideoEngineDirectshow2,
             VideoEngineMediaFoundation,
 #endif

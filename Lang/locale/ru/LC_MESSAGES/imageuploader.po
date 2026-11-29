@@ -216,6 +216,7 @@ msgid "Access:"
 msgstr "Доступ:"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:36
+#: ../Source/ServerListTool/ServerCheckerListView.cpp:25
 msgid "Account"
 msgstr "Аккаунт"
 
@@ -224,6 +225,7 @@ msgid "Account and server settings..."
 msgstr "Настройки аккаунта и сервера..."
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:705
+#: ../Source/ServerListTool/ServersChecker.cpp:81
 msgid "Account is not enabled"
 msgstr "Аккаунт не выбран"
 
@@ -275,6 +277,10 @@ msgstr "Добавить элемент"
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:55
 msgid "Add Menu Item"
 msgstr "Добавить пункт меню"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
+msgid "Add an account"
+msgstr "Добавить учётную запись"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:870
@@ -811,6 +817,10 @@ msgstr ""
 msgid "Change width:"
 msgstr "Изменение ширины:"
 
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
+msgid "Check anonymously"
+msgstr "Проверять анонимно"
+
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
 msgid "Check file types before upload"
 msgstr "Проверять типы файлов перед загрузкой"
@@ -818,6 +828,10 @@ msgstr "Проверять типы файлов перед загрузкой"
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
 msgid "Check for Updates"
 msgstr "Проверить обновления"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
+msgid "Check with accounts"
+msgstr "Проверять с учётными записями"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:30
 #: ../Source/Core/FileTypeCheckTask.cpp:36
@@ -1139,6 +1153,10 @@ msgstr "Копировать в буфер и закрыть (%s)"
 msgid "Copy to the clipboard:"
 msgstr "Копировать в буфер обмена:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+msgid "Correct video aspect ratio"
+msgstr "Исправлять пропорции видео"
+
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
 msgid "Could not add server."
@@ -1226,6 +1244,10 @@ msgstr "Создавать миниатюры (превью)"
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:318
 msgid "Creating new thumbnail preset"
 msgstr "Создание нового шаблона миниатюры"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Credentials and server settings"
+msgstr "Учётные данные и параметры сервера"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
 msgid "Crop"
@@ -3024,6 +3046,10 @@ msgstr "Поиск графических файлов..."
 msgid "Secured connection:"
 msgstr "Защищ. соединение:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+msgid "Seek to keyframes only"
+msgstr "Переходить только по ключевым кадрам"
+
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
 msgid "Select All"
 msgstr "Выделить всё"
@@ -3117,6 +3143,10 @@ msgstr "Имя сервера:"
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:97
 msgid "Server not chosen"
 msgstr "Сервер не выбран"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Server settings"
+msgstr "Параметры сервера"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:802
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:1040
@@ -4329,9 +4359,6 @@ msgstr "год"
 
 #~ msgid "Add folder"
 #~ msgstr "Добавить папку"
-
-#~ msgid "Server settings"
-#~ msgstr "Настройки сервера"
 
 #~ msgid "Show program's window"
 #~ msgstr "Показать окно программы"

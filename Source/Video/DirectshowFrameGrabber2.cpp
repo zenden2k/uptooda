@@ -27,9 +27,10 @@
 #include <objbase.h>
 #include <streams.h>
 #undef __AFX_H__
-#include <qedit.h>
 #include <comdef.h>
 #include <comip.h>
+#include <cstdlib>
+#include <qedit.h>
 #include <strmif.h>
 
 #include "AbstractVideoFrame.h"
@@ -42,55 +43,45 @@
 #include "Core/COMInitializer.h"
 
 class DirectshowVideoFrame2 : public AbstractVideoFrame {
-public :
+public:
     DirectshowVideoFrame2(unsigned char* data, size_t dataSize, int64_t time, int width, int height) {
 
         time_ = time;
 
-        BITMAPFILEHEADER bfh = {};
-        bfh.bfType = ('M' << 8) | 'B';
-        bfh.bfSize = sizeof(bfh) + dataSize + sizeof(BITMAPINFOHEADER);
-        bfh.bfOffBits = sizeof(BITMAPINFOHEADER) + sizeof(BITMAPFILEHEADER);
+        const int rowCount = std::abs(height);
+        const size_t rowBytes = static_cast<size_t>(width) * 3;
+        const size_t bitmapStride = (rowBytes + 3) & ~size_t { 3 };
+        const size_t sampleStride = dataSize >= bitmapStride * rowCount ? bitmapStride : rowBytes;
 
-        BITMAPINFOHEADER bih = {};
+        BITMAPFILEHEADER bfh = { };
+        bfh.bfType = ('M' << 8) | 'B';
+        bfh.bfOffBits = sizeof(BITMAPINFOHEADER) + sizeof(BITMAPFILEHEADER);
+        dataSize_ = bfh.bfOffBits + bitmapStride * rowCount;
+        bfh.bfSize = static_cast<DWORD>(dataSize_);
+
+        BITMAPINFOHEADER bih = { };
         bih.biSize = sizeof(bih);
         bih.biWidth = width;
-        bih.biHeight = height;
+        bih.biHeight = rowCount;
         bih.biPlanes = 1;
         bih.biBitCount = 24;
 
-        // Add padding to image
-        size_t newStripeSize = 4 * ((width * 3 + 3) / 4);
-        size_t oldStripeSize = width * 3;
-        size_t newDataSize = newStripeSize * height;
-        int dataOffset = sizeof(bfh) + sizeof(bih);
-        dataSize_ = newDataSize + dataOffset;
-        data_ = new unsigned char[newDataSize + dataOffset];
+        data_ = new unsigned char[dataSize_] { };
         memcpy(data_, &bfh, sizeof(bfh));
         memcpy(data_ + sizeof(bfh), &bih, sizeof(bih));
 
         // Copy pixels line by line
-        for (int i = 0; i < height; i++) {
-            memcpy(data_ + dataOffset + newStripeSize * i, data + oldStripeSize * i, oldStripeSize);
+        for (int row = 0; row < rowCount; row++) {
+            const int sampleRow = height < 0 ? rowCount - 1 - row : row;
+            memcpy(data_ + bfh.bfOffBits + bitmapStride * row, data + sampleStride * sampleRow, rowBytes);
         }
 
         width_ = width;
-        height_ = height;
+        height_ = rowCount;
     }
 
     ~DirectshowVideoFrame2() override {
         delete[] data_;
-    }
-
-    bool saveToFile(const std::string& fileName) const override {
-        std::unique_ptr<AbstractImage> image(AbstractImage::createImage());
-        if (!image) {
-            return false;
-        }
-        if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_, dataSize_, nullptr)) {
-            return false;
-        }
-        return image->saveToFile(fileName);
     }
 
     std::unique_ptr<AbstractImage> toImage() const override {
@@ -98,7 +89,8 @@ public :
         if (!image) {
             return nullptr;
         }
-        if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_, dataSize_, nullptr)) {
+        if (!image->loadFromRawData(AbstractImage::dfBitmapRgb, width_, height_, data_, dataSize_, nullptr)
+            || !correctImageAspectRatio(*image)) {
             image.reset();
         }
         return image;
@@ -133,6 +125,7 @@ public:
         currentFrame_.reset(frame);
     }
 
+    COMInitializer comInitializer { COM_MULTI_THREADED };
     std::unique_ptr<CGrab> grab;
     CComPtr<IBaseFilter> pSource;
     CComPtr<IGraphBuilder> pGraph;
@@ -150,12 +143,20 @@ public:
     NoDirectVobSub graphBuilderCallback;
     VIDEOINFOHEADER vih{};
 
-    void OnDumpSample(REFERENCE_TIME SampleTime, BYTE* pBuffer, long BufferSize, BITMAPINFOHEADER* bih) override {
-        LONGLONG time = SampleTime / 10000000;
+    std::optional<double> sourceDisplayAspectRatio_;
+    bool correctAspectRatio_ = true;
 
-        auto* frame = new DirectshowVideoFrame2(pBuffer, BufferSize, time, bih->biWidth, bih->biHeight);
+    void onDumpSample(REFERENCE_TIME sampleTime, BYTE* buffer, long bufferSize, const BITMAPINFOHEADER& bitmapInfo,
+                      std::optional<double> displayAspectRatio) override {
+        const LONGLONG time = sampleTime / 10000000;
+        auto* frame = new DirectshowVideoFrame2(buffer, bufferSize, time, bitmapInfo.biWidth, bitmapInfo.biHeight);
+        if (correctAspectRatio_ && bitmapInfo.biWidth > 0) {
+            const auto ratio = displayAspectRatio ? displayAspectRatio : sourceDisplayAspectRatio_;
+            if (ratio) {
+                frame->setPixelAspectRatio(*ratio * frame->getHeight() / bitmapInfo.biWidth);
+            }
+        }
         setCurrentFrame(frame);
-        //Grab = false;
     }
 
 protected:
@@ -168,7 +169,6 @@ DirectshowFrameGrabber2::DirectshowFrameGrabber2() :
     d_ptr(std::make_unique<DirectshowFrameGrabber2Private>()) {}
 
 bool DirectshowFrameGrabber2::open(const std::string& fileName) {
-    thread_local COMInitializer comInitializer(COM_MULTI_THREADED);
     CString fileNameW = U2W(fileName);
 
     HRESULT hr;
@@ -236,6 +236,7 @@ bool DirectshowFrameGrabber2::open(const std::string& fileName) {
     }
 
     // Get the seeking interface, so we can seek to a location
+    d_ptr->sourceDisplayAspectRatio_ = DirectShowUtil::GetSourceDisplayAspectRatio(d_ptr->pGrabPin, fileName);
     d_ptr->pSeeking = d_ptr->pGraph;
 
     // Query the graph for the IVideoWindow interface and use it to
@@ -266,11 +267,15 @@ bool DirectshowFrameGrabber2::seek(int64_t time) {
     long EvCode = 0;
     int i = 0;
     d_ptr->setCurrentFrame(nullptr);
+    d_ptr->correctAspectRatio_ = correctAspectRatio_;
 
     // set position
     REFERENCE_TIME Start = time;
-    hr = d_ptr->pSeeking->SetPositions(&Start, AM_SEEKING_AbsolutePositioning | AM_SEEKING_SeekToKeyFrame, 0,
-                                       AM_SEEKING_NoPositioning);
+    DWORD seekFlags = AM_SEEKING_AbsolutePositioning;
+    if (seekToKeyFrame_) {
+        seekFlags |= AM_SEEKING_SeekToKeyFrame;
+    }
+    hr = d_ptr->pSeeking->SetPositions(&Start, seekFlags, nullptr, AM_SEEKING_NoPositioning);
     if (FAILED(hr)) {
         LOG(WARNING) << "pSeeking->SetPositions failed." << DirectShowUtil::GetMessageForHresult(hr);
     }

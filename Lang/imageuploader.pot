@@ -208,6 +208,7 @@ msgid "Access:"
 msgstr ""
 
 #: ../Source/Gui/Controls/ServerListView.cpp:36
+#: ../Source/ServerListTool/ServerCheckerListView.cpp:25
 msgid "Account"
 msgstr ""
 
@@ -216,6 +217,7 @@ msgid "Account and server settings..."
 msgstr ""
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:705
+#: ../Source/ServerListTool/ServersChecker.cpp:81
 msgid "Account is not enabled"
 msgstr ""
 
@@ -266,6 +268,10 @@ msgstr ""
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:55
 msgid "Add Menu Item"
+msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
+msgid "Add an account"
 msgstr ""
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
@@ -787,12 +793,20 @@ msgstr ""
 msgid "Change width:"
 msgstr ""
 
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
+msgid "Check anonymously"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
 msgid "Check file types before upload"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
 msgid "Check for Updates"
+msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
+msgid "Check with accounts"
 msgstr ""
 
 #: ../Source/Core/FileTypeCheckTask.cpp:30
@@ -1115,6 +1129,10 @@ msgstr ""
 msgid "Copy to the clipboard:"
 msgstr ""
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+msgid "Correct video aspect ratio"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
 msgid "Could not add server."
@@ -1194,6 +1212,10 @@ msgstr ""
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:318
 msgid "Creating new thumbnail preset"
+msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Credentials and server settings"
 msgstr ""
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
@@ -2972,6 +2994,10 @@ msgstr ""
 msgid "Secured connection:"
 msgstr ""
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+msgid "Seek to keyframes only"
+msgstr ""
+
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
 msgid "Select All"
 msgstr ""
@@ -3064,6 +3090,10 @@ msgstr ""
 
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:97
 msgid "Server not chosen"
+msgstr ""
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Server settings"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:802

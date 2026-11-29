@@ -46,7 +46,16 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 {
 	public:
 		CVideoGrabberPage(UploadEngineManager * uploadEngineManager);
-		enum { IDD = IDD_VIDEOGRABBER, ID_DEINTERLACE = 18000, ID_VIDEOSETTINGS, ID_OPENFOLDER, ID_VIDEOENGINEFIRST = 18100, ID_VIDEOENNGINELAST = 18131 };
+		enum {
+            IDD = IDD_VIDEOGRABBER,
+            ID_DEINTERLACE = 18000,
+            ID_VIDEOSETTINGS,
+            ID_OPENFOLDER,
+            ID_SEEK_TO_KEY_FRAME,
+            ID_CORRECT_ASPECT_RATIO,
+            ID_VIDEOENGINEFIRST = 18100,
+            ID_VIDEOENNGINELAST = 18131
+        };
 
 	protected:
 		BEGIN_MSG_MAP(CVideoGrabberPage)
@@ -58,6 +67,8 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 			COMMAND_HANDLER(IDC_SELECTVIDEO, BN_CLICKED, OnBnClickedBrowseButton)
 			COMMAND_ID_HANDLER(ID_OPENFOLDER, OnOpenFolder)
             COMMAND_ID_HANDLER(ID_DEINTERLACE, OnDeinterlace)
+            COMMAND_ID_HANDLER(ID_SEEK_TO_KEY_FRAME, onSeekToKeyFrame)
+            COMMAND_ID_HANDLER(ID_CORRECT_ASPECT_RATIO, onCorrectAspectRatio)
 			NOTIFY_HANDLER(IDC_THUMBLIST, LVN_DELETEITEM, OnLvnItemDelete)
 			COMMAND_HANDLER(IDC_FILEINFOBUTTON, BN_CLICKED, OnBnClickedFileinfobutton)
             COMMAND_HANDLER(IDC_OPTIONSBUTTON, BN_CLICKED, OnBnClickedOptions)
@@ -89,6 +100,8 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
         LRESULT OnBnClickedOptions(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
         LRESULT OnBnDropdownOptions(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
         LRESULT OnDeinterlace(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
+        LRESULT onSeekToKeyFrame(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
+        LRESULT onCorrectAspectRatio(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
         LRESULT OnMenuVideoEngine(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
 
 		int GrabBitmaps(const CString& szFile );

@@ -93,6 +93,40 @@ bool GdiPlusImage::isNull() const {
     return !bm_ || bm_->GetLastStatus() != Ok;
 }
 
+bool GdiPlusImage::resize(int width, int height) {
+    if (!bm_ || width <= 0 || height <= 0) {
+        return false;
+    }
+
+    auto bitmap = std::make_unique<Bitmap>(width, height);
+    if (bitmap->GetLastStatus() != Ok) {
+        return false;
+    }
+
+    {
+        Graphics graphics(bitmap.get());
+        graphics.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+        graphics.SetPixelOffsetMode(PixelOffsetModeHalf);
+        ImageAttributes attributes;
+        attributes.SetWrapMode(WrapModeTileFlipXY);
+        if (graphics.DrawImage(bm_, Rect(0, 0, width, height), 0, 0, bm_->GetWidth(), bm_->GetHeight(), UnitPixel,
+                               &attributes)
+            != Ok) {
+            return false;
+        }
+    }
+
+    if (takeOwnership_) {
+        delete bm_;
+    }
+    bm_ = bitmap.release();
+    takeOwnership_ = true;
+    data_.reset();
+    width_ = width;
+    height_ = height;
+    return true;
+}
+
 
 bool GdiPlusImage::loadFromRawData(DataFormat dt, int width, int height, uint8_t* data, size_t dataSize,
                                    void* parameter) {

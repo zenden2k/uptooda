@@ -34,14 +34,13 @@ struct FormatInfo {
     UINT32 imageWidthPels;
     UINT32 imageHeightPels;
     BOOL bTopDown;
-    RECT rcPicture; // Corrected for pixel aspect ratio
+    double PixelAspectRatio = 1.0;
 
     FormatInfo()
         : imageWidthPels(0)
         , imageHeightPels(0)
         , bTopDown(FALSE)
     {
-        SetRectEmpty(&rcPicture);
     }
 };
 
@@ -71,7 +70,7 @@ private:
     FormatInfo format_;
     COMInitializer initializer_;
     int64_t duration_ = 0;
-    LONGLONG pos_ = -1;
+    LONGLONG seekTime_ = 0;
     std::unique_ptr<MFVideoFrame> currentFrame_;
 };
 

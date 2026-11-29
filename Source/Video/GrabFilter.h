@@ -1,6 +1,7 @@
 #ifndef IU_CORE_VIDEO_DUMPFILTER_H
 #define IU_CORE_VIDEO_DUMPFILTER_H
 
+#include <optional>
 #include <atlcomcli.h>
 #include <windows.h>
 #include "streams.h"
@@ -11,7 +12,8 @@ class CGrabFilter;
 class CGrabCallback {
 public:
     virtual ~CGrabCallback() = default;
-    virtual void OnDumpSample(REFERENCE_TIME SampleTime, BYTE* pBuffer, long BufferSize, BITMAPINFOHEADER* bih) = 0;
+    virtual void onDumpSample(REFERENCE_TIME sampleTime, BYTE* buffer, long bufferSize,
+                              const BITMAPINFOHEADER& bitmapInfo, std::optional<double> displayAspectRatio) = 0;
 };
 
 class CGrab

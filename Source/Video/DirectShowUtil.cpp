@@ -2,6 +2,9 @@
 
 #include "Core/3rdpart/dxerr.h"
 #include "Core/Utils/CoreUtils.h"
+#if defined(IU_ENABLE_FFMPEG) && !defined(IU_FFMPEG_STANDALONE)
+#include "AvcodecFrameGrabber.h"
+#endif
 
 namespace DirectShowUtil {
 
@@ -48,6 +51,63 @@ CComPtr<IPin> GetOutPin(IBaseFilter* pFilter, int nPin) {
     CComPtr<IPin> pComPin;
     GetPin(pFilter, PINDIR_OUTPUT, nPin, &pComPin);
     return pComPin;
+}
+
+std::optional<double> GetDisplayAspectRatio(const AM_MEDIA_TYPE& mediaType) {
+    // MPEG2VIDEOINFO starts with a VIDEOINFOHEADER2.
+    if ((mediaType.formattype != FORMAT_VideoInfo2 && mediaType.formattype != FORMAT_MPEG2Video)
+        || mediaType.cbFormat < sizeof(VIDEOINFOHEADER2) || !mediaType.pbFormat) {
+        return std::nullopt;
+    }
+
+    const auto& info = *reinterpret_cast<const VIDEOINFOHEADER2*>(mediaType.pbFormat);
+    if (!info.dwPictAspectRatioX || !info.dwPictAspectRatioY) {
+        return std::nullopt;
+    }
+    return static_cast<double>(info.dwPictAspectRatioX) / info.dwPictAspectRatioY;
+}
+
+static std::optional<double> GetUpstreamDisplayAspectRatio(IPin* inputPin) {
+    CMediaType mediaType;
+    if (FAILED(inputPin->ConnectionMediaType(&mediaType))
+        || (mediaType.majortype != MEDIATYPE_Video && mediaType.formattype != FORMAT_MPEG2Video)) {
+        return std::nullopt;
+    }
+    if (auto ratio = GetDisplayAspectRatio(mediaType)) {
+        return ratio;
+    }
+
+    // Filters can strip aspect ratio metadata when converting to VIDEOINFOHEADER.
+    CComPtr<IPin> upstreamPin;
+    PIN_INFO pinInfo { };
+    if (FAILED(inputPin->ConnectedTo(&upstreamPin)) || FAILED(upstreamPin->QueryPinInfo(&pinInfo))) {
+        return std::nullopt;
+    }
+    CComPtr<IBaseFilter> filter;
+    filter.Attach(pinInfo.pFilter);
+    CComPtr<IEnumPins> pins;
+    if (!filter || FAILED(filter->EnumPins(&pins))) {
+        return std::nullopt;
+    }
+    for (CComPtr<IPin> pin; pins->Next(1, &pin, nullptr) == S_OK; pin.Release()) {
+        PIN_DIRECTION direction;
+        if (SUCCEEDED(pin->QueryDirection(&direction)) && direction == PINDIR_INPUT) {
+            if (auto ratio = GetUpstreamDisplayAspectRatio(pin)) {
+                return ratio;
+            }
+        }
+    }
+    return std::nullopt;
+}
+
+std::optional<double> GetSourceDisplayAspectRatio(IPin* inputPin, const std::string& fileName) {
+    auto ratio = GetUpstreamDisplayAspectRatio(inputPin);
+#if defined(IU_ENABLE_FFMPEG) && !defined(IU_FFMPEG_STANDALONE)
+    if (!ratio) {
+        ratio = AvcodecFrameGrabber::probeDisplayAspectRatio(fileName);
+    }
+#endif
+    return ratio;
 }
 
 GUID GuidFromString(const CString& guidStr) {

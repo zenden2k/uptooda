@@ -246,12 +246,11 @@
 #define IDC_IMAGEHEIGHT                 1006
 #define IDC_CHECKFILESERVERS            1006
 #define IDC_YOURLOGO                    1007
-#define IDC_RADIONOACCS                 1007
+#define IDC_CHECKANONYMOUSLY            1007
 #define IDC_YOURTEXT                    1008
-#define IDC_RADIOWITHACCS               1008
+#define IDC_CHECKWITHACCOUNTS           1008
 #define IDC_RESIZE                      1009
 #define IDC_RESIZEBYWIDTH               1009
-#define IDC_RADIOALWAYSACCS             1009
 #define IDC_XLABEL                      1010
 #define IDC_BUTTONSKIP                  1010
 #define IDC_FORMATLIST                  1011
