@@ -571,7 +571,8 @@ LRESULT CFloatingWindow::OnContextMenu(WORD wNotifyCode, WORD wID, HWND hWndCtl)
         MyInsertMenu(TrayMenu, i++, IDM_IMPORTVIDEO, HotkeyToString("importvideo", TR("Import Video File")));
         MyInsertMenu(TrayMenu, i++, 0, 0);
         MyInsertMenu(TrayMenu, i++, IDM_SCREENSHOTDLG, HotkeyToString("screenshotdlg", TR("Screenshot") + CString(_T("..."))), screenshotBitmap_);
-        MyInsertMenu(TrayMenu, i++, IDM_REGIONSCREENSHOT, HotkeyToString("regionscreenshot", TR("Capture Selected Area")), regionScreenshotBitmap_);
+        MyInsertMenu(TrayMenu, i++, IDM_REGIONSCREENSHOT,
+                     HotkeyToString("regionscreenshot", TR("Capture Rectangular Area")), regionScreenshotBitmap_);
         if (wizardDlg_->hasLastScreenshotRegion()) {
             MyInsertMenu(TrayMenu, i++, IDM_LASTREGIONSCREENSHOT, HotkeyToString("lastregionscreenshot", TR("Capture Last Region")));
         }

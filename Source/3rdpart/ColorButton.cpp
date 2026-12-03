@@ -102,6 +102,7 @@
 #include <atlmisc.h>
 #include <atlctrls.h>
 #include "Gui/Dialogs/ColorCodeDialog.h"
+#include "Gui/Helpers/DPIHelper.h"
 //
 // Debug NEW
 //
@@ -181,34 +182,11 @@ CColorButton::ColorTableEntry CColorButton::gm_sColors [] =
 #define INVALID_COLOR        -1
 #define MAX_COLORS            100
 
-//
-// Sizing definitions
-//
-
-static const CSize s_sizeTextHiBorder (3, 3);
-static const CSize s_sizeTextMargin (2, 2);
-static const CSize s_sizeBoxHiBorder (2, 2);
-static const CSize s_sizeBoxMargin (0, 0);
-static const CSize s_sizeBoxCore (14, 14);
-
-//
-// Ok, here is how all the sizing works.  All picker elements use the
-// exact same rules.  They all have 3 elements, their core size, the size
-// of the highlight border, an the size of the margin.
-//
-// For text, the core size is just the extent of the text to be drawn.
-// For the color boxes, it is the s_sizeBoxCore value.  (For pointless
-// jollies, the box size was modified so it doesn't have to be square.  We
-// are talking about changing 3-4 lines of code.  No biggie.)
-//
-// Also, just a point of note.  Each area has a well defined rectagle. 
-// (m_rectDefaultText, m_rectCustomText, and m_rectBoxes)
-// Even if there isn't any default or custom text, the rectagles are still
-// well defined, but they have no height.  Their UpperLeft () is at the
-// proper position and their Width () is valid.  In the case of the boxes,
-// m_rectBoxes is the rectagle that contains all the boxes.  These changes
-// made drawing and hit test 100000 times easier.
-//
+// Picker dimensions at 96 DPI.
+static constexpr int PICKER_CELL_SIZE = 18;
+static constexpr int PICKER_SWATCH_PADDING = 2;
+static constexpr int PICKER_TEXT_MARGIN = 2;
+static constexpr int PICKER_TEXT_PADDING = 5;
 
 //-----------------------------------------------------------------------------
 //
@@ -712,10 +690,10 @@ BOOL CColorButton::Picker ()
     // Get the margins
     //
 
-    m_rectMargins .left = ::GetSystemMetrics (SM_CXEDGE);
-    m_rectMargins .top = ::GetSystemMetrics (SM_CYEDGE);
-    m_rectMargins .right = ::GetSystemMetrics (SM_CXEDGE);
-    m_rectMargins .bottom = ::GetSystemMetrics (SM_CYEDGE);
+    pickerDpi_ = DPIHelper::GetDpiForWindow(m_hWnd);
+    const int horizontalMargin = DPIHelper::GetSystemMetricsForDpi(SM_CXEDGE, pickerDpi_);
+    const int verticalMargin = DPIHelper::GetSystemMetricsForDpi(SM_CYEDGE, pickerDpi_);
+    m_rectMargins.SetRect(horizontalMargin, verticalMargin, horizontalMargin, verticalMargin);
 
     //
     // Initialize some sizing parameters
@@ -982,6 +960,10 @@ BOOL CColorButton::Picker ()
     return fOked;
 }
 
+int CColorButton::scalePickerSize(int size) const {
+    return MulDiv(size, pickerDpi_, USER_DEFAULT_SCREEN_DPI);
+}
+
 //-----------------------------------------------------------------------------
 //
 // @mfunc Set the window size of the picker control
@@ -1042,18 +1024,17 @@ void CColorButton::SetPickerWindowSize ()
         // Compute the final size
         //
 
-        szText .cx += 2 * (s_sizeTextMargin .cx + s_sizeTextHiBorder .cx);
-        szText .cy += 2 * (s_sizeTextMargin .cy + s_sizeTextHiBorder .cy);
+        const int textPadding = scalePickerSize(PICKER_TEXT_PADDING);
+        szText.cx += 2 * textPadding;
+        szText.cy += 2 * textPadding;
     }
 
     //
-    // Initiailize our box size
+    // Initialize the cell size shared by drawing, hit testing and tooltips.
     //
 
-    _ASSERTE (s_sizeBoxHiBorder .cx == s_sizeBoxHiBorder .cy);
-    _ASSERTE (s_sizeBoxMargin .cx == s_sizeBoxMargin .cy);
-    m_sizeBox .cx = s_sizeBoxCore .cx + (s_sizeBoxHiBorder .cx + s_sizeBoxMargin .cx) * 2;
-    m_sizeBox .cy = s_sizeBoxCore .cy + (s_sizeBoxHiBorder .cy + s_sizeBoxMargin .cy) * 2;
+    const int cellSize = scalePickerSize(PICKER_CELL_SIZE);
+    m_sizeBox = CSize(cellSize, cellSize);
 
     //
     // Get the number of columns and rows
@@ -1137,8 +1118,9 @@ void CColorButton::SetPickerWindowSize ()
     MONITORINFO mi;
     HMONITOR hMonitor = MonitorFromWindow(m_hWnd, MONITOR_DEFAULTTONEAREST);
     mi.cbSize = sizeof(mi);
-    GetMonitorInfo(hMonitor, &mi);
-    rectScreen = mi.rcWork;
+    if (GetMonitorInfo(hMonitor, &mi)) {
+        rectScreen = mi.rcWork;
+    }
 
     //
     // Need to check it'll fit on screen: Too far right?
@@ -1166,6 +1148,10 @@ void CColorButton::SetPickerWindowSize ()
         ::OffsetRect (rectWindow, 0,
             - ((rcParent .bottom - rcParent .top) + 
             (rectWindow .bottom - rectWindow .top)));
+    }
+
+    if (rectWindow.top < rectScreen.top) {
+        rectWindow.OffsetRect(0, rectScreen.top - rectWindow.top);
     }
 
     //
@@ -1419,32 +1405,21 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
     //
 
     CString pszText;
-    COLORREF clrBox;
-    SIZE sizeMargin;
-    SIZE sizeHiBorder;
+    const bool isTextCell = nIndex < 0;
+    const int margin = isTextCell ? scalePickerSize(PICKER_TEXT_MARGIN) : 0;
+    const int padding = scalePickerSize(isTextCell ? PICKER_TEXT_PADDING : PICKER_SWATCH_PADDING);
+    const int border = scalePickerSize(1);
     if (nIndex == CUSTOM_BOX_VALUE)
     {
         pszText = m_pszCustomText;
-        sizeMargin = s_sizeTextMargin;
-        sizeHiBorder = s_sizeTextHiBorder;
     }
     else if (nIndex == GET_COLOR_CODE_VALUE)
     {
         pszText = m_GetColorCodeText;
-        sizeMargin = s_sizeTextMargin;
-        sizeHiBorder = s_sizeTextHiBorder;
     }
     else if (nIndex == DEFAULT_BOX_VALUE)
     {
         pszText = m_pszDefaultText;
-        sizeMargin = s_sizeTextMargin;
-        sizeHiBorder = s_sizeTextHiBorder;
-    }
-    else
-    {
-        clrBox = gm_sColors [nIndex] .clrColor;
-        sizeMargin = s_sizeBoxMargin;
-        sizeHiBorder = s_sizeBoxHiBorder;
     }
 
     //
@@ -1499,11 +1474,10 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
         // If we have a background margin, then draw that
         //
 
-        if (sizeMargin .cx > 0 || sizeMargin .cy > 0)
-        {
+        if (margin > 0) {
             dc .SetBkColor (m_clrBackground);
             dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
-            rect .InflateRect (- sizeMargin .cx, - sizeMargin .cy);
+            rect.InflateRect(-margin, -margin);
         }
 
         //
@@ -1512,7 +1486,7 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
 
         dc .SetBkColor (m_clrHiLightBorder);
         dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
-        rect .InflateRect (-1, -1);
+        rect.InflateRect(-border, -border);
 
         //
         // Draw the inner coloring
@@ -1520,7 +1494,8 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
 
         dc .SetBkColor (clrHiLight);
         dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
-        rect .InflateRect (- (sizeHiBorder .cx - 1), - (sizeHiBorder .cy - 1));
+        const int innerPadding = padding - margin - border;
+        rect.InflateRect(-innerPadding, -innerPadding);
     }
 
     //
@@ -1536,9 +1511,7 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
 
         dc .SetBkColor (m_clrBackground);
         dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
-        rect .InflateRect ( 
-            - (sizeMargin .cx + sizeHiBorder .cx), 
-            - (sizeMargin .cy + sizeHiBorder .cy));
+        rect.InflateRect(-padding, -padding);
     }
 
     //
@@ -1570,7 +1543,7 @@ void CColorButton::DrawPickerCell (CDC &dc, int nIndex)
 
         dc .SetBkColor (::GetSysColor (COLOR_3DSHADOW));
         dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
-        rect .InflateRect (-1, -1);
+        rect.InflateRect(-border, -border);
         dc .SetBkColor (gm_sColors [nIndex] .clrColor);
         dc .ExtTextOut (0, 0, ETO_OPAQUE, &rect, NULL, 0, NULL);
     }

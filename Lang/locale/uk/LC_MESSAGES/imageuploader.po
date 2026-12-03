@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:13+0300\n"
+"POT-Creation-Date: 2026-12-03 08:13+0300\n"
 "PO-Revision-Date: 2026-10-27 10:36+0300\n"
 "Last-Translator: Максим Горпиніч <gorpinicmaksim0@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/image-uploader/"
@@ -180,12 +180,12 @@ msgstr "&Відвантажити"
 msgid "(edited)"
 msgstr "(змінено)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1020
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1021
 msgid "(the code has been copied to the clipboard)"
 msgstr "(код скопійовано в буфер обміну)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:945
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:997
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:998
 msgid "(the link has been copied to the clipboard)"
 msgstr "(посилання скопійовано до буфера обміну)"
 
@@ -260,11 +260,11 @@ msgstr "Додати"
 msgid "Add Files"
 msgstr "Додати файли"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:324
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:325
 msgid "Add Files..."
 msgstr "Додати файли..."
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:328
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:329
 msgid "Add Folder..."
 msgstr "Додати папку..."
 
@@ -335,7 +335,7 @@ msgstr "Додавати текст до ескізів"
 msgid "Add text to image"
 msgstr "Додавати текст до зображення"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:640
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:641
 msgid "Add to Wizard"
 msgstr "Додати до майстра"
 
@@ -446,7 +446,7 @@ msgstr "Усі файли"
 msgid "All files have been successfully uploaded."
 msgstr "Усі файли було успішно відвантажено."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:591
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:592
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:178
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
@@ -753,7 +753,7 @@ msgstr ""
 "Не вдається відкрити папку «%1%».\n"
 "%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:756
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:757
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:576
 #, c-format
 msgid ""
@@ -765,28 +765,28 @@ msgstr ""
 "%s.\n"
 " Можеливо воно використовується іншим процесом."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
 msgstr "Знімок останньої області"
 
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
+msgid "Capture Rectangular Area"
+msgstr "Знімок прямокутної області"
+
 #: ../Source/Gui/Models/HotkeyList.cpp:69
 msgid "Capture Rectangular Region"
 msgstr "Знімок Прямокутної Області"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
-#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
-msgid "Capture Selected Area"
-msgstr "Знімок прямокутної області"
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "Знімок вибраного об'єкта"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
 msgid "Capture Selected Window"
@@ -798,13 +798,13 @@ msgstr "Захоплення вибраного вікна"
 msgid "Capture cursor"
 msgstr "Захоплення курсора"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "Знімок активного вікна"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -887,7 +887,7 @@ msgstr "Виберіть папку..."
 msgid "Choose media file"
 msgstr "Виберіть мультимедійний файл"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:612
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:613
 msgid "Choose monitor"
 msgstr "Виберіть монітор"
 
@@ -978,7 +978,7 @@ msgstr "Очищати тло вікна"
 msgid "Click button \"Upload\" for starting process of uploading."
 msgstr "Натисніть кнопку \"Відвантажити\", щоб почати процес відвантаження."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1026
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
 msgid "Click on this message to view details..."
 msgstr "Клацніть це повідомлення, щоб переглянути подробиці..."
 
@@ -1156,7 +1156,7 @@ msgstr "Копіювати посилання на мініатюру"
 msgid "Copy link to view page"
 msgstr "Копіювати посилання для перегляду сторінки"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:632
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:633
 msgid "Copy to Clipboard"
 msgstr "Копіювати до буфера обміну"
 
@@ -1216,7 +1216,7 @@ msgstr ""
 "Не вдалося зберегти файл параметрів. Для отримання додаткової інформації "
 "перегляньте журнал помилок."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:969
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
 msgid "Could not upload screenshot :("
 msgstr "Не вдалося відвантажити знімок екрана :("
 
@@ -1282,7 +1282,7 @@ msgstr "Очистити налаштування сервера"
 msgid "Crop"
 msgstr "Обрізати"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:169
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
@@ -1581,7 +1581,7 @@ msgid "Execute Squirrel script for each task (file)"
 msgstr "Виконувати сценарій Squirrel для кожного завдання (файлу)"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:521
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1928
 #: ../Source/Gui/Models/HotkeyList.cpp:91
@@ -1866,17 +1866,17 @@ msgstr "Частота кадрів:"
 msgid "Frames layout"
 msgstr "Макет розташування кадрів"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
 msgstr "Знімок довільної області"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:330 ../Source/Gui/Win7JumpList.cpp:203
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:331 ../Source/Gui/Win7JumpList.cpp:203
 msgid "From Clipboard"
 msgstr "З буфера обміну"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:326
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:327
 msgid "From Web"
 msgstr "З Інтернету"
 
@@ -1898,7 +1898,7 @@ msgstr "Загальні"
 msgid "Generating image..."
 msgstr "Створення зображення..."
 
-#: ../Source/3rdpart/ColorButton.cpp:227
+#: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
@@ -1975,7 +1975,7 @@ msgstr ""
 msgid "Highlight"
 msgstr "Виділення кольором"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2874
 msgid "History"
 msgstr "Історія"
@@ -2106,7 +2106,7 @@ msgstr "Неявний"
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:258
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:571
 #: ../Source/Gui/Dialogs/MainDlg.cpp:75
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:536
 #: ../Source/Gui/Models/HotkeyList.cpp:67 ../Source/Gui/Win7JumpList.cpp:291
 msgid "Import Video File"
@@ -2182,8 +2182,8 @@ msgid "Italic"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
-msgid "JPEG, PNG, GIF, BMP or any other file"
-msgstr " JPEG, PNG, GIF, BMP або будь-які інші файли"
+msgid "JPEG, PNG, GIF, WEBP or any other file"
+msgstr " JPEG, PNG, GIF, WEBP або будь-які інші файли"
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:95
 msgid "JSON files"
@@ -2205,7 +2205,7 @@ msgstr ""
 msgid "LAYOUT_DIRECTION"
 msgstr "НАПРЯМОК_МАКЕТУВАННЯ"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
 msgid "Last Region"
 msgstr "Остання область"
 
@@ -2352,7 +2352,7 @@ msgstr "Середньою кнопкою:"
 msgid "Mime-type"
 msgstr "MIME-тип"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:597
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:598
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
 msgstr "Монітор"
@@ -2361,7 +2361,7 @@ msgstr "Монітор"
 msgid "Monitor:"
 msgstr "Монітор:"
 
-#: ../Source/3rdpart/ColorButton.cpp:226
+#: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
@@ -2493,13 +2493,13 @@ msgstr "Гаразд"
 msgid "Older than 30 days"
 msgstr "Старіше 30 днів"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
-msgid "Open containing folder"
-msgstr "Відкрити папку із вмістом"
-
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
 msgstr "Відкрити сторінку завантаження"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
+msgid "Open folder with frames"
+msgstr "Відкрити папку з кадрами"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:207
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:375
@@ -2507,7 +2507,7 @@ msgstr "Відкрити сторінку завантаження"
 msgid "Open in Web Browser"
 msgstr "Відкрити у веб-браузері"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:636
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:637
 msgid "Open in Wizard"
 msgstr "Відкрити у майстрі"
 
@@ -2520,7 +2520,7 @@ msgstr "Відкрити в зовнішньому редакторі"
 msgid "Open in folder"
 msgstr "Відкрити у папці"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:624
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:625
 msgid "Open in the editor"
 msgstr "Відкрити в редакторі"
 
@@ -2528,7 +2528,7 @@ msgstr "Відкрити в редакторі"
 msgid "Open screenshot in the editor"
 msgstr "Відкрити знімок у редакторі"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2876
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
@@ -2864,7 +2864,7 @@ msgid "Retry"
 msgstr "Повторити"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:77
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:332 ../Source/Gui/Win7JumpList.cpp:211
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333 ../Source/Gui/Win7JumpList.cpp:211
 msgid "Reupload"
 msgstr "Перевідвантажити"
 
@@ -2975,7 +2975,7 @@ msgid "Scaling:"
 msgstr "Масштабувати до:"
 
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:50
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "Screen Capture"
 msgstr "Знімок екрана"
 
@@ -3013,8 +3013,8 @@ msgstr "Запис екрана (стоп)"
 msgid "Screen Recording Window"
 msgstr "Вікно запису екрана"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:655
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336 ../Source/Gui/Win7JumpList.cpp:267
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
 msgstr "Запис екрану..."
 
@@ -3028,7 +3028,7 @@ msgstr "Бекенд запису екрана: %s"
 msgid "Screenshot"
 msgstr "Знімок екрана"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:648
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:649
 msgid "Screenshot Action"
 msgstr "Дія зі знімком екрана"
 
@@ -3050,8 +3050,8 @@ msgstr "Знімок екрана збережено до буфера обмі�
 msgid "Screenshot has been saved."
 msgstr "Налаштування збережено."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
 msgid "Screenshot was uploaded"
 msgstr "Знімок екрана відвантажено"
 
@@ -3110,7 +3110,7 @@ msgstr ""
 msgid "Select All"
 msgstr "Виділити все"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
 msgid "Select Region..."
 msgstr "Вибір області..."
 
@@ -3248,7 +3248,7 @@ msgid "Session total:"
 msgstr "Усього за сесію:"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:192
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:667
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2873
 #: ../Source/Gui/Models/HotkeyList.cpp:83
@@ -3271,7 +3271,7 @@ msgstr "Налаштування..."
 msgid "Shell context menu integration"
 msgstr "Інтегрувати до контекстного меню оболонки"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
 msgid "Short URL"
 msgstr "Коротка URL-адреса"
 
@@ -3293,8 +3293,8 @@ msgstr "Скоротити посилання через %s"
 msgid "Shorten URLs"
 msgstr "Скорочені URL-адреси"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:659
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:660
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
 #: ../Source/Gui/Models/HotkeyList.cpp:88
 msgid "Shorten a Link"
 msgstr "Скоротити посилання"
@@ -3344,12 +3344,12 @@ msgstr "Показати журнал для цього файлу"
 msgid "Show preview for video files in file list"
 msgstr "Попередній перегляд відеофайлів у списку файлів"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
 #: ../Source/Gui/Models/HotkeyList.cpp:81
 msgid "Show program window"
 msgstr "Відобразити вікно програми"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
 msgid "Show results of last upload"
 msgstr "Показати результати останнього відвантаження"
 
@@ -3404,8 +3404,8 @@ msgstr ""
 msgid "Start"
 msgstr "Початок"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:275
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
 msgstr "Почати запис"
 
@@ -3747,7 +3747,7 @@ msgstr "Неможливо відвантажити зображення"
 msgid "Unable to make screenshot!"
 msgstr "Не вдається зробити знімок екрана!"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:949
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
 msgid "Unable to shorten the link..."
 msgstr "Не вдалося скоротити посилання..."
 
@@ -3868,7 +3868,7 @@ msgstr "Обмеження швидкості завантаження (на п�
 msgid "Upload to %s"
 msgstr "Відвантажити на %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:628
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2106
 msgid "Upload to Web"
 msgstr "Відвантажити до Інтернету"
@@ -3901,7 +3901,7 @@ msgstr "Відвантаження файлів на сервер"
 msgid "Uploading errors"
 msgstr "Помилки відвантаження"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:879
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:880
 #, fuzzy
 #| msgid "Sending file to server..."
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
@@ -3923,7 +3923,7 @@ msgstr "Завантаження розпочато з трея"
 msgid "Uploading module"
 msgstr "Відвантаження модуля"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:883
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:884
 msgid "Uploading screenshot"
 msgstr "Відвантаження знімка екрана"
 
@@ -4027,7 +4027,7 @@ msgstr "Переглянути"
 msgid "View BBCode/HTML codes"
 msgstr "Переглянути BBCode/HTML-коди"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:343
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:344
 #: ../Source/Gui/Models/HotkeyList.cpp:86
 msgid "View Media File Information"
 msgstr "Інформація про медіафайл"
@@ -4038,8 +4038,8 @@ msgstr "Інформація про медіафайл"
 msgid "View Mode"
 msgstr "Переглянути HTML/BBCode"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
 msgid "View log for details."
 msgstr "Щоб отримати додаткову інформацію, перегляньте журнал помилок."
 
@@ -4143,7 +4143,7 @@ msgstr "Ви не обрали сервер"
 msgid "You have not selected server!"
 msgstr "Ви не обрали сервер!"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "a pic of the whole screen or selected region"
 msgstr " Усього або вибраної області"
 
@@ -4163,7 +4163,7 @@ msgstr ""
 msgid "day"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
 msgid "extracting frames from video"
 msgstr "витягнення кадрів із відео"
 
@@ -4176,7 +4176,7 @@ msgstr "розмір файлу"
 msgid "folder \"%s\""
 msgstr "папка \"%s\""
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
 msgid "for easier link sharing"
 msgstr ""
 
@@ -4309,6 +4309,9 @@ msgstr "ширина зображення"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:162
 msgid "year"
 msgstr ""
+
+#~ msgid "Open containing folder"
+#~ msgstr "Відкрити папку із вмістом"
 
 #~ msgid "Autorization parameters"
 #~ msgstr "Параметри авторизації"

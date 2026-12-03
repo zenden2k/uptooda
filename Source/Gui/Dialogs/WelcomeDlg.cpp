@@ -319,7 +319,8 @@ void CWelcomeDlg::fillHyperLinksControl(int dpiX, int dpiY) {
     };
 
     ListBox.Init(GetSysColor(COLOR_WINDOW));
-    ListBox.AddString(TR("Add Images"), TR("JPEG, PNG, GIF, BMP or any other file"), IDC_ADDIMAGES, loadBigIcon(IDI_IMAGES));
+    ListBox.AddString(TR("Add Images"), TR("JPEG, PNG, GIF, WEBP or any other file"), IDC_ADDIMAGES,
+                      loadBigIcon(IDI_IMAGES));
 
     ListBox.AddString(TR("Add Files..."), 0, IDC_ADDFILES, loadSmallIcon(IDI_ICONADD));
 

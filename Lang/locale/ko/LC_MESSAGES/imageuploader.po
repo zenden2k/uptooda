@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: imageuploader\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 16:13+0300\n"
+"POT-Creation-Date: 2026-12-03 08:13+0300\n"
 "PO-Revision-Date: 2025-08-24 20:38+0000\n"
 "Last-Translator: VenusGirl <VenusGirl@outlook.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/image-uploader/"
@@ -163,12 +163,12 @@ msgstr "&업로드"
 msgid "(edited)"
 msgstr "(편집됨)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1020
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1021
 msgid "(the code has been copied to the clipboard)"
 msgstr "(코드가 클립보드에 복사되었습니다)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:945
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:997
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:998
 msgid "(the link has been copied to the clipboard)"
 msgstr "(링크가 클립보드에 복사되었습니다)"
 
@@ -243,11 +243,11 @@ msgstr "추가"
 msgid "Add Files"
 msgstr "파일 추가"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:324
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:325
 msgid "Add Files..."
 msgstr "파일 추가..."
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:328
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:329
 msgid "Add Folder..."
 msgstr "폴더 추가..."
 
@@ -320,7 +320,7 @@ msgstr "썸네일에 텍스트 추가"
 msgid "Add text to image"
 msgstr "이미지에 텍스트 추가"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:640
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:641
 msgid "Add to Wizard"
 msgstr "마법사에 추가"
 
@@ -431,7 +431,7 @@ msgstr "모든 파일"
 msgid "All files have been successfully uploaded."
 msgstr "모든 파일이 성공적으로 업로드되었습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:591
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:592
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:178
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
@@ -734,7 +734,7 @@ msgstr ""
 "'%1%' 폴더를 열 수 없습니다.\n"
 "%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:756
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:757
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:576
 #, c-format
 msgid ""
@@ -746,28 +746,28 @@ msgstr ""
 "%s.\n"
 "다른 프로그램에서 사용 중일 수 있습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
 msgstr "마지막 영역 캡처"
 
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
+msgid "Capture Rectangular Area"
+msgstr "사각형 영역 캡처"
+
 #: ../Source/Gui/Models/HotkeyList.cpp:69
 msgid "Capture Rectangular Region"
 msgstr "사각형 영역 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
-#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
-msgid "Capture Selected Area"
-msgstr "선택한 영역 캡처"
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "선택한 개체 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
 msgid "Capture Selected Window"
@@ -779,13 +779,13 @@ msgstr "선택한 창 캡처"
 msgid "Capture cursor"
 msgstr "커서 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "활성 창 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -868,7 +868,7 @@ msgstr "폴더 선택..."
 msgid "Choose media file"
 msgstr "미디어 파일 선택"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:612
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:613
 msgid "Choose monitor"
 msgstr "모니터 선택"
 
@@ -959,7 +959,7 @@ msgstr "창 배경 지우기"
 msgid "Click button \"Upload\" for starting process of uploading."
 msgstr "업로드를 시작하려면 \"업로드\" 버튼을 클릭하세요."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1026
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
 msgid "Click on this message to view details..."
 msgstr "세부 정보를 보려면 이 메세지 클릭..."
 
@@ -1138,7 +1138,7 @@ msgstr "썸네일 링크 복사"
 msgid "Copy link to view page"
 msgstr "페이지 보기 링크 복사"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:632
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:633
 msgid "Copy to Clipboard"
 msgstr "클립보드에 복사"
 
@@ -1196,7 +1196,7 @@ msgstr "%s 패키지를 읽을 수 없습니다"
 msgid "Could not save settings file. See error log for details."
 msgstr "설정 파일을 저장할 수 없습니다. 자세한 내용은 오류 로그를 참조하세요."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:969
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
 msgid "Could not upload screenshot :("
 msgstr "스크린샷 업로드 불가 :("
 
@@ -1262,7 +1262,7 @@ msgstr "서버 설정 지우기"
 msgid "Crop"
 msgstr "자르기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:169
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
@@ -1565,7 +1565,7 @@ msgid "Execute Squirrel script for each task (file)"
 msgstr "각 작업(파일)에 대한 스퀴럴(Squirrel) 스크립트 실행"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:521
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1928
 #: ../Source/Gui/Models/HotkeyList.cpp:91
@@ -1850,17 +1850,17 @@ msgstr "프레임 레이트:"
 msgid "Frames layout"
 msgstr "프레임 레이아웃"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
 msgstr "자유형 캡처"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:330 ../Source/Gui/Win7JumpList.cpp:203
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:331 ../Source/Gui/Win7JumpList.cpp:203
 msgid "From Clipboard"
 msgstr "클립보드에서"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:326
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:327
 msgid "From Web"
 msgstr "웹에서"
 
@@ -1882,7 +1882,7 @@ msgstr "일반"
 msgid "Generating image..."
 msgstr "이미지 생성 중..."
 
-#: ../Source/3rdpart/ColorButton.cpp:227
+#: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
@@ -1959,7 +1959,7 @@ msgstr ""
 msgid "Highlight"
 msgstr "강조"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2874
 msgid "History"
 msgstr "작업 기록"
@@ -2090,7 +2090,7 @@ msgstr "암묵적"
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:258
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:571
 #: ../Source/Gui/Dialogs/MainDlg.cpp:75
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:536
 #: ../Source/Gui/Models/HotkeyList.cpp:67 ../Source/Gui/Win7JumpList.cpp:291
 msgid "Import Video File"
@@ -2165,8 +2165,8 @@ msgid "Italic"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
-msgid "JPEG, PNG, GIF, BMP or any other file"
-msgstr "JPEG, PNG, GIF, BMP 또는 기타 파일"
+msgid "JPEG, PNG, GIF, WEBP or any other file"
+msgstr "JPEG, PNG, GIF, WEBP 또는 기타 파일"
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:95
 msgid "JSON files"
@@ -2186,7 +2186,7 @@ msgstr "파일을 프로그램 창으로 끌어다 놓으면 처리됩니다."
 msgid "LAYOUT_DIRECTION"
 msgstr "LTR"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
 msgid "Last Region"
 msgstr "마지막 영역"
 
@@ -2335,7 +2335,7 @@ msgstr "가운데 버튼 클릭:"
 msgid "Mime-type"
 msgstr "마임 유형"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:597
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:598
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
 msgstr "모니터"
@@ -2344,7 +2344,7 @@ msgstr "모니터"
 msgid "Monitor:"
 msgstr "모니터:"
 
-#: ../Source/3rdpart/ColorButton.cpp:226
+#: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
@@ -2476,13 +2476,13 @@ msgstr "확인"
 msgid "Older than 30 days"
 msgstr "30일 이상"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
-msgid "Open containing folder"
-msgstr "포함 폴더 열기"
-
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
 msgstr "다운로드 페이지 열기"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
+msgid "Open folder with frames"
+msgstr "프레임이 있는 폴더 열기"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:207
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:375
@@ -2490,7 +2490,7 @@ msgstr "다운로드 페이지 열기"
 msgid "Open in Web Browser"
 msgstr "웹 브라우저에서 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:636
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:637
 msgid "Open in Wizard"
 msgstr "마법사에서 열기"
 
@@ -2503,7 +2503,7 @@ msgstr "외부 편집기에서 열기"
 msgid "Open in folder"
 msgstr "폴더에서 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:624
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:625
 msgid "Open in the editor"
 msgstr "편집기에서 열기"
 
@@ -2511,7 +2511,7 @@ msgstr "편집기에서 열기"
 msgid "Open screenshot in the editor"
 msgstr "편집기에서 스크린샷 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2876
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
@@ -2844,7 +2844,7 @@ msgid "Retry"
 msgstr "재시도"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:77
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:332 ../Source/Gui/Win7JumpList.cpp:211
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333 ../Source/Gui/Win7JumpList.cpp:211
 msgid "Reupload"
 msgstr "다시 업로드"
 
@@ -2954,7 +2954,7 @@ msgid "Scaling:"
 msgstr "크기 조정:"
 
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:50
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "Screen Capture"
 msgstr "화면 캡처"
 
@@ -2992,8 +2992,8 @@ msgstr "화면 녹화 (중지)"
 msgid "Screen Recording Window"
 msgstr "화면 녹화 창"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:655
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336 ../Source/Gui/Win7JumpList.cpp:267
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
 msgstr "화면 녹화..."
 
@@ -3007,7 +3007,7 @@ msgstr "화면 녹화 백엔드: %s"
 msgid "Screenshot"
 msgstr "스크린샷"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:648
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:649
 msgid "Screenshot Action"
 msgstr "스크린샷 작업"
 
@@ -3029,8 +3029,8 @@ msgstr "스크린샷이 클립보드에 복사되었습니다."
 msgid "Screenshot has been saved."
 msgstr "설정이 저장되었습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
 msgid "Screenshot was uploaded"
 msgstr "스크린샷이 업로드됨"
 
@@ -3091,7 +3091,7 @@ msgstr ""
 msgid "Select All"
 msgstr "모두 선택"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
 msgid "Select Region..."
 msgstr "영역 선택..."
 
@@ -3229,7 +3229,7 @@ msgid "Session total:"
 msgstr "세션 총계:"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:192
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:667
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2873
 #: ../Source/Gui/Models/HotkeyList.cpp:83
@@ -3252,7 +3252,7 @@ msgstr "설정..."
 msgid "Shell context menu integration"
 msgstr "셸 컨텍스트 메뉴(우-클릭 메뉴)에 통합"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
 msgid "Short URL"
 msgstr "단축 URL"
 
@@ -3274,8 +3274,8 @@ msgstr "%s 사용하여 URL 단축"
 msgid "Shorten URLs"
 msgstr "URL 단축"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:659
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:660
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
 #: ../Source/Gui/Models/HotkeyList.cpp:88
 msgid "Shorten a Link"
 msgstr "링크 단축"
@@ -3325,12 +3325,12 @@ msgstr "이 파일에 대한 로그 표시"
 msgid "Show preview for video files in file list"
 msgstr "파일 목록에 비디오 파일 미리보기 표시"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
 #: ../Source/Gui/Models/HotkeyList.cpp:81
 msgid "Show program window"
 msgstr "프로그램 창 표시"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
 msgid "Show results of last upload"
 msgstr "마지막 업로드 결과 표시"
 
@@ -3385,8 +3385,8 @@ msgstr ""
 msgid "Start"
 msgstr "시작"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:275
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
 msgstr "녹화 시작"
 
@@ -3728,7 +3728,7 @@ msgstr "사진을 로드할 수 없습니다"
 msgid "Unable to make screenshot!"
 msgstr "스크린샷을 만들 수 없습니다!"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:949
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
 msgid "Unable to shorten the link..."
 msgstr "링크를 단축할 수 없습니다..."
 
@@ -3849,7 +3849,7 @@ msgstr "스레드당 업로드 속도 제한:"
 msgid "Upload to %s"
 msgstr "%s에 업로드"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:628
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2106
 msgid "Upload to Web"
 msgstr "웹에 업로드"
@@ -3881,7 +3881,7 @@ msgstr "서버에 파일 업로드 중"
 msgid "Uploading errors"
 msgstr "업로드 오류 시 재시도"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:879
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:880
 #, fuzzy
 #| msgid "Sending file to server..."
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
@@ -3903,7 +3903,7 @@ msgstr "업로드가 트레이에서 시작될 때"
 msgid "Uploading module"
 msgstr "업로드 모듈"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:883
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:884
 msgid "Uploading screenshot"
 msgstr "스크린샷 업로드 중"
 
@@ -4007,7 +4007,7 @@ msgstr "보기"
 msgid "View BBCode/HTML codes"
 msgstr "BBCode/HTML 코드 보기"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:343
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:344
 #: ../Source/Gui/Models/HotkeyList.cpp:86
 msgid "View Media File Information"
 msgstr "미디어 파일 정보 보기"
@@ -4018,8 +4018,8 @@ msgstr "미디어 파일 정보 보기"
 msgid "View Mode"
 msgstr "보기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
 msgid "View log for details."
 msgstr "상세 로그를 봅니다."
 
@@ -4123,7 +4123,7 @@ msgstr "서버를 선택하지 않았습니다"
 msgid "You have not selected server!"
 msgstr "서버를 선택하지 않았습니다!"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "a pic of the whole screen or selected region"
 msgstr "전체 화면 또는 선택된 영역의 사진"
 
@@ -4143,7 +4143,7 @@ msgstr ""
 msgid "day"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
 msgid "extracting frames from video"
 msgstr "비디오에서 프레임 추출하기"
 
@@ -4156,7 +4156,7 @@ msgstr "파일 크기"
 msgid "folder \"%s\""
 msgstr "\"%s\" 폴더"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
 msgid "for easier link sharing"
 msgstr ""
 
@@ -4289,6 +4289,9 @@ msgstr "이미지 너비"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:162
 msgid "year"
 msgstr ""
+
+#~ msgid "Open containing folder"
+#~ msgstr "포함 폴더 열기"
 
 #~ msgid "Autorization parameters"
 #~ msgstr "자동화 매개 변수"

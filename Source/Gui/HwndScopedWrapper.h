@@ -11,7 +11,7 @@ public:
         handle_ = nullptr;
     }
 
-    HwndScopedWrapper(HWND handle) {
+    explicit HwndScopedWrapper(HWND handle) {
         handle_ = handle;
     }
 
@@ -23,6 +23,7 @@ public:
         return *this;
     }
     HwndScopedWrapper& operator=(const HwndScopedWrapper& other) = delete;
+
     void detach() {
         handle_ = nullptr;
     }
@@ -38,7 +39,6 @@ public:
     }
 protected:
     HWND handle_;
-
 };
 
 #endif 

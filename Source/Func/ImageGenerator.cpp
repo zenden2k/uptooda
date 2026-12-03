@@ -104,7 +104,7 @@ BackgroundTaskResult ImageGeneratorTask::doJob() {
         format.SetAlignment(StringAlignmentNear);
         format.SetLineAlignment(StringAlignmentNear);
         std::unique_ptr<Gdiplus::Font> font = ImageUtils::StringToGdiplusFont(Settings.VideoSettings.Font);
-
+        gr.SetTextRenderingHint(TextRenderingHintAntiAliasGridFit);
         SolidBrush br(/*Settings.ThumbSettings.ThumbTextColor*/ MYRGB(255, Settings.VideoSettings.TextColor));
         RectF textBounds(float(gapwidth), float(gapheight), float(needwidth - gapwidth), float(infoHeight - gapheight));
         gr.DrawString(Report, -1, font.get(), textBounds, &format, &br);

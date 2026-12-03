@@ -471,6 +471,8 @@ protected:
 
 	void SetPickerWindowSize ();
 
+    int scalePickerSize(int size) const;
+
 	// @cmember Create the picker tooltips
 
 	void CreatePickerToolTips (CToolTipCtrl &sToolTip);
@@ -587,6 +589,8 @@ protected:
 	// @cmember Margins for the picker
 
 	CRect					m_rectMargins;
+
+    UINT pickerDpi_ = USER_DEFAULT_SCREEN_DPI;
 
 	// @cmember Rectangle of the custom text
 
