@@ -151,6 +151,7 @@ set(SRC_LIST
         ../ImageEditor/DrawingTools/BlurTool.cpp
         ../ImageEditor/DrawingTools/BrushTool.cpp
         ../ImageEditor/DrawingTools/ColorPickerTool.cpp
+        ../ImageEditor/DrawingTools/ZoomTool.cpp
         ../ImageEditor/DrawingTools/CropTool.cpp
         ../ImageEditor/DrawingTools/MarkerTool.cpp
         ../ImageEditor/DrawingTools/MoveAndResizeTool.cpp
@@ -326,6 +327,7 @@ set(HEADER_LIST
         ../ImageEditor/DrawingTools/BlurTool.h
         ../ImageEditor/DrawingTools/BrushTool.h
         ../ImageEditor/DrawingTools/ColorPickerTool.h
+        ../ImageEditor/DrawingTools/ZoomTool.h
         ../ImageEditor/DrawingTools/CropTool.h
         ../ImageEditor/DrawingTools/MarkerTool.h
         ../ImageEditor/DrawingTools/MoveAndResizeTool.h

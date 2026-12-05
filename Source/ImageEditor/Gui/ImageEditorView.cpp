@@ -6,6 +6,7 @@
 
 #include "3rdpart/GdiPlusH.h"
 #include "Gui/GuiTools.h"
+#include "Gui/Helpers/DPIHelper.h"
 #include "../MovableElements.h"
 #include "../InputBox.h"
 #include "resource.h"
@@ -15,6 +16,12 @@ namespace ImageEditor {
 BOOL CImageEditorView::PreTranslateMessage(MSG* msg) {
     if (!canvas_) {
         return FALSE;
+    }
+
+    if (msg->wParam == VK_CONTROL && canvas_->getCursor() == CursorType::ZOOM_IN
+        && (msg->message == WM_KEYDOWN || msg->message == WM_KEYUP || msg->message == WM_SYSKEYDOWN
+            || msg->message == WM_SYSKEYUP)) {
+        updateCanvasCursor();
     }
 
     if (msg->message == WM_MOUSEWHEEL && (GET_KEYSTATE_WPARAM(msg->wParam) & MK_CONTROL)) {
@@ -280,19 +287,31 @@ LRESULT CImageEditorView::OnContextMenu(UINT, WPARAM wParam, LPARAM lParam, BOOL
 }
 
 LRESULT CImageEditorView::OnSetCursor(UINT, WPARAM, LPARAM, BOOL&) {
+    updateCanvasCursor();
+    return 0;
+}
+
+LRESULT CImageEditorView::onDpiChanged(UINT, WPARAM wParam, LPARAM, BOOL&) {
+    updateCanvasCursor(LOWORD(wParam));
+    return 0;
+}
+
+void CImageEditorView::updateCanvasCursor(UINT dpi) {
     POINT cursorPoint;
-    GetCursorPos(&cursorPoint);
-    if (!canvas_ || WindowFromPoint(cursorPoint) != m_hWnd) {
-        return 0;
+    if (!canvas_ || !GetCursorPos(&cursorPoint) || WindowFromPoint(cursorPoint) != m_hWnd) {
+        return;
     }
 
     ScreenToClient(&cursorPoint);
     POINT scrollOffset;
     GetScrollOffset(scrollOffset);
     canvas_->setScrollOffset(scrollOffset);
-    SetCursor(
-        getCachedCursor(canvas_->containsClientPoint(cursorPoint) ? canvas_->getCursor() : CursorType::ctDefault));
-    return 0;
+
+    auto cursorType = canvas_->containsClientPoint(cursorPoint) ? canvas_->getCursor() : CursorType::ctDefault;
+    if (cursorType == CursorType::ZOOM_IN && (GetKeyState(VK_CONTROL) & 0x8000)) {
+        cursorType = CursorType::ZOOM_OUT;
+    }
+    SetCursor(getCachedCursor(cursorType, dpi));
 }
 
 LRESULT CImageEditorView::OnKeyDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
@@ -318,8 +337,11 @@ LRESULT CImageEditorView::OnTextInput(UINT uMsg, WPARAM wParam, LPARAM lParam, B
     return 0;
 }
 
-HCURSOR CImageEditorView::getCachedCursor(CursorType cursorType)
-{
+HCURSOR CImageEditorView::getCachedCursor(CursorType cursorType, UINT dpi) {
+    if (cursorType == CursorType::ctColorPicker) {
+        return getColorPickerCursor(dpi ? dpi : DPIHelper::GetDpiForWindow(m_hWnd));
+    }
+
     HCURSOR cur = cursorCache_[cursorType];
     int penSize = canvas_->getPenSize();
     if ( cur ) {
@@ -350,8 +372,10 @@ HCURSOR CImageEditorView::getCachedCursor(CursorType cursorType)
             cur = LoadCursor(_Module.GetModuleInstance(), MAKEINTRESOURCE(IDC_CROSSHAIRCURSOR));
             cursorCache_[cursorType] = cur;
             return cur;
-        case CursorType::ctColorPicker:
-            cur = LoadCursor(_Module.GetModuleInstance(), MAKEINTRESOURCE(IDC_COLORPICKERCURSOR));
+        case CursorType::ZOOM_IN:
+        case CursorType::ZOOM_OUT:
+            cur = LoadCursor(_Module.GetModuleInstance(),
+                             MAKEINTRESOURCE(cursorType == CursorType::ZOOM_OUT ? IDC_ZOOMOUTCURSOR : IDC_ZOOMCURSOR));
             cursorCache_[cursorType] = cur;
             return cur;
         case CursorType::ctBrush:
@@ -368,6 +392,17 @@ HCURSOR CImageEditorView::getCachedCursor(CursorType cursorType)
     cursorCache_[cursorType] = cur;
     return cur;
 }
+HCURSOR CImageEditorView::getColorPickerCursor(UINT dpi) {
+    constexpr int BASE_CURSOR_SIZE = 32;
+    const int size = dpi ? MulDiv(BASE_CURSOR_SIZE, dpi, USER_DEFAULT_SCREEN_DPI) : BASE_CURSOR_SIZE;
+    auto& cursor = colorPickerCursorCache_[size];
+    if (cursor.IsNull()) {
+        cursor = static_cast<HCURSOR>(::LoadImage(_Module.GetModuleInstance(), MAKEINTRESOURCE(IDC_COLORPICKERCURSOR),
+                                                  IMAGE_CURSOR, size, size, LR_DEFAULTCOLOR));
+    }
+    return cursor.IsNull() ? ::LoadCursor(nullptr, IDC_ARROW) : static_cast<HCURSOR>(cursor);
+}
+
 HICON CImageEditorView::createBrushCursor(int size)
 {
     if ( size < 3) {

@@ -18,12 +18,26 @@
 
 #include "MovableElement.h"
 
+#include <algorithm>
+
 #include "3rdpart/GdiPlusH.h"
 #include "Canvas.h"
 
 namespace ImageEditor {
 
 using namespace Gdiplus;
+
+namespace {
+POINT AlignToPixelEdge(POINT position, BoundaryType boundary, float zoomFactor) {
+    // At integer magnification, the last screen pixel is one before the next image pixel starts.
+    const LONG edgeOffset = std::max(1L, static_cast<LONG>(zoomFactor)) - 1;
+    const bool right = boundary == BoundaryType::btRight || boundary == BoundaryType::btTopRight
+        || boundary == BoundaryType::btBottomRight;
+    const bool bottom = boundary == BoundaryType::btBottom || boundary == BoundaryType::btBottomLeft
+        || boundary == BoundaryType::btBottomRight;
+    return { position.x + (right ? edgeOffset : 0), position.y + (bottom ? edgeOffset : 0) };
+}
+}
 
 MovableElement::MovableElement(Canvas* canvas) {
     drawDashedRectangle_ = true;
@@ -51,9 +65,12 @@ void MovableElement::render(Painter* gr) {
 }
 
 void MovableElement::renderGrips(Painter* gr) {
+    const float zoomFactor = canvas_->getZoomFactor();
     if ((isSelected_ && drawDashedRectangleWhenSelected_) || drawDashedRectangle_) {
         const POINT topLeft = canvas_->imageToZoomed({ getX(), getY() });
-        const POINT bottomRight = canvas_->imageToZoomed({ getX() + getWidth() - 1, getY() + getHeight() - 1 });
+        const POINT bottomRight
+            = AlignToPixelEdge(canvas_->imageToZoomed({ getX() + getWidth() - 1, getY() + getHeight() - 1 }),
+                               BoundaryType::btBottomRight, zoomFactor);
         const Rect rect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
         REAL dashPattern[] = { 4, 4 };
         Pen pen(Color::Black);
@@ -69,7 +86,7 @@ void MovableElement::renderGrips(Painter* gr) {
         Pen pen(Color::White);
         SolidBrush brush(Color(10, 10, 10));
         for (const auto& grip : grips_) {
-            const POINT center = canvas_->imageToZoomed(grip.pt);
+            const POINT center = AlignToPixelEdge(canvas_->imageToZoomed(grip.pt), grip.bt, zoomFactor);
             const int x = center.x - gripWidth_ / 2;
             const int y = center.y - gripHeight_ / 2;
             gr->FillRectangle(&brush, x, y, gripWidth_, gripHeight_);
@@ -86,8 +103,9 @@ MovableElement::Grip MovableElement::hitTestGrip(POINT clientPoint) {
     createGrips();
     Grip closestGrip;
     LONG closestDistance = LONG_MAX;
+    const float zoomFactor = canvas_->getZoomFactor();
     for (const auto& grip : grips_) {
-        const POINT center = canvas_->imageToClient(grip.pt);
+        const POINT center = AlignToPixelEdge(canvas_->imageToClient(grip.pt), grip.bt, zoomFactor);
         const LONG dx = std::abs(clientPoint.x - center.x);
         const LONG dy = std::abs(clientPoint.y - center.y);
         if (dx <= gripWidth_ + 2 && dy <= gripHeight_ + 2) {

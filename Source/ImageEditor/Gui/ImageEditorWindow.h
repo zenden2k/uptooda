@@ -84,7 +84,8 @@ public:
         ID_TEXT,
         ID_SPEECHBALOON,
         ID_STEPNUMBER,
-        ID_MOVE /* ID_MOVE should be last */
+        ID_MOVE,
+        ID_ZOOM
     };
 
     enum DrawingToolHotkey {
@@ -182,7 +183,7 @@ public:
 
     COMMAND_ID_HANDLER(IDOK, OnClickedOK)
     COMMAND_ID_HANDLER(ID_APP_EXIT, OnFileExit)
-    COMMAND_RANGE_HANDLER(ID_PEN, ID_MOVE, OnMenuItemClick)
+    COMMAND_RANGE_HANDLER(ID_PEN, ID_ZOOM, OnMenuItemClick)
     COMMAND_ID_HANDLER(ID_UNDO, OnUndoClick)
     COMMAND_ID_HANDLER(ID_CANCEL, OnCancel)
     COMMAND_ID_HANDLER(ID_CLOSE, OnClickedClose)

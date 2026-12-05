@@ -74,6 +74,7 @@ IDB_ICONTOOLSPEECHBALOON PNG                     "res\\ImageEditor\\icon_tool_sp
 
 IDB_ICONTOOLFILLEDRECTANGLE PNG                     "res\\ImageEditor\\icon_tool_filled_rectangle.png"
 
+IDB_ICONTOOLZOOMPNG     PNG                     "res\\ImageEditor\\icon_tool_zoom.png"
 IDB_ICONCOLORPICKERPNG  PNG                     "res\\ImageEditor\\icon_tool_color_picker.png"
 
 IDB_ICONTOOLLINE        PNG                     "res\\ImageEditor\\icon_tool_line.png"
@@ -1691,6 +1692,8 @@ IDI_ICONSTARTRECORD     ICON                    "res\\icon_start_record.ico"
 // Cursor
 //
 
+IDC_ZOOMCURSOR          CURSOR                  "res\\ImageEditor\\cursor_zoom.cur"
+IDC_ZOOMOUTCURSOR       CURSOR                  "res\\ImageEditor\\cursor_zoom_out.cur"
 IDC_COLORPICKERCURSOR   CURSOR                  "res\\ImageEditor\\colorpicker.cur"
 
 IDC_CROSSHAIRCURSOR     CURSOR                  "res\\ImageEditor\\cursor_crosshair.cur"

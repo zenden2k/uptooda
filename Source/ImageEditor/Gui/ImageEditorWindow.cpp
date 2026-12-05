@@ -83,6 +83,7 @@ void ImageEditorWindow::init() {
     menuItems_[ID_BLURRINGRECTANGLE] = DrawingToolType::dtBlurringRectangle;
     menuItems_[ID_PIXELATERECTANGLE] = DrawingToolType::dtPixelateRectangle;
     menuItems_[ID_COLORPICKER] = DrawingToolType::dtColorPicker;
+    menuItems_[ID_ZOOM] = DrawingToolType::ZOOM;
     menuItems_[ID_ROUNDEDRECTANGLE] = DrawingToolType::dtRoundedRectangle;
     menuItems_[ID_ELLIPSE] = DrawingToolType::dtEllipse;
     menuItems_[ID_FILLEDROUNDEDRECTANGLE] = DrawingToolType::dtFilledRoundedRectangle;
@@ -287,11 +288,13 @@ void ImageEditorWindow::updateToolbarDrawingTool(DrawingToolType dt) {
 void ImageEditorWindow::OnForegroundColorChanged(Gdiplus::Color color) {
     colorsDelegate_->setForegroundColor(color);
     verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
+    verticalToolbar_.UpdateWindow();
 }
 
 void ImageEditorWindow::OnBackgroundColorChanged(Gdiplus::Color color) {
     colorsDelegate_->setBackgroundColor(color);
     verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
+    verticalToolbar_.UpdateWindow();
 }
 
 void ImageEditorWindow::onFontChanged(LOGFONT font) { textParamsWindow_.setFont(font); }
@@ -846,6 +849,9 @@ LRESULT ImageEditorWindow::OnDPICHanged(UINT /*uMsg*/, WPARAM wParam, LPARAM /*l
         }
     }
     createIcons();
+    if (m_view.IsWindow()) {
+        m_view.SendMessage(WM_MY_DPICHANGED, wParam);
+    }
     return 0;
 }
 
@@ -1159,21 +1165,23 @@ void ImageEditorWindow::createToolbars() {
 
         // verticalToolbar_.addButton(Toolbar::Item(CString(),  loadToolbarIcon(IDB_ICONTOOLBRUSHPNG),
         // ID_BLUR,TR("Blur"), Toolbar::itButton, true,1));
+
+        verticalToolbar_.addButton(Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONTOOLZOOMPNG), ID_ZOOM, TR("Zoom"),
+                                                 Toolbar::itButton, true, 1));
         verticalToolbar_.addButton(
             Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONCOLORPICKERPNG), ID_COLORPICKER,
                           TR("Color chooser") + CString(_T(" (")) + (char)kColorPickerKey + CString(_T(")")),
                           Toolbar::itButton, true, 1));
 
-        int index
-            = verticalToolbar_.addButton(Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONUNDOPNG), ID_UNDO,
-                                                       TR("Undo") + CString(L" (Ctrl+Z)"), Toolbar::itButton, false));
+        verticalToolbar_.addButton(Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONUNDOPNG), ID_UNDO,
+                                         TR("Undo") + CString(L" (Ctrl+Z)"), Toolbar::itButton, false));
 
-        Toolbar::Item colorsButton(CString(), loadToolbarIcon(IDB_ICONUNDOPNG), ID_UNDO, { }, Toolbar::itButton, false);
-        colorsDelegate_ = std::make_unique<ColorsDelegate>(&verticalToolbar_, index + 1, canvas_.get());
-        colorsButton.itemDelegate = colorsDelegate_.get();
+        const int colorsIndex = verticalToolbar_.addButton(
+            Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONUNDOPNG), ID_UNDO, { }, Toolbar::itButton, false));
+        colorsDelegate_ = std::make_unique<ColorsDelegate>(&verticalToolbar_, colorsIndex, canvas_.get());
+        verticalToolbar_.getItem(colorsIndex)->itemDelegate = colorsDelegate_.get();
         colorsDelegate_->setBackgroundColor(canvas_->getBackgroundColor());
         colorsDelegate_->setForegroundColor(canvas_->getForegroundColor());
-        verticalToolbar_.addButton(colorsButton);
 
         verticalToolbar_.AutoSize();
         if (displayMode_ != wdmFullscreen) {

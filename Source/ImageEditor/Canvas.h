@@ -45,7 +45,8 @@ enum class DrawingToolType {
     dtFilledEllipse,
     dtMarker,
     dtStepNumber,
-    dtSpeechBaloon
+    dtSpeechBaloon,
+    ZOOM
 };
 
 class Canvas {
@@ -169,6 +170,7 @@ public:
     void zoomBySteps(int steps, POINT anchor, POINT scrollOffset);
     Gdiplus::Bitmap* getBufferBitmap() const;
     void addUndoHistoryItem(std::unique_ptr<UndoHistoryItem> item);
+    bool sampleImageColor(POINT imagePoint, Gdiplus::Color& color);
     std::shared_ptr<Gdiplus::Bitmap> getBitmapForExport();
     SIZE getExportBitmapSize() const;
 
@@ -270,7 +272,7 @@ private:
     bool forwardTextMouse(UINT message, WPARAM wParam, POINT imagePoint);
     void createDoubleBuffer();
     void setCursor(CursorType cursor);
-    void renderInBuffer(Gdiplus::Rect rc, bool forExport = false);
+    void renderInBuffer(Gdiplus::Rect rc, bool forExport = false, bool includeOverlays = true);
     bool blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) const;
     void renderOverlays(Painter* graphics);
     void recalcStepNumbers();

@@ -5,6 +5,7 @@
 //
 /////////////////////////////////////////////////////////////////////////////
 #include <map>
+#include "Gui/Constants.h"
 #include "ImageEditor/Canvas.h"
 #include <atlscrl.h>
 #pragma once
@@ -32,6 +33,7 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
         MESSAGE_HANDLER(WM_CONTEXTMENU, OnContextMenu)
         MESSAGE_HANDLER(WM_ERASEBKGND, OnEraseBackground)
         MESSAGE_HANDLER(WM_SETCURSOR, OnSetCursor)
+        MESSAGE_HANDLER(WM_MY_DPICHANGED, onDpiChanged)
         MESSAGE_HANDLER(WM_KEYDOWN, OnKeyDown)
         MESSAGE_HANDLER(WM_KEYUP, OnKeyUp)
         MESSAGE_HANDLER(WM_SYSKEYDOWN, OnKeyDown)
@@ -64,6 +66,7 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
         LRESULT OnEraseBackground(UINT, WPARAM, LPARAM, BOOL& bHandled);
         LRESULT OnContextMenu(UINT, WPARAM wParam, LPARAM lParam, BOOL&);
         LRESULT OnSetCursor(UINT, WPARAM, LPARAM, BOOL&);
+        LRESULT onDpiChanged(UINT, WPARAM wParam, LPARAM, BOOL&);
         LRESULT OnKeyDown(UINT message, WPARAM wParam, LPARAM lParam, BOOL&);
         LRESULT OnKeyUp(UINT message, WPARAM wParam, LPARAM lParam, BOOL&);
         LRESULT OnTextInput(UINT message, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
@@ -74,6 +77,7 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
     private:
         Canvas* canvas_ = nullptr;
         std::map<CursorType, CCursor> cursorCache_;
+        std::map<int, CCursor> colorPickerCursorCache_;
         std::map<int, CIcon> brushCursorCache_;
         CBrush backgroundBrush_;
         CBitmap paintBuffer_;
@@ -81,7 +85,9 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
         SIZE paintBufferSize_ { };
         bool ensurePaintBuffer(HDC dc, SIZE size);
         void paintFrame(HDC dc, const RECT& paintRect, SIZE clientSize);
-        HCURSOR getCachedCursor(CursorType cursorType);
+        void updateCanvasCursor(UINT dpi = 0);
+        HCURSOR getCachedCursor(CursorType cursorType, UINT dpi);
+        HCURSOR getColorPickerCursor(UINT dpi);
         float dpiScaleX_ = 1.0f;
         float dpiScaleY_ = 1.0f;
         POINT lastCursorScreen_ = { };

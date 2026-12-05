@@ -219,6 +219,9 @@
 #define IDI_ICONALIGNCENTER             363
 #define IDI_ICONALIGNRIGHT              364
 #define IDD_SERVERINFORMATION           365
+#define IDB_ICONTOOLZOOMPNG             366
+#define IDC_ZOOMCURSOR                  367
+#define IDC_ZOOMOUTCURSOR               368
 #define IDC_ADDIMAGES                   1000
 #define IDC_TOOLSERVERLIST              1000
 #define IDC_ADDVIDEO                    1001
@@ -929,7 +932,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        366
+#define _APS_NEXT_RESOURCE_VALUE        369
 #define _APS_NEXT_COMMAND_VALUE         32821
 #define _APS_NEXT_CONTROL_VALUE         1385
 #define _APS_NEXT_SYMED_VALUE           128

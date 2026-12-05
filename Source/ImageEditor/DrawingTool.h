@@ -12,5 +12,6 @@
 #include "DrawingTools/SelectionTool.h"
 #include "DrawingTools/TextTool.h"
 #include "DrawingTools/VectorElementTool.h"
+#include "DrawingTools/ZoomTool.h"
 
 #endif

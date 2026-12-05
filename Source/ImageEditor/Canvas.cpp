@@ -34,6 +34,14 @@
 
 namespace ImageEditor {
 
+namespace {
+
+// COLORONCOLOR samples the source pixel at the center of each destination pixel.
+LONG ZoomedToImagePixel(LONG position, LONG zoomedExtent, int imageExtent) {
+    return static_cast<LONG>(std::floor((position + 0.5) * imageExtent / zoomedExtent));
+}
+}
+
 Canvas::Canvas(HWND parent) {
     parentWindow_ = parent;
     callback_ = nullptr;
@@ -134,8 +142,12 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
         return false;
     }
 
-    const POINT point = clientToImage(clientPoint);
     const bool insideCanvas = containsClientPoint(clientPoint);
+    if (insideCanvas && currentDrawingTool_->handleClientMouseMessage(message, wParam, clientPoint, scrollOffset)) {
+        return true;
+    }
+
+    const POINT point = clientToImage(clientPoint);
     switch (message) {
     case WM_MOUSEMOVE:
         if (textMouseCaptured_) {
@@ -206,8 +218,8 @@ bool Canvas::containsClientPoint(POINT point) const {
 
 POINT Canvas::clientToImage(POINT point) const {
     const SIZE size = getZoomedSize();
-    return { static_cast<LONG>(std::floor(static_cast<double>(point.x + scrollOffset_.x) * canvasWidth_ / size.cx)),
-             static_cast<LONG>(std::floor(static_cast<double>(point.y + scrollOffset_.y) * canvasHeight_ / size.cy)) };
+    return { ZoomedToImagePixel(point.x + scrollOffset_.x, size.cx, canvasWidth_),
+             ZoomedToImagePixel(point.y + scrollOffset_.y, size.cy, canvasHeight_) };
 }
 
 POINT Canvas::imageToClient(POINT point) const {
@@ -640,6 +652,9 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
     }
     previousDrawingTool_ = drawingToolType_;
     drawingToolType_ = toolType;
+    if (previousDrawingTool_ == DrawingToolType::ZOOM) {
+        setCursor(CursorType::ctDefault);
+    }
     if (toolType != DrawingToolType::dtColorPicker) {
         unselectAllElements();
     }
@@ -662,6 +677,9 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
 #endif
     } else if (toolType == DrawingToolType::dtColorPicker) {
         currentDrawingTool_ = new ColorPickerTool(this);
+    } else if (toolType == DrawingToolType::ZOOM) {
+        currentDrawingTool_ = new ZoomTool(this);
+        setCursor(CursorType::ZOOM_IN);
     } else if (toolType == DrawingToolType::dtText) {
         currentDrawingTool_ = new TextTool(this);
     } else if (toolType == DrawingToolType::dtSpeechBaloon) {
@@ -1013,13 +1031,13 @@ void Canvas::setCursor(CursorType cursorType) {
     currentCursor_ = cursorType;
 }
 
-void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
+void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport, bool includeOverlays) {
     using namespace Gdiplus;
     if (buffer_.use_count() > 1) {
         // An exported bitmap can outlive the next preview repaint.
         createDoubleBuffer();
     }
-    const bool overlaysInBuffer = !forExport && zoomFactor_ == 1;
+    const bool overlaysInBuffer = !forExport && includeOverlays && zoomFactor_ == 1;
     if (overlaysInBuffer && hasBlurRectangles()) {
         // Blur and pixelation sample neighboring pixels from the same buffer.
         fullRender_ = true;
@@ -1149,7 +1167,8 @@ void Canvas::zoomBySteps(int steps, POINT anchor, POINT scrollOffset) {
         return;
     }
     // Whole-number magnification gives every image pixel a square block of screen pixels.
-    constexpr std::array ZOOM_LEVELS = { 0.125f, 0.25f, 0.5f, 0.75f, 1.0f, 2.0f, 3.0f, 4.0f, 6.0f, 8.0f };
+    constexpr std::array ZOOM_LEVELS
+        = { 0.125f, 0.25f, 0.5f, 0.75f, 1.0f, 2.0f, 3.0f, 4.0f, 6.0f, 8.0f, 10.0f, 12.0f, 14.0f, 16.0f };
     const int current
         = static_cast<int>(std::lower_bound(ZOOM_LEVELS.begin(), ZOOM_LEVELS.end(), zoomFactor_) - ZOOM_LEVELS.begin());
     const int next = std::clamp(current + steps, 0, static_cast<int>(ZOOM_LEVELS.size()) - 1);
@@ -1164,13 +1183,16 @@ void Canvas::zoomBySteps(int steps, POINT anchor, POINT scrollOffset) {
     zoomFactor_ = ZOOM_LEVELS[next];
     const SIZE newSize = getZoomedSize();
     const auto getNewOffset = [](LONG anchor, LONG offset, LONG oldExtent, LONG newExtent, int imageExtent) {
-        const double oldPosition = std::clamp(anchor + offset, 0L, oldExtent - 1);
-        const double imagePixel = std::floor(oldPosition * imageExtent / oldExtent);
-        const LONG nearest = std::min(newExtent - 1, std::lround(oldPosition * newExtent / oldExtent));
+        const LONG oldPosition = std::clamp(anchor + offset, 0L, oldExtent - 1);
+        const LONG imagePixel = ZoomedToImagePixel(oldPosition, oldExtent, imageExtent);
+        const double projectedPosition = (oldPosition + 0.5) * newExtent / oldExtent - 0.5;
+        const LONG nearest = std::clamp(std::lround(projectedPosition), 0L, newExtent - 1);
 
         // Keep rounding inside the same source pixel whenever the new zoom can represent it.
-        const LONG first = static_cast<LONG>(std::ceil(imagePixel * newExtent / imageExtent));
-        const LONG pastLast = static_cast<LONG>(std::ceil((imagePixel + 1) * newExtent / imageExtent));
+        const LONG first
+            = static_cast<LONG>(std::ceil(static_cast<double>(imagePixel) * newExtent / imageExtent - 0.5));
+        const LONG pastLast
+            = static_cast<LONG>(std::ceil(static_cast<double>(imagePixel + 1) * newExtent / imageExtent - 0.5));
         const LONG position = first < pastLast ? std::clamp(nearest, first, pastLast - 1) : nearest;
         return position - anchor;
     };
@@ -1193,6 +1215,19 @@ Gdiplus::Bitmap* Canvas::getBufferBitmap() const {
 void Canvas::addUndoHistoryItem(std::unique_ptr<UndoHistoryItem> item) {
     undoHistory_.push(std::move(item));
     setDocumentModified(true);
+}
+
+bool Canvas::sampleImageColor(POINT imagePoint, Gdiplus::Color& color) {
+    if (!doc_ || imagePoint.x < 0 || imagePoint.x >= canvasWidth_ || imagePoint.y < 0
+        || imagePoint.y >= canvasHeight_) {
+        return false;
+    }
+
+    fullRender_ = true;
+    renderInBuffer(Gdiplus::Rect(0, 0, canvasWidth_, canvasHeight_), false, false);
+    // At 100%, grips and guides are cached in the same buffer as the image.
+    fullRender_ = zoomFactor_ == 1;
+    return buffer_->GetPixel(imagePoint.x, imagePoint.y, &color) == Gdiplus::Ok;
 }
 
 std::shared_ptr<Gdiplus::Bitmap> Canvas::getBitmapForExport() {

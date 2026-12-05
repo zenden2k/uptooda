@@ -19,69 +19,40 @@
 #include "ColorPickerTool.h"
 
 #include "../Canvas.h"
-#include "../Document.h"
-
-#include "3rdpart/GdiPlusH.h"
 
 namespace ImageEditor {
 
-ColorPickerTool::ColorPickerTool(Canvas* canvas) :AbstractDrawingTool(canvas)
-{
-
+ColorPickerTool::ColorPickerTool(Canvas* canvas) : AbstractDrawingTool(canvas) {
 }
 
-void ColorPickerTool::beginDraw(int x, int y)
-{
-
+void ColorPickerTool::beginDraw(int x, int y) {
 }
 
-void ColorPickerTool::continueDraw(int x, int y, DWORD flags)
-{
-
+void ColorPickerTool::continueDraw(int x, int y, DWORD flags) {
 }
 
-void ColorPickerTool::endDraw(int x, int y)
-{
-    bool oldValue = canvas_->getCropOnExport();
-    canvas_->setCropOnExport(false);
-    auto bmp = canvas_->getBitmapForExport();
-    canvas_->setCropOnExport(oldValue);
-    if (bmp) {
-        Gdiplus::Color color;
-        if (bmp->GetPixel(x, y, &color) == Gdiplus::Ok) {
-            canvas_->setForegroundColor(color);
-            canvas_->onForegroundColorChanged(color);
-            canvas_->setPreviousDrawingTool();
-            // On this line "this" object has been already destroyed
-        }
+void ColorPickerTool::endDraw(int x, int y) {
+    Gdiplus::Color color;
+    if (canvas_->sampleImageColor({ x, y }, color)) {
+        canvas_->setForegroundColor(color);
+        canvas_->onForegroundColorChanged(color);
+        canvas_->setPreviousDrawingTool();
     }
 }
 
-void ColorPickerTool::render(Painter* gr)
-{
-
+void ColorPickerTool::render(Painter* gr) {
 }
 
-CursorType ColorPickerTool::getCursor(int x, int y)
-{
+CursorType ColorPickerTool::getCursor(int x, int y) {
     return CursorType::ctColorPicker;
 }
 
-void ColorPickerTool::rightButtonClick(int x, int y)
-{
-    bool oldValue = canvas_->getCropOnExport();
-    canvas_->setCropOnExport(false);
-    auto bmp = canvas_->getBitmapForExport();
-    canvas_->setCropOnExport(oldValue);
-    if (bmp) {
-        Gdiplus::Color color;
-        if (bmp->GetPixel(x, y, &color) == Gdiplus::Ok) {
-            canvas_->setBackgroundColor(color);
-
-            canvas_->onBackgroundColorChanged(color);
-            canvas_->setPreviousDrawingTool();
-            // On this line "this" object has been already destroyed
-        }
+void ColorPickerTool::rightButtonClick(int x, int y) {
+    Gdiplus::Color color;
+    if (canvas_->sampleImageColor({ x, y }, color)) {
+        canvas_->setBackgroundColor(color);
+        canvas_->onBackgroundColorChanged(color);
+        canvas_->setPreviousDrawingTool();
     }
 }
 
