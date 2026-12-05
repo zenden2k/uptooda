@@ -120,8 +120,8 @@ public:
     void TxSetCapture(BOOL fCapture) override;
     void TxSetFocus() override;
     void TxSetCursor(HCURSOR hcur, BOOL) override;
-    BOOL TxScreenToClient(LPPOINT lppt) override { return ::ScreenToClient(m_hWnd, lppt); }
-    BOOL TxClientToScreen(LPPOINT lppt) override { return ::ClientToScreen(m_hWnd, lppt); }
+    BOOL TxScreenToClient(LPPOINT point) override;
+    BOOL TxClientToScreen(LPPOINT point) override;
     HRESULT TxActivate(LONG*) override { return S_OK; }
     HRESULT TxDeactivate(LONG) override { return S_OK; }
     HRESULT TxGetClientRect(LPRECT prc) override;

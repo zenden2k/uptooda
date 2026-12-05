@@ -54,6 +54,7 @@ public:
     public:
         virtual void updateView(Canvas* canvas, Gdiplus::Rect rect, bool fullRender) = 0;
         virtual void canvasSizeChanged() = 0;
+        virtual POINT canvasZoomChanged(POINT scrollOffset) = 0;
         virtual ~Callback() = default;
     };
 
@@ -117,14 +118,16 @@ public:
     ~Canvas();
     void setDocument(Document* doc);
     void setSize(int x, int y);
-    void mouseMove(int x, int y, DWORD flags);
-    void mouseDown(int button, int x, int y);
-    void mouseUp(int button, int x, int y);
-    void mouseDoubleClick(int button, int x, int y);
+    bool handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, POINT scrollOffset);
+    bool isDrawing() const;
+    bool containsClientPoint(POINT point) const;
+    POINT clientToImage(POINT point) const;
+    POINT imageToClient(POINT point) const;
+    POINT imageToZoomed(POINT point) const;
+    TextElement* activeTextElement() const;
 
     Document* currentDocument() const;
-    // void render(Painter* gr, const RECT& rect, POINT scrollOffset, SIZE size);
-    void render(HDC dc, const RECT& rect, POINT scrollOffset, SIZE size);
+    void render(HDC dc, const RECT& rect, POINT scrollOffset);
     void setCallback(Callback* callback);
     void setPenSize(int size);
     int getPenSize() const;
@@ -163,13 +166,14 @@ public:
     void cancelAddingMovableElement(MovableElement* element);
     // void deleteMovableElements(ElementType elementType);
     void getElementsByType(ElementType elementType, std::vector<MovableElement*>& out) const;
-    void setZoomFactor(float zoomFactor);
+    void zoomBySteps(int steps, POINT anchor, POINT scrollOffset);
     Gdiplus::Bitmap* getBufferBitmap() const;
     void addUndoHistoryItem(std::unique_ptr<UndoHistoryItem> item);
     std::shared_ptr<Gdiplus::Bitmap> getBitmapForExport();
     SIZE getExportBitmapSize() const;
 
     float getZoomFactor() const;
+    SIZE getZoomedSize() const;
     MovableElement* getElementAtPosition(int x, int y, ElementType et = ElementType::etNone);
     int deleteElementsByType(ElementType elementType);
     void deleteAllElements();
@@ -260,12 +264,15 @@ public:
     friend class BrushTool;
     friend class MoveAndResizeTool;
     friend class CropTool;
-    POINT GetScrollOffset() const;
+    void setScrollOffset(POINT offset);
 
 private:
+    bool forwardTextMouse(UINT message, WPARAM wParam, POINT imagePoint);
     void createDoubleBuffer();
     void setCursor(CursorType cursor);
     void renderInBuffer(Gdiplus::Rect rc, bool forExport = false);
+    bool blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) const;
+    void renderOverlays(Painter* graphics);
     void recalcStepNumbers();
     void applyCrop(Crop* cropElement);
 
@@ -274,9 +281,6 @@ private:
     std::unique_ptr<Gdiplus::Graphics> bufferedGr_;
     float blurRadius_;
     int canvasWidth_, canvasHeight_;
-    POINT oldPoint_;
-    POINT leftMouseDownPoint_;
-    POINT leftMouseUpPoint_;
     bool isDocumentModified_;
     Callback* callback_;
     DrawingToolType drawingToolType_;
@@ -284,10 +288,14 @@ private:
     AbstractDrawingTool* currentDrawingTool_;
     std::vector<MovableElement*> elementsOnCanvas_;
     CursorType currentCursor_;
-    MovableElement* overlay_;
+    CropOverlay* overlay_;
     MovableElement* selection_;
     bool showOverlay_;
     float zoomFactor_;
+    int zoomWheelDelta_ = 0;
+    POINT mouseClientPoint_ { };
+    bool mouseDown_ = false;
+    bool textMouseCaptured_ = false;
     TextElement* currentlyEditedTextElement_;
     Gdiplus::Color foregroundColor_, backgroundColor_, textColor_, stepForegroundColor_, stepBackgroundColor_;
     bool stepColorsSet_;

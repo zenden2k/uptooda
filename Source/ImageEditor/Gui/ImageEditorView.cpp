@@ -12,78 +12,152 @@
 
 namespace ImageEditor {
 
-CImageEditorView::CImageEditorView():
-        dpiScaleX_(1.0f),
-        dpiScaleY_(1.0f) {
-    oldPoint.x = -1;
-    oldPoint.y = -1;
-    mouseDown_ = false;
-    canvas_ = nullptr;
-}
-
-BOOL CImageEditorView::PreTranslateMessage(MSG* /*pMsg*/) {
-    return FALSE;
-}
-
-LRESULT CImageEditorView::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
-    CPaintDC dc(m_hWnd);
-    RECT clientRect;
-    GetClientRect(&clientRect);
-    SIZE size = {clientRect.right, clientRect.bottom};
-
-    POINT pt;
-    GetScrollOffset(pt);
-    if ( canvas_ ) {
-        RECT updateRect = dc.m_ps.rcPaint;
-        canvas_->render( dc, updateRect, pt,  size);
-
-        int rightMargin = canvas_->getWidth() - pt.x;
-        int bottomMargin = canvas_->getHeigth()-pt.y;
-        RECT rightRect = {rightMargin, 0, clientRect.right,bottomMargin};
-        dc.FillRect(&rightRect, backgroundBrush_);
-        RECT bottomRect = {0, bottomMargin, clientRect.right, clientRect.bottom};
-        dc.FillRect(&bottomRect, backgroundBrush_);
+BOOL CImageEditorView::PreTranslateMessage(MSG* msg) {
+    if (!canvas_) {
+        return FALSE;
     }
-    return 0;
-}
 
-LRESULT CImageEditorView::OnTimer(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    if (wParam != ID_AUTOSCROLL_TIMER) return 0;
-    if (!mouseDown_) { KillTimer(ID_AUTOSCROLL_TIMER); return 0; }
+    if (msg->message == WM_MOUSEWHEEL && (GET_KEYSTATE_WPARAM(msg->wParam) & MK_CONTROL)) {
+        const POINT screenPoint = { GET_X_LPARAM(msg->lParam), GET_Y_LPARAM(msg->lParam) };
+        if (msg->hwnd == m_hWnd || WindowFromPoint(screenPoint) == m_hWnd) {
+            BOOL handled = TRUE;
+            OnMouseWheel(msg->message, msg->wParam, msg->lParam, handled);
+            return handled;
+        }
+    }
 
-    POINT cursorScreen;
-    GetCursorPos(&cursorScreen);
-    POINT cursorClient = cursorScreen;
-    ScreenToClient(&cursorClient);
+    if (msg->message != WM_KEYDOWN || !(GetKeyState(VK_CONTROL) & 0x8000) || (GetKeyState(VK_MENU) & 0x8000)) {
+        return FALSE;
+    }
+    int steps;
+    switch (msg->wParam) {
+    case VK_OEM_PLUS:
+    case VK_ADD:
+        steps = 1;
+        break;
+    case VK_OEM_MINUS:
+    case VK_SUBTRACT:
+        steps = -1;
+        break;
+    default:
+        return FALSE;
+    }
 
     RECT clientRect;
     GetClientRect(&clientRect);
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    const SIZE size = canvas_->getZoomedSize();
+    const POINT anchor = { std::min(clientRect.right, size.cx - scrollOffset.x) / 2,
+                           std::min(clientRect.bottom, size.cy - scrollOffset.y) / 2 };
+    canvas_->zoomBySteps(steps, anchor, scrollOffset);
+    return TRUE;
+}
 
-    int dx, dy;
-    computeAutoScrollDelta(cursorClient.x, cursorClient.y, clientRect, dx, dy);
-
-    if (dx == 0 && dy == 0) {
-        KillTimer(ID_AUTOSCROLL_TIMER);
+LRESULT CImageEditorView::OnPaint(UINT, WPARAM, LPARAM, BOOL&) {
+    CPaintDC dc(m_hWnd);
+    const RECT& paintRect = dc.m_ps.rcPaint;
+    if (IsRectEmpty(&paintRect)) {
         return 0;
     }
 
-    POINT pt;
-    GetScrollOffset(pt);
-    pt.x += dx;
-    pt.y += dy;
-    SetScrollOffset(pt.x, pt.y); // сам подрежет по границам документа
-
-    GetScrollOffset(pt); // берём уже подрезанное значение
-
-    int canvasX = cursorClient.x + pt.x;
-    int canvasY = cursorClient.y + pt.y;
-    canvas_->mouseMove(canvasX, canvasY, MK_LBUTTON);
-
+    RECT clientRect;
+    GetClientRect(&clientRect);
+    paintFrame(dc, paintRect, { clientRect.right, clientRect.bottom });
     return 0;
 }
 
-LRESULT CImageEditorView::OnCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-{
+bool CImageEditorView::ensurePaintBuffer(HDC dc, SIZE size) {
+    if (paintBufferSize_.cx == size.cx && paintBufferSize_.cy == size.cy) {
+        return true;
+    }
+    if (!paintBufferDc_.m_hDC && !paintBufferDc_.CreateCompatibleDC(dc)) {
+        return false;
+    }
+
+    const HBITMAP bitmap = ::CreateCompatibleBitmap(dc, size.cx, size.cy);
+    if (!bitmap) {
+        return false;
+    }
+    if (!paintBuffer_.IsNull()) {
+        paintBuffer_.DeleteObject();
+    }
+    paintBuffer_.Attach(bitmap);
+    paintBufferSize_ = size;
+    return true;
+}
+
+void CImageEditorView::paintFrame(HDC dc, const RECT& paintRect, SIZE clientSize) {
+    if (!canvas_ || !canvas_->currentDocument()) {
+        ::FillRect(dc, &paintRect, backgroundBrush_);
+        return;
+    }
+
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    if (canvas_->getZoomFactor() == 1) {
+        // Keep the current image visible until the completed canvas buffer is copied to the window.
+        const int right = std::clamp(canvas_->getWidth() - scrollOffset.x, paintRect.left, paintRect.right);
+        const int bottom = std::clamp(canvas_->getHeigth() - scrollOffset.y, paintRect.top, paintRect.bottom);
+        const RECT rightMargin = { right, paintRect.top, paintRect.right, bottom };
+        const RECT bottomMargin = { paintRect.left, bottom, paintRect.right, paintRect.bottom };
+        ::FillRect(dc, &rightMargin, backgroundBrush_);
+        ::FillRect(dc, &bottomMargin, backgroundBrush_);
+        canvas_->render(dc, paintRect, scrollOffset);
+        return;
+    }
+
+    const HBITMAP oldBitmap = ensurePaintBuffer(dc, clientSize) ? paintBufferDc_.SelectBitmap(paintBuffer_) : nullptr;
+    HDC target = dc;
+    if (oldBitmap) {
+        target = paintBufferDc_;
+        paintBufferDc_.IntersectClipRect(&paintRect);
+    }
+
+    ::FillRect(target, &paintRect, backgroundBrush_);
+    canvas_->render(target, paintRect, scrollOffset);
+
+    if (oldBitmap) {
+        paintBufferDc_.SelectClipRgn(nullptr);
+        ::BitBlt(dc, paintRect.left, paintRect.top, paintRect.right - paintRect.left, paintRect.bottom - paintRect.top,
+                 paintBufferDc_, paintRect.left, paintRect.top, SRCCOPY);
+        paintBufferDc_.SelectBitmap(oldBitmap);
+    }
+}
+
+LRESULT CImageEditorView::OnTimer(UINT, WPARAM wParam, LPARAM, BOOL&) {
+    if (wParam != ID_AUTOSCROLL_TIMER) {
+        return 0;
+    }
+    if (!canvas_ || !canvas_->isDrawing()) {
+        KillTimer(ID_AUTOSCROLL_TIMER);
+        isAutoScrollActive_ = false;
+        return 0;
+    }
+
+    POINT clientPoint;
+    GetCursorPos(&clientPoint);
+    ScreenToClient(&clientPoint);
+
+    RECT clientRect;
+    GetClientRect(&clientRect);
+    int dx, dy;
+    computeAutoScrollDelta(clientPoint.x, clientPoint.y, clientRect, dx, dy);
+    if (dx == 0 && dy == 0) {
+        KillTimer(ID_AUTOSCROLL_TIMER);
+        isAutoScrollActive_ = false;
+        return 0;
+    }
+
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    SetScrollOffset(scrollOffset.x + dx, scrollOffset.y + dy);
+    GetScrollOffset(scrollOffset);
+    canvas_->handleMouseMessage(WM_MOUSEMOVE, MK_LBUTTON, clientPoint, scrollOffset);
+    return 0;
+}
+
+LRESULT CImageEditorView::OnCreate(UINT, WPARAM, LPARAM, BOOL&) {
     backgroundBrush_.CreateSolidBrush(GetSysColor(COLOR_APPWORKSPACE));
     CClientDC hdc(m_hWnd);
     dpiScaleX_ = GetDeviceCaps(hdc, LOGPIXELSX) / 96.0f;
@@ -91,81 +165,71 @@ LRESULT CImageEditorView::OnCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lP
     return 0;
 }
 
-void CImageEditorView::setCanvas(ImageEditor::Canvas *canvas) {
+void CImageEditorView::setCanvas(Canvas* canvas) {
     canvas_ = canvas;
-    if ( canvas ) {
-        SIZE sz = {canvas_->getWidth(), canvas_->getHeigth()};
-        SetScrollOffset(0, 0);
-        SetScrollSize(sz);
-
-        canvas->setDpi(dpiScaleX_, dpiScaleY_);
-        canvas_->setCallback( this );
+    if (canvas_) {
+        canvasSizeChanged();
+        canvas_->setDpi(dpiScaleX_, dpiScaleY_);
+        canvas_->setCallback(this);
         canvas_->setDrawingToolType(DrawingToolType::dtRectangle);
     }
 }
 
-LRESULT CImageEditorView::OnMouseMove(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    if (textMouseCapture_) {
-        forwardTextMouse(uMsg, wParam, lParam, true);
+LRESULT CImageEditorView::OnMouse(UINT message, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
+    bHandled = message != WM_RBUTTONUP && message != WM_CAPTURECHANGED;
+    if (!canvas_) {
         return 0;
     }
-    int cx = GET_X_LPARAM(lParam);
-    int cy = GET_Y_LPARAM(lParam);
 
-    // обновляем оценку скорости движения курсора (в экранных координатах)
-    POINT curScreen = { cx, cy };
-    ClientToScreen(&curScreen);
-    DWORD now = GetTickCount();
-    DWORD dt = now - lastCursorTick_;
-    if (dt > 0 && dt < 200) { // игнорируем большие/нулевые промежутки
-        double vx = double(curScreen.x - lastCursorScreen_.x) / dt; // px/ms
-        double vy = double(curScreen.y - lastCursorScreen_.y) / dt;
-        // сглаживаем (экспоненциальное скользящее среднее)
-        velLeadX_ = velLeadX_ * 0.6 + vx * 0.4;
-        velLeadY_ = velLeadY_ * 0.6 + vy * 0.4;
+    POINT clientPoint { };
+    if (message != WM_CAPTURECHANGED) {
+        clientPoint = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
     }
-    lastCursorScreen_ = curScreen;
-    lastCursorTick_ = now;
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    canvas_->handleMouseMessage(message, wParam, clientPoint, scrollOffset);
+
+    if (message == WM_MOUSEMOVE || message == WM_LBUTTONDOWN) {
+        POINT screenPoint = clientPoint;
+        ClientToScreen(&screenPoint);
+        const DWORD now = GetTickCount();
+        const DWORD elapsed = now - lastCursorTick_;
+        if (message == WM_LBUTTONDOWN) {
+            velLeadX_ = velLeadY_ = 0.0;
+        } else if (elapsed > 0 && elapsed < 200) {
+            const double vx = static_cast<double>(screenPoint.x - lastCursorScreen_.x) / elapsed;
+            const double vy = static_cast<double>(screenPoint.y - lastCursorScreen_.y) / elapsed;
+            velLeadX_ = velLeadX_ * 0.6 + vx * 0.4;
+            velLeadY_ = velLeadY_ * 0.6 + vy * 0.4;
+        }
+        lastCursorScreen_ = screenPoint;
+        lastCursorTick_ = now;
+    }
 
     RECT clientRect;
     GetClientRect(&clientRect);
-    bool outsideView = cx < clientRect.left  || cx >= clientRect.right ||
-                        cy < clientRect.top   || cy >= clientRect.bottom;
-
-    if (mouseDown_ && outsideView) {
-        if (!isAutoScrollActive_)
-            SetTimer(ID_AUTOSCROLL_TIMER, AUTOSCROLL_INTERVAL_MS);
-    } else {
+    const bool autoScroll = canvas_->isDrawing() && !PtInRect(&clientRect, clientPoint);
+    if (autoScroll && !isAutoScrollActive_) {
+        isAutoScrollActive_ = SetTimer(ID_AUTOSCROLL_TIMER, AUTOSCROLL_INTERVAL_MS) != 0;
+    } else if (!autoScroll && isAutoScrollActive_) {
         KillTimer(ID_AUTOSCROLL_TIMER);
+        isAutoScrollActive_ = false;
     }
-
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-    int canvasX = cx + ptScroll.x;
-    int canvasY = cy + ptScroll.y;
-
-    if (mouseDown_) {
-        canvas_->mouseMove(canvasX, canvasY, wParam); // без клэмпинга
-    } else {
-        RECT canvasRect = {0, 0, canvas_->getWidth(), canvas_->getHeigth()};
-        POINT pt = {canvasX, canvasY};
-        if (PtInRect(&canvasRect, pt))
-            canvas_->mouseMove(canvasX, canvasY, wParam);
-    }
-
     return 0;
 }
 
-// Расстояние курсора за границей -> скорость скролла (пикселей за тик)
-int CImageEditorView::speedFromDistance(int dist, int maxDist, int maxSpeed) {
-    dist = std::min(dist, maxDist);
-    double t = static_cast<double>(dist) / maxDist;
-    return static_cast<int>(1 + t * t * (maxSpeed - 1)); // квадратичное ускорение
+LRESULT CImageEditorView::OnMouseWheel(UINT message, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
+    POINT clientPoint = { GET_X_LPARAM(lParam), GET_Y_LPARAM(lParam) };
+    ScreenToClient(&clientPoint);
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    bHandled = canvas_ && canvas_->handleMouseMessage(message, wParam, clientPoint, scrollOffset);
+    return 0;
 }
 
 double CImageEditorView::positionalSpeed(int distOutside) {
-    const double k = 1.15; // 1.0 = точное соответствие, >1 = небольшой забег вперёд
-    return distOutside * k;
+    constexpr double SPEED_MULTIPLIER = 1.15;
+    return distOutside * SPEED_MULTIPLIER;
 }
 
 void CImageEditorView::computeAutoScrollDelta(int cx, int cy, const RECT& rc, int& dx, int& dy) const {
@@ -177,145 +241,30 @@ void CImageEditorView::computeAutoScrollDelta(int cx, int cy, const RECT& rc, in
     if (cy < rc.top)          fy = -positionalSpeed(rc.top - cy);
     else if (cy >= rc.bottom) fy =  positionalSpeed(cy - rc.bottom + 1);
 
-    // добавляем velocity-lead только в ту же сторону, куда уже скроллим,
-    // и только если курсор реально движется в направлении выхода за край
-    const double velScale = 40.0; // подбирается на глаз
+    // Use cursor velocity only when the cursor is moving farther outside the view.
+    constexpr double VELOCITY_SCALE = 40.0;
     if (fx != 0 && ((fx > 0) == (velLeadX_ > 0)))
-        fx += velLeadX_ * velScale;
+        fx += velLeadX_ * VELOCITY_SCALE;
     if (fy != 0 && ((fy > 0) == (velLeadY_ > 0)))
-        fy += velLeadY_ * velScale;
+        fy += velLeadY_ * VELOCITY_SCALE;
 
     dx = int(fx);
     dy = int(fy);
 }
 
-LRESULT CImageEditorView::OnLButtonDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    if (forwardTextMouse(uMsg, wParam, lParam)) {
-        HWND inputBox = canvas_->getRichEditControl();
-        if (inputBox && ::GetFocus() != inputBox)
-            ::SetFocus(inputBox);
-        textMouseCapture_ = activeTextElement();
-        SetCapture();
-        return 0;
-    }
-    int cx = GET_X_LPARAM(lParam);
-    int cy = GET_Y_LPARAM(lParam);
-    
-    if (GetFocus() != m_hWnd)
-    {
-        SetFocus();
-    }
-
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-    cx += ptScroll.x;
-    cy += ptScroll.y;
-    POINT pt = {cx, cy};
-    RECT canvasRect = {0,0, canvas_->getWidth(), canvas_->getHeigth()};
-    if ( PtInRect(&canvasRect, pt) ){
-        mouseDown_ = true;
-        SetCapture();
-        canvas_->mouseDown( 0, cx, cy );
-    }
-
-    lastCursorScreen_ = {cx, cy};
-    ClientToScreen(&lastCursorScreen_);
-    lastCursorTick_ = GetTickCount();
-    velLeadX_ = velLeadY_ = 0.0;
-    return 0;
-}
-
-LRESULT CImageEditorView::OnLButtonUp(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    if (textMouseCapture_) {
-        forwardTextMouse(uMsg, wParam, lParam, true);
-        textMouseCapture_ = nullptr;
-        ReleaseCapture();
-        return 0;
-    }
-    if ( !mouseDown_ ) {
-        return 0;
-    }
-    int cx = GET_X_LPARAM(lParam);
-    int cy = GET_Y_LPARAM(lParam);
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-    cx += ptScroll.x;
-    cy += ptScroll.y;
-    POINT pt = {cx, cy};
-    RECT canvasRect = {0,0, canvas_->getWidth(), canvas_->getHeigth()};
-    /*if ( PtInRect(&canvasRect, pt) )*/{
-        canvas_->mouseUp( 0, cx, cy );
-    }
-    ReleaseCapture();
-    mouseDown_ = false;
-    KillTimer(ID_AUTOSCROLL_TIMER);
-    
-    return 0;
-}
-
-LRESULT CImageEditorView::OnRButtonUp(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM lParam, BOOL& bHandled)
-{
-    bHandled = false;
-
-    if (forwardTextMouse(WM_RBUTTONUP, 0, lParam)) {
-        return 0;
-    }
-
-    int cx = GET_X_LPARAM(lParam);
-    int cy = GET_Y_LPARAM(lParam);
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-    cx += ptScroll.x;
-    cy += ptScroll.y;
-    POINT pt = {cx, cy};
-    RECT canvasRect = {0,0, canvas_->getWidth(), canvas_->getHeigth()};
-    /*if ( PtInRect(&canvasRect, pt) )*/{
-        canvas_->mouseUp( 1, cx, cy );
-        ReleaseCapture();
-    }
-    return 0;
-}
-
-LRESULT CImageEditorView::OnRButtonDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
-    bHandled = false;
-
-    return 0;
-}
-
-LRESULT CImageEditorView::OnLButtonDblClick(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM lParam, BOOL& /*bHandled*/)
-{
-    if (forwardTextMouse(WM_LBUTTONDBLCLK, 0, lParam))
-        return 0;
-    int cx = GET_X_LPARAM(lParam);
-    int cy = GET_Y_LPARAM(lParam);
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-    cx += ptScroll.x;
-    cy += ptScroll.y;
-    POINT pt = {cx, cy};
-    RECT canvasRect = {0,0, canvas_->getWidth(), canvas_->getHeigth()};
-    if ( PtInRect(&canvasRect, pt) ){
-        canvas_->mouseDoubleClick( 0, cx, cy );
-    }
-    return 0;
-}
-
-void CImageEditorView::updateView(Canvas* canvas, Gdiplus::Rect rect, bool fullRender)
-{
-    RECT rc {};
+void CImageEditorView::updateView(Canvas* canvas, Gdiplus::Rect rect, bool fullRender) {
     if (fullRender) {
-        GetClientRect(&rc);
-    } else {
-        POINT pt;
-        GetScrollOffset(pt);
-        rect.Offset(-pt.x, -pt.y);
-
-        rc = { rect.X, rect.Y, rect.GetRight(), rect.GetBottom() };
+        Invalidate();
+        return;
     }
-    
-    //RECT fullRect = { 0,0, canvas_->getWidth(), canvas_->getHeigth()};
-    //GetClientRect(&clientRect);
-    InvalidateRect(&rc);
+
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    canvas->setScrollOffset(scrollOffset);
+    const POINT topLeft = canvas->imageToClient({ rect.X, rect.Y });
+    const POINT bottomRight = canvas->imageToClient({ rect.GetRight(), rect.GetBottom() });
+    const RECT clientRect = { topLeft.x, topLeft.y, bottomRight.x, bottomRight.y };
+    InvalidateRect(&clientRect);
 }
 
 LRESULT CImageEditorView::OnEraseBackground(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& bHandled) {
@@ -323,63 +272,32 @@ LRESULT CImageEditorView::OnEraseBackground(UINT /*uMsg*/, WPARAM /*wParam*/, LP
     return 1;
 }
 
-LRESULT CImageEditorView::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    if (auto* textElement = activeTextElement()) {
-        textElement->getInputBox()->handleMessage(WM_CONTEXTMENU, wParam, lParam);
-        return 0;
-    }
-    /*HWND     hwnd = (HWND) wParam;  
-    POINT ClientPoint, ScreenPoint;
-
-    if(lParam == -1) 
-    {
-        ClientPoint.x = 0;
-        ClientPoint.y = 0;
-        ScreenPoint = ClientPoint;
-        ::ClientToScreen(hwnd, &ScreenPoint);
-    }
-    else
-    {
-        ScreenPoint.x = GET_X_LPARAM(lParam); 
-        ScreenPoint.y = GET_Y_LPARAM(lParam); 
-        ClientPoint = ScreenPoint;
-        ::ScreenToClient(hwnd, &ClientPoint);
-    }*/
-    return 0;
-}
-
-
-LRESULT CImageEditorView::OnSetCursor(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
-{
-    RECT clientRect;
-    GetClientRect(&clientRect);
-    POINT cursorPos;
-    GetCursorPos(&cursorPos);
-    if ( WindowFromPoint(cursorPos ) != m_hWnd ) {
-        //SetCursor(getCachedCursor(ctDefault));
-        return 0;
-    }
-    ScreenToClient(&cursorPos);
-
-    POINT ptScroll;
-    GetScrollOffset(ptScroll);
-
-    POINT pt = {cursorPos.x + ptScroll.x, cursorPos.y + ptScroll.y };
-
-    RECT canvasRect = {0,0, canvas_->getWidth(), canvas_->getHeigth()};
-
-    if ( PtInRect(&clientRect, cursorPos ) && PtInRect(&canvasRect, pt) ) {
-        SetCursor(getCachedCursor(canvas_->getCursor()));
-    } else {
-        SetCursor(getCachedCursor(CursorType::ctDefault));
+LRESULT CImageEditorView::OnContextMenu(UINT, WPARAM wParam, LPARAM lParam, BOOL&) {
+    if (auto* element = canvas_ ? canvas_->activeTextElement() : nullptr) {
+        element->getInputBox()->handleMessage(WM_CONTEXTMENU, wParam, lParam);
     }
     return 0;
 }
 
+LRESULT CImageEditorView::OnSetCursor(UINT, WPARAM, LPARAM, BOOL&) {
+    POINT cursorPoint;
+    GetCursorPos(&cursorPoint);
+    if (!canvas_ || WindowFromPoint(cursorPoint) != m_hWnd) {
+        return 0;
+    }
+
+    ScreenToClient(&cursorPoint);
+    POINT scrollOffset;
+    GetScrollOffset(scrollOffset);
+    canvas_->setScrollOffset(scrollOffset);
+    SetCursor(
+        getCachedCursor(canvas_->containsClientPoint(cursorPoint) ? canvas_->getCursor() : CursorType::ctDefault));
+    return 0;
+}
 
 LRESULT CImageEditorView::OnKeyDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
 {
-    if (auto* textElement = activeTextElement())
+    if (auto* textElement = canvas_ ? canvas_->activeTextElement() : nullptr)
         return textElement->getInputBox()->handleMessage(uMsg, wParam, lParam);
     ::SendMessage(GetParent(), uMsg, wParam, lParam);
     return 0;
@@ -387,46 +305,16 @@ LRESULT CImageEditorView::OnKeyDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOO
 
 LRESULT CImageEditorView::OnKeyUp(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
 {
-    if (auto* textElement = activeTextElement())
+    if (auto* textElement = canvas_ ? canvas_->activeTextElement() : nullptr)
         return textElement->getInputBox()->handleMessage(uMsg, wParam, lParam);
     ::SendMessage(GetParent(), uMsg, wParam, lParam);
     return 0;
 }
 
 LRESULT CImageEditorView::OnTextInput(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
-    if (auto* textElement = activeTextElement())
+    if (auto* textElement = canvas_ ? canvas_->activeTextElement() : nullptr)
         return textElement->getInputBox()->handleMessage(uMsg, wParam, lParam);
     bHandled = FALSE;
-    return 0;
-}
-
-TextElement* CImageEditorView::activeTextElement() const {
-    if (!canvas_)
-        return nullptr;
-    auto* element = canvas_->getCurrentlyEditedTextElement();
-    return element && element->isSelected() && element->getInputBox() && element->getInputBox()->isVisible() ? element
-                                                                                                             : nullptr;
-}
-
-bool CImageEditorView::forwardTextMouse(UINT message, WPARAM wParam, LPARAM lParam, bool allowOutside) {
-    auto* element = textMouseCapture_ ? textMouseCapture_ : activeTextElement();
-    if (!element)
-        return false;
-
-    POINT scrollOffset;
-    GetScrollOffset(scrollOffset);
-    const Gdiplus::Rect inputRect = element->getInputBoxRect();
-    const int x = GET_X_LPARAM(lParam) + scrollOffset.x - inputRect.X;
-    const int y = GET_Y_LPARAM(lParam) + scrollOffset.y - inputRect.Y;
-    if (!allowOutside && (x < 0 || y < 0 || x >= inputRect.Width || y >= inputRect.Height))
-        return false;
-
-    element->getInputBox()->handleMessage(message, wParam, MAKELPARAM(x, y));
-    return true;
-}
-
-LRESULT CImageEditorView::OnSize(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
-    Invalidate(true);
     return 0;
 }
 
@@ -504,9 +392,19 @@ HICON CImageEditorView::createBrushCursor(int size)
 }
 
 void CImageEditorView::canvasSizeChanged() {
-    SIZE sz = { canvas_->getWidth(), canvas_->getHeigth() };
-    SetScrollOffset(0, 0);
-    SetScrollSize(sz);
+    SetScrollSize(canvas_->getZoomedSize());
+    canvas_->setScrollOffset({ });
 }
 
+POINT CImageEditorView::canvasZoomChanged(POINT scrollOffset) {
+    if (canvas_->getZoomFactor() == 1 && !paintBuffer_.IsNull()) {
+        paintBuffer_.DeleteObject();
+        paintBufferSize_ = { };
+    }
+
+    SetScrollSize(canvas_->getZoomedSize(), TRUE, false);
+    SetScrollOffset(scrollOffset);
+    GetScrollOffset(scrollOffset);
+    return scrollOffset;
+}
 }

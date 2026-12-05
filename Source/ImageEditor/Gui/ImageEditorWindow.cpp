@@ -1205,8 +1205,13 @@ void ImageEditorWindow::OnCropChanged(int x, int y, int w, int h) {
 
     POINT scrollOffset;
     m_view.GetScrollOffset(scrollOffset);
-    x -= scrollOffset.x;
-    y -= scrollOffset.y;
+    canvas_->setScrollOffset(scrollOffset);
+    const POINT topLeft = canvas_->imageToClient({ x, y });
+    const POINT bottomRight = canvas_->imageToClient({ x + w, y + h });
+    x = topLeft.x;
+    y = topLeft.y;
+    w = bottomRight.x - x;
+    h = bottomRight.y - y;
     RECT horRc, vertRc;
     RECT clientRect;
     GetClientRect(&clientRect);
@@ -1214,7 +1219,7 @@ void ImageEditorWindow::OnCropChanged(int x, int y, int w, int h) {
     verticalToolbar_.GetClientRect(&vertRc);
 
     ToolbarPosition pos = pBottomRight;
-    if (y + h + horRc.bottom <= canvas_->getHeigth() && x + w + vertRc.right <= clientRect.right) {
+    if (y + h + horRc.bottom <= clientRect.bottom && x + w + vertRc.right <= clientRect.right) {
         pos = pBottomRight;
     } else if (y >= horRc.bottom && x >= vertRc.right) {
         pos = pTopLeft;
@@ -1329,8 +1334,11 @@ void ImageEditorWindow::OnTextEditStarted(ImageEditor::TextElement* textElement)
     }
     textParamsWindow_.setTextAlignment(textElement->getTextAlignment());
     textParamsWindow_.setTextColor(textElement->getTextColor());
-    RECT inputControlRect;
-    control->GetWindowRect(&inputControlRect);
+    const auto inputRect = textElement->getInputBoxRect();
+    const POINT topLeft = canvas_->imageToClient({ inputRect.X, inputRect.Y });
+    const POINT bottomRight = canvas_->imageToClient({ inputRect.GetRight(), inputRect.GetBottom() });
+    RECT inputControlRect = { topLeft.x, topLeft.y, bottomRight.x, bottomRight.y };
+    m_view.ClientToScreen(&inputControlRect);
     int kOffset = 30;
     RECT viewRect;
     RECT textParamsWindowRect;
@@ -1745,25 +1753,23 @@ bool ImageEditorWindow::copyBitmapToClipboard(ClipboardFormat format, bool close
 }
 
 BOOL ImageEditorWindow::PreTranslateMessage(MSG* pMsg) {
-    if (pMsg->message == WM_KEYDOWN || pMsg->message == WM_SYSKEYDOWN) {
-        if (pMsg->hwnd == m_view.m_hWnd && canvas_ && canvas_->getCurrentlyEditedTextElement()) {
+    const HWND parent = ::GetParent(pMsg->hwnd);
+    if ((pMsg->message == WM_KEYDOWN || pMsg->message == WM_SYSKEYDOWN)
+        && (parent == horizontalToolbar_.m_hWnd || parent == verticalToolbar_.m_hWnd)) {
+        TCHAR className[MAX_PATH] { };
+        if (GetClassName(pMsg->hwnd, className, MAX_PATH) && !lstrcmp(className, _T("Edit"))) {
             return FALSE;
         }
-        // Disable accelerators for child controls of the view window (now it's just InputBoxControl)
-        // and all edit controls in toolbars.
-        HWND parent = ::GetParent(pMsg->hwnd);
+    }
 
-        if (parent) {
-            if (parent == m_view.m_hWnd) {
-                return FALSE;
-            }
+    if (m_view.PreTranslateMessage(pMsg)) {
+        return TRUE;
+    }
 
-            if (parent == horizontalToolbar_.m_hWnd || parent == verticalToolbar_.m_hWnd) {
-                TCHAR className[MAX_PATH] { };
-                if (GetClassName(pMsg->hwnd, className, MAX_PATH) && !lstrcmp(className, _T("Edit"))) {
-                    return FALSE;
-                }
-            }
+    if (pMsg->message == WM_KEYDOWN || pMsg->message == WM_SYSKEYDOWN) {
+        if (parent == m_view.m_hWnd
+            || (pMsg->hwnd == m_view.m_hWnd && canvas_ && canvas_->getCurrentlyEditedTextElement())) {
+            return FALSE;
         }
     }
 

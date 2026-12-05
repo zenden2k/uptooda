@@ -19,7 +19,8 @@
 #include "Canvas.h"
 
 #include <algorithm>
-#include <cassert>
+#include <array>
+#include <cmath>
 
 #include "3rdpart/GdiPlusH.h"
 #include "Core/Logging.h"
@@ -35,14 +36,9 @@ namespace ImageEditor {
 
 Canvas::Canvas(HWND parent) {
     parentWindow_ = parent;
-    oldPoint_.x = -1;
-    oldPoint_.y = -1;
     callback_ = nullptr;
     drawingToolType_ = DrawingToolType::dtNone;
     previousDrawingTool_ = DrawingToolType::dtNone;
-    leftMouseDownPoint_.x = -1;
-    leftMouseDownPoint_.y = -1;
-    leftMouseUpPoint_ = { -1, -1 };
     //    buffer_               = NULL;
     currentCursor_ = CursorType::ctDefault;
     scrollOffset_.x = 0;
@@ -69,8 +65,8 @@ Canvas::Canvas(HWND parent) {
     isDocumentModified_ = false;
     memset(&font_, 0, sizeof(font_));
     doc_ = nullptr;
-    canvasWidth_ = 0;
-    canvasHeight_ = 0;
+    canvasWidth_ = 1;
+    canvasHeight_ = 1;
     nextNumber_ = 1;
     stepFontSize_ = kDefaultStepFontSize;
     stepInitialValue_ = 1;
@@ -113,148 +109,234 @@ void Canvas::setDocument(Document* doc) {
     updateView();
 }
 
-void Canvas::mouseMove(int x, int y, DWORD flags) {
-    bool isLButtonDown = flags & MK_LBUTTON;
-    POINT point = { x, y };
-    /*if ( x > canvasWidth_ || y > canvasHeight_ || x <0 || y <0) {
-        return;
-    }*/
-    assert(currentDrawingTool_);
-    if (isLButtonDown) {
-        currentDrawingTool_->continueDraw(x, y, flags);
-    }
-    CursorType ct = currentDrawingTool_->getCursor(x, y);
-    setCursor(ct);
-    /*if (isLButtonDown && currentElement_ != NULL ) {
-        AffectedSegments prevSegments;
-        currentElement_->getAffectedSegments( &prevSegments );
-        CRgn prevRegion = prevSegments.createRegionFromSegments();
-        currentElement_->setEndPoint( point );
-        AffectedSegments imageSegments;
-        currentElement_->getAffectedSegments( &imageSegments );
-        CRgn affectedRegion = imageSegments.createRegionFromSegments();
-        affectedRegion.CombineRgn( prevRegion, RGN_OR );
-        updateView( affectedRegion );
-    }
-    */
+bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, POINT scrollOffset) {
+    setScrollOffset(scrollOffset);
+    mouseClientPoint_ = clientPoint;
 
-    /*if ( isLButtonDown && oldPoint_.x != -1 && currentDrawingTool_ == dtPen ) {
-
-        int xStart = oldPoint_.x;
-        int yStart = oldPoint_.y;
-        int xEnd   = point.x;
-        int yEnd   = point.y;
-
-        ImageEditor::Line line( xStart, yStart, xEnd, yEnd );
-        doc_->addDrawingElement( &line );
-        RECT updateRect =  { std::min<>( xStart, xEnd), std::min<>( yStart, yEnd ),
-                                    std::max<>( xStart, xEnd) + 1, std::max<>( yStart, yEnd) + 1 };
-        updateView( updateRect );
-
-    } else if ( currentDrawingTool_ == dtLine ) {
-
-    }*/
-    oldPoint_ = point;
-}
-
-void Canvas::mouseDown(int button, int x, int y) {
-    leftMouseDownPoint_.x = x;
-    leftMouseDownPoint_.y = y;
-    if (!currentDrawingTool_) {
-        return;
-    }
-    currentDrawingTool_->beginDraw(x, y);
-    /*if ( currentElement_ == NULL) {
-        if ( currentDrawingTool_ == dtLine) {
-            currentElement_ = new Line(x, y, x, y);
-        } else if ( currentDrawingTool_ == dtRectangle ) {
-            currentElement_ = new Rectangle(x, y, x, y);
+    if (message == WM_MOUSEWHEEL) {
+        if (!(GET_KEYSTATE_WPARAM(wParam) & MK_CONTROL)) {
+            return false;
         }
-    }*/
-}
+        zoomWheelDelta_ += GET_WHEEL_DELTA_WPARAM(wParam);
+        const int steps = zoomWheelDelta_ / WHEEL_DELTA;
+        zoomWheelDelta_ %= WHEEL_DELTA;
+        zoomBySteps(steps, clientPoint, scrollOffset);
+        return true;
+    }
 
-void Canvas::mouseUp(int button, int x, int y) {
+    if (message == WM_CAPTURECHANGED) {
+        mouseDown_ = false;
+        textMouseCaptured_ = false;
+        return true;
+    }
+
     if (!currentDrawingTool_) {
-        return;
+        return false;
     }
-    if (button == 0) {
-        currentDrawingTool_->endDraw(x, y);
-    } else {
-        currentDrawingTool_->rightButtonClick(x, y);
-    }
-    /*if (currentDrawingTool_ != dtPen ) {
-        if ( currentElement_ != NULL) {
-            doc_->addDrawingElement( currentElement_ );
+
+    const POINT point = clientToImage(clientPoint);
+    const bool insideCanvas = containsClientPoint(clientPoint);
+    switch (message) {
+    case WM_MOUSEMOVE:
+        if (textMouseCaptured_) {
+            forwardTextMouse(message, wParam, point);
+        } else if (mouseDown_ || insideCanvas) {
+            if (mouseDown_ && (wParam & MK_LBUTTON)) {
+                currentDrawingTool_->continueDraw(point.x, point.y, static_cast<DWORD>(wParam));
+            }
+            setCursor(currentDrawingTool_->getCursor(point.x, point.y));
         }
-        currentElement_ = NULL;
-        updateView();
+        break;
+
+    case WM_LBUTTONDOWN:
+        if (forwardTextMouse(message, wParam, point)) {
+            if (HWND inputBox = getRichEditControl(); inputBox && ::GetFocus() != inputBox) {
+                ::SetFocus(inputBox);
+            }
+            textMouseCaptured_ = true;
+            ::SetCapture(parentWindow_);
+        } else {
+            if (::GetFocus() != parentWindow_) {
+                ::SetFocus(parentWindow_);
+            }
+            if (insideCanvas) {
+                mouseDown_ = true;
+                ::SetCapture(parentWindow_);
+                currentDrawingTool_->beginDraw(point.x, point.y);
+            }
+        }
+        break;
+
+    case WM_LBUTTONUP:
+        if (textMouseCaptured_) {
+            forwardTextMouse(message, wParam, point);
+            textMouseCaptured_ = false;
+            ::ReleaseCapture();
+        } else if (mouseDown_) {
+            currentDrawingTool_->endDraw(point.x, point.y);
+            mouseDown_ = false;
+            ::ReleaseCapture();
+        }
+        break;
+
+    case WM_RBUTTONUP:
+        if (!forwardTextMouse(message, wParam, point)) {
+            currentDrawingTool_->rightButtonClick(point.x, point.y);
+        }
+        break;
+
+    case WM_LBUTTONDBLCLK:
+        if (!forwardTextMouse(message, wParam, point) && insideCanvas) {
+            currentDrawingTool_->mouseDoubleClick(point.x, point.y);
+        }
+        break;
     }
-    currentElement_ = 0;*/
+    return true;
 }
 
-void Canvas::mouseDoubleClick(int button, int x, int y) {
-    if (!currentDrawingTool_) {
-        return;
-    }
-
-    currentDrawingTool_->mouseDoubleClick(x, y);
+bool Canvas::isDrawing() const {
+    return mouseDown_;
 }
 
-void Canvas::render(HDC dc, const RECT& rectInWindowCoordinates, POINT scrollOffset, SIZE size) {
+bool Canvas::containsClientPoint(POINT point) const {
+    const SIZE size = getZoomedSize();
+    const RECT imageRect = { -scrollOffset_.x, -scrollOffset_.y, size.cx - scrollOffset_.x, size.cy - scrollOffset_.y };
+    return PtInRect(&imageRect, point);
+}
+
+POINT Canvas::clientToImage(POINT point) const {
+    const SIZE size = getZoomedSize();
+    return { static_cast<LONG>(std::floor(static_cast<double>(point.x + scrollOffset_.x) * canvasWidth_ / size.cx)),
+             static_cast<LONG>(std::floor(static_cast<double>(point.y + scrollOffset_.y) * canvasHeight_ / size.cy)) };
+}
+
+POINT Canvas::imageToClient(POINT point) const {
+    point = imageToZoomed(point);
+    return { point.x - scrollOffset_.x, point.y - scrollOffset_.y };
+}
+
+POINT Canvas::imageToZoomed(POINT point) const {
+    const SIZE size = getZoomedSize();
+    return { static_cast<LONG>(std::floor(static_cast<double>(point.x) * size.cx / canvasWidth_)),
+             static_cast<LONG>(std::floor(static_cast<double>(point.y) * size.cy / canvasHeight_)) };
+}
+
+TextElement* Canvas::activeTextElement() const {
+    auto* element = currentlyEditedTextElement_;
+    return element && element->isSelected() && element->getInputBox() && element->getInputBox()->isVisible() ? element
+                                                                                                             : nullptr;
+}
+
+bool Canvas::forwardTextMouse(UINT message, WPARAM wParam, POINT imagePoint) {
+    auto* element = activeTextElement();
+    if (!element) {
+        return false;
+    }
+
+    const auto inputRect = element->getInputBoxRect();
+    const int x = imagePoint.x - inputRect.X;
+    const int y = imagePoint.y - inputRect.Y;
+    if (!textMouseCaptured_ && !inputRect.Contains(imagePoint.x, imagePoint.y)) {
+        return false;
+    }
+
+    element->getInputBox()->handleMessage(message, wParam, MAKELPARAM(x, y));
+    return true;
+}
+
+void Canvas::render(HDC dc, const RECT& paintRect, POINT scrollOffset) {
     using namespace Gdiplus;
-    scrollOffset_ = scrollOffset;
-    // Updating rect in canvas coordinates
-    RECT rect = { rectInWindowCoordinates.left + scrollOffset.x, rectInWindowCoordinates.top + scrollOffset.y,
-                  /*size.cx*/ rectInWindowCoordinates.right - rectInWindowCoordinates.left, /*size.cy*/
-                  rectInWindowCoordinates.bottom - rectInWindowCoordinates.top };
-    rect.right += rect.left;
-    rect.bottom += rect.top;
-    /*if ( fullRender_ ) {
-    /*    rect.left = 0;
-        rect.right = 0;
-        rect.bottom = getHeigth();
-        rect.right = getWidth();*
-    } */
-    {
-        RECT canvasRect = { 0, 0, getWidth(), getHeigth() };
-        IntersectRect(&rect, &rect, &canvasRect); // need to check rect dimensions, otherwise renderInBuffer() may fail
-        if (rect.right - rect.left == 0 || rect.bottom - rect.top == 0) {
-            return;
-        }
+    setScrollOffset(scrollOffset);
+    const SIZE size = getZoomedSize();
+    const RECT imageRect = { -scrollOffset.x, -scrollOffset.y, size.cx - scrollOffset.x, size.cy - scrollOffset.y };
+    RECT visibleRect;
+    if (!doc_ || !IntersectRect(&visibleRect, &paintRect, &imageRect)) {
+        return;
     }
 
     if (canvasChanged_ || fullRender_) {
         renderInBuffer(updatedRect_);
     }
-    BitmapData bitmapData;
-    Rect lockRect(0, 0, getWidth(), getHeigth());
-    // I hope Gdiplus does not copy data in LockBits
-    if (buffer_->LockBits(&lockRect, ImageLockModeRead, PixelFormat32bppARGB, &bitmapData) == Ok) {
-        auto* source = static_cast<uint8_t*>(bitmapData.Scan0);
-        unsigned int stride;
-        if (bitmapData.Stride > 0) {
-            stride = bitmapData.Stride;
-        } else {
-            stride = -bitmapData.Stride;
-        }
-        BITMAPINFO bi;
-        ZeroMemory(&bi, sizeof(bi));
-        bi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
-        bi.bmiHeader.biPlanes = 1;
-        bi.bmiHeader.biCompression = BI_RGB;
 
-        bi.bmiHeader.biWidth = buffer_->GetWidth();
-        bi.bmiHeader.biHeight = -static_cast<LONG>(buffer_->GetHeight());
-        bi.bmiHeader.biBitCount = 32;
-        // Faster than Graphics::DrawImage and there is no tearing!
-        /*int res =*/
-        SetDIBitsToDevice(dc, rectInWindowCoordinates.left, rectInWindowCoordinates.top, rect.right - rect.left,
-                          rect.bottom - rect.top, rect.left, rect.top, rect.top, rect.bottom - rect.top,
-                          source + rect.top * stride, &bi, DIB_RGB_COLORS);
-        buffer_->UnlockBits(&bitmapData);
+    if (!blitBitmap(dc, visibleRect, scrollOffset)) {
+        return;
     }
-    // gr->DrawImage( &*buffer_, rectInWindowCoordinates.left, rectInWindowCoordinates.top, rect.left, rect.top,
-    // rect.right - rect.left, rect.bottom - rect.top, UnitPixel );
+    if (zoomFactor_ == 1) {
+        return;
+    }
+
+    Graphics graphics(dc);
+    graphics.SetPageUnit(UnitPixel);
+    graphics.SetClip(Rect(visibleRect.left, visibleRect.top, visibleRect.right - visibleRect.left,
+                          visibleRect.bottom - visibleRect.top));
+    // Only the positions of the controls are projected into zoomed coordinates.
+    graphics.TranslateTransform(-static_cast<REAL>(scrollOffset.x), -static_cast<REAL>(scrollOffset.y));
+    graphics.SetInterpolationMode(InterpolationModeHighQualityBicubic);
+    graphics.SetSmoothingMode(SmoothingModeAntiAlias8x8);
+    graphics.SetPixelOffsetMode(PixelOffsetModeHalf);
+    //graphics.SetCompositingQuality(CompositingQualityHighQuality);
+    renderOverlays(&graphics);
+}
+
+bool Canvas::blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) const {
+    using namespace Gdiplus;
+    BitmapData bitmapData;
+    const Rect lockRect(0, 0, getWidth(), getHeigth());
+    if (buffer_->LockBits(&lockRect, ImageLockModeRead, PixelFormat32bppARGB, &bitmapData) != Ok) {
+        return false;
+    }
+
+    BITMAPINFO bitmapInfo { };
+    bitmapInfo.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);
+    bitmapInfo.bmiHeader.biPlanes = 1;
+    bitmapInfo.bmiHeader.biCompression = BI_RGB;
+    bitmapInfo.bmiHeader.biWidth = getWidth();
+    bitmapInfo.bmiHeader.biHeight = -getHeigth();
+    bitmapInfo.bmiHeader.biBitCount = 32;
+
+    const auto* source = static_cast<const uint8_t*>(bitmapData.Scan0);
+    if (zoomFactor_ == 1) {
+        const int x = visibleRect.left + scrollOffset.x;
+        const int y = visibleRect.top + scrollOffset.y;
+        const int width = visibleRect.right - visibleRect.left;
+        const int height = visibleRect.bottom - visibleRect.top;
+        SetDIBitsToDevice(dc, visibleRect.left, visibleRect.top, width, height, x, y, y, height,
+                          source + y * std::abs(bitmapData.Stride), &bitmapInfo, DIB_RGB_COLORS);
+    } else if (zoomFactor_ > 1) {
+        // Keep enlarged blocks aligned across partial repaints and scrolling.
+        const int scale = static_cast<int>(zoomFactor_);
+        const RECT sourceRect
+            = { (visibleRect.left + scrollOffset.x) / scale, (visibleRect.top + scrollOffset.y) / scale,
+                (visibleRect.right + scrollOffset.x + scale - 1) / scale,
+                (visibleRect.bottom + scrollOffset.y + scale - 1) / scale };
+        const int width = sourceRect.right - sourceRect.left;
+        const int height = sourceRect.bottom - sourceRect.top;
+        // StretchDIBits measures the source Y coordinate from the bottom of the bitmap.
+        const int sourceY = getHeigth() - sourceRect.bottom;
+        const int oldMode = SetStretchBltMode(dc, COLORONCOLOR);
+        StretchDIBits(dc, sourceRect.left * scale - scrollOffset.x, sourceRect.top * scale - scrollOffset.y,
+                      width * scale, height * scale, sourceRect.left, sourceY, width, height, source, &bitmapInfo,
+                      DIB_RGB_COLORS, SRCCOPY);
+        SetStretchBltMode(dc, oldMode);
+    } else {
+        const SIZE size = getZoomedSize();
+        const int oldMode = SetStretchBltMode(dc, COLORONCOLOR);
+        StretchDIBits(dc, -scrollOffset.x, -scrollOffset.y, size.cx, size.cy, 0, 0, getWidth(), getHeigth(), source,
+                      &bitmapInfo, DIB_RGB_COLORS, SRCCOPY);
+        SetStretchBltMode(dc, oldMode);
+    }
+    buffer_->UnlockBits(&bitmapData);
+
+    return true;
+}
+
+void Canvas::renderOverlays(Painter* graphics) {
+    if (overlay_ && showOverlay_) {
+        overlay_->render(graphics);
+    }
+    for (auto* element : elementsOnCanvas_) {
+        element->renderGrips(graphics);
+    }
 }
 
 Gdiplus::Rect Canvas::currentRenderingRect() const {
@@ -911,12 +993,13 @@ void Canvas::updateView(RECT boundingRect) {
     }
 }
 
-POINT Canvas::GetScrollOffset() const {
-    return scrollOffset_;
+void Canvas::setScrollOffset(POINT offset) {
+    scrollOffset_ = offset;
 }
 
 void Canvas::createDoubleBuffer() {
-    //    delete buffer_;
+    bufferedGr_.reset();
+    fullRender_ = true;
     buffer_ = std::make_shared<Gdiplus::Bitmap>(canvasWidth_, canvasHeight_, PixelFormat32bppARGB);
     bufferedGr_ = std::make_unique<Gdiplus::Graphics>(buffer_.get());
     bufferedGr_->Clear(Gdiplus::Color::Transparent);
@@ -932,7 +1015,18 @@ void Canvas::setCursor(CursorType cursorType) {
 
 void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
     using namespace Gdiplus;
-    if (!forExport) {
+    if (buffer_.use_count() > 1) {
+        // An exported bitmap can outlive the next preview repaint.
+        createDoubleBuffer();
+    }
+    const bool overlaysInBuffer = !forExport && zoomFactor_ == 1;
+    if (overlaysInBuffer && hasBlurRectangles()) {
+        // Blur and pixelation sample neighboring pixels from the same buffer.
+        fullRender_ = true;
+    }
+    if (fullRender_) {
+        rc = Rect(0, 0, getWidth(), getHeigth());
+    } else if (!forExport) {
         // Windowless RichEdit rendering is composited separately from the element shape. Include every text
         // element in the dirty region so a repaint of an earlier element cannot leave a later text layer stale.
         for (auto* element : elementsOnCanvas_) {
@@ -1032,19 +1126,14 @@ void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
         element->render(bufferedGr_.get());
     }
 
-    if (!forExport) {
-        if (overlay_ && showOverlay_) {
-            overlay_->render(bufferedGr_.get());
-        }
-
-        for (auto& el : elementsOnCanvas_) {
-            el->renderGrips(bufferedGr_.get());
-        }
+    if (overlaysInBuffer) {
+        bufferedGr_->SetClip(rc);
+        renderOverlays(bufferedGr_.get());
     }
+
     canvasChanged_ = false;
-    fullRender_ = false;
+    fullRender_ = forExport;
     updatedRect_ = Rect();
-    // bufferedGr_->ResetClip();
 }
 
 void Canvas::getElementsByType(ElementType elementType, std::vector<MovableElement*>& out) const {
@@ -1055,8 +1144,46 @@ void Canvas::getElementsByType(ElementType elementType, std::vector<MovableEleme
     }
 }
 
-void Canvas::setZoomFactor(float zoomFactor) {
-    zoomFactor_ = zoomFactor;
+void Canvas::zoomBySteps(int steps, POINT anchor, POINT scrollOffset) {
+    if (!steps || isDrawing() || textMouseCaptured_ || !doc_) {
+        return;
+    }
+    // Whole-number magnification gives every image pixel a square block of screen pixels.
+    constexpr std::array ZOOM_LEVELS = { 0.125f, 0.25f, 0.5f, 0.75f, 1.0f, 2.0f, 3.0f, 4.0f, 6.0f, 8.0f };
+    const int current
+        = static_cast<int>(std::lower_bound(ZOOM_LEVELS.begin(), ZOOM_LEVELS.end(), zoomFactor_) - ZOOM_LEVELS.begin());
+    const int next = std::clamp(current + steps, 0, static_cast<int>(ZOOM_LEVELS.size()) - 1);
+    if (next == current) {
+        return;
+    }
+
+    const SIZE oldSize = getZoomedSize();
+    if (zoomFactor_ == 1 || ZOOM_LEVELS[next] == 1) {
+        fullRender_ = true;
+    }
+    zoomFactor_ = ZOOM_LEVELS[next];
+    const SIZE newSize = getZoomedSize();
+    const auto getNewOffset = [](LONG anchor, LONG offset, LONG oldExtent, LONG newExtent, int imageExtent) {
+        const double oldPosition = std::clamp(anchor + offset, 0L, oldExtent - 1);
+        const double imagePixel = std::floor(oldPosition * imageExtent / oldExtent);
+        const LONG nearest = std::min(newExtent - 1, std::lround(oldPosition * newExtent / oldExtent));
+
+        // Keep rounding inside the same source pixel whenever the new zoom can represent it.
+        const LONG first = static_cast<LONG>(std::ceil(imagePixel * newExtent / imageExtent));
+        const LONG pastLast = static_cast<LONG>(std::ceil((imagePixel + 1) * newExtent / imageExtent));
+        const LONG position = first < pastLast ? std::clamp(nearest, first, pastLast - 1) : nearest;
+        return position - anchor;
+    };
+
+    if (callback_) {
+        const POINT offset = { getNewOffset(anchor.x, scrollOffset.x, oldSize.cx, newSize.cx, canvasWidth_),
+                               getNewOffset(anchor.y, scrollOffset.y, oldSize.cy, newSize.cy, canvasHeight_) };
+        setScrollOffset(callback_->canvasZoomChanged(offset));
+    }
+    if (showOverlay_ && hasElementOfType(ElementType::etCrop)) {
+        const auto crop = lastCrop();
+        onCropChanged(crop.X, crop.Y, crop.Width, crop.Height);
+    }
 }
 
 Gdiplus::Bitmap* Canvas::getBufferBitmap() const {
@@ -1125,6 +1252,11 @@ SIZE Canvas::getExportBitmapSize() const {
 
 float Canvas::getZoomFactor() const {
     return zoomFactor_;
+}
+
+SIZE Canvas::getZoomedSize() const {
+    return { static_cast<LONG>(std::ceil(canvasWidth_ * zoomFactor_)),
+             static_cast<LONG>(std::ceil(canvasHeight_ * zoomFactor_)) };
 }
 
 MovableElement* Canvas::getElementAtPosition(int x, int y, ElementType et) {
@@ -1378,14 +1510,8 @@ void Canvas::rotate(Gdiplus::RotateFlipType angle) {
 
 std::shared_ptr<InputBox> Canvas::getInputBox(const RECT& rect) {
     auto inputBox = std::make_shared<InputBoxControl>(this);
-    RECT rc = rect;
-    rc.left++;
-    rc.top++;
-
-    rc.top -= scrollOffset_.y;
-    rc.left -= scrollOffset_.x;
+    RECT rc = { rect.left + 1, rect.top + 1, rect.right, rect.bottom };
     DWORD rtlStyle = ServiceLocator::instance()->translator()->isRTL() ? (WS_EX_LAYOUTRTL | WS_EX_RTLREADING) : 0;
-    /*HWND wnd =*/
     inputBox->Create(parentWindow_, rc, WS_CHILD | ES_MULTILINE | ES_WANTRETURN | ES_NOHIDESEL, rtlStyle);
 
     inputBox->setFont(
@@ -1621,18 +1747,13 @@ bool Canvas::cancelCurrentOperation() {
 }
 
 void Canvas::applyCrop(Crop* crop) {
-    using namespace Gdiplus;
     int cropX = crop->getX();
     int cropY = crop->getY();
     int cropWidth = crop->getWidth();
     int cropHeight = crop->getHeight();
 
     doc_->applyCrop(cropX, cropY, cropWidth, cropHeight);
-
-    auto bm = std::make_shared<Bitmap>(cropWidth, cropHeight);
-    Graphics gr(bm.get());
-    gr.DrawImage(buffer_.get(), 0, 0, cropX, cropY, cropWidth, cropHeight, UnitPixel);
-    lastAppliedCrop_ = Rect(cropX, cropY, cropWidth, cropHeight);
+    lastAppliedCrop_ = Gdiplus::Rect(cropX, cropY, cropWidth, cropHeight);
 
     auto historyItem = std::make_unique<UndoHistoryItem>();
     historyItem->type = UndoHistoryItemType::uitCropApplied;

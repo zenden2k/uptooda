@@ -151,9 +151,9 @@ HWND InputBoxControl::Create(HWND hParent, const RECT& rc, DWORD style, DWORD ex
     pCreateTextServices = reinterpret_cast<decltype(pCreateTextServices)>(::GetProcAddress(h, "CreateTextServices"));
     if (!pCreateTextServices)
         return nullptr;
-    RECT rcCopy = rc;
-    POINT scrollOffset = canvas_ ? canvas_->GetScrollOffset() : POINT { };
-    canvasOrigin_ = { rc.left + scrollOffset.x, rc.top + scrollOffset.y };
+    canvasOrigin_ = { rc.left, rc.top };
+    const POINT origin = canvas_ ? canvas_->imageToClient(canvasOrigin_) : canvasOrigin_;
+    RECT rcCopy = { origin.x, origin.y, origin.x + rc.right - rc.left, origin.y + rc.bottom - rc.top };
     CWindowImpl::Create(hParent, rcCopy, L"", style, exStyle);
     ::GetClientRect(m_hWnd, &clientRect_);
     if (!CreateTextServices()) {
@@ -332,15 +332,13 @@ void InputBoxControl::show(bool show) {
 void InputBoxControl::resize(int x, int y, int w, int h, std::vector<MovableElement::Grip> grips) {
     grips_ = std::move(grips);
     canvasOrigin_ = { x, y };
-    POINT scrollOffset { 0, 0 };
-    if (canvas_)
-        scrollOffset = canvas_->GetScrollOffset();
+    const POINT origin = canvas_ ? canvas_->imageToClient(canvasOrigin_) : canvasOrigin_;
 
     UINT flags = SWP_NOZORDER | SWP_NOACTIVATE;
     if (w < 0 || h < 0) {
         flags |= SWP_NOSIZE;
     }
-    ::SetWindowPos(m_hWnd, 0, x - scrollOffset.x, y - scrollOffset.y, w, h, flags);
+    ::SetWindowPos(m_hWnd, 0, origin.x, origin.y, w, h, flags);
     ::GetClientRect(m_hWnd, &clientRect_);
 }
 
@@ -1020,7 +1018,7 @@ LRESULT InputBoxControl::OnContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&) {
 
     if (x == -1 && y == -1) {
         POINT pt = caretPos_;
-        ClientToScreen(&pt);
+        TxClientToScreen(&pt);
         x = pt.x;
         y = pt.y;
     }
@@ -1140,7 +1138,7 @@ LRESULT InputBoxControl::OnSetCursor(UINT, WPARAM, LPARAM, BOOL& bHandled) {
 
     POINT position { };
     GetCursorPos(&position);
-    ScreenToClient(&position);
+    TxScreenToClient(&position);
 
     CClientDC hdc(m_hWnd);
 
@@ -1310,7 +1308,27 @@ void InputBoxControl::TxKillTimer(UINT idTimer) {
 }
 
 void InputBoxControl::TxSetCapture(BOOL fCapture) {
-    // CImageEditorView owns capture while forwarding a text selection drag.
+    // Canvas owns capture while forwarding a text selection drag.
+}
+
+BOOL InputBoxControl::TxScreenToClient(LPPOINT point) {
+    if (!canvas_) {
+        return ::ScreenToClient(m_hWnd, point);
+    }
+    if (!::ScreenToClient(GetParent(), point)) {
+        return FALSE;
+    }
+    const POINT imagePoint = canvas_->clientToImage(*point);
+    *point = { imagePoint.x - canvasOrigin_.x, imagePoint.y - canvasOrigin_.y };
+    return TRUE;
+}
+
+BOOL InputBoxControl::TxClientToScreen(LPPOINT point) {
+    if (!canvas_) {
+        return ::ClientToScreen(m_hWnd, point);
+    }
+    *point = canvas_->imageToClient({ point->x + canvasOrigin_.x, point->y + canvasOrigin_.y });
+    return ::ClientToScreen(GetParent(), point);
 }
 
 void InputBoxControl::TxSetFocus() { ::SetFocus(m_hWnd); }

@@ -51,47 +51,54 @@ void MovableElement::render(Painter* gr) {
 }
 
 void MovableElement::renderGrips(Painter* gr) {
-    Pen pen(Color(0, 0, 0));
-
-    pen.SetDashStyle(DashStyleDash);
-    REAL dashValues[2] = { 4, 4 };
-    pen.SetDashPattern(dashValues, 2);
-    //pen.SetBrush(&brush);
-    int x = getX();
-    int y = getY();
-    int width = getWidth() - 1;
-    int height = getHeight() - 1;
     if ((isSelected_ && drawDashedRectangleWhenSelected_) || drawDashedRectangle_) {
-        gr->DrawRectangle(&pen, x, y, width, height);
-        pen.SetColor(Color(255, 255, 255));
+        const POINT topLeft = canvas_->imageToZoomed({ getX(), getY() });
+        const POINT bottomRight = canvas_->imageToZoomed({ getX() + getWidth() - 1, getY() + getHeight() - 1 });
+        const Rect rect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
+        REAL dashPattern[] = { 4, 4 };
+        Pen pen(Color::Black);
+        pen.SetDashPattern(dashPattern, 2);
+        gr->DrawRectangle(&pen, rect);
+        pen.SetColor(Color::White);
         pen.SetDashOffset(3);
-        REAL dashValues2[2] = { 4, 4 };
-        pen.SetDashPattern(dashValues2, 2);
-        gr->DrawRectangle(&pen, x, y, width, height);
+        gr->DrawRectangle(&pen, rect);
     }
 
     if ((isSelected_ || getType() == ElementType::etCrop) && isResizable()) {
-        int rectSizeX = gripWidth_;
-        int rectSizeY = gripHeight_;
-        int halfSizeX = rectSizeX / 2;
-        int halfSizeY = rectSizeY / 2;
-        Pen pen2(Color(255, 255, 255));
-        //pen.SetDashStyle(DashStyleDash);
-        /*int x = getX();
-        int y = getY();
-        int width = getWidth();
-        int height = getHeight();*/
-        Gdiplus::SolidBrush brush(Color(10, 10, 10));
-
         createGrips();
-
+        Pen pen(Color::White);
+        SolidBrush brush(Color(10, 10, 10));
         for (const auto& grip : grips_) {
-            int x = grip.pt.x;
-            int y = grip.pt.y;
-            gr->FillRectangle(&brush, x - halfSizeX, y - halfSizeY, rectSizeX, rectSizeY);
-            gr->DrawRectangle(&pen2, x - halfSizeX - 1, y - halfSizeY - 1, rectSizeX + 1, rectSizeY + 1);
+            const POINT center = canvas_->imageToZoomed(grip.pt);
+            const int x = center.x - gripWidth_ / 2;
+            const int y = center.y - gripHeight_ / 2;
+            gr->FillRectangle(&brush, x, y, gripWidth_, gripHeight_);
+            gr->DrawRectangle(&pen, x - 1, y - 1, gripWidth_ + 1, gripHeight_ + 1);
         }
     }
+}
+
+MovableElement::Grip MovableElement::hitTestGrip(POINT clientPoint) {
+    if (!isResizable()) {
+        return { };
+    }
+
+    createGrips();
+    Grip closestGrip;
+    LONG closestDistance = LONG_MAX;
+    for (const auto& grip : grips_) {
+        const POINT center = canvas_->imageToClient(grip.pt);
+        const LONG dx = std::abs(clientPoint.x - center.x);
+        const LONG dy = std::abs(clientPoint.y - center.y);
+        if (dx <= gripWidth_ + 2 && dy <= gripHeight_ + 2) {
+            const LONG distance = dx * dx + dy * dy;
+            if (distance < closestDistance) {
+                closestGrip = grip;
+                closestDistance = distance;
+            }
+        }
+    }
+    return closestGrip;
 }
 
 void MovableElement::setSelected(bool selected) {

@@ -33,6 +33,7 @@ class MovableElement: public DrawingElement {
         MovableElement(Canvas* canvas_);
         void render(Painter* gr) override;
         void renderGrips(Painter* gr);
+        Grip hitTestGrip(POINT clientPoint);
         virtual void setSelected(bool selected);
         bool isSelected() const;
         virtual ElementType getType() const;

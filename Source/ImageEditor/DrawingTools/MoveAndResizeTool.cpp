@@ -60,10 +60,11 @@ MoveAndResizeTool::MoveAndResizeTool(Canvas* canvas, ElementType type) : Abstrac
 void MoveAndResizeTool::beginDraw( int x, int y ) {
     elementJustCreated_ = false;
     if ( allowMovingElements_ ) {
-        draggedBoundary_ = checkElementsBoundaries(x,y, &currentElement_);
+        draggedBoundary_ = checkElementsBoundaries(&currentElement_);
         if ( draggedBoundary_.bt!= BoundaryType::btNone ) {
             canvas_->unselectAllElements();
             currentElement_->setSelected(true);
+            canvas_->updateView(currentElement_->getPaintBoundingRect());
             canvas_->selectionChanged();
             currentElement_->beginMove();
             originalStartPoint_ = currentElement_->getStartPoint();
@@ -71,11 +72,13 @@ void MoveAndResizeTool::beginDraw( int x, int y ) {
             prevPaintBoundingRect_ = currentElement_->getPaintBoundingRect();
             return;
         }
-        MovableElement* el = canvas_->getElementAtPosition(x, y, elementType_== ElementType::etCrop ? ElementType::etCrop : ElementType::etNone );
+        MovableElement* el = canvas_->getElementAtPosition(
+            x, y, elementType_ == ElementType::etCrop ? ElementType::etCrop : ElementType::etNone);
         if (el && canActivateElement(el)) {
-            //currentElement_->setSelected(true);
+            // currentElement_->setSelected(true);
             canvas_->unselectAllElements();
             el->setSelected(true);
+            canvas_->updateView(el->getPaintBoundingRect());
             canvas_->selectionChanged();
             originalStartPoint_ = el->getStartPoint();
             originalEndPoint_ = el->getEndPoint();
@@ -440,7 +443,7 @@ bool MoveAndResizeTool::canActivateElement(const MovableElement* element) const 
         || (elementType_ == ElementType::etNone && type != ElementType::etCrop);
 }
 
-MovableElement::Grip MoveAndResizeTool::checkElementsBoundaries(int x, int y, MovableElement** elem) {
+MovableElement::Grip MoveAndResizeTool::checkElementsBoundaries(MovableElement** hitElement) {
     std::vector<MovableElement*> elements;
     canvas_->getElementsByType(ElementType::etNone, elements);
 
@@ -455,27 +458,16 @@ MovableElement::Grip MoveAndResizeTool::checkElementsBoundaries(int x, int y, Mo
             continue;
         }
 
-        MovableElement::Grip grip = checkElementBoundaries(element, x, y);
+        MovableElement::Grip grip = element->hitTestGrip(canvas_->mouseClientPoint_);
         if (grip.bt != BoundaryType::btNone) {
-            if (elem) {
-                *elem = element;
+            if (hitElement) {
+                *hitElement = element;
             }
             return grip;
         }
     }
 
     return {};
-}
-
-MovableElement::Grip MoveAndResizeTool::checkElementBoundaries(MovableElement* element, int x, int y) {
-    const auto& grips = element->grips_;
-
-    const auto it = std::find_if(grips.begin(), grips.end(), [&](const auto& grip) {
-        return std::abs(x - grip.pt.x) <= element->gripWidth_ + 2
-            && std::abs(y - grip.pt.y) <= element->gripHeight_ + 2;
-    });
-
-    return it != grips.end() ? *it : MovableElement::Grip{};
 }
 
 void MoveAndResizeTool::cleanUp()
@@ -495,7 +487,7 @@ CursorType MoveAndResizeTool::getCursor(int x, int y)
             ct = CursorType::ctCross;
             break;
     }
-    MovableElement::Grip grip = checkElementsBoundaries( x, y);
+    MovableElement::Grip grip = checkElementsBoundaries();
     if ( grip.bt != BoundaryType::btNone ) {
         return MovableElement::GetCursorForBoundary(grip.bt);
     }

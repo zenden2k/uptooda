@@ -20,6 +20,7 @@
 
 #include <Windows.ApplicationModel.Appointments.h>
 #include <algorithm>
+#include <cmath>
 #include <utility>
 
 #include "3rdpart/GdiPlusH.h"
@@ -506,17 +507,25 @@ void Crop::resize(int width, int height) {
     return MovableElement::resize(width, height);
 }
 
-RECT Crop::getPaintBoundingRect() {
-    RECT rc = MovableElement::getPaintBoundingRect();
-    auto [dpiX, dpiY] = canvas_->getDpi();
-    // Offset for text with crop dimensions
-    rc.left -= static_cast<LONG>(80 * dpiX);
-    rc.top -= static_cast<LONG>(80 * dpiY);
-    return rc;
+namespace {
+float GetCropLabelFontSize(const Canvas& canvas) {
+    // The label uses the same device-pixel font size in both rendering paths.
+    constexpr float FONT_SIZE = 16.0f;
+    return FONT_SIZE * canvas.getDpi().second;
+}
 }
 
-CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int endY) :
-    MovableElement(canvas) {
+RECT Crop::getPaintBoundingRect() {
+    RECT rect = MovableElement::getPaintBoundingRect();
+    if (canvas_->getZoomFactor() == 1) {
+        // Allow room for the label on either side of the crop's upper-left corner.
+        const float fontSize = GetCropLabelFontSize(*canvas_);
+        InflateRect(&rect, static_cast<int>(std::ceil(12 * fontSize)), static_cast<int>(std::ceil(2 * fontSize)));
+    }
+    return rect;
+}
+
+CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int endY) : MovableElement(canvas) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
@@ -526,7 +535,7 @@ CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int e
     isBackgroundColorUsed_ = false;
     using namespace Gdiplus;
     FontFamily ff(L"Arial");
-    font_ = std::make_unique<Font>(&ff, static_cast<REAL>(12), FontStyleBold);
+    font_ = std::make_unique<Font>(&ff, GetCropLabelFontSize(*canvas), FontStyleBold, UnitPixel);
 }
 
 void CropOverlay::render(Painter* gr) {
@@ -535,23 +544,20 @@ void CropOverlay::render(Painter* gr) {
 
     std::vector<MovableElement*> crops;
     canvas_->getElementsByType(ElementType::etCrop, crops);
-    Rect rc(0, 0, canvas_->getWidth(), canvas_->getHeigth());
-    rc.Intersect(canvas_->currentRenderingRect());
-    Region rgn(rc.X, rc.Y, rc.Width, rc.Height);
-    RectF cropRect;
-    bool isCropElementMoving = false;
-    for (const auto& crop : crops) {
-        rgn = rgn.subtracted(Region(crop->getX(), crop->getY(), crop->getWidth(), crop->getHeight()));
+    const SIZE size = canvas_->getZoomedSize();
+    const Rect rc(0, 0, size.cx, size.cy);
+    Region shade(rc.X, rc.Y, rc.Width, rc.Height);
 
-        isCropElementMoving = crop->isMoving();
-
-        cropRect = RectF(static_cast<REAL>(crop->getX()), static_cast<REAL>(crop->getY()),
-                         static_cast<REAL>(crop->getWidth()), static_cast<REAL>(crop->getHeight()));
+    for (auto* crop : crops) {
+        const POINT topLeft = canvas_->imageToZoomed({ crop->getX(), crop->getY() });
+        const POINT bottomRight
+            = canvas_->imageToZoomed({ crop->getX() + crop->getWidth(), crop->getY() + crop->getHeight() });
+        shade = shade.subtracted(Region(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y));
     }
 
     Gdiplus::Region oldRegion;
     gr->GetClip(&oldRegion);
-    gr->SetClip(rgn.toNativeRegion().get(), Gdiplus::CombineModeIntersect);
+    gr->SetClip(shade.toNativeRegion().get(), Gdiplus::CombineModeIntersect);
     SmoothingMode prevSmoothingMode = gr->GetSmoothingMode();
     PixelOffsetMode oldPOM = gr->GetPixelOffsetMode();
     gr->SetPixelOffsetMode(PixelOffsetModeHalf);
@@ -562,36 +568,29 @@ void CropOverlay::render(Painter* gr) {
     gr->SetSmoothingMode(prevSmoothingMode);
     gr->SetPixelOffsetMode(oldPOM);
 
-    // Draw crop dimensions
-
-    if (!cropRect.IsEmptyArea()) {
-        SolidBrush textBrush(Color(200, 255, 255, 255));
-        SolidBrush textRectBrush(Color(210, 120, 120, 120));
-
-        auto oldTextHint = gr->GetTextRenderingHint();
-        gr->SetTextRenderingHint(TextRenderingHintAntiAlias);
-
-        /*StringFormat format;
-        format.SetLineAlignment(StringAlignmentCenter);
-        format.SetAlignment(StringAlignmentCenter);*/
-        CString text;
-        text.Format(_T("%dx%d"), static_cast<int>(cropRect.Width), static_cast<int>(cropRect.Height));
-        RectF textBoundingBox;
-        gr->MeasureString(text, -1, font_.get(), PointF(0, 0), &textBoundingBox);
-
-        if (isCropElementMoving
-            || (cropRect.X - textBoundingBox.Width >= 0 && cropRect.Y - textBoundingBox.Height >= 0)) {
-            REAL x = cropRect.X - textBoundingBox.Width < 0 ? cropRect.X : cropRect.X - textBoundingBox.Width;
-            REAL y = cropRect.Y - textBoundingBox.Height < 0 ? cropRect.Y : cropRect.Y - textBoundingBox.Height;
-            PointF point(x, y);
-            RectF textRect = RectF(x, /*cropRect.Y*/ y, textBoundingBox.Width, textBoundingBox.Height);
-
-            gr->FillRectangle(&textRectBrush, textRect);
-            gr->DrawString(text, -1, font_.get(), point, /*&format,*/ &textBrush);
-        }
-
-        gr->SetTextRenderingHint(oldTextHint);
+    if (crops.empty()) {
+        return;
     }
+
+    auto* crop = crops.back();
+    const POINT anchor = canvas_->imageToZoomed({ crop->getX(), crop->getY() });
+    CString text;
+    text.Format(_T("%dx%d"), crop->getWidth(), crop->getHeight());
+
+    const auto oldTextHint = gr->GetTextRenderingHint();
+    gr->SetTextRenderingHint(TextRenderingHintAntiAlias);
+    RectF textBounds;
+    gr->MeasureString(text, -1, font_.get(), PointF(0, 0), &textBounds);
+
+    const REAL left = anchor.x - textBounds.Width;
+    const REAL top = anchor.y - textBounds.Height;
+    const REAL x = left < 0 ? static_cast<REAL>(anchor.x) : left;
+    const REAL y = top < 0 ? static_cast<REAL>(anchor.y) : top;
+    SolidBrush textBrush(Color(200, 255, 255, 255));
+    SolidBrush backgroundBrush(Color(210, 120, 120, 120));
+    gr->FillRectangle(&backgroundBrush, RectF(x, y, textBounds.Width, textBounds.Height));
+    gr->DrawString(text, -1, font_.get(), PointF(x, y), &textBrush);
+    gr->SetTextRenderingHint(oldTextHint);
 }
 
 // Rectangle

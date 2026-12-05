@@ -25,8 +25,7 @@ protected:
     MovableElement::Grip draggedBoundary_;
     void createElement();
     bool canActivateElement(const MovableElement* element) const;
-    MovableElement::Grip checkElementsBoundaries(int x, int y, MovableElement** elem = 0);
-    static MovableElement::Grip checkElementBoundaries(MovableElement*, int x, int y);
+    MovableElement::Grip checkElementsBoundaries(MovableElement** element = nullptr);
     static void cleanUp();
     CursorType getCursor(int x, int y) override;
     void mouseDoubleClick(int x, int y) override;
