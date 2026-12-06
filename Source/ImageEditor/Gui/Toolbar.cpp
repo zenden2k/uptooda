@@ -278,6 +278,14 @@ LRESULT Toolbar::OnCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, B
             itemIndex = arrowTypeCombobox_.AddString(_T(""));
             setArrowComboboxMode(itemIndex, static_cast<int>(Arrow::ArrowMode::Mode2));
 
+            RECT speechBalloonShapeRect { 0, 0, static_cast<LONG>(200 * dpiScaleX_),
+                                          static_cast<LONG>(100 * dpiScaleY_) };
+            speechBalloonShapeCombobox_.Create(m_hWnd, speechBalloonShapeRect, nullptr, WS_CHILD | CBS_DROPDOWNLIST, 0,
+                                               ID_SPEECHBALLOONSHAPECOMBOBOX);
+            speechBalloonShapeCombobox_.SetFont(systemFont_);
+            speechBalloonShapeCombobox_.AddString(TR("Ellipse"));
+            speechBalloonShapeCombobox_.AddString(TR("Rounded rectangle"));
+
             RECT applyButtonRect { 0, 0, static_cast<LONG>(160 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
             applyButton_.Create(m_hWnd, applyButtonRect, TR("Apply"), WS_CHILD | BS_PUSHBUTTON | BS_DEFPUSHBUTTON, 0, ID_APPLYBUTTON);
             applyButton_.SetFont(systemFont_);
@@ -801,6 +809,10 @@ int Toolbar::AutoSize() {
         drawBorderCheckbox_.SetWindowPos(0, pixelLabelRect_.right + static_cast<int>(15 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
 
         arrowTypeCombobox_.SetWindowPos(0, pixelLabelRect_.right+ int(3 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+        speechBalloonShapeCombobox_.SetWindowPos(nullptr, pixelLabelRect_.right + static_cast<int>(6 * dpiScaleX_),
+                                                 buttonsRect_.bottom + static_cast<int>(dpiScaleY_),
+                                                 static_cast<int>(200 * dpiScaleX_), static_cast<int>(100 * dpiScaleY_),
+                                                 SWP_NOZORDER | SWP_NOACTIVATE);
 
         applyButton_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(8 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_*2), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
         cancelOperationButton_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(175 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_ * 2), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
@@ -1263,6 +1275,14 @@ void Toolbar::showArrowTypeCombo(bool show) {
     arrowTypeCombobox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
 }
 
+void Toolbar::showSpeechBalloonShapeCombo(bool show) {
+    speechBalloonShapeCombobox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
+}
+
+void Toolbar::setSpeechBalloonShape(SpeechBalloonShape shape) {
+    speechBalloonShapeCombobox_.SetCurSel(static_cast<int>(shape));
+}
+
 LRESULT Toolbar::OnFillBackgroundCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
     ::SendMessage(GetParent(), MTBM_FILLBACKGROUNDCHANGE, 0, 0);
     return 0;
@@ -1281,6 +1301,17 @@ LRESULT Toolbar::OnDrawBorderCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/,
 
 LRESULT Toolbar::OnArrowTypeComboChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
     ::SendMessage(GetParent(), MTBM_ARROWTYPECHANGE, 0, 0);
+    return 0;
+}
+
+LRESULT Toolbar::OnSpeechBalloonShapeComboChange(WORD notifyCode, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
+    if (notifyCode == CBN_SELCHANGE && speechBalloonShapeCombobox_.GetDroppedState()) {
+        return 0;
+    }
+    const int selection = speechBalloonShapeCombobox_.GetCurSel();
+    if (selection != CB_ERR) {
+        ::SendMessage(GetParent(), MTBM_SPEECHBALLOONSHAPECHANGE, selection, 0);
+    }
     return 0;
 }
 

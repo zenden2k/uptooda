@@ -35,6 +35,7 @@ struct ImageEditorSettingsStruct {
     bool InvertSelection = false;
     bool DrawBorder = true;
     int ArrowType;
+    int SpeechBalloonShape = 0;
     bool CloseWindowAfterActionInFullScreen = false; // Close after copying or searching
 };
 

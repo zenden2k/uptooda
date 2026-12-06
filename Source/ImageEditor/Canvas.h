@@ -2,6 +2,7 @@
 #define IMAGEEDITOR_CANVAS_H
 
 #include <memory>
+#include <optional>
 #include <stack>
 #include <utility>
 #include <vector>
@@ -45,7 +46,7 @@ enum class DrawingToolType {
     dtFilledEllipse,
     dtMarker,
     dtStepNumber,
-    dtSpeechBaloon,
+    dtSpeechBalloon,
     ZOOM
 };
 
@@ -75,7 +76,8 @@ public:
         uitInvertSelectionChanged,
         uitBlurRadiusChanged,
         uitMultipleChanges,
-        uitDrawBorderChanged
+        uitDrawBorderChanged,
+        SPEECH_BALLOON_SHAPE_CHANGED
     };
     static constexpr int kMaxPenSize = 50;
     static constexpr int kMaxRoundingRadius = 50;
@@ -91,8 +93,12 @@ public:
         union {
             int penSize; // pen size or rounding radius or fill background
             float floatVal;
+            SpeechBalloonShape PreviousSpeechBalloonShape;
         };
         std::string rawText;
+        Gdiplus::Size TextInputSize;
+        LOGFONT TextFont { };
+        bool TextEmpty = true;
 
         UndoHistoryItemElement() {
             pos = 0;
@@ -185,9 +191,10 @@ public:
     bool undo();
     bool undoItem(UndoHistoryItem& historyItem);
     void rotate(Gdiplus::RotateFlipType angle);
-    std::shared_ptr<InputBox> getInputBox(const RECT& rect);
+    InputBoxControl* attachInputBox(TextElement* textElement, const RECT& rect);
+    void detachInputBox(TextElement* textElement);
+    InputBoxControl* getInputBox() const;
     TextElement* getCurrentlyEditedTextElement() const;
-    void setCurrentlyEditedTextElement(TextElement* textElement);
     size_t unselectAllElements();
     bool unselectElement(MovableElement* element);
     HWND getRichEditControl() const;
@@ -226,6 +233,9 @@ public:
 
     void setArrowMode(Arrow::ArrowMode arrowMode);
     Arrow::ArrowMode getArrowMode() const;
+    void setSpeechBalloonShape(SpeechBalloonShape shape);
+    SpeechBalloonShape getSpeechBalloonShape() const;
+    std::optional<SpeechBalloonShape> getSelectedSpeechBalloonShape() const;
     Gdiplus::Graphics* getGraphicsDevice() const;
 
     Gdiplus::Rect lastAppliedCrop() const;
@@ -266,10 +276,12 @@ public:
     friend class BrushTool;
     friend class MoveAndResizeTool;
     friend class CropTool;
+    RECT getImageSelectionBounds(POINT zoomedStart, POINT zoomedEnd) const;
     void setScrollOffset(POINT offset);
 
 private:
     bool forwardTextMouse(UINT message, WPARAM wParam, POINT imagePoint);
+    void setZoomFactor(float zoomFactor, POINT anchor, POINT scrollOffset);
     void createDoubleBuffer();
     void setCursor(CursorType cursor);
     void renderInBuffer(Gdiplus::Rect rc, bool forExport = false, bool includeOverlays = true);
@@ -298,7 +310,8 @@ private:
     POINT mouseClientPoint_ { };
     bool mouseDown_ = false;
     bool textMouseCaptured_ = false;
-    TextElement* currentlyEditedTextElement_;
+    std::unique_ptr<InputBoxControl> inputBox_;
+    TextElement* inputBoxOwner_ = nullptr;
     Gdiplus::Color foregroundColor_, backgroundColor_, textColor_, stepForegroundColor_, stepBackgroundColor_;
     bool stepColorsSet_;
     Gdiplus::Rect currentRenderingRect_;
@@ -319,6 +332,7 @@ private:
     bool invertSelection_;
     bool drawBorder_;
     Arrow::ArrowMode arrowMode_;
+    SpeechBalloonShape speechBalloonShape_ = SpeechBalloonShape::ELLIPSE;
 
     Gdiplus::Rect updatedRect_;
     LOGFONT font_;

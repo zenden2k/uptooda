@@ -6,10 +6,10 @@
 #include "3rdpart/GdiPlusH.h"
 #include "Core/Utils/CoreTypes.h"
 #include "DrawingElement.h"
+#include "InputBox.h"
 #include "MovableElement.h"
 
 namespace ImageEditor {
-class InputBox;
 class Line : public MovableElement {
 public:
     Line(Canvas* canvas, int startX, int startY, int endX, int endY);
@@ -24,25 +24,23 @@ public:
 
 class TextElement : public MovableElement {
 public:
-    TextElement(Canvas* canvas, std::shared_ptr<InputBox> inputBox, int startX, int startY, int endX, int endY,
-                bool filled = false);
+    TextElement(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled = false);
     void render(Painter* gr) override;
     void getAffectedSegments(AffectedSegments* segments) override;
     void resize(int width, int height) override;
-    void setInputBox(std::shared_ptr<InputBox> inputBox);
     void setFont(LOGFONT font, DWORD changeMask);
     void setTextColor(Gdiplus::Color color);
     Gdiplus::Color getTextColor() const;
     void setTextAlignment(WORD alignment);
     WORD getTextAlignment() const;
     LOGFONT getFont() const;
-    std::shared_ptr<InputBox> getInputBox() const;
+    InputBox* getInputBox() const;
+    bool hasRenderableText() const;
     ElementType getType() const override;
     void setSelected(bool selected) override;
     void beginEdit();
-    void endEdit(bool saveToHist);
-    void setRawText(const std::string& rawText);
-    void restoreTextAndGeometry(const std::string& rawText, POINT startPoint, POINT endPoint);
+    void restoreTextAndGeometry(const std::string& rawText, bool empty, Gdiplus::Size inputSize, const LOGFONT& font,
+                                POINT startPoint, POINT endPoint);
     void setColor(Gdiplus::Color color) override;
     bool isEmpty() const override;
     void setFillBackground(bool fill);
@@ -53,24 +51,36 @@ public:
     virtual Gdiplus::Rect getInputBoxRect();
 
 protected:
-    std::shared_ptr<InputBox> inputBox_;
+    InputBox* inputBox_ = nullptr;
     LOGFONT font_ { };
     Gdiplus::Color textColor_;
-    bool isEditing_;
     bool firstEdit_;
     bool fillBackground_;
-    bool restoringHistory_ { false };
-    std::string originalRawText_;
-    POINT originalTextStartPoint_ { };
-    POINT originalTextEndPoint_ { };
-    std::unique_ptr<Gdiplus::Bitmap> backgroundBitmap_;
+    Gdiplus::Size measuredInputSize_;
+    void renderText(Painter* graphics, const Gdiplus::Rect& layout);
+    void storeText(bool saveToHistory);
+    void updateAfterResize(const RECT& oldPaintRect);
+    virtual void onControlResized(int w, int h);
+
+private:
+    void attachInputBox();
+    void endEdit(bool saveToHistory);
     void onTextChanged(LPCTSTR text);
     void onEditCanceled();
     void onEditFinished();
-    virtual void onControlResized(int w, int h);
     void applyTextColor();
     void onSelectionChanged(int min, int max, LOGFONT font, Gdiplus::Color color);
-    void saveToHistory();
+    std::vector<boost::signals2::scoped_connection> inputConnections_;
+    std::string rawText_;
+    std::string originalRawText_;
+    POINT originalTextStartPoint_ { };
+    POINT originalTextEndPoint_ { };
+    Gdiplus::Size originalInputSize_;
+    LOGFONT storedFont_ { };
+    bool storedTextEmpty_ = true;
+    WORD textAlignment_ = PFA_LEFT;
+    TextRenderCache renderCache_;
+    std::unique_ptr<Gdiplus::Bitmap> backgroundBitmap_;
     DISALLOW_COPY_AND_ASSIGN(TextElement);
 };
 

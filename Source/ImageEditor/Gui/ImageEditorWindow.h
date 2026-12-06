@@ -82,7 +82,7 @@ public:
         ID_CROP,
         ID_SELECTION,
         ID_TEXT,
-        ID_SPEECHBALOON,
+        ID_SPEECHBALLOON,
         ID_STEPNUMBER,
         ID_MOVE,
         ID_ZOOM
@@ -101,7 +101,7 @@ public:
         kLineKey = 'L',
         kFilledRectangle = 'G',
         kStepNumber = 'E',
-        kSpeechBaloon = 'S'
+        kSpeechBalloon = 'S'
         // if you add an item here, do not forget to add it to drawingToolsHotkeys_ map
     };
     struct MenuItem {
@@ -174,6 +174,7 @@ public:
     MESSAGE_HANDLER(MTBM_INVERTSELECTIONCHANGE, OnInvertSelectionChange)
     MESSAGE_HANDLER(MTBM_DRAWBORDERCHANGE, OnDrawBorderChange)
     MESSAGE_HANDLER(MTBM_ARROWTYPECHANGE, OnArrowTypeChange)
+    MESSAGE_HANDLER(MTBM_SPEECHBALLOONSHAPECHANGE, OnSpeechBalloonShapeChange)
     MESSAGE_HANDLER(MTBM_APPLY, OnApplyOperation)
     MESSAGE_HANDLER(MTBM_CANCEL, OnCancelOperation)
     MESSAGE_HANDLER(TextParamsWindow::TPWM_FONTCHANGED, OnTextParamWindowFontChanged);
@@ -265,6 +266,7 @@ private:
     LRESULT OnFillBackgroundChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnInvertSelectionChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnArrowTypeChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+    LRESULT OnSpeechBalloonShapeChange(UINT /*uMsg*/, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnEnable(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnApplyOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnCancelOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
@@ -327,6 +329,7 @@ private:
     void OnTextEditFinished(ImageEditor::TextElement* textElement);
     void OnSelectionChanged();
     void updateRoundingRadiusSlider();
+    void updateSpeechBalloonShapeCombo();
     void updateSearchButton();
     void updateFontSizeControls();
     std::shared_ptr<Gdiplus::Bitmap> loadToolbarIcon(int resource, bool resize = false);
@@ -416,6 +419,13 @@ public:
     void setArrowMode(int mode) { arrowMode_ = mode; }
     int getArrowMode() const { return arrowMode_; }
 
+    void setSpeechBalloonShape(SpeechBalloonShape shape) {
+        speechBalloonShape_ = shape;
+    }
+    SpeechBalloonShape getSpeechBalloonShape() const {
+        return speechBalloonShape_;
+    }
+
     void setCloseWindowAfterActionInFullScreen(bool enable) { closeWindowAfterActionInFullScreen_ = enable; }
 
     bool getCloseWindowAfterActionInFullScreen() const { return closeWindowAfterActionInFullScreen_; }
@@ -430,6 +440,7 @@ protected:
     int roundingRadius_;
     float blurRadius_;
     int arrowMode_;
+    SpeechBalloonShape speechBalloonShape_ = SpeechBalloonShape::ELLIPSE;
     LOGFONT font_;
     bool allowAltTab_;
     bool closeWindowAfterActionInFullScreen_;

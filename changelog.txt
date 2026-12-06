@@ -9,7 +9,7 @@ New features and improvements
 - Added support for the 1fichier.com, tempfiles.ninja, file.kiwi and fex.net hosting services
 - Image editor improvements:
   * Text input now uses DirectWrite on modern versions of Windows
-  * Added the "Speech baloon" tool
+  * Added the "Speech balloon" tool
   * Text color is now a separate option in the text settings panel
 - Added hotkeys for image editing items of the file list's context menu
 

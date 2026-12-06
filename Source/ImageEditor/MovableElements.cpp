@@ -165,15 +165,12 @@ ImageEditor::ElementType Line::getType() const {
     return ElementType::etLine;
 }
 
-TextElement::TextElement(Canvas* canvas, std::shared_ptr<InputBox> inputBox, int startX, int startY, int endX, int endY,
-                         bool filled) :
-    MovableElement(canvas) {
+TextElement::TextElement(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled) :
+    MovableElement(canvas), font_(canvas->getFont()), storedFont_(font_) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
-    inputBox_ = std::move(inputBox);
-    isEditing_ = false;
     firstEdit_ = true;
     fillBackground_ = filled;
     textColor_ = canvas_->getTextColor();
@@ -186,7 +183,7 @@ void TextElement::render(Painter* gr) {
         return;
     }
 
-    drawDashedRectangle_ = isSelected() || !inputBox_;
+    drawDashedRectangle_ = isSelected() || firstEdit_;
     if (fillBackground_) {
         auto prevSmoothingMode = gr->GetSmoothingMode();
         gr->SetSmoothingMode(SmoothingModeNone);
@@ -194,8 +191,18 @@ void TextElement::render(Painter* gr) {
         gr->FillRectangle(&br, getX(), getY(), getWidth(), getHeight());
         gr->SetSmoothingMode(prevSmoothingMode);
     }
+    renderText(gr, getInputBoxRect());
+}
+
+void TextElement::renderText(Painter* graphics, const Gdiplus::Rect& layout) {
+    auto* background = fillBackground_ ? nullptr : backgroundBitmap_.get();
     if (inputBox_) {
-        inputBox_->render(gr, fillBackground_ ? nullptr : backgroundBitmap_.get(), backgroundColor_, getInputBoxRect());
+        inputBox_->render(graphics, background, backgroundColor_, layout);
+    } else if (!storedTextEmpty_) {
+        if (auto* control = canvas_->getInputBox()) {
+            control->renderStoredText(graphics, background, backgroundColor_, layout, rawText_, storedFont_, textColor_,
+                                      renderCache_);
+        }
     }
 }
 
@@ -208,24 +215,51 @@ void TextElement::getAffectedSegments(AffectedSegments* segments) {
 }
 
 void TextElement::resize(int width, int height) {
+    const RECT oldPaintRect = getPaintBoundingRect();
     MovableElement::resize(width, height);
+    updateAfterResize(oldPaintRect);
+}
+
+void TextElement::updateAfterResize(const RECT& oldPaintRect) {
     if (inputBox_) {
         const Gdiplus::Rect inputRect = getInputBoxRect();
         inputBox_->resize(inputRect.X, inputRect.Y, inputRect.Width, inputRect.Height, grips_);
-        inputBox_->invalidate();
-        canvas_->updateView();
     }
+    const RECT newPaintRect = getPaintBoundingRect();
+    RECT updateRect;
+    UnionRect(&updateRect, &oldPaintRect, &newPaintRect);
+    canvas_->updateView(updateRect);
 }
 
-void TextElement::setInputBox(std::shared_ptr<InputBox> inputBox) {
-    inputBox_ = std::move(inputBox);
-    applyTextColor();
+void TextElement::attachInputBox() {
+    if (inputBox_) {
+        return;
+    }
+
+    const auto layout = getInputBoxRect();
+    auto* control = canvas_->attachInputBox(this, { layout.X, layout.Y, layout.GetRight(), layout.GetBottom() });
+    if (!control) {
+        return;
+    }
+    control->resize(layout.X, layout.Y, layout.Width, layout.Height, grips_);
+    if (!control->loadForEditing(rawText_, storedFont_, textColor_)) {
+        canvas_->detachInputBox(this);
+        return;
+    }
+    control->resize(layout.X, layout.Y, layout.Width, layout.Height, grips_);
+    inputBox_ = control;
+    originalRawText_ = inputBox_->getRawText();
+    originalTextStartPoint_ = startPoint_;
+    originalTextEndPoint_ = endPoint_;
+    originalInputSize_ = measuredInputSize_;
+
     using namespace std::placeholders;
-    inputBox_->onTextChanged.connect(std::bind(&TextElement::onTextChanged, this, _1));
-    inputBox_->onEditCanceled.connect(std::bind(&TextElement::onEditCanceled, this));
-    inputBox_->onEditFinished.connect(std::bind(&TextElement::onEditFinished, this));
-    inputBox_->onResized.connect(std::bind(&TextElement::onControlResized, this, _1, _2));
-    inputBox_->onSelectionChanged.connect(std::bind(&TextElement::onSelectionChanged, this, _1, _2, _3, _4));
+    inputConnections_.emplace_back(inputBox_->onTextChanged.connect(std::bind(&TextElement::onTextChanged, this, _1)));
+    inputConnections_.emplace_back(inputBox_->onEditCanceled.connect(std::bind(&TextElement::onEditCanceled, this)));
+    inputConnections_.emplace_back(inputBox_->onEditFinished.connect(std::bind(&TextElement::onEditFinished, this)));
+    inputConnections_.emplace_back(inputBox_->onResized.connect(std::bind(&TextElement::onControlResized, this, _1, _2)));
+    inputConnections_.emplace_back(
+        inputBox_->onSelectionChanged.connect(std::bind(&TextElement::onSelectionChanged, this, _1, _2, _3, _4)));
 }
 
 void TextElement::setFont(LOGFONT font, DWORD changeMask) {
@@ -242,15 +276,19 @@ void TextElement::setTextAlignment(WORD alignment) {
 }
 
 WORD TextElement::getTextAlignment() const {
-    return inputBox_ ? inputBox_->getTextAlignment() : PFA_LEFT;
+    return inputBox_ ? inputBox_->getTextAlignment() : textAlignment_;
 }
 
 LOGFONT TextElement::getFont() const {
     return font_;
 }
 
-std::shared_ptr<InputBox> TextElement::getInputBox() const {
+InputBox* TextElement::getInputBox() const {
     return inputBox_;
+}
+
+bool TextElement::hasRenderableText() const {
+    return inputBox_ || !storedTextEmpty_;
 }
 
 void TextElement::onTextChanged(LPCTSTR text) {
@@ -260,9 +298,8 @@ void TextElement::onTextChanged(LPCTSTR text) {
 void TextElement::onEditCanceled() {
     const bool deleteElement = isEmpty();
     const RECT paintRect = getPaintBoundingRect();
-    inputBox_->show(false);
+    MovableElement::setSelected(false);
     endEdit(false);
-    setSelected(false);
 
     if (deleteElement) {
         canvas_->cancelAddingMovableElement(this);
@@ -271,17 +308,12 @@ void TextElement::onEditCanceled() {
 }
 
 void TextElement::onEditFinished() {
-    inputBox_->show(false);
-    endEdit(true);
     setSelected(false);
 
     canvas_->updateView(getPaintBoundingRect());
 }
 
 void TextElement::onControlResized(int w, int h) {
-    if (restoringHistory_) {
-        return;
-    }
     RECT oldPaintRect = getPaintBoundingRect();
     MovableElement::resize(w + 6, h + 6);
     RECT newPaintRect = getPaintBoundingRect();
@@ -317,7 +349,7 @@ void TextElement::setColor(Gdiplus::Color color) {
 }
 
 bool TextElement::isEmpty() const {
-    return firstEdit_ && inputBox_->isEmpty();
+    return firstEdit_ && (inputBox_ ? inputBox_->isEmpty() : storedTextEmpty_);
 }
 
 ElementType TextElement::getType() const {
@@ -326,71 +358,80 @@ ElementType TextElement::getType() const {
 
 void TextElement::setSelected(bool selected) {
     MovableElement::setSelected(selected);
-    if (inputBox_ && !selected) {
-        canvas_->onTextEditFinished(this);
+    if (selected) {
+        attachInputBox();
+    } else {
         endEdit(true);
-
-        inputBox_->show(false);
     }
 }
 
 void TextElement::beginEdit() {
-    if (!isEditing_) {
-        isEditing_ = true;
-        originalTextStartPoint_ = startPoint_;
-        originalTextEndPoint_ = endPoint_;
-        if (inputBox_) {
-            originalRawText_ = inputBox_->getRawText();
-        }
+    if (inputBox_ && !inputBox_->isVisible()) {
+        canvas_->onTextEditStarted(this);
+        inputBox_->show(true);
     }
 }
 
 void TextElement::endEdit(bool save) {
-    canvas_->setCurrentlyEditedTextElement(nullptr);
-    if (isEditing_) {
-        firstEdit_ = false;
-        isEditing_ = false;
-        if (save) {
-            saveToHistory();
-        }
+    if (!inputBox_) {
+        return;
+    }
+    storeText(save);
+    firstEdit_ = false;
+    const bool wasVisible = inputBox_->isVisible();
+    inputConnections_.clear();
+    inputBox_->show(false);
+    inputBox_ = nullptr;
+    canvas_->detachInputBox(this);
+    if (wasVisible) {
+        canvas_->onTextEditFinished(this);
     }
 }
 
-void TextElement::saveToHistory() {
-    if (originalRawText_ != inputBox_->getRawText()) {
+void TextElement::storeText(bool saveToHistory) {
+    std::string currentText = inputBox_->getRawText();
+    const bool empty = inputBox_->isEmpty();
+    if (currentText.empty() && !empty) {
+        return;
+    }
+    const bool changed = currentText != originalRawText_;
+    if (changed && saveToHistory) {
         auto uhi = std::make_unique<Canvas::UndoHistoryItem>();
         Canvas::UndoHistoryItemElement uhie;
         uhi->type = Canvas::UndoHistoryItemType::uitTextChanged;
         uhie.movableElement = this;
-        uhie.rawText = originalRawText_;
+        uhie.rawText = rawText_;
+        uhie.TextEmpty = storedTextEmpty_;
+        uhie.TextInputSize = originalInputSize_;
+        uhie.TextFont = storedFont_;
         uhie.startPoint = originalTextStartPoint_;
         uhie.endPoint = originalTextEndPoint_;
         uhi->elements.push_back(uhie);
 
         canvas_->addUndoHistoryItem(std::move(uhi));
-        originalRawText_.clear();
     }
+    if (changed) {
+        originalRawText_ = currentText;
+        rawText_ = std::move(currentText);
+        storedFont_ = font_;
+        renderCache_ = { };
+    }
+    storedTextEmpty_ = empty;
+    textAlignment_ = inputBox_->getTextAlignment();
+    originalTextStartPoint_ = startPoint_;
+    originalTextEndPoint_ = endPoint_;
+    originalInputSize_ = measuredInputSize_;
 }
 
-void TextElement::setRawText(const std::string& rawText) {
-    if (inputBox_) {
-        inputBox_->setRawText(rawText);
-    }
-}
-
-void TextElement::restoreTextAndGeometry(const std::string& rawText, POINT startPoint, POINT endPoint) {
-    if (!inputBox_) {
-        return;
-    }
-
-    restoringHistory_ = true;
-    inputBox_->setRawText(rawText);
+void TextElement::restoreTextAndGeometry(const std::string& rawText, bool empty, Gdiplus::Size inputSize,
+                                         const LOGFONT& font, POINT startPoint, POINT endPoint) {
+    rawText_ = rawText;
+    storedTextEmpty_ = empty;
+    measuredInputSize_ = inputSize;
+    font_ = storedFont_ = font;
     startPoint_ = startPoint;
     endPoint_ = endPoint;
-    const Gdiplus::Rect inputRect = getInputBoxRect();
-    inputBox_->resize(inputRect.X, inputRect.Y, inputRect.Width, inputRect.Height, grips_);
-    inputBox_->invalidate();
-    restoringHistory_ = false;
+    renderCache_ = { };
 }
 
 void TextElement::setFillBackground(bool fill) {
@@ -422,8 +463,14 @@ bool TextElement::move(int offsetX, int offsetY, bool checkBounds /*= true*/) {
 
 void TextElement::prepareBackground(Gdiplus::Bitmap* source) {
     Gdiplus::Rect rc = getInputBoxRect();
-    // Create a temporary bitmap for conversion.
-    backgroundBitmap_ = std::make_unique<Gdiplus::Bitmap>(rc.Width, rc.Height, PixelFormat32bppPARGB);
+    if (rc.IsEmptyArea()) {
+        backgroundBitmap_.reset();
+        return;
+    }
+    if (!backgroundBitmap_ || backgroundBitmap_->GetWidth() != static_cast<UINT>(rc.Width)
+        || backgroundBitmap_->GetHeight() != static_cast<UINT>(rc.Height)) {
+        backgroundBitmap_ = std::make_unique<Gdiplus::Bitmap>(rc.Width, rc.Height, PixelFormat32bppPARGB);
+    }
     Gdiplus::Graphics tempGraphics(backgroundBitmap_.get());
     tempGraphics.Clear(Gdiplus::Color::Transparent);
     // Copy the required area.

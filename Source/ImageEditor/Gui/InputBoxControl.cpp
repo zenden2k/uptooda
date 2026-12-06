@@ -22,6 +22,7 @@
 
 #include <ComDef.h>
 #include <Windows.ApplicationModel.Appointments.h>
+#include <cstring>
 #include <sstream>
 #include <strsafe.h>
 #include <wincodec.h>
@@ -66,7 +67,328 @@ EXTERN_C const GUID IID_IRicheditWindowlessAccessibility
 
 namespace ImageEditor {
 
-static HRESULT(STDAPICALLTYPE* pCreateTextServices)(IUnknown*, ITextHost*, IUnknown**) = nullptr;
+namespace {
+
+using CreateTextServicesProc = HRESULT(STDAPICALLTYPE*)(IUnknown*, ITextHost*, IUnknown**);
+
+HRESULT CreateRichEditServices(ITextHost& host, IUnknown** services) {
+    static const auto createTextServices = [] {
+        const HMODULE module = ::LoadLibrary(_T("msftedit.dll"));
+        return module ? reinterpret_cast<CreateTextServicesProc>(::GetProcAddress(module, "CreateTextServices"))
+                      : nullptr;
+    }();
+    return createTextServices ? createTextServices(nullptr, &host, services) : E_FAIL;
+}
+
+void ConfigureRichText(ITextServices& services, bool directWrite) {
+    if (directWrite) {
+        services.TxSendMessage(EM_SETEDITSTYLE, 0, SES_LOGICALCARET, nullptr);
+    }
+    services.TxSendMessage(EM_SETBKGNDCOLOR, 0, CLR_NONE, nullptr);
+    LRESULT langOptions = 0;
+    services.TxSendMessage(EM_GETLANGOPTIONS, 0, 0, &langOptions);
+    langOptions |= IMF_AUTOFONT;
+    langOptions &= ~(IMF_UIFONTS | IMF_DUALFONT);
+    services.TxSendMessage(EM_SETLANGOPTIONS, 0, langOptions, nullptr);
+
+    BIDIOPTIONS bidiOptions { };
+    bidiOptions.cbSize = sizeof(bidiOptions);
+    bidiOptions.wMask = BOM_UNICODEBIDI;
+    bidiOptions.wEffects = BOE_UNICODEBIDI;
+    services.TxSendMessage(EM_SETBIDIOPTIONS, 0, reinterpret_cast<LPARAM>(&bidiOptions), nullptr);
+    services.TxSendMessage(EM_SETZOOM, 0, 0, nullptr);
+    constexpr DWORD TYPOGRAPHY_OPTIONS = TO_ADVANCEDTYPOGRAPHY | TO_DEFAULTCOLOREMOJI | TO_DISPLAYFONTCOLOR;
+    services.TxSendMessage(EM_SETTYPOGRAPHYOPTIONS, TYPOGRAPHY_OPTIONS, TYPOGRAPHY_OPTIONS, nullptr);
+}
+
+RECT GetTextViewInset(const LOGFONT& font, HWND window) {
+    constexpr int MIN_HORIZONTAL_PADDING = 4;
+    constexpr int HIMETRIC_UNITS_PER_INCH = 2540;
+    const int fontHeight = std::abs(font.lfHeight);
+    const int horizontalPadding = (std::max)(MIN_HORIZONTAL_PADDING, fontHeight / 4);
+    const LONG inset = MulDiv(horizontalPadding, HIMETRIC_UNITS_PER_INCH, DPIHelper::GetDpiForWindow(window));
+    return { inset, 0, inset, 0 };
+}
+
+bool HaveSamePixels(Gdiplus::Bitmap& first, Gdiplus::Bitmap& second, const Gdiplus::Rect& rect) {
+    using namespace Gdiplus;
+    BitmapData firstData { };
+    if (first.LockBits(&rect, ImageLockModeRead, PixelFormat32bppPARGB, &firstData) != Ok) {
+        return false;
+    }
+
+    BitmapData secondData { };
+    bool identical = second.LockBits(&rect, ImageLockModeRead, PixelFormat32bppPARGB, &secondData) == Ok;
+    if (identical) {
+        const auto* firstRow = static_cast<const BYTE*>(firstData.Scan0);
+        const auto* secondRow = static_cast<const BYTE*>(secondData.Scan0);
+        for (int row = 0; row < rect.Height && identical; ++row) {
+            identical = std::memcmp(firstRow + row * firstData.Stride, secondRow + row * secondData.Stride,
+                                    static_cast<size_t>(rect.Width) * 4)
+                == 0;
+        }
+        second.UnlockBits(&secondData);
+    }
+    first.UnlockBits(&firstData);
+    return identical;
+}
+}
+
+// A windowless renderer for cache misses. Its callbacks never change the active document or its selection.
+class InputBoxControl::StoredTextHost final : public ITextHost2 {
+public:
+    StoredTextHost(HWND window, bool directWrite) : window_(window), directWrite_(directWrite) {
+        format_.cbSize = sizeof(format_);
+        paragraph_.cbSize = sizeof(paragraph_);
+        paragraph_.dwMask = PFM_ALIGNMENT;
+        paragraph_.wAlignment = PFA_LEFT;
+    }
+
+    ~StoredTextHost() {
+        if (services_) {
+            services_->OnTxInPlaceDeactivate();
+        }
+    }
+
+    bool load(const std::string& rawText, const LOGFONT& font, Gdiplus::Color color, int width, int height) {
+        viewInset_ = GetTextViewInset(font, window_);
+        format_.dwMask
+            = CFM_FACE | CFM_SIZE | CFM_CHARSET | CFM_COLOR | CFM_BOLD | CFM_ITALIC | CFM_UNDERLINE | CFM_STRIKEOUT;
+        format_.dwEffects = (font.lfWeight >= FW_BOLD ? CFE_BOLD : 0) | (font.lfItalic ? CFE_ITALIC : 0)
+            | (font.lfUnderline ? CFE_UNDERLINE : 0) | (font.lfStrikeOut ? CFE_STRIKEOUT : 0);
+        format_.yHeight = font.lfHeight == 0
+            ? 11 * 20
+            : MulDiv(std::abs(font.lfHeight), 72, DPIHelper::GetDpiForWindow(window_)) * 20;
+        format_.bCharSet = font.lfCharSet;
+        format_.crTextColor = color.ToCOLORREF();
+        wcsncpy_s(format_.szFaceName, font.lfFaceName, _TRUNCATE);
+        rect_ = { 0, 0, width, height };
+
+        if (!services_) {
+            CComPtr<IUnknown> unknown;
+            if (FAILED(CreateRichEditServices(*this, &unknown))
+                || FAILED(unknown->QueryInterface(IID_ITextServices, reinterpret_cast<void**>(&services_)))) {
+                return false;
+            }
+            unknown->QueryInterface(IID_ITextServices2, reinterpret_cast<void**>(&services2_));
+            ConfigureRichText(*services_, directWrite_);
+            services_->TxSendMessage(EM_SETOPTIONS, ECOOP_OR, ES_MULTILINE | ES_NOHIDESEL | ES_WANTRETURN, nullptr);
+            services_->OnTxInPlaceActivate(nullptr);
+        } else {
+            services_->OnTxPropertyBitsChange(TXTBIT_CLIENTRECTCHANGE | TXTBIT_VIEWINSETCHANGE,
+                                              TXTBIT_CLIENTRECTCHANGE | TXTBIT_VIEWINSETCHANGE);
+        }
+
+        services_->TxSetText(L"");
+        services_->TxSendMessage(EM_SETCHARFORMAT, SCF_ALL, reinterpret_cast<LPARAM>(&format_), nullptr);
+        services_->TxSendMessage(EM_SETPARAFORMAT, 0, reinterpret_cast<LPARAM>(&paragraph_), nullptr);
+        if (!streamTextIn(*services_, rawText)) {
+            return false;
+        }
+        POINT scroll { };
+        services_->TxSendMessage(EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&scroll), nullptr);
+        services_->TxSendMessage(EM_EMPTYUNDOBUFFER, 0, 0, nullptr);
+        return true;
+    }
+
+    ITextServices& services() const {
+        return *services_;
+    }
+    ITextServices2* services2() const {
+        return services2_;
+    }
+
+    STDMETHOD(QueryInterface)(REFIID iid, void** output) override {
+        *output = nullptr;
+        if (iid != IID_IUnknown && iid != IID_ITextHost && iid != IID_ITextHost2) {
+            return E_NOINTERFACE;
+        }
+        *output = static_cast<ITextHost2*>(this);
+        AddRef();
+        return S_OK;
+    }
+    STDMETHOD_(ULONG, AddRef)() override {
+        return ++refCount_;
+    }
+    STDMETHOD_(ULONG, Release)() override {
+        return --refCount_;
+    }
+
+    HDC TxGetDC() override {
+        return ::GetDC(window_);
+    }
+    INT TxReleaseDC(HDC dc) override {
+        return ::ReleaseDC(window_, dc);
+    }
+    BOOL TxShowScrollBar(INT, BOOL) override {
+        return TRUE;
+    }
+    BOOL TxEnableScrollBar(INT, INT) override {
+        return TRUE;
+    }
+    BOOL TxSetScrollRange(INT, LONG, INT, BOOL) override {
+        return TRUE;
+    }
+    BOOL TxSetScrollPos(INT, INT, BOOL) override {
+        return TRUE;
+    }
+    void TxInvalidateRect(LPCRECT, BOOL) override {
+    }
+    void TxViewChange(BOOL) override {
+    }
+    BOOL TxCreateCaret(HBITMAP, INT, INT) override {
+        return TRUE;
+    }
+    BOOL TxShowCaret(BOOL) override {
+        return TRUE;
+    }
+    BOOL TxSetCaretPos(INT, INT) override {
+        return TRUE;
+    }
+    BOOL TxSetTimer(UINT, UINT) override {
+        return FALSE;
+    }
+    void TxKillTimer(UINT) override {
+    }
+    void TxScrollWindowEx(INT, INT, LPCRECT, LPCRECT, HRGN, LPRECT, UINT) override {
+    }
+    void TxSetCapture(BOOL) override {
+    }
+    void TxSetFocus() override {
+    }
+    void TxSetCursor(HCURSOR, BOOL) override {
+    }
+    BOOL TxScreenToClient(LPPOINT point) override {
+        return ::ScreenToClient(window_, point);
+    }
+    BOOL TxClientToScreen(LPPOINT point) override {
+        return ::ClientToScreen(window_, point);
+    }
+    HRESULT TxActivate(LONG*) override {
+        return S_OK;
+    }
+    HRESULT TxDeactivate(LONG) override {
+        return S_OK;
+    }
+    HRESULT TxGetClientRect(LPRECT rect) override {
+        *rect = rect_;
+        return S_OK;
+    }
+    HRESULT TxGetViewInset(LPRECT inset) override {
+        *inset = viewInset_;
+        return S_OK;
+    }
+    HRESULT TxGetCharFormat(const CHARFORMATW** format) override {
+        *format = &format_;
+        return S_OK;
+    }
+    HRESULT TxGetParaFormat(const PARAFORMAT** paragraph) override {
+        *paragraph = &paragraph_;
+        return S_OK;
+    }
+    COLORREF TxGetSysColor(int index) override {
+        return ::GetSysColor(index);
+    }
+    HRESULT TxGetBackStyle(TXTBACKSTYLE* style) override {
+        *style = TXTBACK_TRANSPARENT;
+        return S_OK;
+    }
+    HRESULT TxGetMaxLength(DWORD* length) override {
+        *length = INFINITE;
+        return S_OK;
+    }
+    HRESULT TxGetScrollBars(DWORD* style) override {
+        *style = ES_MULTILINE;
+        return S_OK;
+    }
+    HRESULT TxGetPasswordChar(TCHAR* character) override {
+        *character = 0;
+        return S_OK;
+    }
+    HRESULT TxGetAcceleratorPos(LONG* position) override {
+        *position = -1;
+        return S_OK;
+    }
+    HRESULT TxGetExtent(LPSIZEL) override {
+        return E_NOTIMPL;
+    }
+    HRESULT OnTxCharFormatChange(const CHARFORMATW*) override {
+        return S_OK;
+    }
+    HRESULT OnTxParaFormatChange(const PARAFORMAT*) override {
+        return S_OK;
+    }
+    HRESULT TxGetPropertyBits(DWORD mask, DWORD* bits) override {
+        *bits = mask
+            & (TXTBIT_RICHTEXT | TXTBIT_MULTILINE | TXTBIT_USECURRENTBKG | TXTBIT_SAVESELECTION
+               | (directWrite_ ? TXTBIT_D2DDWRITE | TXTBIT_D2DSUBPIXELLINES : 0));
+        return S_OK;
+    }
+    HRESULT TxNotify(DWORD, void*) override {
+        return S_OK;
+    }
+    HIMC TxImmGetContext() override {
+        return nullptr;
+    }
+    void TxImmReleaseContext(HIMC) override {
+    }
+    HRESULT TxGetSelectionBarWidth(LONG* width) override {
+        *width = 0;
+        return S_OK;
+    }
+    BOOL TxIsDoubleClickPending() override {
+        return FALSE;
+    }
+    HRESULT TxGetWindow(HWND* window) override {
+        *window = window_;
+        return S_OK;
+    }
+    HRESULT TxSetForegroundWindow() override {
+        return S_OK;
+    }
+    HPALETTE TxGetPalette() override {
+        return nullptr;
+    }
+    HRESULT TxGetEastAsianFlags(LONG* flags) override {
+        *flags = 0;
+        return S_OK;
+    }
+    HCURSOR TxSetCursor2(HCURSOR, BOOL) override {
+        return nullptr;
+    }
+    void TxFreeTextServicesNotification() override {
+    }
+    HRESULT TxGetEditStyle(DWORD, DWORD* style) override {
+        *style = ES_MULTILINE | ES_NOHIDESEL | ES_WANTRETURN;
+        return S_OK;
+    }
+    HRESULT TxGetWindowStyles(DWORD* style, DWORD* exStyle) override {
+        *style = WS_CHILD;
+        *exStyle = 0;
+        return S_OK;
+    }
+    HRESULT TxShowDropCaret(BOOL, HDC, LPCRECT) override {
+        return S_OK;
+    }
+    HRESULT TxDestroyCaret() override {
+        return S_OK;
+    }
+    HRESULT TxGetHorzExtent(LONG* extent) override {
+        *extent = 0;
+        return S_OK;
+    }
+
+private:
+    HWND window_;
+    bool directWrite_;
+    ULONG refCount_ = 1;
+    RECT rect_ { };
+    RECT viewInset_ { };
+    CHARFORMAT2 format_ { };
+    PARAFORMAT paragraph_ { };
+    CComPtr<ITextServices> services_;
+    CComPtr<ITextServices2> services2_;
+};
 
 CComPtr<ID2D1Bitmap> CreateD2DBitmapFromHBITMAP(ID2D1RenderTarget* target, HBITMAP hBitmap) {
     if (!hBitmap)
@@ -144,17 +466,12 @@ InputBoxControl::~InputBoxControl() {
 
 HWND InputBoxControl::Create(HWND hParent, const RECT& rc, DWORD style, DWORD exStyle) {
     d2dMode_ = IsWindows8OrGreater();
-    HMODULE h = ::LoadLibrary(_T("msftedit.dll"));
-    if (!h) {
-        return nullptr;
-    }
-    pCreateTextServices = reinterpret_cast<decltype(pCreateTextServices)>(::GetProcAddress(h, "CreateTextServices"));
-    if (!pCreateTextServices)
-        return nullptr;
     canvasOrigin_ = { rc.left, rc.top };
     const POINT origin = canvas_ ? canvas_->imageToClient(canvasOrigin_) : canvasOrigin_;
     RECT rcCopy = { origin.x, origin.y, origin.x + rc.right - rc.left, origin.y + rc.bottom - rc.top };
-    CWindowImpl::Create(hParent, rcCopy, L"", style, exStyle);
+    if (!CWindowImpl::Create(hParent, rcCopy, L"", style, exStyle)) {
+        return nullptr;
+    }
     ::GetClientRect(m_hWnd, &clientRect_);
     if (!CreateTextServices()) {
         DestroyWindow();
@@ -165,6 +482,7 @@ HWND InputBoxControl::Create(HWND hParent, const RECT& rc, DWORD style, DWORD ex
 }
 
 void InputBoxControl::Destroy() {
+    storedTextHost_.reset();
     if (services_) {
         if (uiActive_) {
             services_->OnTxUIDeactivate();
@@ -184,10 +502,8 @@ void InputBoxControl::Destroy() {
 }
 
 bool InputBoxControl::CreateTextServices() {
-    if (!pCreateTextServices)
-        return false;
     CComPtr<IUnknown> punk;
-    HRESULT hr = pCreateTextServices(nullptr, static_cast<ITextHost*>(this), &punk);
+    HRESULT hr = CreateRichEditServices(*this, &punk);
     if (FAILED(hr))
         return false;
 
@@ -207,17 +523,7 @@ void InputBoxControl::ApplyDefaults() {
     if (!services_)
         return;
 
-    LRESULT editStyle = 0;
-
-    // services_->TxSendMessage(EM_SETEDITSTYLE, SES_SCROLLONKILLFOCUS, SES_SCROLLONKILLFOCUS, nullptr);
-
-    if (d2dMode_) {
-        services_->TxSendMessage(EM_SETEDITSTYLE, 0, SES_LOGICALCARET, nullptr);
-    }
-    services_->TxSendMessage(EM_GETEDITSTYLE, 0, 0, &editStyle);
-
-    // Transparent background, font/paragraph, and event mask.
-    services_->TxSendMessage(EM_SETBKGNDCOLOR, 0, CLR_NONE, nullptr);
+    ConfigureRichText(*services_, d2dMode_);
     services_->TxSendMessage(EM_SETCHARFORMAT, SCF_ALL, (LPARAM)&charFormat_, nullptr);
     services_->TxSendMessage(EM_SETPARAFORMAT, 0, (LPARAM)&paraFormat_, nullptr);
 
@@ -231,30 +537,6 @@ void InputBoxControl::ApplyDefaults() {
     }
     services_->TxSendMessage(EM_SETOPTIONS, ECOOP_OR, style, nullptr);
 
-    // Enable emoji support and improved rendering.
-    // services_->TxSendMessage(EM_SETTEXTMODE, TM_RICHTEXT, 0, nullptr); // Use RTF instead of plain text.
-
-    // Keep font binding for missing glyphs (e.g. emoji), but use document font rules.
-    // IMF_UIFONTS makes binding prefer UI defaults over the font selected for new text.
-    LRESULT langOptions = 0;
-    services_->TxSendMessage(EM_GETLANGOPTIONS, 0, 0, &langOptions);
-    langOptions |= IMF_AUTOFONT;
-    langOptions &= ~(IMF_UIFONTS | IMF_DUALFONT);
-    services_->TxSendMessage(EM_SETLANGOPTIONS, 0, langOptions, nullptr);
-
-    BIDIOPTIONS bidiOptions { };
-    bidiOptions.cbSize = sizeof(bidiOptions);
-    bidiOptions.wMask = BOM_UNICODEBIDI;
-    bidiOptions.wEffects = BOE_UNICODEBIDI;
-    services_->TxSendMessage(EM_SETBIDIOPTIONS, 0, (LPARAM)&bidiOptions, nullptr);
-
-    // Remove this if RTF input should be enabled by default.
-    // services_->TxSendMessage(EM_SETTEXTMODE, TM_PLAINTEXT, 0, nullptr);
-    services_->TxSendMessage(EM_SETZOOM, 0, 0, nullptr);
-
-    services_->TxSendMessage(EM_SETTYPOGRAPHYOPTIONS,
-                             TO_ADVANCEDTYPOGRAPHY | TO_DEFAULTCOLOREMOJI | TO_DISPLAYFONTCOLOR,
-                             TO_ADVANCEDTYPOGRAPHY | TO_DEFAULTCOLOREMOJI | TO_DISPLAYFONTCOLOR, nullptr);
 }
 
 void InputBoxControl::requestContentResize() {
@@ -372,14 +654,69 @@ bool InputBoxControl::CreateD2DBitmapFromGdiplus(Gdiplus::Bitmap* gdipBitmap, Gd
 
 void InputBoxControl::render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
                              Gdiplus::Rect layoutArea) {
-    Gdiplus::Rect rc = canvas_->currentRenderingRect();
-    Gdiplus::Rect rcRelative = rc;
-    rcRelative.Intersect(layoutArea);
-    if (rcRelative.Width <= 0 || rcRelative.Height <= 0) {
+    if (services_ && canvas_->currentRenderingRect().IntersectsWith(layoutArea)) {
+        renderText(graphics, background, bgColor, layoutArea, *services_, services2_, nullptr);
+    }
+}
+
+void InputBoxControl::renderStoredText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
+                                       Gdiplus::Rect layoutArea, const std::string& rawText, const LOGFONT& font,
+                                       Gdiplus::Color textColor, TextRenderCache& cache) {
+    using namespace Gdiplus;
+    Rect dirtyRect = canvas_->currentRenderingRect();
+    if (!dirtyRect.Intersect(layoutArea)) {
         return;
     }
 
-    if (!d2dMode_ || !InitializeD2D()) {
+    const UINT dpi = DPIHelper::GetDpiForWindow(m_hWnd);
+    if (cache.Text && cache.Dpi == dpi && cache.Text->GetWidth() == static_cast<UINT>(layoutArea.Width)
+        && cache.Text->GetHeight() == static_cast<UINT>(layoutArea.Height)) {
+        dirtyRect.Offset(-layoutArea.X, -layoutArea.Y);
+        // Only the area redrawn by the canvas has the current background beneath this element.
+        const bool sameBackground = background
+            ? cache.Background && HaveSamePixels(*background, *cache.Background, dirtyRect)
+            : !cache.Background && bgColor.GetValue() == cache.BackgroundColor.GetValue();
+        if (sameBackground && graphics->DrawImage(cache.Text.get(), layoutArea.X, layoutArea.Y) == Ok) {
+            return;
+        }
+    }
+    if (!storedTextHost_) {
+        storedTextHost_ = std::make_unique<StoredTextHost>(m_hWnd, d2dMode_);
+    }
+    if (storedTextHost_->load(rawText, font, textColor, layoutArea.Width, layoutArea.Height)) {
+        renderText(graphics, background, bgColor, layoutArea, storedTextHost_->services(),
+                   storedTextHost_->services2(), &cache);
+    }
+}
+
+void InputBoxControl::renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
+                                 const Gdiplus::Rect& layoutArea, ITextServices& services, ITextServices2* services2,
+                                 TextRenderCache* cache) {
+    using namespace Gdiplus;
+    const auto drawTextBitmap = [&](HBITMAP bitmap, bool complete) {
+        Bitmap renderedText(bitmap, nullptr);
+        if (graphics->DrawImage(&renderedText, layoutArea.X, layoutArea.Y) != Ok || !cache || !complete) {
+            return;
+        }
+
+        const Rect localRect(0, 0, layoutArea.Width, layoutArea.Height);
+        std::unique_ptr<Bitmap> text(renderedText.Clone(localRect, renderedText.GetPixelFormat()));
+        if (!text || text->GetLastStatus() != Ok) {
+            return;
+        }
+        std::unique_ptr<Bitmap> copiedBackground(background ? background->Clone(localRect, PixelFormat32bppPARGB)
+                                                            : nullptr);
+        if (background && (!copiedBackground || copiedBackground->GetLastStatus() != Ok)) {
+            return;
+        }
+        cache->Text = std::move(text);
+        cache->Background = std::move(copiedBackground);
+        cache->BackgroundColor = bgColor;
+        cache->Dpi = DPIHelper::GetDpiForWindow(m_hWnd);
+    };
+
+    const bool showCaret = !cache && visible_ && caretVisible_ && caretCreated_ && caretBlinkOn_;
+    if (!d2dMode_ || !services2 || !InitializeD2D()) {
         HDC mainHdc = graphics->GetHDC();
 
         // Create a memory DC and bitmap.
@@ -401,23 +738,26 @@ void InputBoxControl::render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* backg
         HBITMAP oldBitmap = memHdc.SelectBitmap(textBitmap);
 
         // Copy the background into the temporary bitmap.
+        bool backgroundReady;
         if (background) {
             Gdiplus::Graphics bgGraphics(memHdc);
-            bgGraphics.DrawImage(background, Gdiplus::Rect(0, 0, layoutArea.Width, layoutArea.Height), 0, 0,
-                                 layoutArea.Width, layoutArea.Height, Gdiplus::UnitPixel);
+            backgroundReady = bgGraphics.DrawImage(background, Gdiplus::Rect(0, 0, layoutArea.Width, layoutArea.Height),
+                                                   0, 0, layoutArea.Width, layoutArea.Height, Gdiplus::UnitPixel)
+                == Ok;
         } else {
             RECT fillRect = { 0, 0, layoutArea.Width, layoutArea.Height };
             CBrush brush;
             brush.CreateSolidBrush(bgColor.ToCOLORREF());
-            memHdc.FillRect(&fillRect, brush);
+            backgroundReady = ::FillRect(memHdc, &fillRect, brush) != 0;
         }
 
         // Render the text over the prepared background.
         memHdc.SetBkMode(TRANSPARENT);
 
         RECTL rc = { 0, 0, static_cast<LONG>(layoutArea.Width), static_cast<LONG>(layoutArea.Height) };
-        services_->TxDraw(DVASPECT_CONTENT, 0, nullptr, nullptr, memHdc, nullptr, &rc, nullptr, nullptr, nullptr, 0, 0);
-        if (visible_ && caretVisible_ && caretCreated_ && caretBlinkOn_) {
+        const HRESULT drawResult = services.TxDraw(DVASPECT_CONTENT, 0, nullptr, nullptr, memHdc, nullptr, &rc,
+                                                     nullptr, nullptr, nullptr, 0, 0);
+        if (showCaret) {
             const int caretWidth = std::max(1, caretWidth_);
 
             if (isCaretItalic()) {
@@ -437,15 +777,9 @@ void InputBoxControl::render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* backg
             }
         }
         graphics->ReleaseHDC(mainHdc);
-        // Composite the temporary bitmap through GDI+ so the canvas clip is preserved.
-        Gdiplus::Bitmap gdipBitmap(textBitmap, nullptr);
-        graphics->DrawImage(&gdipBitmap, layoutArea.X, layoutArea.Y);
-
         memHdc.SelectBitmap(oldBitmap);
-        return;
-    }
-
-    if (!services2_) {
+        // Composite the temporary bitmap through GDI+ so the canvas clip is preserved.
+        drawTextBitmap(textBitmap, backgroundReady && SUCCEEDED(drawResult));
         return;
     }
 
@@ -487,22 +821,26 @@ void InputBoxControl::render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* backg
 
     CRect layoutRect { 0, 0, layoutArea.Width, layoutArea.Height };
     const D2D1_RECT_F bgRect = ScaleRectToLogical(layoutRect, dpiX, dpiY);
+    bool backgroundReady;
     if (background) {
         CComPtr<ID2D1Bitmap> d2dBackground;
         const Gdiplus::Rect sourceRect(0, 0, layoutArea.Width, layoutArea.Height);
-        if (CreateD2DBitmapFromGdiplus(background, sourceRect, &d2dBackground)) {
+        backgroundReady = CreateD2DBitmapFromGdiplus(background, sourceRect, &d2dBackground);
+        if (backgroundReady) {
             renderTarget_->DrawBitmap(d2dBackground, bgRect);
         }
     } else {
         CComPtr<ID2D1SolidColorBrush> backgroundBrush;
-        renderTarget_->CreateSolidColorBrush(ToD2DColor(bgColor), &backgroundBrush);
-        renderTarget_->FillRectangle(bgRect, backgroundBrush);
+        backgroundReady = SUCCEEDED(renderTarget_->CreateSolidColorBrush(ToD2DColor(bgColor), &backgroundBrush));
+        if (backgroundReady) {
+            renderTarget_->FillRectangle(bgRect, backgroundBrush);
+        }
     }
 
     RECTL textRect = { 0, 0, layoutArea.Width, layoutArea.Height };
-    services2_->TxDrawD2D(renderTarget_, &textRect, &layoutRect, 0);
+    const HRESULT drawResult = services2->TxDrawD2D(renderTarget_, &textRect, &layoutRect, 0);
 
-    if (visible_ && caretVisible_ && caretCreated_ && caretBlinkOn_) {
+    if (showCaret) {
         int caretX = MulDiv(caretPos_.x, USER_DEFAULT_SCREEN_DPI, dpiX);
         int caretY = MulDiv(caretPos_.y, USER_DEFAULT_SCREEN_DPI, dpiY);
         int caretWidth = MulDiv(caretWidth_, USER_DEFAULT_SCREEN_DPI, dpiX);
@@ -530,11 +868,10 @@ void InputBoxControl::render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* backg
         renderTarget_.Release();
     }
 
-    if (SUCCEEDED(hr)) {
-        Gdiplus::Bitmap renderedText(textBitmap, nullptr);
-        graphics->DrawImage(&renderedText, layoutArea.X, layoutArea.Y);
-    }
     memHdc.SelectBitmap(oldBitmap);
+    if (SUCCEEDED(hr)) {
+        drawTextBitmap(textBitmap, backgroundReady && SUCCEEDED(drawResult));
+    }
 }
 
 bool InputBoxControl::isCaretItalic() {
@@ -772,19 +1109,53 @@ WORD InputBoxControl::getTextAlignment() {
     return paraFormat_.wAlignment;
 }
 
-void InputBoxControl::setRawText(const std::string& text) {
-    if (!services_)
-        return;
+bool InputBoxControl::streamTextIn(ITextServices& services, const std::string& text) {
     std::stringstream ss(text);
     EDITSTREAM es { };
     es.dwCookie = (DWORD_PTR)&ss;
     es.pfnCallback = &InputBoxControl::EditStreamInCallback;
-    services_->TxSendMessage(EM_STREAMIN, SF_RTF, (LPARAM)&es, nullptr);
-    const std::wstring currentText = getPlainText();
-    if (currentText != lastPlainText_) {
-        lastPlainText_ = currentText;
-        requestContentResize();
+    return SUCCEEDED(services.TxSendMessage(EM_STREAMIN, SF_RTF, reinterpret_cast<LPARAM>(&es), nullptr))
+        && es.dwError == 0;
+}
+
+bool InputBoxControl::loadForEditing(const std::string& rawText, const LOGFONT& font, Gdiplus::Color color) {
+    if (!services_) {
+        return false;
     }
+
+    LRESULT eventMask = 0;
+    services_->TxSendMessage(EM_SETEVENTMASK, 0, 0, &eventMask);
+    constexpr DWORD FONT_MASK
+        = CFM_FACE | CFM_SIZE | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_UNDERLINE | CFM_STRIKEOUT | CFM_OFFSET;
+    bool loaded = SUCCEEDED(services_->TxSetText(L""));
+    if (loaded) {
+        LOGFONT defaultFont = font;
+        if (defaultFont.lfHeight == 0) {
+            defaultFont.lfHeight = -MulDiv(11, DPIHelper::GetDpiForWindow(m_hWnd), 72);
+        }
+        if (defaultFont.lfFaceName[0] == L'\0') {
+            wcscpy_s(defaultFont.lfFaceName, L"Segoe UI Emoji");
+        }
+        setFont(defaultFont, FONT_MASK);
+        setTextColor(color);
+        setTextAlignment(PFA_LEFT);
+        loaded = rawText.empty() || streamTextIn(*services_, rawText);
+    }
+    services_->TxSendMessage(EM_SETSEL, 0, 0, nullptr);
+    POINT scroll { };
+    services_->TxSendMessage(EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&scroll), nullptr);
+    services_->TxSendMessage(EM_EMPTYUNDOBUFFER, 0, 0, nullptr);
+    lastPlainText_ = getPlainText();
+    services_->TxSendMessage(EM_SETEVENTMASK, 0, eventMask, nullptr);
+    return loaded;
+}
+
+void InputBoxControl::setRawText(const std::string& text) {
+    if (!services_ || !streamTextIn(*services_, text)) {
+        return;
+    }
+    lastPlainText_ = getPlainText();
+    requestContentResize();
     onTextChanged(L"");
 }
 
@@ -1128,26 +1499,26 @@ LRESULT InputBoxControl::OnContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&) {
     }
     return 0;
 }
-LRESULT InputBoxControl::OnSetCursor(UINT, WPARAM, LPARAM, BOOL& bHandled) {
+bool InputBoxControl::setMouseCursor(POINT position) {
     if (contextMenuOpened_) {
-        bHandled = TRUE;
-        HCURSOR arrow = LoadCursor(nullptr, IDC_ARROW);
-        ::SetCursor(arrow);
-        return TRUE;
+        ::SetCursor(::LoadCursor(nullptr, IDC_ARROW));
+        return true;
+    }
+    if (!services_) {
+        return false;
     }
 
-    POINT position { };
-    GetCursorPos(&position);
-    TxScreenToClient(&position);
-
     CClientDC hdc(m_hWnd);
-
-    RECT rect = { 0 };
+    RECT rect { };
     GetClientRect(&rect);
+    return services_->OnTxSetCursor(DVASPECT_CONTENT, 0, nullptr, nullptr, hdc, nullptr, &rect, position.x, position.y)
+        == S_OK;
+}
 
-    services_->OnTxSetCursor(DVASPECT_CONTENT, 0, nullptr, nullptr, hdc, nullptr, &rect, position.x, position.y);
-
-    return 0;
+LRESULT InputBoxControl::OnSetCursor(UINT, WPARAM, LPARAM, BOOL& bHandled) {
+    POINT position { };
+    bHandled = ::GetCursorPos(&position) && TxScreenToClient(&position) && setMouseCursor(position);
+    return bHandled;
 }
 
 LRESULT InputBoxControl::OnGetObject(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
@@ -1175,26 +1546,29 @@ LRESULT InputBoxControl::OnGetObject(UINT uMsg, WPARAM wParam, LPARAM lParam, BO
 
 LRESULT InputBoxControl::OnDpiChanged(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
     renderTarget_.Release();
+    storedTextHost_.reset();
     return 0;
 }
 
 bool InputBoxControl::InitializeD2D() {
-    if (!d2dFactory_) {
-        HRESULT hr = D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, &d2dFactory_);
-        if (FAILED(hr)) {
+    if (!renderTarget_) {
+        static thread_local const auto factory = [] {
+            CComPtr<ID2D1Factory> result;
+            D2D1CreateFactory(D2D1_FACTORY_TYPE_SINGLE_THREADED, &result);
+            return result;
+        }();
+        if (!factory) {
             d2dMode_ = false;
             return false;
         }
-    }
 
-    if (!renderTarget_) {
         int dpi = DPIHelper::GetDpiForWindow(hostWindow_);
 
         D2D1_RENDER_TARGET_PROPERTIES props = D2D1::RenderTargetProperties(
             D2D1_RENDER_TARGET_TYPE_DEFAULT,
             D2D1::PixelFormat(DXGI_FORMAT_B8G8R8A8_UNORM, D2D1_ALPHA_MODE_PREMULTIPLIED), dpi, dpi);
 
-        HRESULT hr = d2dFactory_->CreateDCRenderTarget(&props, &renderTarget_);
+        HRESULT hr = factory->CreateDCRenderTarget(&props, &renderTarget_);
         return SUCCEEDED(hr);
     }
     return true;
@@ -1358,13 +1732,7 @@ HRESULT InputBoxControl::TxGetViewInset(LPRECT prc) {
         return E_POINTER;
     }
 
-    constexpr int MIN_HORIZONTAL_PADDING = 4;
-    constexpr int HIMETRIC_UNITS_PER_INCH = 2540;
-    const int dpi = DPIHelper::GetDpiForWindow(m_hWnd);
-    const int fontHeight = std::abs(logFont_.lfHeight);
-    const int horizontalPadding = (std::max)(MIN_HORIZONTAL_PADDING, fontHeight / 4);
-    const LONG horizontalInset = MulDiv(horizontalPadding, HIMETRIC_UNITS_PER_INCH, dpi);
-    SetRect(prc, horizontalInset, 0, horizontalInset, 0);
+    *prc = GetTextViewInset(logFont_, m_hWnd);
     return S_OK;
 }
 

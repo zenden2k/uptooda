@@ -3489,8 +3489,8 @@ msgstr "Codul"
 msgid "Specify account..."
 msgstr "Setati utilizator..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
-msgid "Speech baloon"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1154
+msgid "Speech balloon"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93

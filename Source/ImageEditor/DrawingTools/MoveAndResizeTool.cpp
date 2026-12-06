@@ -25,9 +25,9 @@
 #include "../Canvas.h"
 #include "../Document.h"
 #include "../MovableElements.h"
-#include "../SpeechBaloon.h"
-#include "Core/Utils/CoreUtils.h"
+#include "../SpeechBalloon.h"
 #include "3rdpart/GdiPlusH.h"
+#include "Core/Utils/CoreUtils.h"
 
 namespace ImageEditor {
 
@@ -109,6 +109,8 @@ void MoveAndResizeTool::beginDraw( int x, int y ) {
 
         createElement();
         elementJustCreated_ = true;
+        selectionStartZoomedPoint_ = { canvas_->mouseClientPoint_.x + canvas_->scrollOffset_.x,
+                                       canvas_->mouseClientPoint_.y + canvas_->scrollOffset_.y };
 
         if ( currentElement_ ) {
             if (currentElement_->isResizable()) {
@@ -136,7 +138,7 @@ void MoveAndResizeTool::beginDraw( int x, int y ) {
 
 void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
     if ( currentElement_ && currentElement_->isResizable() && draggedBoundary_.bt!= BoundaryType::btNone ) {
-        if (currentElement_->getType() == ElementType::etSpeechBaloon
+        if (currentElement_->getType() == ElementType::etSpeechBalloon
             && draggedBoundary_.gpt == MovableElement::GripPointType::gptNone) {
             POINT* leftPoint = currentElement_->getMinPoint(axisX);
             POINT* rightPoint = currentElement_->getMaxPoint(axisX);
@@ -176,8 +178,8 @@ void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
                 break;
             }
 
-            auto* speechBaloon = dynamic_cast<SpeechBaloon*>(currentElement_);
-            speechBaloon->TextElement::resize(speechBaloon->getWidth(), speechBaloon->getHeight());
+            auto* speechBalloon = dynamic_cast<SpeechBalloon*>(currentElement_);
+            speechBalloon->TextElement::resize(speechBalloon->getWidth(), speechBalloon->getHeight());
 
             const RECT paintBoundingRect = currentElement_->getPaintBoundingRect();
             RECT updateRect;
@@ -291,7 +293,7 @@ void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
 
     if ( currentElement_ ) {
         POINT pt = { x, y };
-        if (currentElement_->isResizable()) {
+        if (currentElement_->isResizable() && !updateNewSelectionBounds()) {
             currentElement_->setEndPoint(pt);
         }
         RECT paintBoundingRect = currentElement_->getPaintBoundingRect();
@@ -303,8 +305,29 @@ void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
     }
 }
 
+bool MoveAndResizeTool::updateNewSelectionBounds() {
+    if (!elementJustCreated_ || canvas_->getZoomFactor() >= 1
+        || (elementType_ != ElementType::etCrop && elementType_ != ElementType::etSelection)) {
+        return false;
+    }
+
+    const POINT end = { canvas_->mouseClientPoint_.x + canvas_->scrollOffset_.x,
+                        canvas_->mouseClientPoint_.y + canvas_->scrollOffset_.y };
+    if (PointsEqual(selectionStartZoomedPoint_, end)) {
+        currentElement_->setStartPoint(startPoint_);
+        currentElement_->setEndPoint(startPoint_);
+        return true;
+    }
+
+    const RECT bounds = canvas_->getImageSelectionBounds(selectionStartZoomedPoint_, end);
+    currentElement_->setStartPoint({ bounds.left, bounds.top });
+    currentElement_->setEndPoint({ bounds.right - 1, bounds.bottom - 1 });
+    return true;
+}
+
 void MoveAndResizeTool::endDraw( int x, int y ) {
     if ( currentElement_ ) {
+        updateNewSelectionBounds();
         currentElement_->endMove();
         if ( currentElement_->getType() == ElementType::etCrop) {
             canvas_->onCropFinished(currentElement_->getX(), currentElement_->getY(), currentElement_->getWidth(), currentElement_->getHeight());
@@ -375,10 +398,11 @@ void MoveAndResizeTool::createElement() {
             currentElement_ = new Line(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
             break;
         case ElementType::etText:
-            currentElement_ = new TextElement(canvas_, 0, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getFillTextBackground());
+            currentElement_ = new TextElement(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y,
+                                              canvas_->getFillTextBackground());
             break;
-        case ElementType::etSpeechBaloon:
-            currentElement_ = new SpeechBaloon(canvas_, nullptr, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        case ElementType::etSpeechBalloon:
+            currentElement_ = new SpeechBalloon(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
             break;
         case ElementType::etSelection:
             currentElement_ = new Selection(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
@@ -503,8 +527,8 @@ void MoveAndResizeTool::mouseDoubleClick(int x, int y)
 {
     MovableElement* el = canvas_->getElementAtPosition(x,y);
     if (el && IsTextElementType(el->getType()) && !IsTextElementType(elementType_)) {
-        const DrawingToolType toolType = el->getType() == ElementType::etSpeechBaloon
-            ? DrawingToolType::dtSpeechBaloon
+        const DrawingToolType toolType = el->getType() == ElementType::etSpeechBalloon
+            ? DrawingToolType::dtSpeechBalloon
             : DrawingToolType::dtText;
         // WARNING!!! After this line "this" is DELETED!!!!
         AbstractDrawingTool* dtool = canvas_->setDrawingToolType(toolType, true);

@@ -17,6 +17,10 @@ ImageEditorConfigurationProvider::ImageEditorConfigurationProvider() {
     searchEngine_ = settings->imageSearchServer;
     fillTextBackground_ = settings->ImageEditorSettings.FillTextBackground;
     arrowMode_ = settings->ImageEditorSettings.ArrowType;
+    if (settings->ImageEditorSettings.SpeechBalloonShape
+        == static_cast<int>(ImageEditor::SpeechBalloonShape::ROUNDED_RECTANGLE)) {
+        speechBalloonShape_ = ImageEditor::SpeechBalloonShape::ROUNDED_RECTANGLE;
+    }
     invertSelection_ = settings->ImageEditorSettings.InvertSelection;
     closeWindowAfterActionInFullScreen_ = settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen;
     drawBorder_ = settings->ImageEditorSettings.DrawBorder;
@@ -37,6 +41,7 @@ void ImageEditorConfigurationProvider::saveConfiguration() {
     settings->ImageEditorSettings.StepForegroundColor = stepForegroundColor_;
     settings->ImageEditorSettings.StepBackgroundColor = stepBackgroundColor_;
     settings->ImageEditorSettings.ArrowType = arrowMode_;
+    settings->ImageEditorSettings.SpeechBalloonShape = static_cast<int>(speechBalloonShape_);
     settings->ImageEditorSettings.InvertSelection = invertSelection_;
     settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen = closeWindowAfterActionInFullScreen_;
     settings->ImageEditorSettings.DrawBorder = drawBorder_;

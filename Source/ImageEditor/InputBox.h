@@ -1,12 +1,21 @@
 #ifndef IMAGEEDITOR_INPUTBOX_H
 #define IMAGEEDITOR_INPUTBOX_H
 
+#include <memory>
+
 #include <boost/signals2.hpp>
 
 #include "3rdpart/GdiPlusH.h"
 #include "MovableElement.h"
 
 namespace ImageEditor {
+struct TextRenderCache {
+    std::unique_ptr<Gdiplus::Bitmap> Text;
+    std::unique_ptr<Gdiplus::Bitmap> Background;
+    Gdiplus::Color BackgroundColor;
+    UINT Dpi = 0;
+};
+
 class InputBox {
 public:
     virtual ~InputBox() { };
@@ -26,6 +35,7 @@ public:
     virtual void setHostWindow(HWND wnd) = 0;
     virtual std::string getRawText() = 0;
     virtual bool isEmpty() = 0;
+    virtual bool setMouseCursor(POINT position) = 0;
     virtual std::unique_ptr<Gdiplus::Bitmap> prepareBackground(Gdiplus::Bitmap* source, const Gdiplus::Rect& rc) = 0;
     virtual LRESULT handleMessage(UINT message, WPARAM wParam, LPARAM lParam) = 0;
     boost::signals2::signal<void(LPCTSTR)> onTextChanged;

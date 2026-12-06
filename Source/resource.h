@@ -214,7 +214,7 @@
 #define IDI_ICON17                      357
 #define IDB_ICONSEARCHSMALL             358
 #define IDI_ICONSETTINGSBLUE            359
-#define IDB_ICONTOOLSPEECHBALOON        361
+#define IDB_ICONTOOLSPEECHBALLOON 361
 #define IDI_ICONALIGNLEFT               362
 #define IDI_ICONALIGNCENTER             363
 #define IDI_ICONALIGNRIGHT              364

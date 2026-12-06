@@ -70,7 +70,7 @@ IDB_ICONTOOLBRUSHPNG    PNG                     "res\\ImageEditor\\icon_tool_bru
 
 IDB_ICONTOOLTEXTPNG     PNG                     "res\\ImageEditor\\icon_tool_text.png"
 
-IDB_ICONTOOLSPEECHBALOON PNG                     "res\\ImageEditor\\icon_tool_speech_baloon.png"
+IDB_ICONTOOLSPEECHBALLOON PNG                     "res\\ImageEditor\\icon_tool_speech_balloon.png"
 
 IDB_ICONTOOLFILLEDRECTANGLE PNG                     "res\\ImageEditor\\icon_tool_filled_rectangle.png"
 

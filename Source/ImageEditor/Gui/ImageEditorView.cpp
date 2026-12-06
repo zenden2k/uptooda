@@ -183,7 +183,8 @@ void CImageEditorView::setCanvas(Canvas* canvas) {
 }
 
 LRESULT CImageEditorView::OnMouse(UINT message, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
-    bHandled = message != WM_RBUTTONUP && message != WM_CAPTURECHANGED;
+    const bool isMiddleClick = message == WM_MBUTTONDOWN || message == WM_MBUTTONDBLCLK;
+    bHandled = !isMiddleClick && message != WM_RBUTTONUP && message != WM_CAPTURECHANGED;
     if (!canvas_) {
         return 0;
     }
@@ -194,7 +195,11 @@ LRESULT CImageEditorView::OnMouse(UINT message, WPARAM wParam, LPARAM lParam, BO
     }
     POINT scrollOffset;
     GetScrollOffset(scrollOffset);
-    canvas_->handleMouseMessage(message, wParam, clientPoint, scrollOffset);
+    const bool handled = canvas_->handleMouseMessage(message, wParam, clientPoint, scrollOffset);
+    if (isMiddleClick) {
+        bHandled = handled;
+        return 0;
+    }
 
     if (message == WM_MOUSEMOVE || message == WM_LBUTTONDOWN) {
         POINT screenPoint = clientPoint;
@@ -269,7 +274,12 @@ void CImageEditorView::updateView(Canvas* canvas, Gdiplus::Rect rect, bool fullR
     GetScrollOffset(scrollOffset);
     canvas->setScrollOffset(scrollOffset);
     const POINT topLeft = canvas->imageToClient({ rect.X, rect.Y });
-    const POINT bottomRight = canvas->imageToClient({ rect.GetRight(), rect.GetBottom() });
+    POINT bottomRight = canvas->imageToClient({ rect.GetRight(), rect.GetBottom() });
+    if (canvas->getZoomFactor() < 1) {
+        // Include the last destination pixel when a source edge falls between screen pixels.
+        ++bottomRight.x;
+        ++bottomRight.y;
+    }
     const RECT clientRect = { topLeft.x, topLeft.y, bottomRight.x, bottomRight.y };
     InvalidateRect(&clientRect);
 }
@@ -307,7 +317,20 @@ void CImageEditorView::updateCanvasCursor(UINT dpi) {
     GetScrollOffset(scrollOffset);
     canvas_->setScrollOffset(scrollOffset);
 
-    auto cursorType = canvas_->containsClientPoint(cursorPoint) ? canvas_->getCursor() : CursorType::ctDefault;
+    const bool insideCanvas = canvas_->containsClientPoint(cursorPoint);
+    if (insideCanvas && !canvas_->isDrawing()) {
+        if (auto* textElement = canvas_->activeTextElement()) {
+            const POINT imagePoint = canvas_->clientToImage(cursorPoint);
+            const auto inputRect = textElement->getInputBoxRect();
+            if (inputRect.Contains(imagePoint.x, imagePoint.y)
+                && textElement->getInputBox()->setMouseCursor(
+                    { imagePoint.x - inputRect.X, imagePoint.y - inputRect.Y })) {
+                return;
+            }
+        }
+    }
+
+    auto cursorType = insideCanvas ? canvas_->getCursor() : CursorType::ctDefault;
     if (cursorType == CursorType::ZOOM_IN && (GetKeyState(VK_CONTROL) & 0x8000)) {
         cursorType = CursorType::ZOOM_OUT;
     }

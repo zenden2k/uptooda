@@ -30,23 +30,13 @@ TextTool::TextTool(Canvas* canvas, ElementType elementType) : MoveAndResizeTool(
 void TextTool::beginDraw(int x, int y) {
     allowCreatingElements_ = true;
     auto* textEl = dynamic_cast<TextElement*>(currentElement_);
-    if (textEl && textEl->getInputBox()->isVisible()) {
+    if (textEl && textEl->getInputBox() && textEl->getInputBox()->isVisible()) {
         allowCreatingElements_ = false;
     }
     MoveAndResizeTool::beginDraw(x, y);
     allowCreatingElements_ = true;
-    if (currentElement_) {
-        auto* textElement = dynamic_cast<TextElement*>(currentElement_);
-
-        if (textElement) {
-            auto input = textElement->getInputBox();
-            if (input) {
-                textElement->beginEdit();
-                input->show(true);
-                canvas_->setCurrentlyEditedTextElement(textElement);
-                canvas_->onTextEditStarted(textElement);
-            }
-        }
+    if (auto* textElement = dynamic_cast<TextElement*>(currentElement_)) {
+        textElement->beginEdit();
     }
 }
 
@@ -59,9 +49,9 @@ void TextTool::endDraw(int x, int y) {
 
     int width = currentElement_->getWidth();
     int height = currentElement_->getHeight();
-    const bool isSpeechBaloon = currentElement_->getType() == ElementType::etSpeechBaloon;
-    const int minWidth = isSpeechBaloon ? 180 : 150;
-    const int minHeight = isSpeechBaloon ? 50 : 30;
+    const bool isSpeechBalloon = currentElement_->getType() == ElementType::etSpeechBalloon;
+    const int minWidth = isSpeechBalloon ? 180 : 150;
+    const int minHeight = isSpeechBalloon ? 50 : 30;
     if (elementJustCreated_ && width < minWidth) {
         width = minWidth;
     }
@@ -71,48 +61,45 @@ void TextTool::endDraw(int x, int y) {
     }
     currentElement_->resize(width, height);
     auto* textElement = dynamic_cast<TextElement*>(currentElement_);
-    const Gdiplus::Rect textRect = textElement->getInputBoxRect();
-    RECT inputRect = { textRect.X, textRect.Y, textRect.GetRight(), textRect.GetBottom() };
-    std::shared_ptr<InputBox> inputBox = textElement ? textElement->getInputBox() : nullptr;
-    if (!inputBox) {
-        inputBox = canvas_->getInputBox(inputRect);
-        inputBox->setWordWrap(false);
-        inputBox->setAutoVerticalScroll(false);
-        textElement->setInputBox(inputBox);
-        canvas_->onTextEditStarted(textElement);
+    if (!textElement) {
+        return;
     }
-    //    currentElement_ = new TextElement(canvas_,inputBox, xStart,yStart, xEnd, yEnd);
     if (elementJustCreated_) {
         textElement->setColor(foregroundColor_);
     }
+    if (!textElement->isSelected()) {
+        textElement->setSelected(true);
+        canvas_->selectionChanged();
+    }
     textElement->beginEdit();
-    canvas_->setCurrentlyEditedTextElement(textElement);
-    textElement->setSelected(true);
-    inputBox->show(true);
-    inputBox->invalidate();
     textElement->setDrawDashedRectangle(false);
-    // currentElement_ = new TextElement(canvas_,inputBox, xStart,yStart, xEnd, yEnd);
-    // canvas_->addMovableElement(currentElement_);
-    // MoveAndResizeTool::endDraw( x, y);
-    canvas_->updateView();
+    canvas_->updateView(textElement->getPaintBoundingRect());
 }
 
 void TextTool::render(Painter* gr) { }
 
 CursorType TextTool::getCursor(int x, int y) {
     CursorType ct = MoveAndResizeTool::getCursor(x, y);
-    auto* textElement = dynamic_cast<TextElement*>(currentElement_);
+    auto* textElement = dynamic_cast<TextElement*>(canvas_->getElementAtPosition(x, y));
+
     auto inputBox = textElement ? textElement->getInputBox() : nullptr;
     const Gdiplus::Rect inputRect = textElement ? textElement->getInputBoxRect() : Gdiplus::Rect();
-    if (textElement && inputBox && inputBox->isVisible() && textElement->isSelected() && x >= inputRect.X
-        && x < inputRect.GetRight() && y >= inputRect.Y && y < inputRect.GetBottom()) {
+    const bool inputBoxUnderCursor = textElement && inputBox && inputBox->isVisible() && textElement->isSelected() && x >= inputRect.X
+        && x < inputRect.GetRight() && y >= inputRect.Y && y < inputRect.GetBottom();
+
+    if (inputBoxUnderCursor) {
         return CursorType::ctEdit;
     }
-    if ((ct == CursorType::ctDefault
+
+    if (!textElement && elementType_ == ElementType::etSpeechBalloon) {
+        ct = CursorType::ctCross;
+    }
+
+    /*if ((ct == CursorType::ctDefault
          || (ct == CursorType::ctMove && canvas_->getElementAtPosition(x, y) != currentElement_))
         && (!inputBox || !inputBox->isVisible())) {
-        ct = CursorType::ctEdit;
-    }
+        ct =  CursorType::ctEdit;
+    }*/
     return ct;
 }
 

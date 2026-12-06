@@ -10,6 +10,7 @@
 #include "CustomTrackBarControl.h"
 #include "3rdpart/GdiPlusH.h"
 #include "Core/Utils/CoreTypes.h"
+#include "ImageEditor/BasicTypes.h"
 
 constexpr UINT MTBM_DROPDOWNMOUSEDOWN = WM_USER + 400;
 constexpr UINT MTBM_FONTSIZECHANGE = WM_USER + 401;
@@ -21,6 +22,7 @@ constexpr UINT MTBM_CANCEL = WM_USER + 406;
 constexpr UINT MTBM_INVERTSELECTIONCHANGE = WM_USER + 407;
 constexpr UINT MTBM_DRAWBORDERCHANGE = WM_USER + 408;
 constexpr UINT MTBM_DROPDOWNCLICKED = WM_USER + 409;
+constexpr UINT MTBM_SPEECHBALLOONSHAPECHANGE = WM_USER + 410;
 namespace ImageEditor {
 
 constexpr float BLUR_RADIUS_PRECISION = 4.0f;
@@ -34,10 +36,16 @@ public:
     static constexpr int kTinyComboDropdownTimer = 42;
     static constexpr int kSubpanelWidth = 360;
 
-    enum {ID_FONTSIZEEDITCONTROL = 12001, ID_STEPINITIALVALUE, ID_FILLBACKGROUNDCHECKBOX, ID_ARROWTYPECOMBOBOX, ID_APPLYBUTTON,
+    enum {
+        ID_FONTSIZEEDITCONTROL = 12001,
+        ID_STEPINITIALVALUE,
+        ID_FILLBACKGROUNDCHECKBOX,
+        ID_ARROWTYPECOMBOBOX,
+        ID_APPLYBUTTON,
         ID_CANCELOPERATIONBUTTON,
         ID_INVERTSELECTIONCHECKBOX,
-        ID_DRAWBORDERCHECKBOX
+        ID_DRAWBORDERCHECKBOX,
+        ID_SPEECHBALLOONSHAPECOMBOBOX
     };
     class ToolbarItemDelegate;
     struct Item {
@@ -109,6 +117,8 @@ public:
     void setDrawBorderCheckbox(bool enable);
     int getArrowType() const;
     void setArrowType(int type);
+    void showSpeechBalloonShapeCombo(bool show);
+    void setSpeechBalloonShape(SpeechBalloonShape shape);
     void setMovable(bool value);
     void setShowButtonText(bool show);
     void enableButton(int index, bool enable);
@@ -143,6 +153,8 @@ public:
         COMMAND_HANDLER(ID_INVERTSELECTIONCHECKBOX, BN_CLICKED, OnInvertSelectionCheckboxClicked)
         COMMAND_HANDLER(ID_DRAWBORDERCHECKBOX, BN_CLICKED, OnDrawBorderCheckboxClicked)
         COMMAND_HANDLER(ID_ARROWTYPECOMBOBOX, CBN_SELCHANGE, OnArrowTypeComboChange)
+        COMMAND_HANDLER(ID_SPEECHBALLOONSHAPECOMBOBOX, CBN_SELCHANGE, OnSpeechBalloonShapeComboChange)
+        COMMAND_HANDLER(ID_SPEECHBALLOONSHAPECOMBOBOX, CBN_SELENDOK, OnSpeechBalloonShapeComboChange)
         COMMAND_ID_HANDLER(ID_APPLYBUTTON, OnApplyButtonClicked)
         COMMAND_ID_HANDLER(ID_CANCELOPERATIONBUTTON, OnCancelOperationButtonClicked)
     END_MSG_MAP()
@@ -176,6 +188,7 @@ public:
     LRESULT OnInvertSelectionCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnDrawBorderCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnArrowTypeComboChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
+    LRESULT OnSpeechBalloonShapeComboChange(WORD notifyCode, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnApplyButtonClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnCancelOperationButtonClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     SIZE CalcItemSize(Gdiplus::Graphics* gr, int index, int x, int y, bool expand = false);
@@ -197,6 +210,7 @@ public:
     CButton invertSelectionCheckbox_;
     CButton drawBorderCheckbox_;
     CComboBox arrowTypeCombobox_;
+    CComboBox speechBalloonShapeCombobox_;
     CButton applyButton_;
     CButton cancelOperationButton_;
     CToolTipCtrl tooltip_;

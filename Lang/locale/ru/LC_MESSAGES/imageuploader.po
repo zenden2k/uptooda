@@ -3334,9 +3334,9 @@ msgstr "Исходный код"
 msgid "Specify account..."
 msgstr "Задать пользователя..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
-msgid "Speech baloon"
-msgstr "Речь"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1154
+msgid "Speech balloon"
+msgstr "Речевое облако"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
 msgid "Start"

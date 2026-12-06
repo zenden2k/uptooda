@@ -53,6 +53,10 @@ public:
     bool CreateD2DBitmapFromGdiplus(Gdiplus::Bitmap* gdipBitmap, Gdiplus::Rect sourceRect, ID2D1Bitmap** d2dBitmap);
     void render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
                 Gdiplus::Rect layoutArea) override;
+    bool loadForEditing(const std::string& rawText, const LOGFONT& font, Gdiplus::Color color);
+    void renderStoredText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
+                          Gdiplus::Rect layoutArea, const std::string& rawText, const LOGFONT& font,
+                          Gdiplus::Color textColor, TextRenderCache& cache);
     bool isVisible() override;
     void invalidate() override;
     void setWordWrap(bool enabled) override;
@@ -64,6 +68,7 @@ public:
     void setRawText(const std::string& text) override;
     std::string getRawText() override;
     bool isEmpty() override;
+    bool setMouseCursor(POINT position) override;
     LRESULT handleMessage(UINT message, WPARAM wParam, LPARAM lParam) override;
 
     // WTL messages
@@ -245,11 +250,16 @@ public:
     std::unique_ptr<Gdiplus::Bitmap> prepareBackground(Gdiplus::Bitmap* source, const Gdiplus::Rect& rc) override;
 
 private:
+    class StoredTextHost;
     // Engine creation and default settings.
     bool CreateTextServices();
     void ApplyDefaults();
     std::wstring getPlainText();
     void requestContentResize();
+    static bool streamTextIn(ITextServices& services, const std::string& text);
+    void renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
+                    const Gdiplus::Rect& layoutArea, ITextServices& services, ITextServices2* services2,
+                    TextRenderCache* cache);
 
     // RTF streams.
     static DWORD CALLBACK EditStreamOutCallback(DWORD_PTR dwCookie, LPBYTE pbBuff, LONG cb, LONG* pcb);
@@ -277,8 +287,8 @@ private:
     CComPtr<ITextServices> services_;
     CComPtr<ITextServices2> services2_;
     CComPtr<IUnknown> servicesUnk_;
-    CComPtr<ID2D1Factory> d2dFactory_;
     CComPtr<ID2D1DCRenderTarget> renderTarget_;
+    std::unique_ptr<StoredTextHost> storedTextHost_;
     // CComPtr<ID2D1HwndRenderTarget> renderTarget_;
     RECT clientRect_ { };
     POINT canvasOrigin_ { };
@@ -312,7 +322,7 @@ private:
     bool caretCreated_ = false;
     bool caretBlinkOn_ = true;
     CComPtr<ID2D1Bitmap> d2dCaretBitmap_;
-    HWND hostWindow_;
+    HWND hostWindow_ = nullptr;
     std::unique_ptr<WindowlessRichEditUIA> richEditUIA_;
     bool isResizing_ { false };
     bool acceptRequestedResize_ { false };

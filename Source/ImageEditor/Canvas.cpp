@@ -21,6 +21,7 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <utility>
 
 #include "3rdpart/GdiPlusH.h"
 #include "Core/Logging.h"
@@ -31,6 +32,7 @@
 #include "ImageEditor/Gui/InputBoxControl.h"
 #include "InputBox.h"
 #include "MovableElements.h"
+#include "SpeechBalloon.h"
 
 namespace ImageEditor {
 
@@ -54,7 +56,6 @@ Canvas::Canvas(HWND parent) {
     overlay_ = nullptr;
     showOverlay_ = false;
     zoomFactor_ = 1;
-    currentlyEditedTextElement_ = nullptr;
     foregroundColor_ = Gdiplus::Color(255, 0, 0);
     backgroundColor_ = Gdiplus::Color(255, 255, 255);
     textColor_ = Gdiplus::Color(255, 0, 0, 0);
@@ -129,6 +130,14 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
         const int steps = zoomWheelDelta_ / WHEEL_DELTA;
         zoomWheelDelta_ %= WHEEL_DELTA;
         zoomBySteps(steps, clientPoint, scrollOffset);
+        return true;
+    }
+
+    if (message == WM_MBUTTONDOWN || message == WM_MBUTTONDBLCLK) {
+        if (!containsClientPoint(clientPoint)) {
+            return false;
+        }
+        setZoomFactor(1.0f, clientPoint, scrollOffset);
         return true;
     }
 
@@ -222,6 +231,23 @@ POINT Canvas::clientToImage(POINT point) const {
              ZoomedToImagePixel(point.y + scrollOffset_.y, size.cy, canvasHeight_) };
 }
 
+RECT Canvas::getImageSelectionBounds(POINT zoomedStart, POINT zoomedEnd) const {
+    const SIZE size = getZoomedSize();
+    const auto getRange = [](LONG first, LONG last, LONG zoomedExtent, int imageExtent) {
+        first = std::clamp(first, 0L, zoomedExtent - 1);
+        last = std::clamp(last, 0L, zoomedExtent - 1);
+        const auto [low, high] = std::minmax(first, last);
+        // The outermost screen pixels also represent the edges of the image.
+        const LONG left = low == 0 ? 0 : ZoomedToImagePixel(low, zoomedExtent, imageExtent);
+        const LONG right
+            = high == zoomedExtent - 1 ? imageExtent : ZoomedToImagePixel(high, zoomedExtent, imageExtent) + 1;
+        return std::pair { left, right };
+    };
+    const auto [left, right] = getRange(zoomedStart.x, zoomedEnd.x, size.cx, canvasWidth_);
+    const auto [top, bottom] = getRange(zoomedStart.y, zoomedEnd.y, size.cy, canvasHeight_);
+    return { left, top, right, bottom };
+}
+
 POINT Canvas::imageToClient(POINT point) const {
     point = imageToZoomed(point);
     return { point.x - scrollOffset_.x, point.y - scrollOffset_.y };
@@ -234,9 +260,7 @@ POINT Canvas::imageToZoomed(POINT point) const {
 }
 
 TextElement* Canvas::activeTextElement() const {
-    auto* element = currentlyEditedTextElement_;
-    return element && element->isSelected() && element->getInputBox() && element->getInputBox()->isVisible() ? element
-                                                                                                             : nullptr;
+    return getCurrentlyEditedTextElement();
 }
 
 bool Canvas::forwardTextMouse(UINT message, WPARAM wParam, POINT imagePoint) {
@@ -682,8 +706,8 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
         setCursor(CursorType::ZOOM_IN);
     } else if (toolType == DrawingToolType::dtText) {
         currentDrawingTool_ = new TextTool(this);
-    } else if (toolType == DrawingToolType::dtSpeechBaloon) {
-        currentDrawingTool_ = new TextTool(this, ElementType::etSpeechBaloon);
+    } else if (toolType == DrawingToolType::dtSpeechBalloon) {
+        currentDrawingTool_ = new TextTool(this, ElementType::etSpeechBalloon);
     } else if (toolType == DrawingToolType::dtCrop) {
         currentDrawingTool_ = new CropTool(this);
         showOverlay(true);
@@ -838,6 +862,7 @@ int Canvas::deleteSelectedElements() {
 
     for (auto it = elementsOnCanvas_.begin(); it != elementsOnCanvas_.end();) {
         if ((*it)->isSelected() && (*it)->getType() != ElementType::etCrop) {
+            (*it)->setSelected(false);
             UndoHistoryItemElement uhie;
             uhie.movableElement = *it;
             uhie.pos = std::distance(elementsOnCanvas_.begin(), it);
@@ -926,6 +951,9 @@ void Canvas::selectionChanged() {
 }
 
 void Canvas::deleteMovableElement(MovableElement* element) {
+    if (inputBoxOwner_ && element == inputBoxOwner_) {
+        inputBoxOwner_->setSelected(false);
+    }
     for (size_t i = 0; i < elementsOnCanvas_.size(); i++) {
         if (elementsOnCanvas_[i] == element) {
             elementsOnCanvas_.erase(elementsOnCanvas_.begin() + i);
@@ -991,11 +1019,9 @@ void Canvas::updateView( const CRgn& region ) {
 void Canvas::updateView(RECT boundingRect) {
     using namespace Gdiplus;
 
-    Rect newRect(std::max<int>(0, boundingRect.left), std::max<int>(0, boundingRect.top),
-                 boundingRect.right - boundingRect.left, boundingRect.bottom - boundingRect.top);
-    newRect.Width = min(canvasWidth_ - newRect.X, newRect.Width);
-    newRect.Height = min(canvasHeight_ - newRect.Y, newRect.Height);
-    if (newRect.Width <= 0 || newRect.Height <= 0) {
+    Rect newRect(boundingRect.left, boundingRect.top, boundingRect.right - boundingRect.left,
+                 boundingRect.bottom - boundingRect.top);
+    if (!newRect.Intersect(Rect(0, 0, canvasWidth_, canvasHeight_))) {
         return;
     }
     canvasChanged_ = true;
@@ -1007,7 +1033,7 @@ void Canvas::updateView(RECT boundingRect) {
     }
 
     if (callback_) {
-        callback_->updateView(this, updatedRect_, /*fullRender_*/ true);
+        callback_->updateView(this, updatedRect_, fullRender_ || hasBlurRectangles());
     }
 }
 
@@ -1044,9 +1070,8 @@ void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport, bool includeOverla
     }
     if (fullRender_) {
         rc = Rect(0, 0, getWidth(), getHeigth());
-    } else if (!forExport) {
-        // Windowless RichEdit rendering is composited separately from the element shape. Include every text
-        // element in the dirty region so a repaint of an earlier element cannot leave a later text layer stale.
+    } else if (!forExport && hasBlurRectangles()) {
+        // Keep the text layers available when blur and pixelation sample the canvas buffer.
         for (auto* element : elementsOnCanvas_) {
             if (!IsTextElementType(element->getType())) {
                 continue;
@@ -1120,20 +1145,19 @@ void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport, bool includeOverla
             }
         }*/
 
-    for (auto& element : elementsOnCanvas_) {
-        RECT paintRect = element->getPaintBoundingRect();
+    const RECT dirtyRect = { rc.X, rc.Y, rc.GetRight(), rc.GetBottom() };
+    for (auto* element : elementsOnCanvas_) {
+        const RECT paintRect = element->getPaintBoundingRect();
         RECT intersection;
-        RECT rect = { rc.X, rc.Y, rc.GetRight(), rc.GetBottom() };
-        IntersectRect(&intersection, &paintRect, &rect);
-        if (!fullRender_ && intersection.left == 0 && intersection.right == 0 && intersection.top == 0
-            && intersection.bottom == 0) {
+        if (!fullRender_ && !IntersectRect(&intersection, &paintRect, &dirtyRect)) {
             continue;
         }
 
-        if (IsTextElementType(element->getType())) {
+        auto* textElement = IsTextElementType(element->getType()) ? static_cast<TextElement*>(element) : nullptr;
+        if (textElement && textElement->hasRenderableText()) {
             bufferedGr_->Flush();
             bufferedGr_.reset();
-            dynamic_cast<TextElement*>(element)->prepareBackground(buffer_.get());
+            textElement->prepareBackground(buffer_.get());
             bufferedGr_ = std::make_unique<Gdiplus::Graphics>(buffer_.get());
             bufferedGr_->SetPageUnit(Gdiplus::UnitPixel);
             bufferedGr_->SetSmoothingMode(SmoothingModeAntiAlias);
@@ -1163,7 +1187,7 @@ void Canvas::getElementsByType(ElementType elementType, std::vector<MovableEleme
 }
 
 void Canvas::zoomBySteps(int steps, POINT anchor, POINT scrollOffset) {
-    if (!steps || isDrawing() || textMouseCaptured_ || !doc_) {
+    if (!steps) {
         return;
     }
     // Whole-number magnification gives every image pixel a square block of screen pixels.
@@ -1172,15 +1196,19 @@ void Canvas::zoomBySteps(int steps, POINT anchor, POINT scrollOffset) {
     const int current
         = static_cast<int>(std::lower_bound(ZOOM_LEVELS.begin(), ZOOM_LEVELS.end(), zoomFactor_) - ZOOM_LEVELS.begin());
     const int next = std::clamp(current + steps, 0, static_cast<int>(ZOOM_LEVELS.size()) - 1);
-    if (next == current) {
+    setZoomFactor(ZOOM_LEVELS[next], anchor, scrollOffset);
+}
+
+void Canvas::setZoomFactor(float zoomFactor, POINT anchor, POINT scrollOffset) {
+    if (zoomFactor == zoomFactor_ || isDrawing() || textMouseCaptured_ || !doc_) {
         return;
     }
 
     const SIZE oldSize = getZoomedSize();
-    if (zoomFactor_ == 1 || ZOOM_LEVELS[next] == 1) {
+    if (zoomFactor_ == 1 || zoomFactor == 1) {
         fullRender_ = true;
     }
-    zoomFactor_ = ZOOM_LEVELS[next];
+    zoomFactor_ = zoomFactor;
     const SIZE newSize = getZoomedSize();
     const auto getNewOffset = [](LONG anchor, LONG offset, LONG oldExtent, LONG newExtent, int imageExtent) {
         const LONG oldPosition = std::clamp(anchor + offset, 0L, oldExtent - 1);
@@ -1231,7 +1259,7 @@ bool Canvas::sampleImageColor(POINT imagePoint, Gdiplus::Color& color) {
 }
 
 std::shared_ptr<Gdiplus::Bitmap> Canvas::getBitmapForExport() {
-    if (currentlyEditedTextElement_) {
+    if (inputBoxOwner_) {
         unselectAllElements();
     }
     using namespace Gdiplus;
@@ -1324,6 +1352,9 @@ int Canvas::deleteElementsByType(ElementType elementType) {
     int count = 0;
     for (size_t i = 0; i < elementsOnCanvas_.size(); i++) {
         if (elementsOnCanvas_[i]->getType() == elementType) {
+            if (elementsOnCanvas_[i] == inputBoxOwner_) {
+                inputBoxOwner_->setSelected(false);
+            }
             elementsOnCanvas_.erase(elementsOnCanvas_.begin() + i);
             i--;
             count++;
@@ -1336,6 +1367,9 @@ int Canvas::deleteElementsByType(ElementType elementType) {
 }
 
 void Canvas::deleteAllElements() {
+    if (inputBoxOwner_) {
+        inputBoxOwner_->setSelected(false);
+    }
     for (const auto& it : elementsOnCanvas_) {
         delete it;
     }
@@ -1355,8 +1389,8 @@ CursorType Canvas::getCursor() const {
 }
 
 bool Canvas::undo() {
-    if (currentlyEditedTextElement_) {
-        currentlyEditedTextElement_->setSelected(false);
+    if (inputBoxOwner_) {
+        inputBoxOwner_->setSelected(false);
     }
 
     if (undoHistory_.empty()) {
@@ -1465,7 +1499,8 @@ bool Canvas::undoItem(UndoHistoryItem& item) {
     } else if (item.type == UndoHistoryItemType::uitTextChanged) {
         for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
             auto* textElement = dynamic_cast<TextElement*>(it->movableElement);
-            textElement->restoreTextAndGeometry(it->rawText, it->startPoint, it->endPoint);
+            textElement->restoreTextAndGeometry(it->rawText, it->TextEmpty, it->TextInputSize, it->TextFont,
+                                                it->startPoint, it->endPoint);
         }
         result = true;
     } else if (item.type == UndoHistoryItemType::uitFillBackgroundChanged) {
@@ -1481,6 +1516,15 @@ bool Canvas::undoItem(UndoHistoryItem& item) {
         for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
             it->movableElement->setDrawBorder(it->penSize);
         }
+    } else if (item.type == UndoHistoryItemType::SPEECH_BALLOON_SHAPE_CHANGED) {
+        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
+            auto* balloon = static_cast<SpeechBalloon*>(it->movableElement);
+            balloon->setStartPoint(it->startPoint);
+            balloon->setEndPoint(it->endPoint);
+            balloon->setShape(it->PreviousSpeechBalloonShape, /*fitToInput=*/false);
+        }
+        selectionChanged();
+        result = true;
     }
     return result;
 }
@@ -1543,23 +1587,36 @@ void Canvas::rotate(Gdiplus::RotateFlipType angle) {
     setCropOnExport(oldCropValue);
 }
 
-std::shared_ptr<InputBox> Canvas::getInputBox(const RECT& rect) {
-    auto inputBox = std::make_shared<InputBoxControl>(this);
-    RECT rc = { rect.left + 1, rect.top + 1, rect.right, rect.bottom };
-    DWORD rtlStyle = ServiceLocator::instance()->translator()->isRTL() ? (WS_EX_LAYOUTRTL | WS_EX_RTLREADING) : 0;
-    inputBox->Create(parentWindow_, rc, WS_CHILD | ES_MULTILINE | ES_WANTRETURN | ES_NOHIDESEL, rtlStyle);
+InputBoxControl* Canvas::attachInputBox(TextElement* textElement, const RECT& rect) {
+    if (inputBoxOwner_ && inputBoxOwner_ != textElement) {
+        inputBoxOwner_->setSelected(false);
+    }
+    if (!inputBox_) {
+        auto inputBox = std::make_unique<InputBoxControl>(this);
+        const DWORD rtlStyle = ServiceLocator::instance()->translator()->isRTL() ? WS_EX_LAYOUTRTL | WS_EX_RTLREADING : 0;
+        if (!inputBox->Create(parentWindow_, rect, WS_CHILD | ES_MULTILINE | ES_WANTRETURN | ES_NOHIDESEL, rtlStyle)) {
+            return nullptr;
+        }
+        inputBox->setWordWrap(false);
+        inputBox->setAutoVerticalScroll(false);
+        inputBox_ = std::move(inputBox);
+    }
+    inputBoxOwner_ = textElement;
+    return inputBox_.get();
+}
 
-    inputBox->setFont(
-        font_, CFM_FACE | CFM_SIZE | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_UNDERLINE | CFM_STRIKEOUT | CFM_OFFSET);
-    return inputBox;
+void Canvas::detachInputBox(TextElement* textElement) {
+    if (inputBoxOwner_ == textElement) {
+        inputBoxOwner_ = nullptr;
+    }
+}
+
+InputBoxControl* Canvas::getInputBox() const {
+    return inputBox_.get();
 }
 
 TextElement* Canvas::getCurrentlyEditedTextElement() const {
-    return currentlyEditedTextElement_;
-}
-
-void Canvas::setCurrentlyEditedTextElement(TextElement* textElement) {
-    currentlyEditedTextElement_ = textElement;
+    return inputBoxOwner_ && inputBox_->isVisible() ? inputBoxOwner_ : nullptr;
 }
 
 size_t Canvas::unselectAllElements() {
@@ -1586,11 +1643,7 @@ bool Canvas::unselectElement(MovableElement* element) {
 }
 
 HWND Canvas::getRichEditControl() const {
-    if (!currentlyEditedTextElement_) {
-        return nullptr;
-    }
-    const auto inputBox = std::dynamic_pointer_cast<InputBoxControl>(currentlyEditedTextElement_->getInputBox());
-    return inputBox ? inputBox->m_hWnd : nullptr;
+    return getCurrentlyEditedTextElement() ? inputBox_->m_hWnd : nullptr;
 }
 
 int Canvas::getNextNumber() {
@@ -1771,6 +1824,48 @@ void Canvas::setArrowMode(Arrow::ArrowMode arrowMode) {
 
 Arrow::ArrowMode Canvas::getArrowMode() const {
     return arrowMode_;
+}
+
+void Canvas::setSpeechBalloonShape(SpeechBalloonShape shape) {
+    auto history = std::make_unique<UndoHistoryItem>();
+    history->type = UndoHistoryItemType::SPEECH_BALLOON_SHAPE_CHANGED;
+    bool hasSelectedBalloon = false;
+    for (auto* element : elementsOnCanvas_) {
+        if (!element->isSelected() || element->getType() != ElementType::etSpeechBalloon) {
+            continue;
+        }
+        hasSelectedBalloon = true;
+        auto* balloon = static_cast<SpeechBalloon*>(element);
+        if (balloon->getShape() == shape) {
+            continue;
+        }
+
+        UndoHistoryItemElement previous;
+        previous.movableElement = balloon;
+        previous.startPoint = balloon->getStartPoint();
+        previous.endPoint = balloon->getEndPoint();
+        previous.PreviousSpeechBalloonShape = balloon->getShape();
+        history->elements.push_back(previous);
+        balloon->setShape(shape);
+    }
+    if (!hasSelectedBalloon) {
+        speechBalloonShape_ = shape;
+    } else if (!history->elements.empty()) {
+        addUndoHistoryItem(std::move(history));
+    }
+}
+
+SpeechBalloonShape Canvas::getSpeechBalloonShape() const {
+    return speechBalloonShape_;
+}
+
+std::optional<SpeechBalloonShape> Canvas::getSelectedSpeechBalloonShape() const {
+    for (const auto* element : elementsOnCanvas_) {
+        if (element->isSelected() && element->getType() == ElementType::etSpeechBalloon) {
+            return static_cast<const SpeechBalloon*>(element)->getShape();
+        }
+    }
+    return std::nullopt;
 }
 
 bool Canvas::applyCurrentOperation() {

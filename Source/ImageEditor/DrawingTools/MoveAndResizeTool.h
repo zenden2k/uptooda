@@ -38,6 +38,10 @@ protected:
     POINT originalEndPoint_;
     RECT prevPaintBoundingRect_;
     bool allowMovingElements_;
+
+private:
+    bool updateNewSelectionBounds();
+    POINT selectionStartZoomedPoint_ { };
 };
 
 }

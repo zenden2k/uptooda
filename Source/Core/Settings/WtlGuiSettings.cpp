@@ -165,7 +165,7 @@ int AddToExplorerContextMenu(LPCTSTR Extension, LPCTSTR Title, LPCTSTR Command, 
     TCHAR Buffer[MAX_PATH];
 
     Buffer[0] = _T('.');
-    lstrcpy(Buffer + 1, Extension); // Формируем строку вида ".ext"
+    lstrcpy(Buffer + 1, Extension); // Build an extension string such as ".ext".
     RegCreateKeyEx(HKEY_CLASSES_ROOT, Buffer, 0, 0, REG_OPTION_NON_VOLATILE, KEY_QUERY_VALUE, 0, &ExtKey, NULL);
 
     TCHAR ClassName[MAX_PATH] = _T("\0");
@@ -805,6 +805,7 @@ void WtlGuiSettings::BindToManager() {
     imageEditor.nm_bind(ImageEditorSettings, RoundingRadius);
     imageEditor.nm_bind(ImageEditorSettings, BlurRadius);
     imageEditor.nm_bind(ImageEditorSettings, ArrowType);
+    imageEditor.nm_bind(ImageEditorSettings, SpeechBalloonShape);
     imageEditor.nm_bind(ImageEditorSettings, Font);
     imageEditor.nm_bind(ImageEditorSettings, FillTextBackground);
     imageEditor.nm_bind(ImageEditorSettings, InvertSelection);

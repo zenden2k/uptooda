@@ -89,7 +89,7 @@ void ImageEditorWindow::init() {
     menuItems_[ID_FILLEDROUNDEDRECTANGLE] = DrawingToolType::dtFilledRoundedRectangle;
     menuItems_[ID_FILLEDELLIPSE] = DrawingToolType::dtFilledEllipse;
     menuItems_[ID_TEXT] = DrawingToolType::dtText;
-    menuItems_[ID_SPEECHBALOON] = DrawingToolType::dtSpeechBaloon;
+    menuItems_[ID_SPEECHBALLOON] = DrawingToolType::dtSpeechBalloon;
     menuItems_[ID_STEPNUMBER] = DrawingToolType::dtStepNumber;
 
     SubMenuItem item;
@@ -145,10 +145,10 @@ void ImageEditorWindow::init() {
     textItem.hint = TR("Text");
     subMenuItems_[DrawingToolType::dtText] = textItem;
 
-    textItem.icon = loadToolbarIcon(IDB_ICONTOOLSPEECHBALOON);
-    textItem.command = ID_SPEECHBALOON;
+    textItem.icon = loadToolbarIcon(IDB_ICONTOOLSPEECHBALLOON);
+    textItem.command = ID_SPEECHBALLOON;
     textItem.hint = TR("Speech balloon");
-    subMenuItems_[DrawingToolType::dtSpeechBaloon] = textItem;*/
+    subMenuItems_[DrawingToolType::dtSpeechBalloon] = textItem;*/
 
     selectedSubMenuItems_[ID_RECTANGLE] = ID_RECTANGLE;
     selectedSubMenuItems_[ID_FILLEDRECTANGLE] = ID_FILLEDRECTANGLE;
@@ -167,7 +167,7 @@ void ImageEditorWindow::init() {
     drawingToolsHotkeys_[kLineKey] = ID_LINE;
     drawingToolsHotkeys_[kFilledRectangle] = ID_FILLEDRECTANGLE;
     drawingToolsHotkeys_[kStepNumber] = ID_STEPNUMBER;
-    drawingToolsHotkeys_[kSpeechBaloon] = ID_SPEECHBALOON;
+    drawingToolsHotkeys_[kSpeechBalloon] = ID_SPEECHBALLOON;
 
     dialogResult_ = drCancel;
 }
@@ -493,6 +493,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         canvas_->setStepColors(configurationProvider_->stepForegroundColor(),
                                configurationProvider_->stepBackgroundColor());
         canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(configurationProvider_->getArrowMode()));
+        canvas_->setSpeechBalloonShape(configurationProvider_->getSpeechBalloonShape());
         canvas_->setDrawBorder(configurationProvider_->getDrawBorder());
         allowAltTab_ = configurationProvider_->allowAltTab();
         textParamsWindow_.setFont(configurationProvider_->font());
@@ -900,13 +901,13 @@ LRESULT ImageEditorWindow::OnDropDownMouseDown(UINT /*uMsg*/, WPARAM wParam, LPA
         excludeArea.rcExclude = rc;
         blurMenu.TrackPopupMenuEx(TPM_LEFTALIGN | TPM_LEFTBUTTON | TPM_VERTICAL, rc.left, rc.bottom, m_hWnd,
                                   &excludeArea);
-    } /*else if (item->command == ID_TEXT || item->command == ID_SPEECHBALOON) {
+    } /*else if (item->command == ID_TEXT || item->command == ID_SPEECHBALLOON) {
         CMenu textMenu;
         RECT rc = item->rect;
         verticalToolbar_.ClientToScreen(&rc);
         textMenu.CreatePopupMenu();
         textMenu.AppendMenu(MF_STRING, ID_TEXT, TR("Text"));
-        textMenu.AppendMenu(MF_STRING, ID_SPEECHBALOON, TR("Speech balloon"));
+        textMenu.AppendMenu(MF_STRING, ID_SPEECHBALLOON, TR("Speech balloon"));
         TPMPARAMS excludeArea;
         ZeroMemory(&excludeArea, sizeof(excludeArea));
         excludeArea.cbSize = sizeof(excludeArea);
@@ -1150,8 +1151,8 @@ void ImageEditorWindow::createToolbars() {
                                                  TR("Text") + CString(_T(" (")) + (char)kTextKey + CString(_T(")")),
                                                  Toolbar::itButton, true, 1));
         verticalToolbar_.addButton(
-            Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONTOOLSPEECHBALOON), ID_SPEECHBALOON,
-                          TR("Speech baloon") + CString(_T(" (")) + (char)kSpeechBaloon + CString(_T(")")),
+            Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONTOOLSPEECHBALLOON), ID_SPEECHBALLOON,
+                          TR("Speech balloon") + CString(_T(" (")) + (char)kSpeechBalloon + CString(_T(")")),
                           Toolbar::itButton, true, 1));
 
         verticalToolbar_.addButton(Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONTOOLSTEP), ID_STEPNUMBER,
@@ -1193,6 +1194,7 @@ void ImageEditorWindow::createToolbars() {
         horizontalToolbar_.setStepFontSize(canvas_->getStepFontSize());
         horizontalToolbar_.setStepInitialValue(1);
         horizontalToolbar_.setArrowType(static_cast<int>(canvas_->getArrowMode()));
+        horizontalToolbar_.setSpeechBalloonShape(canvas_->getSpeechBalloonShape());
         horizontalToolbar_.setFillBackgroundCheckbox(canvas_->getFillTextBackground());
         horizontalToolbar_.setInvertSelectionCheckbox(canvas_->getInvertSelection());
         horizontalToolbar_.setDrawBorderCheckbox(canvas_->getDrawBorder());
@@ -1336,10 +1338,10 @@ void ImageEditorWindow::OnDrawingToolChanged(DrawingToolType drawingTool) {
 }
 
 void ImageEditorWindow::OnTextEditStarted(ImageEditor::TextElement* textElement) {
-    auto control = std::dynamic_pointer_cast<InputBoxControl>(textElement->getInputBox());
-    if (!control) {
+    if (!textElement->getInputBox()) {
         return;
     }
+    textParamsWindow_.setFont(textElement->getFont());
     textParamsWindow_.setTextAlignment(textElement->getTextAlignment());
     textParamsWindow_.setTextColor(textElement->getTextColor());
     const auto inputRect = textElement->getInputBoxRect();
@@ -1367,6 +1369,9 @@ void ImageEditorWindow::OnTextEditStarted(ImageEditor::TextElement* textElement)
 
 void ImageEditorWindow::OnTextEditFinished(ImageEditor::TextElement* textElement) {
     textParamsWindow_.ShowWindow(SW_HIDE);
+    if (textElement->getType() == ElementType::etSpeechBalloon) {
+        updateSpeechBalloonShapeCombo();
+    }
 }
 
 void ImageEditorWindow::OnSelectionChanged() {
@@ -1404,8 +1409,16 @@ void ImageEditorWindow::updateRoundingRadiusSlider() {
     horizontalToolbar_.showDrawBorderCheckbox(showDrawBorder);
 
     horizontalToolbar_.showArrowTypeCombo(currentDrawingTool_ == DrawingToolType::dtArrow);
+    updateSpeechBalloonShapeCombo();
 
     updateApplyButtons();
+}
+
+void ImageEditorWindow::updateSpeechBalloonShapeCombo() {
+    const auto selectedShape = canvas_->getSelectedSpeechBalloonShape();
+    horizontalToolbar_.setSpeechBalloonShape(selectedShape.value_or(canvas_->getSpeechBalloonShape()));
+    horizontalToolbar_.showSpeechBalloonShapeCombo(selectedShape.has_value()
+                                                   || currentDrawingTool_ == DrawingToolType::dtSpeechBalloon);
 }
 
 void ImageEditorWindow::updateFontSizeControls() {
@@ -1744,6 +1757,7 @@ void ImageEditorWindow::saveSettings() {
         configurationProvider_->setStepForegroundColor(canvas_->getStepForegroundColor());
         configurationProvider_->setStepBackgroundColor(canvas_->getStepBackgroundColor());
         configurationProvider_->setArrowMode(static_cast<int>(canvas_->getArrowMode()));
+        configurationProvider_->setSpeechBalloonShape(canvas_->getSpeechBalloonShape());
         configurationProvider_->setDrawBorder(canvas_->getDrawBorder());
         configurationProvider_->saveConfiguration();
     }
@@ -1764,6 +1778,10 @@ BOOL ImageEditorWindow::PreTranslateMessage(MSG* pMsg) {
     const HWND parent = ::GetParent(pMsg->hwnd);
     if ((pMsg->message == WM_KEYDOWN || pMsg->message == WM_SYSKEYDOWN)
         && (parent == horizontalToolbar_.m_hWnd || parent == verticalToolbar_.m_hWnd)) {
+        if (::GetDlgCtrlID(pMsg->hwnd) == Toolbar::ID_SPEECHBALLOONSHAPECOMBOBOX
+            && ::SendMessage(pMsg->hwnd, CB_GETDROPPEDSTATE, 0, 0)) {
+            return FALSE;
+        }
         TCHAR className[MAX_PATH] { };
         if (GetClassName(pMsg->hwnd, className, MAX_PATH) && !lstrcmp(className, _T("Edit"))) {
             return FALSE;
@@ -1949,6 +1967,12 @@ LRESULT ImageEditorWindow::OnInvertSelectionChange(UINT /*uMsg*/, WPARAM /*wPara
 
 LRESULT ImageEditorWindow::OnArrowTypeChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
     canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(horizontalToolbar_.getArrowType()));
+    return 0;
+}
+
+LRESULT ImageEditorWindow::OnSpeechBalloonShapeChange(UINT /*uMsg*/, WPARAM wParam, LPARAM /*lParam*/,
+                                                      BOOL& /*bHandled*/) {
+    canvas_->setSpeechBalloonShape(static_cast<SpeechBalloonShape>(wParam));
     return 0;
 }
 
