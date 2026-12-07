@@ -69,6 +69,8 @@ namespace ImageEditor {
 
 namespace {
 
+constexpr int HIMETRIC_UNITS_PER_INCH = 2540;
+
 using CreateTextServicesProc = HRESULT(STDAPICALLTYPE*)(IUnknown*, ITextHost*, IUnknown**);
 
 HRESULT CreateRichEditServices(ITextHost& host, IUnknown** services) {
@@ -103,11 +105,21 @@ void ConfigureRichText(ITextServices& services, bool directWrite) {
 
 RECT GetTextViewInset(const LOGFONT& font, HWND window) {
     constexpr int MIN_HORIZONTAL_PADDING = 4;
-    constexpr int HIMETRIC_UNITS_PER_INCH = 2540;
     const int fontHeight = std::abs(font.lfHeight);
     const int horizontalPadding = (std::max)(MIN_HORIZONTAL_PADDING, fontHeight / 4);
     const LONG inset = MulDiv(horizontalPadding, HIMETRIC_UNITS_PER_INCH, DPIHelper::GetDpiForWindow(window));
     return { inset, 0, inset, 0 };
+}
+
+bool HasTrailingWhitespace(const std::wstring& text) {
+    bool endsWithWhitespace = false;
+    for (wchar_t character : text) {
+        if (endsWithWhitespace && (character == L'\r' || character == L'\n')) {
+            return true;
+        }
+        endsWithWhitespace = character == L' ' || character == L'\t';
+    }
+    return endsWithWhitespace;
 }
 
 bool HaveSamePixels(Gdiplus::Bitmap& first, Gdiplus::Bitmap& second, const Gdiplus::Rect& rect) {
@@ -1844,13 +1856,23 @@ HRESULT InputBoxControl::TxNotify(DWORD iNotify, void* pv) {
                 break;
             }
             acceptRequestedResize_ = false;
-            auto* rr = static_cast<REQRESIZE*>(pv);
-            CRect windowRect;
-            GetClientRect(&windowRect);
-            int w = rr->rc.right - rr->rc.left;
-            int h = rr->rc.bottom - rr->rc.top;
-            SetWindowPos(0, 0, 0, w, h, SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOZORDER);
-            onResized(w, h);
+            const auto& rect = static_cast<const REQRESIZE*>(pv)->rc;
+            LONG width = rect.right - rect.left;
+            const LONG height = rect.bottom - rect.top;
+            if (!wordWrap_ && HasTrailingWhitespace(lastPlainText_)) {
+                // RichEdit excludes trailing whitespace from EN_REQUESTRESIZE.
+                CClientDC dc(m_hWnd);
+                LONG naturalWidth = width;
+                LONG naturalHeight = height;
+                const SIZEL extent { MulDiv(width, HIMETRIC_UNITS_PER_INCH, GetDeviceCaps(dc, LOGPIXELSX)),
+                                     MulDiv(height, HIMETRIC_UNITS_PER_INCH, GetDeviceCaps(dc, LOGPIXELSY)) };
+                if (SUCCEEDED(services_->TxGetNaturalSize(DVASPECT_CONTENT, dc, nullptr, nullptr, TXTNS_FITTOCONTENT3,
+                                                          &extent, &naturalWidth, &naturalHeight))) {
+                    width = (std::max)(width, naturalWidth);
+                }
+            }
+            SetWindowPos(0, 0, 0, width, height, SWP_NOMOVE | SWP_NOACTIVATE | SWP_NOZORDER);
+            onResized(width, height);
             if (!autoVerticalScroll_) {
                 POINT scrollPosition { };
                 services_->TxSendMessage(EM_SETSCROLLPOS, 0, reinterpret_cast<LPARAM>(&scrollPosition), nullptr);

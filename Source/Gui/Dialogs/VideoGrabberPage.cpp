@@ -79,8 +79,8 @@ LRESULT CVideoGrabberPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam,
     TRC(IDC_PATHTOFILELABEL, "Filename:");
     TRC(IDCANCEL, "Stop");
     TRC(IDC_FRAMELABEL, "Number of frames:");
-    TRC(IDC_MULTIPLEFILES, "multiple files");
-    TRC(IDC_SAVEASONE, "single file (mosaic)");
+    TRC(IDC_MULTIPLEFILES, "Separate frames");
+    TRC(IDC_SAVEASONE, "Mosaic");
     TRC(IDC_SAVEAS, "Save as:");
     TRC(IDC_GRAB, "Grab");
     TRC(IDC_FILEINFOBUTTON, "Information about file");
@@ -108,14 +108,14 @@ LRESULT CVideoGrabberPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam,
 
     fileEdit_.SetWindowText(fileName_);
 
-    bool check = true;
-    SendDlgItemMessage(IDC_MULTIPLEFILES, BM_SETCHECK, check);
-    SendDlgItemMessage(IDC_SAVEASONE, BM_SETCHECK, !check);
+    SendDlgItemMessage(IDC_MULTIPLEFILES, BM_SETCHECK, BST_CHECKED);
+    SendDlgItemMessage(IDC_SAVEASONE, BM_SETCHECK, BST_UNCHECKED);
 
     ::ShowWindow(GetDlgItem(IDC_STOP), SW_HIDE);
     ::ShowWindow(GetDlgItem(IDC_PROGRESSBAR), SW_HIDE);
     ThumbsView.SubclassWindow(GetDlgItem(IDC_THUMBLIST));
     ThumbsView.Init();
+    ThumbsView.SetOnItemCountChanged([this](CThumbsView*, bool) { CheckEnableNext(); });
 
     /*toolTipCtrl_ = GuiTools::CreateToolTipForWindow(GetDlgItem(IDC_VIDEOENGINECOMBO),
         TR("Video engine which is used to extract frames from a video file."));
@@ -302,31 +302,26 @@ LRESULT CVideoGrabberPage::OnBnClickedGrabberparams(WORD /*wNotifyCode*/, WORD /
     return 0;
 }
 
-int CVideoGrabberPage::GenPicture(CString& outFileName)
-{
-	auto* mainDlg = WizardDlg->getPage<CMainDlg>(CWizardDlg::wpMainPage);
-	TCHAR buf[256] = _T("\0");
-	int n = ThumbsView.GetItemCount();
-	std::vector<ImageGeneratorTask::FileItem> items;
-	for (int i = 0; i < n; i++) {
-		buf[0] = _T('\0');
-		LPCTSTR fileName = ThumbsView.GetFileName(i);
-		ThumbsView.GetItemText(i, 0, buf, 256);
-		items.emplace_back(fileName, buf);
-	}
-	CString mediaFile = GuiTools::GetDlgItemText(m_hWnd, IDC_FILEEDIT);
-	auto task = std::make_shared<ImageGeneratorTask>(items, ThumbsView.maxwidth, ThumbsView.maxheight, mediaFile);
-
-    boost::signals2::scoped_connection taskFinishedConnection = task->onTaskFinished.connect([task, mainDlg](BackgroundTask*, BackgroundTaskResult taskResult) {
-		if (taskResult == BackgroundTaskResult::Success && !task->outFileName().IsEmpty()) {
-			mainDlg->AddToFileList(task->outFileName(), L"", true, nullptr, true);
-		}
-	});
+bool CVideoGrabberPage::GenPicture(CString& outFileName) {
+    TCHAR buf[256] = _T("\0");
+    int n = ThumbsView.GetItemCount();
+    std::vector<ImageGeneratorTask::FileItem> items;
+    for (int i = 0; i < n; i++) {
+        buf[0] = _T('\0');
+        LPCTSTR fileName = ThumbsView.GetFileName(i);
+        ThumbsView.GetItemText(i, 0, buf, 256);
+        items.emplace_back(fileName, buf);
+    }
+    CString mediaFile = GuiTools::GetDlgItemText(m_hWnd, IDC_FILEEDIT);
+    auto task
+        = std::make_shared<ImageGeneratorTask>(std::move(items), ThumbsView.maxwidth, ThumbsView.maxheight, mediaFile);
     auto dlg = CStatusDlg::create(task);
-	if (dlg->executeTask(m_hWnd, 0) == IDOK) {
-		return 1;
-	}
-	return 0;
+    if (dlg->executeTask(m_hWnd, 0) != IDOK || task->result() != BackgroundTaskResult::Success) {
+        return false;
+    }
+
+    outFileName = task->outFileName();
+    return !outFileName.IsEmpty();
 }
 
 LRESULT CVideoGrabberPage::OnBnClickedBrowseButton(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
@@ -396,12 +391,12 @@ bool CVideoGrabberPage::OnShow()
     ::ShowWindow(GetDlgItem(IDC_FILEINFOBUTTON), MediaInfoHelper::IsMediaInfoAvailable() ? SW_SHOW : SW_HIDE);
 #endif
     SetGrabbingStatusText(_T(""));
+    ThumbsView.MyDeleteAllItems();
     EnableNext(true);
     ShowPrev();
     ShowNext();
     EnablePrev();
     EnableExit();
-    ThumbsView.MyDeleteAllItems();
     ::SetFocus(GetDlgItem(IDC_GRAB));
     return true;
 }
@@ -467,41 +462,46 @@ void CVideoGrabberPage::optionsButtonClicked() {
     popupMenu.TrackPopupMenuEx(TPM_LEFTALIGN | TPM_LEFTBUTTON, menuOrigin.x, menuOrigin.y, m_hWnd, &excludeArea);
 }
 
-void CVideoGrabberPage::CheckEnableNext()
-{
-    EnableNext(ThumbsView.GetItemCount() > 1);
+void CVideoGrabberPage::CheckEnableNext() {
+    const bool outputSelected = SendDlgItemMessage(IDC_MULTIPLEFILES, BM_GETCHECK) == BST_CHECKED
+        || SendDlgItemMessage(IDC_SAVEASONE, BM_GETCHECK) == BST_CHECKED;
+    EnableNext(ThumbsView.GetItemCount() > 0 && outputSelected && ::IsWindowEnabled(GetDlgItem(IDC_GRAB)));
 }
 
-bool CVideoGrabberPage::OnNext()
-{
+bool CVideoGrabberPage::OnNext() {
     int n = ThumbsView.GetItemCount();
-    if (n < 1)
-    {
+    if (n < 1) {
         SendDlgItemMessage(IDC_GRAB, BM_CLICK);
+        return false;
+    }
+
+    const bool addFrames = SendDlgItemMessage(IDC_MULTIPLEFILES, BM_GETCHECK) == BST_CHECKED;
+    const bool addMosaic = SendDlgItemMessage(IDC_SAVEASONE, BM_GETCHECK) == BST_CHECKED;
+    if (!addFrames && !addMosaic) {
+        return false;
+    }
+
+    CString mosaicFileName;
+    if (addMosaic && !GenPicture(mosaicFileName)) {
         return false;
     }
 
     WizardDlg->CreatePage(CWizardDlg::wpMainPage);
     auto* mainDlg = WizardDlg->getPage<CMainDlg>(CWizardDlg::wpMainPage);
 
-    BOOL check = SendDlgItemMessage(IDC_MULTIPLEFILES, BM_GETCHECK);
-
-    if (check) // If option "Multiple files" turn on
-    {
-        for (int i = 0; i < n; i++)
-        {
+    if (addFrames) {
+        for (int i = 0; i < n; i++) {
             LPCTSTR filename = ThumbsView.GetFileName(i);
-            if (!filename)
-                continue;
-            mainDlg->AddToFileList(filename);
+            if (filename && *filename) {
+                mainDlg->AddToFileList(filename);
+            }
         }
     }
-    else
-    {
-        CString outFileName;
-        if (!GenPicture(outFileName)) {
+    if (addMosaic) {
+        if (!mainDlg->AddToFileList(mosaicFileName, L"", true, nullptr, true)) {
             return false;
         }
+        WizardDlg->setNextPage(CWizardDlg::wpMainPage);
     }
 
     // Reset selection in the thumbs view
@@ -514,10 +514,10 @@ bool CVideoGrabberPage::OnNext()
     return true;
 }
 
-LRESULT CVideoGrabberPage::OnLvnItemDelete(int /*idCtrl*/, LPNMHDR pNMHDR, BOOL& bHandled)
-{
-    bHandled = FALSE;
-    CheckEnableNext();
+LRESULT CVideoGrabberPage::onOutputOptionClicked(WORD, WORD, HWND, BOOL&) {
+    if (ThumbsView.GetItemCount() > 0) {
+        CheckEnableNext();
+    }
     return 0;
 }
 

@@ -2285,6 +2285,10 @@ msgstr ""
 msgid "More colors..."
 msgstr ""
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
 msgid "Mouse clicks handlers"
 msgstr ""
@@ -3041,6 +3045,10 @@ msgstr ""
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:99
 #, c-format
 msgid "Selected server: %s"
+msgstr ""
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
 msgstr ""
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
@@ -4084,10 +4092,6 @@ msgstr ""
 msgid "msec"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
-msgid "multiple files"
-msgstr ""
-
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr ""
@@ -4107,10 +4111,6 @@ msgstr ""
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:176
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
 msgid "second"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
-msgid "single file (mosaic)"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90

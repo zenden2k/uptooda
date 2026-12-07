@@ -2463,6 +2463,10 @@ msgstr ""
 msgid "More colors..."
 msgstr "További színek..."
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr "Mozaik"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
 msgid "Mouse clicks handlers"
 msgstr "Egérklikk kezelés"
@@ -3283,6 +3287,10 @@ msgstr "Tallózás"
 #, c-format
 msgid "Selected server: %s"
 msgstr ""
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
+msgstr "Külön képkockák"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
@@ -4404,12 +4412,6 @@ msgstr ""
 msgid "msec"
 msgstr "msec."
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
-#, fuzzy
-#| msgid "Multiple files"
-msgid "multiple files"
-msgstr "Több fájl"
-
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr "nincs kiválasztva"
@@ -4430,12 +4432,6 @@ msgstr "mp."
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
 msgid "second"
 msgstr ""
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
-#, fuzzy
-#| msgid "Single file"
-msgid "single file (mosaic)"
-msgstr "Egyetlen fájl"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"

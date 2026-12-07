@@ -69,8 +69,9 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
             COMMAND_ID_HANDLER(ID_DEINTERLACE, OnDeinterlace)
             COMMAND_ID_HANDLER(ID_SEEK_TO_KEY_FRAME, onSeekToKeyFrame)
             COMMAND_ID_HANDLER(ID_CORRECT_ASPECT_RATIO, onCorrectAspectRatio)
-			NOTIFY_HANDLER(IDC_THUMBLIST, LVN_DELETEITEM, OnLvnItemDelete)
-			COMMAND_HANDLER(IDC_FILEINFOBUTTON, BN_CLICKED, OnBnClickedFileinfobutton)
+            COMMAND_HANDLER(IDC_MULTIPLEFILES, BN_CLICKED, onOutputOptionClicked)
+            COMMAND_HANDLER(IDC_SAVEASONE, BN_CLICKED, onOutputOptionClicked)
+            COMMAND_HANDLER(IDC_FILEINFOBUTTON, BN_CLICKED, OnBnClickedFileinfobutton)
             COMMAND_HANDLER(IDC_OPTIONSBUTTON, BN_CLICKED, OnBnClickedOptions)
             NOTIFY_HANDLER(IDC_OPTIONSBUTTON, BCN_DROPDOWN, OnBnDropdownOptions)
             COMMAND_RANGE_HANDLER(ID_VIDEOENGINEFIRST, ID_VIDEOENNGINELAST, OnMenuVideoEngine)
@@ -91,8 +92,8 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 		LRESULT OnClickedCancel(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
         LRESULT OnDestroy(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
 
-		LRESULT OnLvnItemDelete(int /*idCtrl*/, LPNMHDR pNMHDR, BOOL& /*bHandled*/);
-		LRESULT OnBnClickedGrab(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL & /*bHandled*/);
+        LRESULT onOutputOptionClicked(WORD, WORD, HWND, BOOL&);
+        LRESULT OnBnClickedGrab(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL & /*bHandled*/);
 		LRESULT OnBnClickedGrabberparams(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL & /*bHandled*/);
 		LRESULT OnBnClickedFileinfobutton(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL & /*bHandled*/);
 		LRESULT OnBnClickedBrowseButton(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL & /*bHandled*/);
@@ -108,8 +109,8 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 		bool SetGrabbingStatusText(LPCTSTR String);
 		int ThreadTerminated();
 		bool OnAddImage(Gdiplus::Bitmap *bm, CString title);
-		int GenPicture(CString& outFileName);
-		static CString GenerateFileNameFromTemplate(const CString& templateStr, int index, const CPoint& size, const CString& originalName);
+        bool GenPicture(CString& outFileName);
+        static CString GenerateFileNameFromTemplate(const CString& templateStr, int index, const CPoint& size, const CString& originalName);
 		CThumbsView ThumbsView;
 		void CheckEnableNext();
 		bool OnNext() override; // Reimplemented function of CWizardPage

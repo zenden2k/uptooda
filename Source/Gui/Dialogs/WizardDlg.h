@@ -209,6 +209,9 @@ public:
     void settingsChanged(BasicSettings* settings);
     bool pasteFromClipboard();
     bool ShowPage(WizardPageId idPage, int prev = -1, int next = -1);
+    void setNextPage(WizardPageId idPage) {
+        NextPage = idPage;
+    }
     bool AddImage(const CString &FileName, const CString &VirtualFileName, bool Show=true);
     bool AddImageAsync(const CString &FileName, const CString &VirtualFileName, bool show);
     LRESULT OnPrevBnClicked(WORD wNotifyCode, WORD wID, HWND hWndCtl);

@@ -2463,6 +2463,10 @@ msgstr ""
 msgid "More colors..."
 msgstr "مزيد من الالوان..."
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr "فسيفساء"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
 msgid "Mouse clicks handlers"
 msgstr "نقرات الماوس معالجات"
@@ -3281,6 +3285,10 @@ msgstr "تحديد..."
 #, c-format
 msgid "Selected server: %s"
 msgstr ""
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
+msgstr "إطارات منفصلة"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
@@ -4403,12 +4411,6 @@ msgstr ""
 msgid "msec"
 msgstr "م ث"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
-#, fuzzy
-#| msgid "Multiple files"
-msgid "multiple files"
-msgstr "ملفات متعددة"
-
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr "غير محدد"
@@ -4429,12 +4431,6 @@ msgstr "ثانية"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
 msgid "second"
 msgstr ""
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
-#, fuzzy
-#| msgid "Single file"
-msgid "single file (mosaic)"
-msgstr "ملف واحد"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"

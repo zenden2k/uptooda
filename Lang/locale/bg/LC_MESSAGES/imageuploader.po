@@ -2373,6 +2373,10 @@ msgstr "Монитор:"
 msgid "More colors..."
 msgstr "Още цветове..."
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr "Мозайка"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
 msgid "Mouse clicks handlers"
 msgstr "Манипулатори за кликвания с мишката"
@@ -3158,6 +3162,10 @@ msgstr "Изберете..."
 #, c-format
 msgid "Selected server: %s"
 msgstr "Избран сървър: %s"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
+msgstr "Отделни кадри"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
@@ -4247,10 +4255,6 @@ msgstr ""
 msgid "msec"
 msgstr "милисек"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
-msgid "multiple files"
-msgstr "множество файлове"
-
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr "не е избрано"
@@ -4271,10 +4275,6 @@ msgstr "сек"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
 msgid "second"
 msgstr ""
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
-msgid "single file (mosaic)"
-msgstr "единичен файл (мозайка)"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"

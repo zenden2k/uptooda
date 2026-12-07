@@ -20,96 +20,62 @@
 
 #include "StatusDlg.h"
 
-#include "atlheaders.h"
+#include <future>
+#include <optional>
+#include <utility>
+
+#include "Core/Utils/CoreUtils.h"
 #include "Core/i18n/Translator.h"
 #include "Gui/GuiTools.h"
-#include "Core/Utils/CoreUtils.h"
+#include "atlheaders.h"
 
-CStatusDlg::CStatusDlg(PrivateToken, std::shared_ptr<BackgroundTask> task)
-    :
-    canBeStopped_(true),
-	task_(std::move(task)) {
+struct CStatusDlg::TaskState {
+    struct ProgressUpdate {
+        int Position;
+        int Maximum;
+        std::string Status;
+    };
+
+    std::mutex Mutex;
+    std::optional<ProgressUpdate> Progress;
+    std::promise<BackgroundTaskResult> Completion;
+    std::future<BackgroundTaskResult> Result = Completion.get_future();
+};
+
+CStatusDlg::CStatusDlg(PrivateToken, std::shared_ptr<BackgroundTask> task) :
+    canBeStopped_(true), task_(std::move(task)) {
 }
 
-CStatusDlg::CStatusDlg(PrivateToken, bool canBeStopped)
-    :
-    canBeStopped_(canBeStopped)
-{
+CStatusDlg::CStatusDlg(PrivateToken, bool canBeStopped) : canBeStopped_(canBeStopped) {
 }
 
 void CStatusDlg::init() {
-    if (task_) {
-        try {
-            finishFuture_ = finishPromise_.get_future();
-        } catch (const std::exception& ex) {
-            LOG(ERROR) << ex.what();
-        }
-
-        taskFinishedConnection_ = task_->onTaskFinished.connect([pthis = shared_from_this()](BackgroundTask*, BackgroundTaskResult taskResult) {
-            try {
-                pthis->finishPromise_.set_value(taskResult);
-            } catch (const std::exception& ex) {
-                LOG(ERROR) << ex.what();
-            }
-
-            pthis->ProcessFinished();
-            ServiceLocator::instance()->taskRunner()->runInGuiThread([pthis, taskResult] {
-                pthis->ProcessFinished();
-                if (!pthis->IsWindow()) {
-                    return;
-                }
-
-                pthis->EndDialog(taskResult == BackgroundTaskResult::Success ? IDOK : IDCANCEL);
-            });
-        });
-
-        taskProgressConnection_ = task_->onProgress.connect([pthis = shared_from_this()](BackgroundTask*, int pos, int max, const std::string& status) {
-            CString statusW = U2W(status);
-
-            if (!pthis->IsWindow()) {
-                pthis->SetInfo(statusW, _T(""));
-                return;
-            }
-
-            ServiceLocator::instance()->taskRunner()->runInGuiThread([pthis, pos, max, statusW] {
-                pthis->updateTitle(statusW);
-
-                if (!pthis->IsWindow()) {
-                    return;
-                }
-                if (pos < 0) {
-                    if ((pthis->progressBar_.GetStyle() & PBS_MARQUEE) == 0) {
-                        pthis->progressBar_.SetWindowLong(GWL_STYLE, pthis->progressBar_.GetStyle() | PBS_MARQUEE);
-                    }
-                    pthis->progressBar_.SetMarquee(TRUE);
-                } else {
-                    if ((pthis->progressBar_.GetStyle() & PBS_MARQUEE) == PBS_MARQUEE) {
-                        pthis->progressBar_.SetWindowLong(GWL_STYLE, pthis->progressBar_.GetStyle() & ~PBS_MARQUEE);
-                        pthis->progressBar_.SetMarquee(FALSE);
-                    }
-
-                    pthis->progressBar_.SetRange(0, max);
-                    pthis->progressBar_.SetPos(pos);
-                }
-            });
-        });
+    if (!task_) {
+        return;
     }
+
+    // Keep callbacks independent of the dialog and its window lifetime.
+    taskState_ = std::make_shared<TaskState>();
+    taskFinishedConnection_ = task_->onTaskFinished.connect(
+        [state = taskState_](BackgroundTask*, BackgroundTaskResult result) { state->Completion.set_value(result); });
+    taskProgressConnection_
+        = task_->onProgress.connect([state = taskState_](BackgroundTask*, int pos, int max, const std::string& status) {
+              std::lock_guard lock(state->Mutex);
+              state->Progress.emplace(pos, max, status);
+          });
 }
 
-CStatusDlg::~CStatusDlg()
-{
+CStatusDlg::~CStatusDlg() {
 }
 
-LRESULT CStatusDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
-{
+LRESULT CStatusDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
     CenterWindow(GetParent());
     progressBar_ = GetDlgItem(IDC_PROGRESSBAR);
     needStop_ = false;
 
     SetWindowTitle(TR("Process Status"));
 
-    updateTitle(title_);
-    updateText(text_);
+    updateInfo();
 
     SetTimer(kUpdateTimer, 500);
     TRC(IDCANCEL, "Stop");
@@ -119,59 +85,58 @@ LRESULT CStatusDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& 
     progressBar_.ShowWindow(SW_SHOW);
     progressBar_.SetMarquee(TRUE);
 
-	/*if (task_) {
-        ServiceLocator::instance()->taskDispatcher()->postTask(task_);
-	}*/
-    return 1;  // Let the system set the focus
+    if (taskState_) {
+        SetTimer(TASK_UPDATE_TIMER, 100);
+        updateTaskStatus();
+    }
+    return 1; // Let the system set the focus
 }
 
-LRESULT CStatusDlg::OnClickedCancel(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled)
-{
+LRESULT CStatusDlg::OnClickedCancel(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled) {
     needStop_ = true;
 
-	if (task_) {
+    if (task_) {
         task_->cancel();
-	}
+    }
     KillTimer(kUpdateTimer);
 
     return 0;
 }
 
-void CStatusDlg::SetInfo(const CString& title, const CString& text)
-{
+void CStatusDlg::SetInfo(const CString& title, const CString& text) {
+    std::lock_guard lock(infoMutex_);
     title_ = title;
     text_ = text;
-    updateTitle(title_);
-    updateText(text_);
 }
 
-LRESULT CStatusDlg::OnTimer(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
-{
+LRESULT CStatusDlg::OnTimer(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
+    if (wParam == TASK_UPDATE_TIMER) {
+        updateTaskStatus();
+        return 0;
+    }
+
     if (!IsWindowVisible() && !needStop_) {
         ShowWindow(SW_SHOW);
     }
 
-    updateTitle(title_);
-    updateText(text_);
-
-    if (processFinished_) {
-        EndDialog(IDOK);
+    if (!task_) {
+        updateInfo();
+        if (processFinished_) {
+            EndDialog(IDOK);
+        }
     }
     return 0;
 }
 
-void CStatusDlg::SetWindowTitle(const CString& WindowTitle)
-{
+void CStatusDlg::SetWindowTitle(const CString& WindowTitle) {
     SetWindowText(WindowTitle);
 }
 
-bool CStatusDlg::NeedStop() const
-{
+bool CStatusDlg::NeedStop() const {
     return needStop_;
 }
 
-void CStatusDlg::Hide()
-{
+void CStatusDlg::Hide() {
     KillTimer(kUpdateTimer);
     ShowWindow(SW_HIDE);
     needStop_ = false;
@@ -184,19 +149,22 @@ int CStatusDlg::executeTask(HWND parent, int timeoutMs) {
 
     try {
         ServiceLocator::instance()->taskDispatcher()->postTask(task_);
-    } catch (const std::exception& e) {
+    }
+    catch (const std::exception& e) {
         LOG(ERROR) << "Task execution failed: " << e.what();
         return IDCANCEL;
     }
 
     try {
-        if (finishFuture_.wait_for(std::chrono::milliseconds(timeoutMs)) == std::future_status::ready) {
+        auto& result = taskState_->Result;
+        if (result.wait_for(std::chrono::milliseconds(timeoutMs)) == std::future_status::ready) {
             // Task completed quickly - no dialog needed
-            auto result = finishFuture_.get();
-            return IDOK;
+            return result.get() == BackgroundTaskResult::Success ? IDOK : IDCANCEL;
         }
-    } catch (const std::exception& e) {
+    }
+    catch (const std::exception& e) {
         LOG(ERROR) << "Wait on task failed: " << e.what();
+        return IDCANCEL;
     }
 
     // Task is taking long - show dialog
@@ -204,24 +172,61 @@ int CStatusDlg::executeTask(HWND parent, int timeoutMs) {
 }
 
 std::shared_ptr<CStatusDlg> CStatusDlg::create(std::shared_ptr<BackgroundTask> task) {
-    auto result = std::make_shared<CStatusDlg>(PrivateToken{}, std::move(task));
+    auto result = std::make_shared<CStatusDlg>(PrivateToken { }, std::move(task));
     result->init();
     return result;
 }
 
 std::shared_ptr<CStatusDlg> CStatusDlg::create(bool canBeStopped /*= true*/) {
-    auto result = std::make_shared<CStatusDlg>(PrivateToken{}, canBeStopped);
-    result->init();
-    return result;
+    return std::make_shared<CStatusDlg>(PrivateToken { }, canBeStopped);
 }
 
-void CStatusDlg::updateTitle(const std::string& title) {
-    if (!IsWindow() || actualTitleUtf8_ == title) {
+void CStatusDlg::updateInfo() {
+    CString title;
+    CString text;
+    {
+        std::lock_guard lock(infoMutex_);
+        title = title_;
+        text = text_;
+    }
+    updateTitle(title);
+    updateText(text);
+}
+
+void CStatusDlg::updateTaskStatus() {
+    auto& result = taskState_->Result;
+    if (!result.valid()) {
         return;
     }
-    actualTitle_ = U2W(title);
-    actualTitleUtf8_ = title;
-    SetDlgItemText(IDC_TITLE, title_);
+
+    if (result.wait_for(std::chrono::milliseconds(0)) == std::future_status::ready) {
+        KillTimer(TASK_UPDATE_TIMER);
+        KillTimer(kUpdateTimer);
+        EndDialog(result.get() == BackgroundTaskResult::Success ? IDOK : IDCANCEL);
+        return;
+    }
+
+    std::optional<TaskState::ProgressUpdate> progress;
+    {
+        std::lock_guard lock(taskState_->Mutex);
+        progress.swap(taskState_->Progress);
+    }
+    if (!progress) {
+        return;
+    }
+
+    updateTitle(U2W(progress->Status));
+    const auto style = progressBar_.GetStyle();
+    const bool marquee = progress->Position < 0;
+    if (marquee != ((style & PBS_MARQUEE) != 0)) {
+        progressBar_.SetMarquee(FALSE);
+        progressBar_.SetWindowLong(GWL_STYLE, marquee ? style | PBS_MARQUEE : style & ~PBS_MARQUEE);
+        progressBar_.SetMarquee(marquee);
+    }
+    if (!marquee) {
+        progressBar_.SetRange(0, progress->Maximum);
+        progressBar_.SetPos(progress->Position);
+    }
 }
 
 void CStatusDlg::updateTitle(const CString& title) {
@@ -229,8 +234,7 @@ void CStatusDlg::updateTitle(const CString& title) {
         return;
     }
     actualTitle_ = title;
-    actualTitleUtf8_ = W2U(title);
-    SetDlgItemText(IDC_TITLE, title_);
+    SetDlgItemText(IDC_TITLE, title);
 }
 
 void CStatusDlg::updateText(const CString& text) {

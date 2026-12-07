@@ -2351,6 +2351,10 @@ msgstr "모니터:"
 msgid "More colors..."
 msgstr "추가 색상.."
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr "모자이크"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
 msgid "Mouse clicks handlers"
 msgstr "마우스 클릭 핸들러"
@@ -3131,6 +3135,10 @@ msgstr "선택..."
 #, c-format
 msgid "Selected server: %s"
 msgstr "선택한 서버: %s"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
+msgstr "개별 프레임"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
@@ -4213,10 +4221,6 @@ msgstr ""
 msgid "msec"
 msgstr "밀리초"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
-msgid "multiple files"
-msgstr "다중 파일"
-
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
 msgid "not selected"
 msgstr "선택 안됨"
@@ -4237,10 +4241,6 @@ msgstr "초"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
 msgid "second"
 msgstr ""
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
-msgid "single file (mosaic)"
-msgstr "단일 파일 (모자이크)"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"
