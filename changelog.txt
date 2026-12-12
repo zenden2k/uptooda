@@ -2,6 +2,26 @@
 #
 # https://svistunov.dev/uptooda
 
+v1.4.9 build 5626 (2026-12-12)
+
+New features and improvements
+
+- Zoom in and out with the new Zoom tool or by holding Ctrl and scrolling.
+- Speech balloons now have a new Ellipse shape alongside the existing rounded rectangle.
+- Animated WebP and AVIF files now play in the image preview.
+- Save video frames as individual images, combine them into a mosaic, or do both at once.
+- Use "Seek to keyframes only" to jump between keyframes.
+- Open "Server information" from the server list to see supported file formats, upload size limits, and how long files are kept, when those details are available.
+- Manage sign-in and service settings in the same window. API keys and tokens now have dedicated fields, and saved credentials are encrypted.
+- Manage accounts directly from Servers Checker and choose whether to check services anonymously, with saved accounts, or both.
+- imgpx.com now requires an API key for uploads. Add your key in the server settings before uploading.
+
+Fixes
+
+- The color picker button now scales correctly on high-DPI displays.
+- Frames captured from anamorphic videos now retain their correct proportions.
+- Fixed a crash when generating a mosaic.
+
 v1.4.8 build 5600 (2026-11-01)
 
 New features and improvements
