@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: imageuploader\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 08:13+0300\n"
+"POT-Creation-Date: 2026-12-12 17:37+0300\n"
 "PO-Revision-Date: 2025-08-24 20:38+0000\n"
 "Last-Translator: VenusGirl <VenusGirl@outlook.com>\n"
 "Language-Team: Korean <https://hosted.weblate.org/projects/image-uploader/"
@@ -337,8 +337,8 @@ msgid "Add to favorites"
 msgstr "목록에 추가"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:535
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1026
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1035
 msgid "Add to the list"
 msgstr "목록에 추가"
 
@@ -354,7 +354,7 @@ msgstr "워터마크 추가"
 msgid "Adding directory as server"
 msgstr "디렉터리를 서버로 추가"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
 msgid "Additional options..."
 msgstr "추가 옵션..."
 
@@ -420,10 +420,10 @@ msgstr ""
 #: ../Source/Gui/Dialogs/MainDlg.cpp:720
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:337
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1791
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2082
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1680
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1709
 msgid "All files"
 msgstr "모든 파일"
 
@@ -461,7 +461,7 @@ msgstr "항상 캡처한 이미지를 클립보드에 복사"
 msgid "An account is required."
 msgstr "계정이 활성화되지 않았습니다"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 msgid "An error occured while extracting video frames."
 msgstr "비디오 프레임을 추출하는 동안 오류가 발생했습니다."
 
@@ -495,12 +495,12 @@ msgstr "모양 옵션"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1988
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:282
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "적용"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1307
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
 #, fuzzy
 #| msgid "Apply"
 msgid "Apply crop"
@@ -529,7 +529,7 @@ msgstr "서버에서 '%s' 파일을 삭제하시겠습니까?"
 msgid "Are you sure you want to delete this account from %s's internal list?"
 msgstr "%s의 내부 목록에서 이 계정을 삭제하시겠습니까?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1132
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1139
 msgid "Arrow"
 msgstr "화살표"
 
@@ -629,9 +629,9 @@ msgstr "비트레이트:"
 msgid "Blur radius"
 msgstr "블러 반경"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:132
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:889
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1157
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:896
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
 msgid "Blurring rectangle"
 msgstr "블러 사각형"
 
@@ -665,7 +665,7 @@ msgstr "마우스로 선택 시 창을 맨 앞으로 가져오기"
 msgid "Browse..."
 msgstr "찾아보기..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1123
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1130
 msgid "Brush"
 msgstr "브러시"
 
@@ -693,7 +693,7 @@ msgstr "브러시"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
 msgid "Cancel"
 msgstr "취소"
 
@@ -904,7 +904,7 @@ msgstr "서버 선택..."
 msgid "Choose servers"
 msgstr "서버 선택"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:340
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:335
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
 msgid "Choose video file"
 msgstr "비디오 파일 선택"
@@ -980,7 +980,7 @@ msgstr "클릭 가능한 썸네일"
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:229
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:260
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1095
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1102
 msgid "Close"
 msgstr "닫기"
 
@@ -998,7 +998,7 @@ msgstr "코드 유형:"
 msgid "Collecting files..."
 msgstr "파일 수집 중..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1174
 msgid "Color chooser"
 msgstr "색상 선택"
 
@@ -1046,8 +1046,8 @@ msgstr "컨텍스트 메뉴 사용자 지정 항목:"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1032
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 msgid "Continue"
 msgstr "계속"
 
@@ -1071,11 +1071,11 @@ msgstr "변환 중..."
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
 #: ../Source/Gui/Dialogs/MainDlg.cpp:232
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1073
 msgid "Copy"
 msgstr "복사"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1057
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
 #, fuzzy
 #| msgid "Copy"
 msgctxt "editor.context_menu.copy"
@@ -1115,11 +1115,11 @@ msgstr "전체 경로 복사"
 msgid "Copy image"
 msgstr "이미지 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:928
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:935
 msgid "Copy in data:URI format"
 msgstr "데이터:URI 형식으로 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:929
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:936
 msgid "Copy in data:URI format (html)"
 msgstr "데이터:URI 형식으로 복사 (html)"
 
@@ -1148,12 +1148,12 @@ msgstr "클립보드에 복사"
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, c-format
 msgid "Copy to clipboard (%s)"
 msgstr "클립보드에 복사 (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr "클립보드에 복사 및 닫기 (%s)"
@@ -1162,7 +1162,7 @@ msgstr "클립보드에 복사 및 닫기 (%s)"
 msgid "Copy to the clipboard:"
 msgstr "클립보드에 복사:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
 msgid "Correct video aspect ratio"
 msgstr ""
 
@@ -1258,7 +1258,7 @@ msgstr "새 썸네일 사전 설정 만들기"
 msgid "Credentials and server settings"
 msgstr "서버 설정 지우기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
 msgid "Crop"
 msgstr "자르기"
 
@@ -1272,7 +1272,7 @@ msgstr "현재 모니터"
 msgid "Current profile's changes weren't saved. Do you want to continue?"
 msgstr "현재 프로필의 변경 사항이 저장되지 않았습니다. 계속하시겠습니까?"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1055
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
 #, fuzzy
 #| msgid "Cut"
 msgctxt "editor.context_menu.cut"
@@ -1303,7 +1303,7 @@ msgstr "이미지 업로드를 위한 기본 서버"
 msgid "Default settings"
 msgstr "기본 설정"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:447
 msgid "Deinterlace"
 msgstr "디인터레이스"
 
@@ -1315,7 +1315,7 @@ msgstr "창 숨길 때 지연:"
 msgid "Delete"
 msgstr "삭제"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1061
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
 #, fuzzy
 #| msgid "Delete"
 msgctxt "editor.context_menu.delete"
@@ -1355,7 +1355,7 @@ msgid "Display video file information on resulting picture"
 msgstr "결과 사진에 비디오 파일 정보 표시"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1982
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:332
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:335
 msgid "Do not ask again"
 msgstr "다시 확인 안 함"
 
@@ -1438,8 +1438,9 @@ msgstr "단축키 편집..."
 msgid "Edit login credentials..."
 msgstr "로그인 자격 증명 편집..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:108
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:862
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
 msgid "Ellipse"
 msgstr "타원형"
 
@@ -1592,7 +1593,7 @@ msgstr "프레임 추출 중 "
 msgid "Extracting frames from video"
 msgstr "비디오에서 프레임 추출"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 msgid "Extracting video frames was finished."
 msgstr "비디오 프레임 추출이 완료되었습니다."
 
@@ -1736,14 +1737,14 @@ msgstr "파일 크기: "
 msgid "Fill background"
 msgstr "배경 채우기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:124
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:877
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
 msgid "Filled ellipse"
 msgstr "채워진 타원형"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:113
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:875
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1141
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
 msgid "Filled rectangle"
 msgstr "채워진 사각형"
 
@@ -1774,11 +1775,11 @@ msgstr "완료"
 msgid "Fit"
 msgstr "맞추기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2085
 msgid "Flip horizontal"
 msgstr "가로 뒤집기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2048
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2086
 msgid "Flip vertical"
 msgstr "세로 뒤집기"
 
@@ -1911,7 +1912,7 @@ msgid "Good (default)"
 msgstr "좋음 (기본)"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:393
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:388
 msgid "Grab"
 msgstr "프레임 추출"
 
@@ -1955,7 +1956,7 @@ msgstr "숨기기"
 msgid "Hide blacklisted"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1134
 msgid "Highlight"
 msgstr "강조"
 
@@ -2003,8 +2004,8 @@ msgstr "이미지"
 msgid "Image Downloader"
 msgstr "이미지 다운로더"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:632
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:340
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:636
 msgid "Image Editor"
 msgstr "이미지 편집기"
 
@@ -2013,15 +2014,15 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "이미지 편집기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1957
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1995
 msgid "Image Editor  (%1%x%2%)"
 msgstr "이미지 편집기  (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1962
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2000
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr "이미지 편집기 - %1% (%2%x%3%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:334
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
 msgid ""
 "Image Editor cannot deal with animated images. If you edit this file, "
 "animation will be lost. Do you wish to continue?"
@@ -2207,7 +2208,7 @@ msgstr "왼쪽 버튼 두 번 클릭:"
 msgid "Left button single click:"
 msgstr "왼쪽 버튼 한 번 클릭:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1071
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
 msgid "Left to right"
 msgstr ""
 
@@ -2215,7 +2216,7 @@ msgstr ""
 msgid "Libraries:"
 msgstr "라이브러리:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
 msgid "Line"
 msgstr "선"
 
@@ -2359,7 +2360,7 @@ msgstr "모자이크"
 msgid "Mouse clicks handlers"
 msgstr "마우스 클릭 핸들러"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
 msgid "Move"
 msgstr "이동"
 
@@ -2484,7 +2485,7 @@ msgstr "30일 이상"
 msgid "Open download page"
 msgstr "다운로드 페이지 열기"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
 msgid "Open folder with frames"
 msgstr "프레임이 있는 폴더 열기"
 
@@ -2572,7 +2573,7 @@ msgstr "비밀번호:"
 msgid "Paste"
 msgstr "붙여넣기"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1059
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
 #, fuzzy
 #| msgid "Paste"
 msgctxt "editor.context_menu.paste"
@@ -2597,8 +2598,8 @@ msgstr "단축할 링크 붙여넣기:"
 msgid "Pause"
 msgstr "일시 중지"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:137
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:890
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:138
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:897
 msgid "Pixelation"
 msgstr "픽셀화"
 
@@ -2654,11 +2655,11 @@ msgstr "메타데이터 보존 (예: EXIF)"
 msgid "Preset:"
 msgstr "사전 설정:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
 msgid "Pressing this button while holding Shift will close the window."
 msgstr "Shift를 누른 상태에서 이 버튼을 누르면 창이 닫힙니다."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1046
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1053
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr "Shift를 누른 상태에서 이 버튼을 누르면 창이 닫히지 않습니다."
 
@@ -2671,7 +2672,7 @@ msgid "Preview Window"
 msgstr "미리보기 창"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:218
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1092
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
 msgid "Print..."
 msgstr "인쇄..."
 
@@ -2683,7 +2684,7 @@ msgstr "개인 키 파일이 존재하지 않습니다."
 msgid "Private key file:"
 msgstr "개인 키 파일:"
 
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:109
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:76
 msgid "Process Status"
 msgstr "처리 상태"
 
@@ -2763,18 +2764,18 @@ msgstr "실시간 (가장 빠름)"
 msgid "Reason:"
 msgstr "이유:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1071
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1072
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1078
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1079
 msgid "Record"
 msgstr "녹화"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:98
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:860
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1137
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:867
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
 msgid "Rectangle"
 msgstr "사각형"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1050
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
 msgid "Redo"
 msgstr "다시 실행"
 
@@ -2864,28 +2865,29 @@ msgstr "텍스트의 원본 마크업을 유지하면서 이미지 다시 업로
 msgid "Right button click:"
 msgstr "오른쪽 버튼 클릭:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1072
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
 #, fuzzy
 #| msgid "Right button click:"
 msgid "Right to left"
 msgstr "오른쪽 버튼 클릭:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2044
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2082
 msgid "Rotate clockwise (90°)"
 msgstr "시계 방향으로 회전 (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2045
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2083
 msgid "Rotate counter clockwise (-90°)"
 msgstr "반시계 방향으로 회전 (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1096
 msgid "Rotate or flip"
 msgstr "회전 또는 뒤집기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:103
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:119
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:861
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:876
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
 msgid "Rounded rectangle"
 msgstr "둥근 사각형"
 
@@ -2904,11 +2906,11 @@ msgid "Same format as image"
 msgstr "이미지와 동일한 형식"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:738
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
 msgid "Save"
 msgstr "저장"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, fuzzy, c-format
 #| msgid "Save as"
 msgid "Save (%s)"
@@ -2918,14 +2920,14 @@ msgstr "다른 이름으로 저장"
 msgid "Save Profile"
 msgstr "프로필 저장"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, fuzzy, c-format
 #| msgid "Search on %1% and close (%2%)"
 msgid "Save and close (%s)"
 msgstr "%1%에서 검색 및 닫기 (%2%)"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:230
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:916
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:923
 msgid "Save as..."
 msgstr "따로 저장..."
 
@@ -2933,7 +2935,7 @@ msgstr "따로 저장..."
 msgid "Save as:"
 msgstr "따로 저장:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1491
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1520
 msgid "Save changes?"
 msgstr "변경 사항을 저장하겠습니까?"
 
@@ -3058,21 +3060,21 @@ msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr "이미지로 검색"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:948
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:955
 #, c-format
 msgid "Search by image (%s)"
 msgstr "이미지로 검색 (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% (%2%)"
 msgstr "%1%에서 검색 (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% and close (%2%)"
 msgstr "%1%에서 검색 및 닫기 (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1405
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1083
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1434
 #, c-format
 msgid "Search on %s"
 msgstr "%s에서 검색"
@@ -3085,11 +3087,11 @@ msgstr "사진 파일 검색 중..."
 msgid "Secured connection:"
 msgstr "보안 연결:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:450
 msgid "Seek to keyframes only"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
 #, fuzzy
 #| msgid "Select all"
 msgid "Select All"
@@ -3114,7 +3116,7 @@ msgstr "모두 선택"
 msgid "Select folder"
 msgstr "폴더 선택"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1656
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1685
 msgid "Select region"
 msgstr "영역 선택"
 
@@ -3160,7 +3162,7 @@ msgid "Server for other file types"
 msgstr "기타 파일 유형을 위한 서버"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:980
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:987
 msgid "Server for quick screenshot uploading"
 msgstr "빠른 스크린샷 업로드를 위한 서버"
 
@@ -3385,7 +3387,7 @@ msgstr "소스 코드"
 msgid "Specify account..."
 msgstr "계정 지정..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1154
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
 msgid "Speech balloon"
 msgstr ""
 
@@ -3407,12 +3409,12 @@ msgstr "업로드 시작 중"
 msgid "Status"
 msgstr "상태"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1152
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
 msgid "Step"
 msgstr "단계"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:474
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:115
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:81
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:722
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
@@ -3487,7 +3489,7 @@ msgid "Test failed"
 msgstr "테스트 실패"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1151
 msgid "Text"
 msgstr "텍스트"
 
@@ -3515,7 +3517,7 @@ msgstr "택스트 색상:"
 msgid "Text contains forbidden characters!"
 msgstr "텍스트에 금지된 문자가 포함되어 있습니다!"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1075
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
 #, fuzzy
 #| msgid "Text position:"
 msgid "Text direction"
@@ -3749,8 +3751,8 @@ msgstr "%s 압축 파일을 풀 수 없습니다"
 msgid "Underline"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1169
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1178
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
 msgid "Undo"
 msgstr "실행 취소"
 
@@ -3852,13 +3854,13 @@ msgid "Upload speed limit per thread:"
 msgstr "스레드당 업로드 속도 제한:"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:126
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2147
 #, c-format
 msgid "Upload to %s"
 msgstr "%s에 업로드"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2106
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2144
 msgid "Upload to Web"
 msgstr "웹에 업로드"
 
@@ -3971,7 +3973,7 @@ msgctxt "settings.menu"
 msgid "Video"
 msgstr "비디오"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:451
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:446
 msgid "Video backend"
 msgstr "비디오 백엔드"
 
@@ -3980,7 +3982,7 @@ msgstr "비디오 백엔드"
 msgid "Video codec:"
 msgstr "비디오 코덱:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:331
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1790
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2080
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2109
@@ -4130,6 +4132,10 @@ msgstr "서버를 선택하지 않았습니다"
 #: ../Source/Gui/Dialogs/SizeExceed.cpp:136
 msgid "You have not selected server!"
 msgstr "서버를 선택하지 않았습니다!"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1170
+msgid "Zoom"
+msgstr ""
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "a pic of the whole screen or selected region"

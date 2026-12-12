@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 08:13+0300\n"
+"POT-Creation-Date: 2026-12-12 17:37+0300\n"
 "PO-Revision-Date: 2025-07-21 12:56+0000\n"
 "Last-Translator: Sergey Svistunov <zenden2k@gmail.com>\n"
 "Language-Team: Swedish <https://hosted.weblate.org/projects/image-uploader/"
@@ -366,8 +366,8 @@ msgid "Add to favorites"
 msgstr "Lägg till i listan"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:535
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1026
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1035
 msgid "Add to the list"
 msgstr "Lägg till i listan"
 
@@ -383,7 +383,7 @@ msgstr "Lägg till vattenstämpel"
 msgid "Adding directory as server"
 msgstr "Lägger till mapp som server"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
 #, fuzzy
 #| msgid "Additional settings"
 msgid "Additional options..."
@@ -449,10 +449,10 @@ msgstr ""
 #: ../Source/Gui/Dialogs/MainDlg.cpp:720
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:337
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1791
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2082
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1680
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1709
 msgid "All files"
 msgstr "Alla filer"
 
@@ -488,7 +488,7 @@ msgstr "Kopiera alltid skärmklipp till Urklipp"
 msgid "An account is required."
 msgstr "Kontot är inte aktivt"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 #, fuzzy
 #| msgid "An error occured while receiving update information from server."
 msgid "An error occured while extracting video frames."
@@ -523,12 +523,12 @@ msgstr "Utseendealternativ"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1988
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:282
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "Verkställ"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1307
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
 #, fuzzy
 #| msgid "Apply"
 msgid "Apply crop"
@@ -560,7 +560,7 @@ msgstr "Vill du verkligen ta bort profilen '%s'?"
 msgid "Are you sure you want to delete this account from %s's internal list?"
 msgstr "Vill du verkligen ta bort profilen '%s'?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1132
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1139
 msgid "Arrow"
 msgstr "Pil"
 
@@ -666,9 +666,9 @@ msgstr ""
 msgid "Blur radius"
 msgstr "Rundningsradie"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:132
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:889
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1157
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:896
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
 msgid "Blurring rectangle"
 msgstr "Oskärperektangel"
 
@@ -702,7 +702,7 @@ msgstr "Sätt fönstret i förgrunden vid markering med mus"
 msgid "Browse..."
 msgstr "Bläddra..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1123
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1130
 msgid "Brush"
 msgstr "Pensel"
 
@@ -730,7 +730,7 @@ msgstr "Pensel"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
 msgid "Cancel"
 msgstr "Avbryt"
 
@@ -947,7 +947,7 @@ msgstr "Välj server..."
 msgid "Choose servers"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:340
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:335
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
 msgid "Choose video file"
 msgstr ""
@@ -1029,7 +1029,7 @@ msgstr "Klickbara miniatyrer"
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:229
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:260
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1095
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1102
 msgid "Close"
 msgstr "Stäng"
 
@@ -1045,7 +1045,7 @@ msgstr "Kodtyp:"
 msgid "Collecting files..."
 msgstr "Samlar in filer..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1174
 msgid "Color chooser"
 msgstr "Färgväljare"
 
@@ -1097,8 +1097,8 @@ msgstr "Anpassade kontextmenyposter:"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1032
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 msgid "Continue"
 msgstr "Fortsätt"
 
@@ -1126,11 +1126,11 @@ msgstr "Inställningar..."
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
 #: ../Source/Gui/Dialogs/MainDlg.cpp:232
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1073
 msgid "Copy"
 msgstr "Kopiera"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1057
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
 #, fuzzy
 #| msgid "Copy"
 msgctxt "editor.context_menu.copy"
@@ -1174,11 +1174,11 @@ msgstr ""
 msgid "Copy image"
 msgstr "Kopiera bild"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:928
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:935
 msgid "Copy in data:URI format"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:929
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:936
 msgid "Copy in data:URI format (html)"
 msgstr ""
 
@@ -1211,13 +1211,13 @@ msgstr "Kopiera till Urklipp"
 msgid "Copy to clipboard"
 msgstr "Kopiera till Urklipp"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, fuzzy, c-format
 #| msgid "Copy to clipboard"
 msgid "Copy to clipboard (%s)"
 msgstr "Kopiera till Urklipp"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr ""
@@ -1228,7 +1228,7 @@ msgstr ""
 msgid "Copy to the clipboard:"
 msgstr "Kopiera till Urklipp"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
 msgid "Correct video aspect ratio"
 msgstr ""
 
@@ -1328,7 +1328,7 @@ msgstr ""
 msgid "Credentials and server settings"
 msgstr "%s serverinställningar"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
 msgid "Crop"
 msgstr "Beskär"
 
@@ -1342,7 +1342,7 @@ msgstr ""
 msgid "Current profile's changes weren't saved. Do you want to continue?"
 msgstr "Aktuella profiländringar har inte sparats. Vill du fortsätta?"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1055
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
 #, fuzzy
 #| msgid "Cut"
 msgctxt "editor.context_menu.cut"
@@ -1375,7 +1375,7 @@ msgstr "Standardserver för bilduppladdning"
 msgid "Default settings"
 msgstr "Standardnställningar"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:447
 msgid "Deinterlace"
 msgstr "Avfläta"
 
@@ -1387,7 +1387,7 @@ msgstr "Fördröjning när fönstret döljs:"
 msgid "Delete"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1061
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
 #, fuzzy
 #| msgid "Delete Profile"
 msgctxt "editor.context_menu.delete"
@@ -1429,7 +1429,7 @@ msgid "Display video file information on resulting picture"
 msgstr "Visa videofilinformation på bilden"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1982
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:332
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:335
 msgid "Do not ask again"
 msgstr ""
 
@@ -1514,8 +1514,9 @@ msgstr "Redigera..."
 msgid "Edit login credentials..."
 msgstr "Visa loggen för detaljerad info."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:108
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:862
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
 msgid "Ellipse"
 msgstr "Ellips"
 
@@ -1669,7 +1670,7 @@ msgstr "Extraherar bildruta "
 msgid "Extracting frames from video"
 msgstr "Extraherar bildrutor från video"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 msgid "Extracting video frames was finished."
 msgstr "Bildextrahering slutfördes."
 
@@ -1814,14 +1815,14 @@ msgstr "Filstorlek: "
 msgid "Fill background"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:124
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:877
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
 msgid "Filled ellipse"
 msgstr "Fylld ellips"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:113
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:875
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1141
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
 msgid "Filled rectangle"
 msgstr "Fylld rektangel"
 
@@ -1854,11 +1855,11 @@ msgstr ""
 msgid "Fit"
 msgstr "Anpassa"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2085
 msgid "Flip horizontal"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2048
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2086
 msgid "Flip vertical"
 msgstr ""
 
@@ -1998,7 +1999,7 @@ msgid "Good (default)"
 msgstr "Som standard"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:393
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:388
 msgid "Grab"
 msgstr "Hämta"
 
@@ -2044,7 +2045,7 @@ msgstr "Dölj"
 msgid "Hide blacklisted"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1134
 msgid "Highlight"
 msgstr "Markör"
 
@@ -2096,8 +2097,8 @@ msgstr "Bilder"
 msgid "Image Downloader"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:632
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:340
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:636
 msgid "Image Editor"
 msgstr "Bildredigerare"
 
@@ -2106,15 +2107,15 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "Bildredigerare"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1957
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1995
 msgid "Image Editor  (%1%x%2%)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1962
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2000
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:334
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
 msgid ""
 "Image Editor cannot deal with animated images. If you edit this file, "
 "animation will be lost. Do you wish to continue?"
@@ -2312,7 +2313,7 @@ msgstr "Vänster dubbelklick"
 msgid "Left button single click:"
 msgstr "Vänster enkelklick:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1071
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
 msgid "Left to right"
 msgstr ""
 
@@ -2320,7 +2321,7 @@ msgstr ""
 msgid "Libraries:"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
 msgid "Line"
 msgstr "Linje"
 
@@ -2468,7 +2469,7 @@ msgstr "Mosaik"
 msgid "Mouse clicks handlers"
 msgstr "Musklickshanterare"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
 msgid "Move"
 msgstr "Flytta"
 
@@ -2596,7 +2597,7 @@ msgstr ""
 msgid "Open download page"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
 msgid "Open folder with frames"
 msgstr "Öppna mappen med bildrutor"
 
@@ -2692,7 +2693,7 @@ msgstr "Lösenord:"
 msgid "Paste"
 msgstr "Klistra in"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1059
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
 #, fuzzy
 #| msgid "Paste"
 msgctxt "editor.context_menu.paste"
@@ -2717,8 +2718,8 @@ msgstr "Klistra in en länk för att korta av den:"
 msgid "Pause"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:137
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:890
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:138
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:897
 msgid "Pixelation"
 msgstr ""
 
@@ -2776,11 +2777,11 @@ msgstr ""
 msgid "Preset:"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
 msgid "Pressing this button while holding Shift will close the window."
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1046
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1053
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr ""
 
@@ -2793,7 +2794,7 @@ msgid "Preview Window"
 msgstr "Förhandsgranskningsfönster"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:218
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1092
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
 msgid "Print..."
 msgstr ""
 
@@ -2805,7 +2806,7 @@ msgstr ""
 msgid "Private key file:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:109
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:76
 msgid "Process Status"
 msgstr ""
 
@@ -2882,18 +2883,18 @@ msgstr ""
 msgid "Reason:"
 msgstr "Anledning:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1071
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1072
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1078
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1079
 msgid "Record"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:98
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:860
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1137
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:867
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
 msgid "Rectangle"
 msgstr "Rektangel"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1050
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
 msgid "Redo"
 msgstr "Upprepa"
 
@@ -2983,28 +2984,29 @@ msgstr ""
 msgid "Right button click:"
 msgstr "Högerklick:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1072
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
 #, fuzzy
 #| msgid "Right button click:"
 msgid "Right to left"
 msgstr "Högerklick:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2044
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2082
 msgid "Rotate clockwise (90°)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2045
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2083
 msgid "Rotate counter clockwise (-90°)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1096
 msgid "Rotate or flip"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:103
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:119
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:861
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:876
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
 msgid "Rounded rectangle"
 msgstr "Rundad rektangel"
 
@@ -3023,11 +3025,11 @@ msgid "Same format as image"
 msgstr "Samma format som bilden"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:738
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
 msgid "Save"
 msgstr "Spara"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, fuzzy, c-format
 #| msgid "Save as"
 msgid "Save (%s)"
@@ -3037,13 +3039,13 @@ msgstr "Spara som"
 msgid "Save Profile"
 msgstr "Spara profil"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, c-format
 msgid "Save and close (%s)"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:230
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:916
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:923
 msgid "Save as..."
 msgstr "Spara som..."
 
@@ -3051,7 +3053,7 @@ msgstr "Spara som..."
 msgid "Save as:"
 msgstr "Spara som:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1491
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1520
 msgid "Save changes?"
 msgstr "Vill du spara ändringarna?"
 
@@ -3195,21 +3197,21 @@ msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:948
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:955
 #, c-format
 msgid "Search by image (%s)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% (%2%)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% and close (%2%)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1405
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1083
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1434
 #, c-format
 msgid "Search on %s"
 msgstr ""
@@ -3224,11 +3226,11 @@ msgstr "Söker efter bildfiler..."
 msgid "Secured connection:"
 msgstr "Välj åtgärd:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:450
 msgid "Seek to keyframes only"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
 #, fuzzy
 #| msgid "Select folder"
 msgid "Select All"
@@ -3255,7 +3257,7 @@ msgstr ""
 msgid "Select folder"
 msgstr "Välj mapp"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1656
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1685
 msgid "Select region"
 msgstr "Välj område"
 
@@ -3305,7 +3307,7 @@ msgid "Server for other file types"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:980
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:987
 msgid "Server for quick screenshot uploading"
 msgstr "Server för snabb uppladdning av skärmklipp"
 
@@ -3534,7 +3536,7 @@ msgstr "Källkod"
 msgid "Specify account..."
 msgstr "Specificera konto..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1154
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
 msgid "Speech balloon"
 msgstr ""
 
@@ -3558,12 +3560,12 @@ msgstr ""
 msgid "Status"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1152
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
 msgid "Step"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:474
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:115
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:81
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:722
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
@@ -3638,7 +3640,7 @@ msgid "Test failed"
 msgstr ""
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1151
 msgid "Text"
 msgstr ""
 
@@ -3666,7 +3668,7 @@ msgstr "Textfärg:"
 msgid "Text contains forbidden characters!"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1075
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
 #, fuzzy
 #| msgid "Text position:"
 msgid "Text direction"
@@ -3909,8 +3911,8 @@ msgstr ""
 msgid "Underline"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1169
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1178
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
 msgid "Undo"
 msgstr "Ångra"
 
@@ -4006,13 +4008,13 @@ msgid "Upload speed limit per thread:"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:126
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2147
 #, c-format
 msgid "Upload to %s"
 msgstr "Ladda upp till %s"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2106
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2144
 msgid "Upload to Web"
 msgstr "Ladda upp på webben"
 
@@ -4132,7 +4134,7 @@ msgctxt "settings.menu"
 msgid "Video"
 msgstr "Videofiler"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:451
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:446
 msgid "Video backend"
 msgstr ""
 
@@ -4143,7 +4145,7 @@ msgstr ""
 msgid "Video codec:"
 msgstr "Bearbetar mappen:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:331
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1790
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2080
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2109
@@ -4298,6 +4300,10 @@ msgstr "Du har inte valt server"
 
 #: ../Source/Gui/Dialogs/SizeExceed.cpp:136
 msgid "You have not selected server!"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1170
+msgid "Zoom"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334

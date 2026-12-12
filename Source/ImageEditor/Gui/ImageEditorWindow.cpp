@@ -168,6 +168,7 @@ void ImageEditorWindow::init() {
     drawingToolsHotkeys_[kFilledRectangle] = ID_FILLEDRECTANGLE;
     drawingToolsHotkeys_[kStepNumber] = ID_STEPNUMBER;
     drawingToolsHotkeys_[kSpeechBalloon] = ID_SPEECHBALLOON;
+    drawingToolsHotkeys_[kZoom] = ID_ZOOM;
 
     dialogResult_ = drCancel;
 }

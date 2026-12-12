@@ -101,7 +101,8 @@ public:
         kLineKey = 'L',
         kFilledRectangle = 'G',
         kStepNumber = 'E',
-        kSpeechBalloon = 'S'
+        kSpeechBalloon = 'S',
+        kZoom = 'Z'
         // if you add an item here, do not forget to add it to drawingToolsHotkeys_ map
     };
     struct MenuItem {

@@ -3,7 +3,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 08:13+0300\n"
+"POT-Creation-Date: 2026-12-12 17:37+0300\n"
 "PO-Revision-Date: 2026-10-27 10:36+0300\n"
 "Last-Translator: Максим Горпиніч <gorpinicmaksim0@gmail.com>\n"
 "Language-Team: Ukrainian <https://hosted.weblate.org/projects/image-uploader/"
@@ -352,8 +352,8 @@ msgid "Add to favorites"
 msgstr "Додати до списку"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:535
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1026
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1035
 msgid "Add to the list"
 msgstr "Додати до списку"
 
@@ -369,7 +369,7 @@ msgstr "Додавати водяний знак"
 msgid "Adding directory as server"
 msgstr "Додавання каталога в якості сервера"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
 msgid "Additional options..."
 msgstr "Додаткові налаштування..."
 
@@ -435,10 +435,10 @@ msgstr ""
 #: ../Source/Gui/Dialogs/MainDlg.cpp:720
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:337
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1791
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2082
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1680
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1709
 msgid "All files"
 msgstr "Усі файли"
 
@@ -476,7 +476,7 @@ msgstr "Завжди копіювати захоплене зображення 
 msgid "An account is required."
 msgstr "Обліковий запис не ввімкнено"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 msgid "An error occured while extracting video frames."
 msgstr "Сталася помилка під час вилучення відеокадрів."
 
@@ -510,12 +510,12 @@ msgstr "Опції зовнішнього вигляду"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1988
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:282
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "Застосувати"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1307
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
 #, fuzzy
 #| msgid "Apply"
 msgid "Apply crop"
@@ -548,7 +548,7 @@ msgstr ""
 "Ви впевнені, що хочете видалити цей обліковий запис із внутрішнього списку "
 "%s?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1132
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1139
 msgid "Arrow"
 msgstr "Стрілка"
 
@@ -648,9 +648,9 @@ msgstr "Бітрейт:"
 msgid "Blur radius"
 msgstr "Радіус розмиття"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:132
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:889
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1157
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:896
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
 msgid "Blurring rectangle"
 msgstr "Розмивання у прямокутнику"
 
@@ -684,7 +684,7 @@ msgstr "Переносити вікно на передній план при в
 msgid "Browse..."
 msgstr "Огляд..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1123
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1130
 msgid "Brush"
 msgstr "Пензель"
 
@@ -712,7 +712,7 @@ msgstr "Пензель"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
 msgid "Cancel"
 msgstr "Скасувати"
 
@@ -923,7 +923,7 @@ msgstr "Виберіть сервер..."
 msgid "Choose servers"
 msgstr "Виберіть сервери"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:340
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:335
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
 msgid "Choose video file"
 msgstr "Виберіть відеофайл"
@@ -999,7 +999,7 @@ msgstr "Інтерактивні ескізи"
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:229
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:260
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1095
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1102
 msgid "Close"
 msgstr "Закрити"
 
@@ -1018,7 +1018,7 @@ msgstr "Тип коду:"
 msgid "Collecting files..."
 msgstr "Збір файлів..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1174
 msgid "Color chooser"
 msgstr "Селектор кольору"
 
@@ -1066,8 +1066,8 @@ msgstr "Користувацькі елементи контекстного м�
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1032
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 msgid "Continue"
 msgstr "Продовжити"
 
@@ -1091,11 +1091,11 @@ msgstr "Конвертація..."
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
 #: ../Source/Gui/Dialogs/MainDlg.cpp:232
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1073
 msgid "Copy"
 msgstr "Копіювати"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1057
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
 msgctxt "editor.context_menu.copy"
 msgid "Copy"
 msgstr "Копіювати"
@@ -1133,11 +1133,11 @@ msgstr "Копіювати повний шлях"
 msgid "Copy image"
 msgstr "Скопіювати зображення"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:928
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:935
 msgid "Copy in data:URI format"
 msgstr "Копіювати у форматі data:URI"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:929
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:936
 msgid "Copy in data:URI format (html)"
 msgstr "Копіювати у форматі data:URI (HTML)"
 
@@ -1166,12 +1166,12 @@ msgstr "Копіювати до буфера обміну"
 msgid "Copy to clipboard"
 msgstr "Копіювати до буфера"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, c-format
 msgid "Copy to clipboard (%s)"
 msgstr "Копіювати в буфер обміну (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1059
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr "Скопіювати до буфера обміну і закрити (%s)"
@@ -1180,7 +1180,7 @@ msgstr "Скопіювати до буфера обміну і закрити (%
 msgid "Copy to the clipboard:"
 msgstr "Копіювати до буфера:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:457
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
 msgid "Correct video aspect ratio"
 msgstr ""
 
@@ -1278,7 +1278,7 @@ msgstr "Створення нового шаблона ескізу"
 msgid "Credentials and server settings"
 msgstr "Очистити налаштування сервера"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
 msgid "Crop"
 msgstr "Обрізати"
 
@@ -1292,7 +1292,7 @@ msgstr "Поточний монітор"
 msgid "Current profile's changes weren't saved. Do you want to continue?"
 msgstr "Зміни поточного профілю не були збережені. Продовжити?"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1055
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
 msgctxt "editor.context_menu.cut"
 msgid "Cut"
 msgstr "Вирізати"
@@ -1321,7 +1321,7 @@ msgstr "Типовий сервер для відвантаження зобра
 msgid "Default settings"
 msgstr "Типові налаштування"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:447
 msgid "Deinterlace"
 msgstr "Деінтерлейсинг"
 
@@ -1333,7 +1333,7 @@ msgstr "Затримка приховування вікна:"
 msgid "Delete"
 msgstr "Видалити"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1061
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
 msgctxt "editor.context_menu.delete"
 msgid "Delete"
 msgstr "Видалити"
@@ -1371,7 +1371,7 @@ msgid "Display video file information on resulting picture"
 msgstr "Відображати інформацію про відеофайл на зображенні"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1982
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:332
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:335
 msgid "Do not ask again"
 msgstr "Більше не питати"
 
@@ -1452,8 +1452,9 @@ msgstr "Редагувати..."
 msgid "Edit login credentials..."
 msgstr "Редагувати облікові дані для входу..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:108
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:862
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
 msgid "Ellipse"
 msgstr "Еліпс"
 
@@ -1608,7 +1609,7 @@ msgstr "Витягнення кадрів "
 msgid "Extracting frames from video"
 msgstr "Витягнення кадрів із відео"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:429
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
 msgid "Extracting video frames was finished."
 msgstr "Витягнення відеокадрів закінчено."
 
@@ -1752,14 +1753,14 @@ msgstr "Розмір файлу: "
 msgid "Fill background"
 msgstr "Заповнити тло"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:124
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:877
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
 msgid "Filled ellipse"
 msgstr "Зафарбований еліпс"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:113
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:875
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1141
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
 msgid "Filled rectangle"
 msgstr "Зафарбований прямокутник"
 
@@ -1790,11 +1791,11 @@ msgstr "Завершено"
 msgid "Fit"
 msgstr "Припасувати"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2085
 msgid "Flip horizontal"
 msgstr "Відобразити горизонтально"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2048
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2086
 msgid "Flip vertical"
 msgstr "Відобразити вертикально"
 
@@ -1927,7 +1928,7 @@ msgid "Good (default)"
 msgstr "Добре (за замовчуванням)"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:393
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:388
 msgid "Grab"
 msgstr "Захопити"
 
@@ -1971,7 +1972,7 @@ msgstr "Сховати"
 msgid "Hide blacklisted"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1134
 msgid "Highlight"
 msgstr "Виділення кольором"
 
@@ -2019,8 +2020,8 @@ msgstr "Зображенням"
 msgid "Image Downloader"
 msgstr "Завантажувач зображень"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:632
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:340
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:636
 msgid "Image Editor"
 msgstr "Редактор зображень"
 
@@ -2029,15 +2030,15 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "Редактор зображень"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1957
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1995
 msgid "Image Editor  (%1%x%2%)"
 msgstr "Редактор зображень  (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1962
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2000
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr "Редактор зображень - %1% (%2%x%3%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:334
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
 msgid ""
 "Image Editor cannot deal with animated images. If you edit this file, "
 "animation will be lost. Do you wish to continue?"
@@ -2226,7 +2227,7 @@ msgstr "Подвійне лівою кнопкою:"
 msgid "Left button single click:"
 msgstr "Одне лівою кнопкою:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1071
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
 msgid "Left to right"
 msgstr ""
 
@@ -2234,7 +2235,7 @@ msgstr ""
 msgid "Libraries:"
 msgstr "Бібліотеки:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
 msgid "Line"
 msgstr "Лінія"
 
@@ -2376,7 +2377,7 @@ msgstr "Мозаїка"
 msgid "Mouse clicks handlers"
 msgstr "Обробка клацань мишею"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
 msgid "Move"
 msgstr "Перемістити"
 
@@ -2501,7 +2502,7 @@ msgstr "Старіше 30 днів"
 msgid "Open download page"
 msgstr "Відкрити сторінку завантаження"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:461
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
 msgid "Open folder with frames"
 msgstr "Відкрити папку з кадрами"
 
@@ -2589,7 +2590,7 @@ msgstr "Пароль:"
 msgid "Paste"
 msgstr "Вставити"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1059
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
 #, fuzzy
 #| msgid "Paste"
 msgctxt "editor.context_menu.paste"
@@ -2614,8 +2615,8 @@ msgstr "Введіть посилання, яке слід скоротити:"
 msgid "Pause"
 msgstr "Пауза"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:137
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:890
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:138
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:897
 msgid "Pixelation"
 msgstr "Пікселізація"
 
@@ -2673,11 +2674,11 @@ msgstr "Зберегти метадані (наприклад, EXIF)"
 msgid "Preset:"
 msgstr "Попередньо налаштовано:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1047
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
 msgid "Pressing this button while holding Shift will close the window."
 msgstr "Натискання цієї кнопки з утримуванням клавіші Shift закриє вікно."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1046
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1053
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr ""
 "Натискання цієї кнопки з утриманням Shift не призведе до закриття вікна."
@@ -2691,7 +2692,7 @@ msgid "Preview Window"
 msgstr "Вікно попереднього перегляду"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:218
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1092
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
 msgid "Print..."
 msgstr "Друк..."
 
@@ -2703,7 +2704,7 @@ msgstr "Файл приватного ключа не існує."
 msgid "Private key file:"
 msgstr "Файл приватного ключа:"
 
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:109
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:76
 msgid "Process Status"
 msgstr "Стан процесу"
 
@@ -2783,18 +2784,18 @@ msgstr "У режимі реального часу (найшвидший)"
 msgid "Reason:"
 msgstr "Причина:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1071
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1072
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1078
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1079
 msgid "Record"
 msgstr "Запис"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:98
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:860
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1137
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:867
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
 msgid "Rectangle"
 msgstr "Прямокутник"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1050
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
 msgid "Redo"
 msgstr "Повторити"
 
@@ -2885,28 +2886,29 @@ msgstr ""
 msgid "Right button click:"
 msgstr "Правою кнопкою:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1072
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
 #, fuzzy
 #| msgid "Right button click:"
 msgid "Right to left"
 msgstr "Правою кнопкою:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2044
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2082
 msgid "Rotate clockwise (90°)"
 msgstr "Повернути за годинниковою стрілкою (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2045
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2083
 msgid "Rotate counter clockwise (-90°)"
 msgstr "Повернути проти годинникової стрілки (-90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1096
 msgid "Rotate or flip"
 msgstr "Повернути або перевернути"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:103
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:119
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:861
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:876
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
 msgid "Rounded rectangle"
 msgstr "Прямокутник із закругленими кутами"
 
@@ -2925,11 +2927,11 @@ msgid "Same format as image"
 msgstr "Такий, як і зображення"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:738
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
 msgid "Save"
 msgstr "Зберегти"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, fuzzy, c-format
 #| msgid "Save as"
 msgid "Save (%s)"
@@ -2939,14 +2941,14 @@ msgstr "Зберегти як"
 msgid "Save Profile"
 msgstr "Зберегти профіль"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
 #, fuzzy, c-format
 #| msgid "Search on %1% and close (%2%)"
 msgid "Save and close (%s)"
 msgstr "Пошук на %1% та закриття (%2%)"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:230
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:916
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:923
 msgid "Save as..."
 msgstr "Зберегти як..."
 
@@ -2954,7 +2956,7 @@ msgstr "Зберегти як..."
 msgid "Save as:"
 msgstr "Зберегти як:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1491
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1520
 msgid "Save changes?"
 msgstr "Зберегти зміни?"
 
@@ -3079,21 +3081,21 @@ msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr "Пошук за зображенням"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:948
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:955
 #, c-format
 msgid "Search by image (%s)"
 msgstr "Пошук за зображенням (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% (%2%)"
 msgstr "Пошук на %1% (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1077
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Search on %1% and close (%2%)"
 msgstr "Пошук на %1% та закриття (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1405
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1083
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1434
 #, c-format
 msgid "Search on %s"
 msgstr "Пошук у %s"
@@ -3106,11 +3108,11 @@ msgstr "Пошук графічних файлів..."
 msgid "Secured connection:"
 msgstr "Захищене з'єднання:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:450
 msgid "Seek to keyframes only"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1066
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
 msgid "Select All"
 msgstr "Виділити все"
 
@@ -3133,7 +3135,7 @@ msgstr "Виділити все"
 msgid "Select folder"
 msgstr "Виберіть папку"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1656
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1685
 msgid "Select region"
 msgstr "Виберіть область"
 
@@ -3179,7 +3181,7 @@ msgid "Server for other file types"
 msgstr "Сервер для інших типів файлів"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:980
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:987
 msgid "Server for quick screenshot uploading"
 msgstr "Сервер для швидкого відвантаження знімків екрана"
 
@@ -3404,7 +3406,7 @@ msgstr "Початковий код"
 msgid "Specify account..."
 msgstr "Вкажіть обліковий запис..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1154
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
 msgid "Speech balloon"
 msgstr ""
 
@@ -3426,12 +3428,12 @@ msgstr "Початок відвантаження"
 msgid "Status"
 msgstr "Статус"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1152
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
 msgid "Step"
 msgstr "Крок"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:474
-#: ../Source/Gui/Dialogs/StatusDlg.cpp:115
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:81
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:722
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
@@ -3506,7 +3508,7 @@ msgid "Test failed"
 msgstr "Тест не пройшов"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1151
 msgid "Text"
 msgstr "Текст"
 
@@ -3534,7 +3536,7 @@ msgstr "Колір тексту:"
 msgid "Text contains forbidden characters!"
 msgstr "Текст містить заборонені символи!"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1075
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
 #, fuzzy
 #| msgid "Text position:"
 msgid "Text direction"
@@ -3768,8 +3770,8 @@ msgstr "Не вдалося розпакувати архів %s"
 msgid "Underline"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1169
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1049
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1178
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
 msgid "Undo"
 msgstr "Скасувати"
 
@@ -3871,13 +3873,13 @@ msgid "Upload speed limit per thread:"
 msgstr "Обмеження швидкості завантаження (на потік):"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:126
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2147
 #, c-format
 msgid "Upload to %s"
 msgstr "Відвантажити на %s"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2106
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2144
 msgid "Upload to Web"
 msgstr "Відвантажити до Інтернету"
 
@@ -3991,7 +3993,7 @@ msgctxt "settings.menu"
 msgid "Video"
 msgstr "Відео"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:451
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:446
 msgid "Video backend"
 msgstr "Відео-бекенд"
 
@@ -4000,7 +4002,7 @@ msgstr "Відео-бекенд"
 msgid "Video codec:"
 msgstr "Відеокодек:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:331
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1790
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2080
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2109
@@ -4150,6 +4152,10 @@ msgstr "Ви не обрали сервер"
 #: ../Source/Gui/Dialogs/SizeExceed.cpp:136
 msgid "You have not selected server!"
 msgstr "Ви не обрали сервер!"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1170
+msgid "Zoom"
+msgstr ""
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
 msgid "a pic of the whole screen or selected region"
