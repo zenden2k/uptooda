@@ -62,5 +62,9 @@
         "confirmation": {
             "text": "Connectez-vous à votre compte Imgur dans le navigateur web qui vient de s'ouvrir, puis copiez le code de confirmation dans le champ ci-dessous. Veuillez saisir le code de confirmation :"
         }
+    },
+    "oauth": {
+        "failed": "Impossible d’obtenir un code de confirmation",
+        "title": "Autorisation"
     }
 }
