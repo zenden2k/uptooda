@@ -93,39 +93,73 @@ void RegisterConstants(Sqrat::SqratVM& vm) {
 
 void RegisterNetworkClientClass(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
-    vm.GetRootTable().Bind("NetworkClient", Class<INetworkClient>(vm.GetVM(), "NetworkClient").
-        Func("doGet", &INetworkClient::doGet).
-        Func("responseBody", &INetworkClient::responseBody).
-        Func("responseCode", &INetworkClient::responseCode).
-        Func("setUrl", &INetworkClient::setUrl).
-        Func("doPost", &INetworkClient::doPost).
-        Func("addQueryHeader", &INetworkClient::addQueryHeader).
-        Func("addQueryParam", &INetworkClient::addQueryParam).
-        Func("addQueryParamFile", &INetworkClient::addQueryParamFile).
-        Func("addPostField", &INetworkClient::addPostField).
-        Func("addPostFieldFile", &INetworkClient::addPostFieldFile).
-        Func("responseHeaderCount", &INetworkClient::responseHeaderCount).
-        Func("urlEncode", &INetworkClient::urlEncode).
-        Func("urlDecode", &INetworkClient::urlDecode).
-        Func("errorString", &INetworkClient::errorString).
-        Func("doUpload", &INetworkClient::doUpload).
-        Func("setMethod", &INetworkClient::setMethod).
-        Func("setCurlOption", &INetworkClient::setCurlOption).
-        Func("setCurlOptionInt", &INetworkClient::setCurlOptionInt).
-        Func("doUploadMultipartData", &INetworkClient::doUploadMultipartData).
-        Func("enableResponseCodeChecking", &INetworkClient::enableResponseCodeChecking).
-        Func("setChunkSize", &INetworkClient::setChunkSize).
-        Func("setChunkOffset", &INetworkClient::setChunkOffset).
-        Func("setUserAgent", &INetworkClient::setUserAgent).
-        Func("responseHeaderText", &INetworkClient::responseHeaderText).
-        Func("responseHeaderByName", &INetworkClient::responseHeaderByName).
-        Func("getCurlInfoString", &INetworkClient::getCurlInfoString).
-        Func("getCurlInfoInt", &INetworkClient::getCurlInfoInt).
-        Func("getCurlInfoDouble", &INetworkClient::getCurlInfoDouble).
-        Func("getCurlResult", &INetworkClient::getCurlResult).
-        Func("getCurlResultString", &INetworkClient::getCurlResultString).
-        Func("setReferer", &INetworkClient::setReferer).
-        Func("setUploadAction", &INetworkClient::setUploadAction));
+    /** @squirrel NetworkClient */
+    vm.GetRootTable().Bind("NetworkClient",
+                           Class<INetworkClient>(vm.GetVM(), "NetworkClient")
+                               /** @squirrel NetworkClient.doGet */
+                               .Func("doGet", &INetworkClient::doGet)
+                               /** @squirrel NetworkClient.responseBody */
+                               .Func("responseBody", &INetworkClient::responseBody)
+                               /** @squirrel NetworkClient.responseCode */
+                               .Func("responseCode", &INetworkClient::responseCode)
+                               /** @squirrel NetworkClient.setUrl */
+                               .Func("setUrl", &INetworkClient::setUrl)
+                               /** @squirrel NetworkClient.doPost */
+                               .Func("doPost", &INetworkClient::doPost)
+                               /** @squirrel NetworkClient.addQueryHeader */
+                               .Func("addQueryHeader", &INetworkClient::addQueryHeader)
+                               /** @squirrel NetworkClient.addQueryParam */
+                               .Func("addQueryParam", &INetworkClient::addQueryParam)
+                               /** @squirrel NetworkClient.addQueryParamFile */
+                               .Func("addQueryParamFile", &INetworkClient::addQueryParamFile)
+                               /** @squirrel NetworkClient.addPostField */
+                               .Func("addPostField", &INetworkClient::addPostField)
+                               /** @squirrel NetworkClient.addPostFieldFile */
+                               .Func("addPostFieldFile", &INetworkClient::addPostFieldFile)
+                               /** @squirrel NetworkClient.responseHeaderCount */
+                               .Func("responseHeaderCount", &INetworkClient::responseHeaderCount)
+                               /** @squirrel NetworkClient.urlEncode */
+                               .Func("urlEncode", &INetworkClient::urlEncode)
+                               /** @squirrel NetworkClient.urlDecode */
+                               .Func("urlDecode", &INetworkClient::urlDecode)
+                               /** @squirrel NetworkClient.errorString */
+                               .Func("errorString", &INetworkClient::errorString)
+                               /** @squirrel NetworkClient.doUpload */
+                               .Func("doUpload", &INetworkClient::doUpload)
+                               /** @squirrel NetworkClient.setMethod */
+                               .Func("setMethod", &INetworkClient::setMethod)
+                               /** @squirrel NetworkClient.setCurlOption */
+                               .Func("setCurlOption", &INetworkClient::setCurlOption)
+                               /** @squirrel NetworkClient.setCurlOptionInt */
+                               .Func("setCurlOptionInt", &INetworkClient::setCurlOptionInt)
+                               /** @squirrel NetworkClient.doUploadMultipartData */
+                               .Func("doUploadMultipartData", &INetworkClient::doUploadMultipartData)
+                               /** @squirrel NetworkClient.enableResponseCodeChecking */
+                               .Func("enableResponseCodeChecking", &INetworkClient::enableResponseCodeChecking)
+                               /** @squirrel NetworkClient.setChunkSize */
+                               .Func("setChunkSize", &INetworkClient::setChunkSize)
+                               /** @squirrel NetworkClient.setChunkOffset */
+                               .Func("setChunkOffset", &INetworkClient::setChunkOffset)
+                               /** @squirrel NetworkClient.setUserAgent */
+                               .Func("setUserAgent", &INetworkClient::setUserAgent)
+                               /** @squirrel NetworkClient.responseHeaderText */
+                               .Func("responseHeaderText", &INetworkClient::responseHeaderText)
+                               /** @squirrel NetworkClient.responseHeaderByName */
+                               .Func("responseHeaderByName", &INetworkClient::responseHeaderByName)
+                               /** @squirrel NetworkClient.getCurlInfoString */
+                               .Func("getCurlInfoString", &INetworkClient::getCurlInfoString)
+                               /** @squirrel NetworkClient.getCurlInfoInt */
+                               .Func("getCurlInfoInt", &INetworkClient::getCurlInfoInt)
+                               /** @squirrel NetworkClient.getCurlInfoDouble */
+                               .Func("getCurlInfoDouble", &INetworkClient::getCurlInfoDouble)
+                               /** @squirrel NetworkClient.getCurlResult */
+                               .Func("getCurlResult", &INetworkClient::getCurlResult)
+                               /** @squirrel NetworkClient.getCurlResultString */
+                               .Func("getCurlResultString", &INetworkClient::getCurlResultString)
+                               /** @squirrel NetworkClient.setReferer */
+                               .Func("setReferer", &INetworkClient::setReferer)
+                               /** @squirrel NetworkClient.setUploadAction */
+                               .Func("setUploadAction", &INetworkClient::setUploadAction));
 }
 
 namespace SimpleXmlExtend
@@ -160,101 +194,183 @@ Sqrat::Array GetChildren(SimpleXmlNode* pthis, const std::string& name) {
 
 void RegisterSimpleXmlClass(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
-     vm.GetRootTable().Bind("SimpleXml", Class<SimpleXml>(vm.GetVM(), "SimpleXml").
-         Func("LoadFromFile", &SimpleXml::LoadFromFile).
-         Func("LoadFromString", &SimpleXml::LoadFromString).
-         Func("SaveToFile", &SimpleXml::SaveToFile).
-         Func("ToString", &SimpleXml::ToString).
-         Func("GetRoot", &SimpleXml::getRoot)
-     );
+    /** @squirrel SimpleXml */
+    /** @squirrel SimpleXml() */
+    vm.GetRootTable().Bind("SimpleXml",
+                           Class<SimpleXml>(vm.GetVM(), "SimpleXml")
+                               /** @squirrel SimpleXml.LoadFromFile */
+                               .Func("LoadFromFile", &SimpleXml::LoadFromFile)
+                               /** @squirrel SimpleXml.LoadFromString */
+                               .Func("LoadFromString", &SimpleXml::LoadFromString)
+                               /** @squirrel SimpleXml.SaveToFile */
+                               .Func("SaveToFile", &SimpleXml::SaveToFile)
+                               /** @squirrel SimpleXml.ToString */
+                               .Func("ToString", &SimpleXml::ToString)
+                               /** @squirrel SimpleXml.GetRoot */
+                               .Func("GetRoot", &SimpleXml::getRoot));
 
-     vm.GetRootTable().Bind("SimpleXmlNode", Class<SimpleXmlNode>(vm.GetVM(), "SimpleXmlNode").
-         Func("Attribute", &SimpleXmlNode::Attribute).
-         Func("AttributeInt", &SimpleXmlNode::AttributeInt).
-         Func("AttributeBool", &SimpleXmlNode::AttributeBool).
-         Func("Name", &SimpleXmlNode::Name).
-         Func("Text", &SimpleXmlNode::Text).
-         Func("CreateChild", &SimpleXmlNode::CreateChild).
-         Func("GetChild", &SimpleXmlNode::GetChild).
-         Func("SetAttribute", &SimpleXmlNode::SetAttributeString).
-         Func("SetAttributeInt", &SimpleXmlNode::SetAttributeInt).
-         Func("SetAttributeBool", &SimpleXmlNode::SetAttributeBool).
-         Func("SetText", &SimpleXmlNode::SetText).
-         Func("IsNull", &SimpleXmlNode::IsNull).
-         Func("DeleteChilds", &SimpleXmlNode::DeleteChilds).
-         Func("GetChildCount", &SimpleXmlNode::GetChildCount).
-         Func("GetChildByIndex", &SimpleXmlNode::GetChildByIndex).
-         Func("GetAttributeCount", &SimpleXmlNode::GetAttributeCount).
-         GlobalFunc("each", SimpleXmlExtend::Each).
-         GlobalFunc("Each", SimpleXmlExtend::Each).
-         GlobalFunc("GetChildren", SimpleXmlExtend::GetChildren)
-    );
+    /** @squirrel SimpleXmlNode */
+    /** @squirrel SimpleXmlNode() */
+    vm.GetRootTable().Bind("SimpleXmlNode",
+                           Class<SimpleXmlNode>(vm.GetVM(), "SimpleXmlNode")
+                               /** @squirrel SimpleXmlNode.Attribute */
+                               .Func("Attribute", &SimpleXmlNode::Attribute)
+                               /** @squirrel SimpleXmlNode.AttributeInt */
+                               .Func("AttributeInt", &SimpleXmlNode::AttributeInt)
+                               /** @squirrel SimpleXmlNode.AttributeBool */
+                               .Func("AttributeBool", &SimpleXmlNode::AttributeBool)
+                               /** @squirrel SimpleXmlNode.Name */
+                               .Func("Name", &SimpleXmlNode::Name)
+                               /** @squirrel SimpleXmlNode.Text */
+                               .Func("Text", &SimpleXmlNode::Text)
+                               /** @squirrel SimpleXmlNode.CreateChild */
+                               .Func("CreateChild", &SimpleXmlNode::CreateChild)
+                               /** @squirrel SimpleXmlNode.GetChild */
+                               .Func("GetChild", &SimpleXmlNode::GetChild)
+                               /** @squirrel SimpleXmlNode.SetAttribute */
+                               .Func("SetAttribute", &SimpleXmlNode::SetAttributeString)
+                               /** @squirrel SimpleXmlNode.SetAttributeInt */
+                               .Func("SetAttributeInt", &SimpleXmlNode::SetAttributeInt)
+                               /** @squirrel SimpleXmlNode.SetAttributeBool */
+                               .Func("SetAttributeBool", &SimpleXmlNode::SetAttributeBool)
+                               /** @squirrel SimpleXmlNode.SetText */
+                               .Func("SetText", &SimpleXmlNode::SetText)
+                               /** @squirrel SimpleXmlNode.IsNull */
+                               .Func("IsNull", &SimpleXmlNode::IsNull)
+                               /** @squirrel SimpleXmlNode.DeleteChilds */
+                               .Func("DeleteChilds", &SimpleXmlNode::DeleteChilds)
+                               /** @squirrel SimpleXmlNode.GetChildCount */
+                               .Func("GetChildCount", &SimpleXmlNode::GetChildCount)
+                               /** @squirrel SimpleXmlNode.GetChildByIndex */
+                               .Func("GetChildByIndex", &SimpleXmlNode::GetChildByIndex)
+                               /** @squirrel SimpleXmlNode.GetAttributeCount */
+                               .Func("GetAttributeCount", &SimpleXmlNode::GetAttributeCount)
+                               /** @squirrel SimpleXmlNode.each */
+                               .GlobalFunc("each", SimpleXmlExtend::Each)
+                               /** @squirrel SimpleXmlNode.Each */
+                               .GlobalFunc("Each", SimpleXmlExtend::Each)
+                               /** @squirrel SimpleXmlNode.GetChildren */
+                               .GlobalFunc("GetChildren", SimpleXmlExtend::GetChildren));
 }
 
 void RegisterUploadClasses(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
     RootTable& root = vm.GetRootTable();
-    root.Bind("CFolderItem", Class<CFolderItem>(vm.GetVM(), "CFolderItem").
-        Func("getId", &CFolderItem::getId).
-        Func("getParentId", &CFolderItem::getParentId).
-        Func("getSummary", &CFolderItem::getSummary).
-        Func("getTitle", &CFolderItem::getTitle).
-        Func("setId", &CFolderItem::setId).
-        Func("setParentId", &CFolderItem::setParentId).
-        Func("setSummary", &CFolderItem::setSummary).
-        Func("setTitle", &CFolderItem::setTitle).
-        Func("getAccessType", &CFolderItem::getAccessType).
-        Func("setAccessType", &CFolderItem::setAccessType).
-        Func("setItemCount", &CFolderItem::setItemCount).
-        Func("setViewUrl", &CFolderItem::setViewUrl).
-        Func("getItemCount", &CFolderItem::getItemCount)
-    );
+    /** @squirrel CFolderItem */
+    /** @squirrel CFolderItem() */
+    root.Bind("CFolderItem",
+              Class<CFolderItem>(vm.GetVM(), "CFolderItem")
+                  /** @squirrel CFolderItem.getId */
+                  .Func("getId", &CFolderItem::getId)
+                  /** @squirrel CFolderItem.getParentId */
+                  .Func("getParentId", &CFolderItem::getParentId)
+                  /** @squirrel CFolderItem.getSummary */
+                  .Func("getSummary", &CFolderItem::getSummary)
+                  /** @squirrel CFolderItem.getTitle */
+                  .Func("getTitle", &CFolderItem::getTitle)
+                  /** @squirrel CFolderItem.setId */
+                  .Func("setId", &CFolderItem::setId)
+                  /** @squirrel CFolderItem.setParentId */
+                  .Func("setParentId", &CFolderItem::setParentId)
+                  /** @squirrel CFolderItem.setSummary */
+                  .Func("setSummary", &CFolderItem::setSummary)
+                  /** @squirrel CFolderItem.setTitle */
+                  .Func("setTitle", &CFolderItem::setTitle)
+                  /** @squirrel CFolderItem.getAccessType */
+                  .Func("getAccessType", &CFolderItem::getAccessType)
+                  /** @squirrel CFolderItem.setAccessType */
+                  .Func("setAccessType", &CFolderItem::setAccessType)
+                  /** @squirrel CFolderItem.setItemCount */
+                  .Func("setItemCount", &CFolderItem::setItemCount)
+                  /** @squirrel CFolderItem.setViewUrl */
+                  .Func("setViewUrl", &CFolderItem::setViewUrl)
+                  /** @squirrel CFolderItem.getItemCount */
+                  .Func("getItemCount", &CFolderItem::getItemCount));
 
-    root.Bind("CIUUploadParams", Class<UploadParams>(vm.GetVM(), "CIUUploadParams").
-        Func("getFolderID", &UploadParams::getFolderID).
-        Func("getFolder", &UploadParams::getFolder).
-        Func("setDirectUrl", &UploadParams::setDirectUrl).
-        Func("getDirectUrl", &UploadParams::getDirectUrl).
-        Func("setThumbUrl", &UploadParams::setThumbUrl).
-        Func("getThumbUrl", &UploadParams::getThumbUrl).
-        Func("setViewUrl", &UploadParams::setViewUrl).
-        Func("getViewUrl", &UploadParams::getViewUrl).
-        Func("setDeleteUrl", &UploadParams::setDeleteUrl).
-        Func("getDeleteUrl", &UploadParams::getDeleteUrl).
-        Func("setEditUrl", &UploadParams::setEditUrl).
-        Func("getEditUrl", &UploadParams::getEditUrl).
-        Func("getServerFileName", &UploadParams::getServerFileName).
-        Func("getTask", &UploadParams::getTask).
-        //Func("getFileTask", &UploadParams::getFileTask).
-        //Func("getUrlShorteningTask", &UploadParams::getUrlShorteningTask).
-        Func("getParam", &UploadParams::getParam)
-    );
+    /** @squirrel CIUUploadParams */
+    /** @squirrel CIUUploadParams() */
+    root.Bind("CIUUploadParams",
+              Class<UploadParams>(vm.GetVM(), "CIUUploadParams")
+                  /** @squirrel CIUUploadParams.getFolderID */
+                  .Func("getFolderID", &UploadParams::getFolderID)
+                  /** @squirrel CIUUploadParams.getFolder */
+                  .Func("getFolder", &UploadParams::getFolder)
+                  /** @squirrel CIUUploadParams.setDirectUrl */
+                  .Func("setDirectUrl", &UploadParams::setDirectUrl)
+                  /** @squirrel CIUUploadParams.getDirectUrl */
+                  .Func("getDirectUrl", &UploadParams::getDirectUrl)
+                  /** @squirrel CIUUploadParams.setThumbUrl */
+                  .Func("setThumbUrl", &UploadParams::setThumbUrl)
+                  /** @squirrel CIUUploadParams.getThumbUrl */
+                  .Func("getThumbUrl", &UploadParams::getThumbUrl)
+                  /** @squirrel CIUUploadParams.setViewUrl */
+                  .Func("setViewUrl", &UploadParams::setViewUrl)
+                  /** @squirrel CIUUploadParams.getViewUrl */
+                  .Func("getViewUrl", &UploadParams::getViewUrl)
+                  /** @squirrel CIUUploadParams.setDeleteUrl */
+                  .Func("setDeleteUrl", &UploadParams::setDeleteUrl)
+                  /** @squirrel CIUUploadParams.getDeleteUrl */
+                  .Func("getDeleteUrl", &UploadParams::getDeleteUrl)
+                  /** @squirrel CIUUploadParams.setEditUrl */
+                  .Func("setEditUrl", &UploadParams::setEditUrl)
+                  /** @squirrel CIUUploadParams.getEditUrl */
+                  .Func("getEditUrl", &UploadParams::getEditUrl)
+                  /** @squirrel CIUUploadParams.getServerFileName */
+                  .Func("getServerFileName", &UploadParams::getServerFileName)
+                  /** @squirrel CIUUploadParams.getTask */
+                  .Func("getTask", &UploadParams::getTask)
+                  .
+              // Func("getFileTask", &UploadParams::getFileTask).
+              // Func("getUrlShorteningTask", &UploadParams::getUrlShorteningTask).
+              /** @squirrel CIUUploadParams.getParam */
+              Func("getParam", &UploadParams::getParam));
 
-    root.Bind("CFolderList", Class<CFolderList>(vm.GetVM(), "CFolderList").
-        Func("AddFolder", &CFolderList::AddFolder).
-        Func("AddFolderItem", &CFolderList::AddFolderItem).
-        Func("GetCount", &CFolderList::GetCount).
-        Func("setParentFolder", &CFolderList::setParentFolder).
-        Func("parentFolder", &CFolderList::parentFolder)
-    );
+    /** @squirrel CFolderList */
+    /** @squirrel CFolderList() */
+    root.Bind("CFolderList",
+              Class<CFolderList>(vm.GetVM(), "CFolderList")
+                  /** @squirrel CFolderList.AddFolder */
+                  .Func("AddFolder", &CFolderList::AddFolder)
+                  /** @squirrel CFolderList.AddFolderItem */
+                  .Func("AddFolderItem", &CFolderList::AddFolderItem)
+                  /** @squirrel CFolderList.GetCount */
+                  .Func("GetCount", &CFolderList::GetCount)
+                  /** @squirrel CFolderList.setParentFolder */
+                  .Func("setParentFolder", &CFolderList::setParentFolder)
+                  /** @squirrel CFolderList.parentFolder */
+                  .Func("parentFolder", &CFolderList::parentFolder));
 
 
-    root.Bind("ServerSettingsStruct", Class<ServerSettingsStruct>(vm.GetVM(), "ServerSettingsStruct").
-        Func("setParam", &ServerSettingsStruct::setParam).
-        Func("getParam", &ServerSettingsStruct::getParam)
-    );
+    /** @squirrel ServerSettingsStruct */
+    /** @squirrel ServerSettingsStruct() */
+    root.Bind("ServerSettingsStruct",
+              Class<ServerSettingsStruct>(vm.GetVM(), "ServerSettingsStruct")
+                  /** @squirrel ServerSettingsStruct.setParam */
+                  .Func("setParam", &ServerSettingsStruct::setParam)
+                  /** @squirrel ServerSettingsStruct.getParam */
+                  .Func("getParam", &ServerSettingsStruct::getParam));
 
     Class<ThreadSync> threadSyncClass(vm.GetVM(), "ThreadSync");
-    threadSyncClass.Func("setValue", &ThreadSync::setValue).
-        Func("getValue", &ThreadSync::getValue);
+    /** @squirrel ServerSync.setValue */
+    threadSyncClass
+        .Func("setValue", &ThreadSync::setValue)
+        /** @squirrel ServerSync.getValue */
+        .Func("getValue", &ThreadSync::getValue);
 
-    root.Bind("ServerSync", DerivedClass<ServerSync, ThreadSync>(vm.GetVM(), "ServerSync").
-        Func("beginAuth", &ServerSync::beginAuth).
-        Func("endAuth", &ServerSync::endAuth).
-        Func("isAuthPerformed", &ServerSync::isAuthPerformed).
-        Func("setAuthPerformed", &ServerSync::setAuthPerformed).
-        Func("isAuthPerformedSuccess", &ServerSync::isAuthPerformedSuccess)
-    );
+    /** @squirrel ServerSync */
+    /** @squirrel ServerSync() */
+    root.Bind("ServerSync",
+              DerivedClass<ServerSync, ThreadSync>(vm.GetVM(), "ServerSync")
+                  /** @squirrel ServerSync.beginAuth */
+                  .Func("beginAuth", &ServerSync::beginAuth)
+                  /** @squirrel ServerSync.endAuth */
+                  .Func("endAuth", &ServerSync::endAuth)
+                  /** @squirrel ServerSync.isAuthPerformed */
+                  .Func("isAuthPerformed", &ServerSync::isAuthPerformed)
+                  /** @squirrel ServerSync.setAuthPerformed */
+                  .Func("setAuthPerformed", &ServerSync::setAuthPerformed)
+                  /** @squirrel ServerSync.isAuthPerformedSuccess */
+                  .Func("isAuthPerformedSuccess", &ServerSync::isAuthPerformedSuccess));
 }
 
 #ifdef _MSC_VER

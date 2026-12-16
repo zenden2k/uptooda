@@ -336,7 +336,6 @@ jobs:
             binutils \
             binutils-aarch64-linux-gnu \
             cmake \
-            doxygen \
             fakeroot \
             g++ \
             g++-aarch64-linux-gnu \
@@ -344,7 +343,6 @@ jobs:
             gcc-aarch64-linux-gnu \
             gettext \
             git \
-            graphviz \
             libtool \
             make \
             ninja-build \

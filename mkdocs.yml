@@ -1,0 +1,66 @@
+site_name: Uptooda
+site_url: https://zenden2k.github.io/uptooda/
+repo_url: https://github.com/zenden2k/uptooda
+copyright: Copyright &copy; 2007–2026 Sergey Svistunov
+
+docs_dir: Docs
+site_dir: Build/Docs
+use_directory_urls: false
+strict: true
+
+theme:
+  name: readthedocs
+  custom_dir: Dist/DocGen/theme
+  include_homepage_in_sidebar: true
+  highlightjs: false
+  navigation_depth: 4
+
+nav:
+  - Overview: index.md
+  - Usage: usage.md
+  - Advanced: advanced.md
+  - Adding a host: server.md
+  - Scripting API:
+      - Scripting overview: scripting/index.md
+      - Plugin callbacks: scripting/callbacks.md
+      - Global functions: scripting/globals.md
+      - Network client: scripting/network.md
+      - Uploads, albums, and settings: scripting/tasks.md
+      - Parsing and regular expressions: scripting/parsing.md
+      - Processes and browser: scripting/desktop.md
+      - Examples: scripting/examples.md
+
+plugins:
+  - search:
+      lang: [en, ru]
+  - i18n:
+      docs_structure: folder
+      fallback_to_default: true
+      languages:
+        - locale: en
+          name: English
+          default: true
+        - locale: ru
+          name: Русский
+          nav_translations:
+            Overview: Описание
+            Usage: Использование
+            Advanced: Дополнительно
+            Adding a host: Добавление хостинга
+            Scripting API: API скриптов
+            Scripting overview: Обзор API
+
+hooks:
+  - Dist/DocGen/mkdocs_hooks.py
+
+exclude_docs: |
+  /api/
+
+markdown_extensions:
+  - attr_list
+  - codehilite:
+      guess_lang: false
+      noclasses: true
+  - toc:
+      toc_depth: 2-4
+      permalink: true

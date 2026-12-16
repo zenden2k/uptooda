@@ -291,20 +291,20 @@ void OpenDocumentation(HWND parent, const CString& file, const CString& id /*= {
 
     if (!file.IsEmpty()) {
         CString locale = U2W(ServiceLocator::instance()->translator()->getCurrentLocale());
-        CString tryFile = docsFolder + locale + _T("\\") + file + _T(".html");
-        CString tryFile2 = docsFolder + _T("en_US\\") + file + _T(".html");
+        CString localizedFile = docsFolder + locale.Left(2) + _T("\\") + file + _T(".html");
+        CString defaultFile = docsFolder + file + _T(".html");
 
-        if (WinUtils::FileExists(tryFile)) {
-            actualFile = tryFile;
-        } else if (WinUtils::FileExists(tryFile2)) {
-            actualFile = tryFile2;
-        } 
+        if (WinUtils::FileExists(localizedFile)) {
+            actualFile = localizedFile;
+        } else if (WinUtils::FileExists(defaultFile)) {
+            actualFile = defaultFile;
+        }
 
         /*if (!actualFile.IsEmpty()) {
             actualFile += _T("#");
             actualFile += id;
         }*/
-   }
+    }
 
     if (actualFile.IsEmpty()) {
         actualFile = docsFolder + _T("index.html");

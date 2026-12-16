@@ -138,26 +138,46 @@ std::string CWebBrowser::title()
 
 void RegisterWebBrowserClass(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
-    vm.GetRootTable().Bind("CWebBrowser", Class<CWebBrowser>(vm.GetVM(), "CWebBrowser")
-        .Func("navigateToUrl", &CWebBrowser::navigateToUrl)
-        .Func("showModal", &CWebBrowser::showModal)
-        .Func("setTitle", &CWebBrowser::setTitle)
-        .Func("exec", &CWebBrowser::exec)
-        .Func("show", &CWebBrowser::show)
-        .Func("hide", &CWebBrowser::hide)
-        .Func("close", &CWebBrowser::close)
-        .Func("url", &CWebBrowser::url)
-        .Func("title", &CWebBrowser::title)
-        .Func("getDocumentContents", &CWebBrowser::getDocumentContents)
-        .Func("setHtml", &CWebBrowser::setHtml)
-        .Func("runJavaScript", &CWebBrowser::runJavaScript)
-        .Func("addTrustedSite", &CWebBrowser::addTrustedSite)
-        .Func("getMajorVersion", &CWebBrowser::getMajorVersion)
-        .Func("callJavaScriptFunction", &CWebBrowser::callJavaScriptFunction)
-        .Func("setOnUrlChangedCallback", &CWebBrowser::setOnUrlChangedCallback)
-        .Func("setOnLoadFinishedCallback", &CWebBrowser::setOnLoadFinishedCallback)
-        .Func("setOnNavigateErrorCallback", &CWebBrowser::setOnNavigateErrorCallback)
-    );
+    /** @squirrel CWebBrowser */
+    /** @squirrel CWebBrowser() */
+    vm.GetRootTable().Bind("CWebBrowser",
+                           Class<CWebBrowser>(vm.GetVM(), "CWebBrowser")
+                               /** @squirrel CWebBrowser.navigateToUrl */
+                               .Func("navigateToUrl", &CWebBrowser::navigateToUrl)
+                               /** @squirrel CWebBrowser.showModal */
+                               .Func("showModal", &CWebBrowser::showModal)
+                               /** @squirrel CWebBrowser.setTitle */
+                               .Func("setTitle", &CWebBrowser::setTitle)
+                               /** @squirrel CWebBrowser.exec */
+                               .Func("exec", &CWebBrowser::exec)
+                               /** @squirrel CWebBrowser.show */
+                               .Func("show", &CWebBrowser::show)
+                               /** @squirrel CWebBrowser.hide */
+                               .Func("hide", &CWebBrowser::hide)
+                               /** @squirrel CWebBrowser.close */
+                               .Func("close", &CWebBrowser::close)
+                               /** @squirrel CWebBrowser.url */
+                               .Func("url", &CWebBrowser::url)
+                               /** @squirrel CWebBrowser.title */
+                               .Func("title", &CWebBrowser::title)
+                               /** @squirrel CWebBrowser.getDocumentContents */
+                               .Func("getDocumentContents", &CWebBrowser::getDocumentContents)
+                               /** @squirrel CWebBrowser.setHtml */
+                               .Func("setHtml", &CWebBrowser::setHtml)
+                               /** @squirrel CWebBrowser.runJavaScript */
+                               .Func("runJavaScript", &CWebBrowser::runJavaScript)
+                               /** @squirrel CWebBrowser.addTrustedSite */
+                               .Func("addTrustedSite", &CWebBrowser::addTrustedSite)
+                               /** @squirrel CWebBrowser.getMajorVersion */
+                               .Func("getMajorVersion", &CWebBrowser::getMajorVersion)
+                               /** @squirrel CWebBrowser.callJavaScriptFunction */
+                               .Func("callJavaScriptFunction", &CWebBrowser::callJavaScriptFunction)
+                               /** @squirrel CWebBrowser.setOnUrlChangedCallback */
+                               .Func("setOnUrlChangedCallback", &CWebBrowser::setOnUrlChangedCallback)
+                               /** @squirrel CWebBrowser.setOnLoadFinishedCallback */
+                               .Func("setOnLoadFinishedCallback", &CWebBrowser::setOnLoadFinishedCallback)
+                               /** @squirrel CWebBrowser.setOnNavigateErrorCallback */
+                               .Func("setOnNavigateErrorCallback", &CWebBrowser::setOnNavigateErrorCallback));
 }
 
 }

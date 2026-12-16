@@ -16,38 +16,68 @@ CSelection Document::find(const std::string& aSelector) {
 void RegisterGumboClasses(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
     Sqrat::RootTable& root = vm.GetRootTable();
-    root.Bind("Document", Class<Document>(vm.GetVM(), "Document")
-        .Ctor()
-        .Ctor<const std::string&>()
-        .Func("find", &Document::find)
-    );
+    /** @squirrel Document */
+    root.Bind("Document",
+              Class<Document>(vm.GetVM(), "Document")
+                  /** @squirrel Document() */
+                  .Ctor()
+                  /** @squirrel Document(string) */
+                  .Ctor<const std::string&>()
+                  /** @squirrel Document.find */
+                  .Func("find", &Document::find));
 
-    root.Bind("Selection", Class<CSelection>(vm.GetVM(), "Selection")
-        .Func("find", &CSelection::find)
-        .Func("at", &CSelection::nodeAt)
-        .Func("size", &CSelection::length)
-        .Func("length", &CSelection::length)
-        .Func("text", &CSelection::text)
-        .Func("ownText", &CSelection::ownText)
-        .Func("tagName", &CSelection::tagName)
-        .Func("each", &CSelection::squirrelEach)
-        .Func("attr", &CSelection::attribute)
-        .Func("attribute", &CSelection::attribute)
-        );
+    /** @squirrel Selection */
+    /** @squirrel Selection() */
+    root.Bind("Selection",
+              Class<CSelection>(vm.GetVM(), "Selection")
+                  /** @squirrel Selection.find */
+                  .Func("find", &CSelection::find)
+                  /** @squirrel Selection.at */
+                  .Func("at", &CSelection::nodeAt)
+                  /** @squirrel Selection.size */
+                  .Func("size", &CSelection::length)
+                  /** @squirrel Selection.length */
+                  .Func("length", &CSelection::length)
+                  /** @squirrel Selection.text */
+                  .Func("text", &CSelection::text)
+                  /** @squirrel Selection.ownText */
+                  .Func("ownText", &CSelection::ownText)
+                  /** @squirrel Selection.tagName */
+                  .Func("tagName", &CSelection::tagName)
+                  /** @squirrel Selection.each */
+                  .Func("each", &CSelection::squirrelEach)
+                  /** @squirrel Selection.attr */
+                  .Func("attr", &CSelection::attribute)
+                  /** @squirrel Selection.attribute */
+                  .Func("attribute", &CSelection::attribute));
 
-    root.Bind("Node", Class<CNode>(vm.GetVM(), "Node")
-        .Func("valid", &CNode::valid)
-        .Func("parent", &CNode::parent)
-        .Func("next", &CNode::nextSibling)
-        .Func("prev", &CNode::prevSibling)
-        .Func("childAt", &CNode::childAt)
-        .Func("childCount", &CNode::childNum)
-        .Func("attr", &CNode::attribute)
-        .Func("attribute", &CNode::attribute)
-        .Func("text", &CNode::text)
-        .Func("ownText", &CNode::ownText)
-        .Func("tagName", &CNode::tag)
-        .Func("find", &CNode::find)
-        );
+    /** @squirrel Node */
+    /** @squirrel Node() */
+    root.Bind("Node",
+              Class<CNode>(vm.GetVM(), "Node")
+                  /** @squirrel Node.valid */
+                  .Func("valid", &CNode::valid)
+                  /** @squirrel Node.parent */
+                  .Func("parent", &CNode::parent)
+                  /** @squirrel Node.next */
+                  .Func("next", &CNode::nextSibling)
+                  /** @squirrel Node.prev */
+                  .Func("prev", &CNode::prevSibling)
+                  /** @squirrel Node.childAt */
+                  .Func("childAt", &CNode::childAt)
+                  /** @squirrel Node.childCount */
+                  .Func("childCount", &CNode::childNum)
+                  /** @squirrel Node.attr */
+                  .Func("attr", &CNode::attribute)
+                  /** @squirrel Node.attribute */
+                  .Func("attribute", &CNode::attribute)
+                  /** @squirrel Node.text */
+                  .Func("text", &CNode::text)
+                  /** @squirrel Node.ownText */
+                  .Func("ownText", &CNode::ownText)
+                  /** @squirrel Node.tagName */
+                  .Func("tagName", &CNode::tag)
+                  /** @squirrel Node.find */
+                  .Func("find", &CNode::find));
 }
 }

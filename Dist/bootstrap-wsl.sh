@@ -53,7 +53,6 @@ APT_PACKAGES=(
     gcc-aarch64-linux-gnu
     g++-aarch64-linux-gnu
     make
-    doxygen
     fakeroot
     gettext
     binutils
@@ -120,7 +119,6 @@ check_command "libtool" "libtoolize" libtoolize --version
 check_command "fakeroot" "fakeroot" fakeroot --version
 check_command "qmake" "qmake" qmake --version
 check_command "perl" "perl" perl --version
-check_command "doxygen" "doxygen" doxygen --version
 check_command "msgfmt" "msgfmt" msgfmt --version
 check_command "objcopy" "objcopy" objcopy --version
 check_command "aarch64-linux-gnu-objcopy" "aarch64-linux-gnu-objcopy" aarch64-linux-gnu-objcopy --version

@@ -1,2 +1,3 @@
 gitpython
 python-dotenv
+-r DocGen/requirements.txt

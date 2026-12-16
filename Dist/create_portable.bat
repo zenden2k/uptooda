@@ -75,7 +75,7 @@ popd
 if NOT EXIST  %temp_dir%\Lang\locale\ru\LC_MESSAGES\imageuploader.mo goto CopyFailed
 Copy "..\Modules\MediaInfoLang\*.csv" %temp_dir%\Modules\MediaInfoLang\
 if ERRORLEVEL 1 goto CopyFailed
-xcopy "..\Docs" %temp_dir%\Docs\ /s /e /y /i
+xcopy "..\Build\Docs" %temp_dir%\Docs\ /s /e /y /i
 if ERRORLEVEL 1 goto CopyFailed
 Copy "..\Data\servers.xml" %temp_dir%\Data\
 if ERRORLEVEL 1 goto CopyFailed
@@ -129,14 +129,6 @@ if ERRORLEVEL 1 goto CopyFailed
 
 if exist "%temp_dir%\Data\Scripts\test.nut" (
     del "%temp_dir%\Data\Scripts\test.nut"
-)
-
-if exist "%temp_dir%\Docs\api\.gitignore" (
-    del "%temp_dir%\Docs\api\.gitignore"
-)
-
-if exist "%temp_dir%\Docs\en_US\.gitignore" (
-    del "%temp_dir%\Docs\en_US\.gitignore"
 )
 
 rem signtool sign  /t http://timestamp.digicert.com /f "d:\Backups\ImageUploader\3315593d7023a0aeb48042349dc4fd40.pem" "%temp_dir%\Image Uploader.exe" "%temp_dir%\ExplorerIntegration.dll" "%temp_dir%\ExplorerIntegration64.dll"

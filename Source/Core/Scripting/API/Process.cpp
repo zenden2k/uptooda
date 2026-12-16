@@ -279,20 +279,33 @@ void RegisterProcessClass(Sqrat::SqratVM& vm)
 {
     using namespace Sqrat;
     Sqrat::RootTable& root = vm.GetRootTable();
-    root.Bind("Process", Class<Process>(vm.GetVM(), "Process")
-        .Ctor()
-        .Ctor<const std::string&>()
-        .Ctor<const std::string&,bool>()
-        .Func("setProgram", &Process::setExecutable)
-        .Func("setArguments", &Process::setArguments)
-        .Func("findExecutableInPath", &Process::findExecutableInPath)
-        .Func("launchInShell", &Process::launchInShell)
-        .Func("readOutput", &Process::readOutput)
-        .Func("setCaptureOutput", &Process::setCaptureOutput)
-        .Func("waitForExit", &Process::waitForExit)
-        .Func("setHidden", &Process::setHidden)
-        .Func("start", &Process::start)
-    );
+    /** @squirrel Process */
+    root.Bind("Process",
+              Class<Process>(vm.GetVM(), "Process")
+                  /** @squirrel Process() */
+                  .Ctor()
+                  /** @squirrel Process(string) */
+                  .Ctor<const std::string&>()
+                  /** @squirrel Process(string, bool) */
+                  .Ctor<const std::string&, bool>()
+                  /** @squirrel Process.setProgram */
+                  .Func("setProgram", &Process::setExecutable)
+                  /** @squirrel Process.setArguments */
+                  .Func("setArguments", &Process::setArguments)
+                  /** @squirrel Process.findExecutableInPath */
+                  .Func("findExecutableInPath", &Process::findExecutableInPath)
+                  /** @squirrel Process.launchInShell */
+                  .Func("launchInShell", &Process::launchInShell)
+                  /** @squirrel Process.readOutput */
+                  .Func("readOutput", &Process::readOutput)
+                  /** @squirrel Process.setCaptureOutput */
+                  .Func("setCaptureOutput", &Process::setCaptureOutput)
+                  /** @squirrel Process.waitForExit */
+                  .Func("waitForExit", &Process::waitForExit)
+                  /** @squirrel Process.setHidden */
+                  .Func("setHidden", &Process::setHidden)
+                  /** @squirrel Process.start */
+                  .Func("start", &Process::start));
 }
 
 }

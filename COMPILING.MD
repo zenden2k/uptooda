@@ -137,7 +137,7 @@ Add Conan remote and install python libraries:
 
 ```bash
 conan remote add zenden2k https://conan.svistunov.dev --index 0
-pip install GitPython python-dotenv
+python -m pip install -r Dist/requirements.txt
 ```
 
 ## Prerequisites On WSL (Ubuntu Linux)
@@ -145,14 +145,13 @@ pip install GitPython python-dotenv
 * git 
 * conan (version >= 2.0)
 * cmake (version >= 3.17)
-* doxygen
 * msgfmt (gettext)
 * Qt 5 development libraries
 * autoconf, automake, libtool, fakeroot for building Debian packages.
 
 You can install most of them by running the command 
 ```bash
-sudo apt-get install git g++ cmake ninja-build python3-pip doxygen gettext  autoconf automake libtool fakeroot qt5-default
+sudo apt-get install git g++ cmake ninja-build python3-pip gettext  autoconf automake libtool fakeroot qt5-default
 sudo apt-get install gcc-aarch64-linux-gnu g++-aarch64-linux-gnu binutils-aarch64-linux-gnu # for cross-compiling
 pip3 install conan==2.11.0
 ```

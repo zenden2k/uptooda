@@ -308,66 +308,121 @@ void RegisterUploadTaskWrappers(Sqrat::SqratVM& vm) {
     HSQUIRRELVM hvm = vm.GetVM();
 
     Class<ServerProfile> serverProfileClass(hvm, "ServerProfile");
+    /** @squirrel ServerProfile */
+    /** @squirrel ServerProfile() */
     root.Bind("ServerProfile", serverProfileClass);
 
-    root.Bind("UploadResult", Class<UploadResult>(hvm, "UploadResult").
-        Func("getDirectUrl", &UploadResult::getDirectUrl).
-        Func("setDirectUrl", &UploadResult::setDirectUrl).
-        Func("getDirectUrlShortened", &UploadResult::getDirectUrlShortened).
-        Func("setDirectUrlShortened", &UploadResult::setDirectUrlShortened).
-        Func("getThumbUrl", &UploadResult::getThumbUrl).
-        Func("setThumbUrl", &UploadResult::setThumbUrl).
-        Func("getDownloadUrl", &UploadResult::getDownloadUrl).
-        Func("setDownloadUrl", &UploadResult::setDownloadUrl).
-        Func("getDownloadUrlShortened", &UploadResult::getDownloadUrlShortened).
-        Func("setDownloadUrlShortened", &UploadResult::setDownloadUrlShortened).
-        Func("getServerName", &UploadResult::getServerName).
-        Func("setServerName", &UploadResult::setServerName).
-        Func("setServerName", &UploadResult::setServerName)
-        );
+    /** @squirrel UploadResult */
+    /** @squirrel UploadResult() */
+    root.Bind("UploadResult",
+              Class<UploadResult>(hvm, "UploadResult")
+                  /** @squirrel UploadResult.getDirectUrl */
+                  .Func("getDirectUrl", &UploadResult::getDirectUrl)
+                  /** @squirrel UploadResult.setDirectUrl */
+                  .Func("setDirectUrl", &UploadResult::setDirectUrl)
+                  /** @squirrel UploadResult.getDirectUrlShortened */
+                  .Func("getDirectUrlShortened", &UploadResult::getDirectUrlShortened)
+                  /** @squirrel UploadResult.setDirectUrlShortened */
+                  .Func("setDirectUrlShortened", &UploadResult::setDirectUrlShortened)
+                  /** @squirrel UploadResult.getThumbUrl */
+                  .Func("getThumbUrl", &UploadResult::getThumbUrl)
+                  /** @squirrel UploadResult.setThumbUrl */
+                  .Func("setThumbUrl", &UploadResult::setThumbUrl)
+                  /** @squirrel UploadResult.getDownloadUrl */
+                  .Func("getDownloadUrl", &UploadResult::getDownloadUrl)
+                  /** @squirrel UploadResult.setDownloadUrl */
+                  .Func("setDownloadUrl", &UploadResult::setDownloadUrl)
+                  /** @squirrel UploadResult.getDownloadUrlShortened */
+                  .Func("getDownloadUrlShortened", &UploadResult::getDownloadUrlShortened)
+                  /** @squirrel UploadResult.setDownloadUrlShortened */
+                  .Func("setDownloadUrlShortened", &UploadResult::setDownloadUrlShortened)
+                  /** @squirrel UploadResult.getServerName */
+                  .Func("getServerName", &UploadResult::getServerName)
+                  /** @squirrel UploadResult.setServerName */
+                  .Func("setServerName", &UploadResult::setServerName)
+                  /** @squirrel UploadResult.setServerName */
+                  .Func("setServerName", &UploadResult::setServerName));
 
-    root.Bind("UploadTaskWrapper", Class<UploadTaskWrapper>(hvm, "UploadTaskWrapper").
-        Func("role", &UploadTaskWrapper::role).
-        Func("type", &UploadTaskWrapper::type).
-        Func("setRole", &UploadTaskWrapper::setRole).
-        Func("getMimeType", &UploadTaskWrapper::getMimeType).
-        Func("getDataLength", &UploadTaskWrapper::getDataLength).
-        Func("parentTask", &UploadTaskWrapper::parentTask).
-        Func("addTempFile", &UploadTaskWrapper::addTempFile).
-        Func("addChildTask", &UploadTaskWrapper::addChildTask).
-        Func("serverName", &UploadTaskWrapper::serverName).
-        Func("profileName", &UploadTaskWrapper::profileName).
-        Func("serverProfile", &UploadTaskWrapper::serverProfile).
-        Func("isNull", &UploadTaskWrapper::isNull).
-        Func("setStatusText", &UploadTaskWrapper::setStatusText).
-        Func("uploadResult", &UploadTaskWrapper::uploadResult)
-        );
+    /** @squirrel UploadTaskWrapper */
+    /** @squirrel UploadTaskWrapper() */
+    root.Bind("UploadTaskWrapper",
+              Class<UploadTaskWrapper>(hvm, "UploadTaskWrapper")
+                  /** @squirrel UploadTaskWrapper.role */
+                  .Func("role", &UploadTaskWrapper::role)
+                  /** @squirrel UploadTaskWrapper.type */
+                  .Func("type", &UploadTaskWrapper::type)
+                  /** @squirrel UploadTaskWrapper.setRole */
+                  .Func("setRole", &UploadTaskWrapper::setRole)
+                  /** @squirrel UploadTaskWrapper.getMimeType */
+                  .Func("getMimeType", &UploadTaskWrapper::getMimeType)
+                  /** @squirrel UploadTaskWrapper.getDataLength */
+                  .Func("getDataLength", &UploadTaskWrapper::getDataLength)
+                  /** @squirrel UploadTaskWrapper.parentTask */
+                  .Func("parentTask", &UploadTaskWrapper::parentTask)
+                  /** @squirrel UploadTaskWrapper.addTempFile */
+                  .Func("addTempFile", &UploadTaskWrapper::addTempFile)
+                  /** @squirrel UploadTaskWrapper.addChildTask */
+                  .Func("addChildTask", &UploadTaskWrapper::addChildTask)
+                  /** @squirrel UploadTaskWrapper.serverName */
+                  .Func("serverName", &UploadTaskWrapper::serverName)
+                  /** @squirrel UploadTaskWrapper.profileName */
+                  .Func("profileName", &UploadTaskWrapper::profileName)
+                  /** @squirrel UploadTaskWrapper.serverProfile */
+                  .Func("serverProfile", &UploadTaskWrapper::serverProfile)
+                  /** @squirrel UploadTaskWrapper.isNull */
+                  .Func("isNull", &UploadTaskWrapper::isNull)
+                  /** @squirrel UploadTaskWrapper.setStatusText */
+                  .Func("setStatusText", &UploadTaskWrapper::setStatusText)
+                  /** @squirrel UploadTaskWrapper.uploadResult */
+                  .Func("uploadResult", &UploadTaskWrapper::uploadResult));
 
-    root.Bind("FileUploadTaskWrapper", DerivedClass<FileUploadTaskWrapper, UploadTaskWrapper>(hvm, "FileUploadTaskWrapper").
-        Ctor().
-        Ctor<const std::string&, const std::string&>().
-        Func("getFileName", &FileUploadTaskWrapper::getFileName).
-        Func("getFileSize", &FileUploadTaskWrapper::getFileSize).
-        Func("setFileName", &FileUploadTaskWrapper::setFileName).
-        Func("getDisplayName", &FileUploadTaskWrapper::getDisplayName).
-        Func("setDisplayName", &FileUploadTaskWrapper::setDisplayName).
-        Func("originalFileName", &FileUploadTaskWrapper::originalFileName).
-        Func("isVideo", &FileUploadTaskWrapper::isVideo).
-        Func("isImage", &FileUploadTaskWrapper::isImage)
-    );
+    /** @squirrel FileUploadTaskWrapper */
+    root.Bind("FileUploadTaskWrapper",
+              DerivedClass<FileUploadTaskWrapper, UploadTaskWrapper>(hvm, "FileUploadTaskWrapper")
+                  /** @squirrel FileUploadTaskWrapper() */
+                  .Ctor()
+                  /** @squirrel FileUploadTaskWrapper(string, string) */
+                  .Ctor<const std::string&, const std::string&>()
+                  /** @squirrel FileUploadTaskWrapper.getFileName */
+                  .Func("getFileName", &FileUploadTaskWrapper::getFileName)
+                  /** @squirrel FileUploadTaskWrapper.getFileSize */
+                  .Func("getFileSize", &FileUploadTaskWrapper::getFileSize)
+                  /** @squirrel FileUploadTaskWrapper.setFileName */
+                  .Func("setFileName", &FileUploadTaskWrapper::setFileName)
+                  /** @squirrel FileUploadTaskWrapper.getDisplayName */
+                  .Func("getDisplayName", &FileUploadTaskWrapper::getDisplayName)
+                  /** @squirrel FileUploadTaskWrapper.setDisplayName */
+                  .Func("setDisplayName", &FileUploadTaskWrapper::setDisplayName)
+                  /** @squirrel FileUploadTaskWrapper.originalFileName */
+                  .Func("originalFileName", &FileUploadTaskWrapper::originalFileName)
+                  /** @squirrel FileUploadTaskWrapper.isVideo */
+                  .Func("isVideo", &FileUploadTaskWrapper::isVideo)
+                  /** @squirrel FileUploadTaskWrapper.isImage */
+                  .Func("isImage", &FileUploadTaskWrapper::isImage));
 
-    root.Bind("UrlShorteningTaskWrapper", DerivedClass<UrlShorteningTaskWrapper, UploadTaskWrapper>(hvm, "UrlShorteningTaskWrapper").
-        Func("getUrl", &UrlShorteningTaskWrapper::getUrl).
-        Func("setParentUrlType", &UrlShorteningTaskWrapper::setParentUrlType).
-        Func("parentUrlType", &UrlShorteningTaskWrapper::parentUrlType)
-        );
+    /** @squirrel UrlShorteningTaskWrapper */
+    root.Bind("UrlShorteningTaskWrapper",
+              DerivedClass<UrlShorteningTaskWrapper, UploadTaskWrapper>(hvm, "UrlShorteningTaskWrapper")
+                  /** @squirrel UrlShorteningTaskWrapper.getUrl */
+                  .Func("getUrl", &UrlShorteningTaskWrapper::getUrl)
+                  /** @squirrel UrlShorteningTaskWrapper.setParentUrlType */
+                  .Func("setParentUrlType", &UrlShorteningTaskWrapper::setParentUrlType)
+                  /** @squirrel UrlShorteningTaskWrapper.parentUrlType */
+                  .Func("parentUrlType", &UrlShorteningTaskWrapper::parentUrlType));
 
-    root.Bind("UploadTaskUnion", Class<UploadTaskUnion>(hvm, "UploadTaskUnion")
-        .Ctor().Func("type", &UploadTaskUnion::type)
-        .Func("getTask", &UploadTaskUnion::getTask)
-        .Func("getFileTask", &UploadTaskUnion::getFileTask)
-        .Func("getUrlShorteningTask", &UploadTaskUnion::getUrlShorteningTask)
-    );
+    /** @squirrel UploadTaskUnion */
+    root.Bind("UploadTaskUnion",
+              Class<UploadTaskUnion>(hvm, "UploadTaskUnion")
+                  /** @squirrel UploadTaskUnion() */
+                  .Ctor()
+                  /** @squirrel UploadTaskUnion.type */
+                  .Func("type", &UploadTaskUnion::type)
+                  /** @squirrel UploadTaskUnion.getTask */
+                  .Func("getTask", &UploadTaskUnion::getTask)
+                  /** @squirrel UploadTaskUnion.getFileTask */
+                  .Func("getFileTask", &UploadTaskUnion::getFileTask)
+                  /** @squirrel UploadTaskUnion.getUrlShorteningTask */
+                  .Func("getUrlShorteningTask", &UploadTaskUnion::getUrlShorteningTask));
 }
 
 UploadTaskUnion::UploadTaskUnion(std::shared_ptr<UploadTask> task) : task_(std::move(task)) {

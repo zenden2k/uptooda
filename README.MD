@@ -52,9 +52,25 @@ https://svistunov.dev/uptooda-cli
 
 ## Documentation
 
-[User Guide (Russian)](https://zenden2k.github.io/uptooda/)
+[User Guide (English)](https://zenden2k.github.io/uptooda/) · [Руководство (русский)](https://zenden2k.github.io/uptooda/ru/index.html)
 
-[Scripting API](https://zenden2k.github.io/uptooda/api/html/index.html)
+[Scripting API](https://zenden2k.github.io/uptooda/scripting/index.html)
+
+The guide is written in Markdown in [Docs/en](Docs/en) and [Docs/ru](Docs/ru).
+Preview it locally with MkDocs from the repository root.
+
+```sh
+python -m pip install -r Dist/DocGen/requirements.txt
+python -m mkdocs serve
+```
+
+Russian screenshots are in `Docs/ru/Pics/`. Add English screenshots to
+`Docs/en/Pics/` with the same filenames. Until an English screenshot exists,
+MkDocs uses its Russian counterpart on the English pages.
+
+`python -m mkdocs build` writes the HTML to `Build/Docs/`. Run this command before
+running the standalone installer or portable packaging scripts in `Dist/`.
+The release build runs it automatically and includes the Scripting API.
 
 ## Building from source
 

@@ -245,25 +245,44 @@ ScriptAPI::RegularExpression CreateRegExp(const std::string& expression, const s
 void RegisterRegularExpressionClass(Sqrat::SqratVM& vm) {
     using namespace Sqrat;
     Sqrat::RootTable& root = vm.GetRootTable();
-    root.Bind("RegularExpression", Class<RegularExpression>(vm.GetVM(), "RegularExpression")
-        .Func("search", &RegularExpression::search)
-        .Func("findAll", &RegularExpression::findAll)
-        .Func("match", &RegularExpression::match)
-        .Func("searchWithOffset", &RegularExpression::searchWithOffset)
-        .Func("getMatch", &RegularExpression::getMatch)
-        .Func("replace", &RegularExpression::replace)
-        .Func("matched", &RegularExpression::matched)
-        .Func("matchesCount", &RegularExpression::matchesCount)
-        .Func("getSubStrings", &RegularExpression::getSubStrings)
-        .Func("split", &RegularExpression::split)
-        .Func("splitWithLimitOffset", &RegularExpression::splitWithLimitOffset)
-        .Func("splitWithLimitStartEndOffset", &RegularExpression::splitWithLimitStartEndOffset)
-        .Func("getMatchStart", &RegularExpression::getMatchStart)
-        .Func("getMatchEnd", &RegularExpression::getMatchEnd)
-        .Func("getEntireMatchStart", &RegularExpression::getEntireMatchStart)
-        .Func("getEntireMatchEnd", &RegularExpression::getEntireMatchEnd)
-    );
+    /** @squirrel RegularExpression */
+    /** @squirrel RegularExpression() */
+    root.Bind("RegularExpression",
+              Class<RegularExpression>(vm.GetVM(), "RegularExpression")
+                  /** @squirrel RegularExpression.search */
+                  .Func("search", &RegularExpression::search)
+                  /** @squirrel RegularExpression.findAll */
+                  .Func("findAll", &RegularExpression::findAll)
+                  /** @squirrel RegularExpression.match */
+                  .Func("match", &RegularExpression::match)
+                  /** @squirrel RegularExpression.searchWithOffset */
+                  .Func("searchWithOffset", &RegularExpression::searchWithOffset)
+                  /** @squirrel RegularExpression.getMatch */
+                  .Func("getMatch", &RegularExpression::getMatch)
+                  /** @squirrel RegularExpression.replace */
+                  .Func("replace", &RegularExpression::replace)
+                  /** @squirrel RegularExpression.matched */
+                  .Func("matched", &RegularExpression::matched)
+                  /** @squirrel RegularExpression.matchesCount */
+                  .Func("matchesCount", &RegularExpression::matchesCount)
+                  /** @squirrel RegularExpression.getSubStrings */
+                  .Func("getSubStrings", &RegularExpression::getSubStrings)
+                  /** @squirrel RegularExpression.split */
+                  .Func("split", &RegularExpression::split)
+                  /** @squirrel RegularExpression.splitWithLimitOffset */
+                  .Func("splitWithLimitOffset", &RegularExpression::splitWithLimitOffset)
+                  /** @squirrel RegularExpression.splitWithLimitStartEndOffset */
+                  .Func("splitWithLimitStartEndOffset", &RegularExpression::splitWithLimitStartEndOffset)
+                  /** @squirrel RegularExpression.getMatchStart */
+                  .Func("getMatchStart", &RegularExpression::getMatchStart)
+                  /** @squirrel RegularExpression.getMatchEnd */
+                  .Func("getMatchEnd", &RegularExpression::getMatchEnd)
+                  /** @squirrel RegularExpression.getEntireMatchStart */
+                  .Func("getEntireMatchStart", &RegularExpression::getEntireMatchStart)
+                  /** @squirrel RegularExpression.getEntireMatchEnd */
+                  .Func("getEntireMatchEnd", &RegularExpression::getEntireMatchEnd));
 
+    /** @squirrel CRegExp */
     root.Func("CRegExp", CreateRegExp);
 }
 

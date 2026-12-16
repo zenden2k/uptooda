@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block site_nav %}
+  {{ super() }}
+  <ul>
+    {% if config.theme.locale.language == "ru" %}
+      {% set alternate = page.url[3:] if page else "index.html" %}
+      <li class="toctree-l1"><a href="{{ alternate|url }}" lang="en" hreflang="en">English</a></li>
+    {% else %}
+      {% set alternate = "ru/" ~ (page.url if page else "index.html") %}
+      <li class="toctree-l1"><a href="{{ alternate|url }}" lang="ru" hreflang="ru">Русский</a></li>
+    {% endif %}
+  </ul>
+{% endblock %}

@@ -262,12 +262,6 @@ def check_dependencies(platform: str) -> bool:
                        "В WSL: sudo apt install ninja-build"),
     ]
 
-    if BUILD_DOCS:
-        linux_deps.append(
-            DepCheckResult("WSL doxygen", _run_wsl_check(["doxygen", "--version"]),
-                           "В WSL: sudo apt install doxygen")
-        )
-
     linux_prefix = "WSL " if IS_WINDOWS_HOST else ""
     linux_hint_prefix = "В WSL: " if IS_WINDOWS_HOST else ""
     linux_deps = []
@@ -286,11 +280,6 @@ def check_dependencies(platform: str) -> bool:
         DepCheckResult(linux_prefix + "ninja", _run_linux_check(["ninja", "--version"]),
                        linux_hint_prefix + "sudo apt install ninja-build"),
     ]
-    if BUILD_DOCS:
-        linux_deps.append(
-            DepCheckResult(linux_prefix + "doxygen", _run_linux_check(["doxygen", "--version"]),
-                           linux_hint_prefix + "sudo apt install doxygen")
-        )
 
     checks = list(common_deps)
     if platform in ("windows", "all"):
@@ -745,7 +734,7 @@ Examples:
     parser.add_argument(
         "--no-docs",
         action="store_true",
-        help="Skip documentation generation"
+        help="Skip the documentation build unless needed for Windows packages"
     )
     parser.add_argument(
         "--jobs", "-j",
@@ -920,10 +909,8 @@ def main():
     if proc.returncode != 0:
         print("Cannot generate language files")
 
-    if BUILD_DOCS:
-        proc = subprocess.run(_linux_command(["/bin/bash", "generate.sh"]), cwd=repo_dir_abs + "/Dist/DocGen/")
-        if proc.returncode != 0:
-            print("Cannot generate documentation")
+    if BUILD_DOCS or any(target["os"].lower() == "windows" for target in active_targets):
+        subprocess.run([sys.executable, "-m", "mkdocs", "build"], cwd=repo_dir_abs, check=True)
 
     new_build_dir = outdir_abs + "/" + app_ver + "-build-" + build_number
     mkdir_if_not_exists(new_build_dir)

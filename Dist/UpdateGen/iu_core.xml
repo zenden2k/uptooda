@@ -10,10 +10,8 @@
         <Entry Name="Modules/*.dll" SaveToFolder="%apppath%/Modules/" Action="add"/>
         <Entry Name="Docs/*" SaveToFolder="%apppath%/Docs/" Action="add"/>
 		<Entry Name="Docs/ru_RU/*" SaveToFolder="%apppath%/Docs/ru_RU/" Action="add"/>
-		<Entry Name="Docs/api/*" SaveToFolder="%apppath%/Docs/api/" Action="add"/>
-		<Entry Name="Docs/api/html/*" SaveToFolder="%apppath%/Docs/api/html/" Action="add"/>
-		<Entry Name="Docs/api/html/*" SaveToFolder="%apppath%/Docs/api/html/" Action="add"/>
-		<Entry Name="Docs/api/html/search/*" SaveToFolder="%apppath%/Docs/api/html/search/" Action="add"/>
+		<Entry Name="Docs/scripting/*" SaveToFolder="%apppath%/Docs/scripting/" Action="add"/>
+		<Entry Name="Docs/scripting/examples/*" SaveToFolder="%apppath%/Docs/scripting/examples/" Action="add"/>
         <Entry Name="Docs/Pics/*" SaveToFolder="%apppath%/Docs/Pics/" Action="add"/>
         <Entry Name="Docs/prettify/*" SaveToFolder="%apppath%/Docs/prettify/" Action="add"/>
         <Entry Name="Data/Thumbnails/*" SaveToFolder="%datapath%/Thumbnails/" Action="add"/>

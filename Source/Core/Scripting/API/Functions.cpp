@@ -130,7 +130,7 @@ SQInteger IncludeScript(HSQUIRRELVM vm) {
         script.CompileString(scriptText, IuCoreUtils::ExtractFileName(absolutePath));
         script.Run();
 
-        Sqrat::PushVar(vm, script);
+        sq_pushobject(vm, script.GetObject());
         return 1;
     } catch (const Sqrat::Exception& e) {
         return sq_throwerror(vm, e.what());
@@ -633,81 +633,154 @@ void RegisterFunctions(Sqrat::SqratVM& vm)
     Sqrat::RootTable& root = vm.GetRootTable();
 
     root
+        /** @squirrel GetScriptsDirectory */
         .Func("GetScriptsDirectory", GetScriptsDirectory)
+        /** @squirrel GetAppLanguageFile */
         .Func("GetAppLanguageFile", GetAppLanguageFile)
+        /** @squirrel include */
         .SquirrelFunc("include", IncludeScript)
+        /** @squirrel Translate */
         .SquirrelFunc("Translate", ScriptTranslate)
+        /** @squirrel GetAppVersion */
         .SquirrelFunc("GetAppVersion", GetAppVersion)
+        /** @squirrel random */
         .Func("random", random)
+        /** @squirrel Random */
         .Func("Random", random)
+        /** @squirrel sleep */
         .Func("sleep", sleep)
+        /** @squirrel Sleep */
         .Func("Sleep", sleep)
+        /** @squirrel AnsiToUtf8 */
         .Func("AnsiToUtf8", AnsiToUtf8)
+        /** @squirrel Utf8ToAnsi */
         .Func("Utf8ToAnsi", scriptUtf8ToAnsi)
+        /** @squirrel ExtractFileName */
         .Func("ExtractFileName", ExtractFileName)
+        /** @squirrel GetFileExtension */
         .Func("GetFileExtension", GetFileExtension)
+        /** @squirrel AskUserCaptcha */
         .Func("AskUserCaptcha", AskUserCaptcha)
+        /** @squirrel InputDialog */
         .Func("InputDialog", InputDialog)
+        /** @squirrel GetFileMimeType */
         .Func("GetFileMimeType", GetFileMimeType)
+        /** @squirrel JsonEscapeString */
         .Func("JsonEscapeString", JsonEscapeString)
+        /** @squirrel ShellOpenUrl */
         .Func("ShellOpenUrl", DesktopUtils::ShellOpenUrl)
+        /** @squirrel ParseJSON */
         .SquirrelFunc("ParseJSON", ParseJSON)
+        /** @squirrel ToJSON */
         .Func("ToJSON", ToJSON)
+        /** @squirrel GetFileContents */
         .Func("GetFileContents", GetFileContents)
+        /** @squirrel GetFileContentsEx */
         .Func("GetFileContentsEx", GetFileContentsEx)
+        /** @squirrel GetTempDirectory */
         .Func("GetTempDirectory", GetTempDirectory)
+        /** @squirrel ExtractFileNameNoExt */
         .Func("ExtractFileNameNoExt", IuCoreUtils::ExtractFileNameNoExt)
+        /** @squirrel ExtractFilePath */
         .Func("ExtractFilePath", IuCoreUtils::ExtractFilePath)
+        /** @squirrel GenerateRandomFilename */
         .Func("GenerateRandomFilename", IuCoreUtils::GenerateRandomFilename)
+        /** @squirrel RandomString */
         .Func("RandomString", IuStringUtils::RandomString)
+        /** @squirrel StrReplace */
         .Func("StrReplace", IuStringUtils::Replace)
+        /** @squirrel CopyFile */
         .Func("CopyFile", IuCoreUtils::CopyFileToDest)
+        /** @squirrel CreateDirectory */
         .Func("CreateDirectory", IuCoreUtils::CreateDir)
+        /** @squirrel FileExists */
         .Func("FileExists", IuCoreUtils::FileExists)
+        /** @squirrel MoveFileOrFolder */
         .Func("MoveFileOrFolder", IuCoreUtils::MoveFileOrFolder)
+        /** @squirrel PutFileContents */
         .Func("PutFileContents", PutFileContents)
+        /** @squirrel DeleteFile */
         .Func("DeleteFile", IuCoreUtils::RemoveFile)
+        /** @squirrel GetAppLanguage */
         .Func("GetAppLanguage", GetAppLanguage)
+        /** @squirrel GetAppLocale */
         .Func("GetAppLocale", GetAppLocale)
+        /** @squirrel HtmlEntitiesDecode */
         .Func("HtmlEntitiesDecode", IuTextUtils::DecodeHtmlEntities)
+        /** @squirrel GetFileSize */
         .Func("GetFileSize", ScriptGetFileSize)
+        /** @squirrel GetFileSizeDouble */
         .Func("GetFileSizeDouble", ScriptGetFileSize)
+        /** @squirrel GetImageInfo */
         .SquirrelFunc("GetImageInfo", GetImageInfo)
+        /** @squirrel WriteLog */
         .SquirrelFunc("WriteLog", WriteLog)
+        /** @squirrel GetCurrentScriptFileName */
         .SquirrelFunc("GetCurrentScriptFileName", GetCurrentScriptFileName)
+        /** @squirrel GetCurrentThreadId */
         .Func("GetCurrentThreadId", GetCurrentThreadId)
+        /** @squirrel MessageBox */
         .Func("MessageBox", MessageBox)
+        /** @squirrel GetDeviceId */
         .Func("GetDeviceId", GetDeviceId)
+        /** @squirrel GetDeviceName */
         .Func("GetDeviceName", GetDeviceName)
+        /** @squirrel GetEnvDecode */
         .Func("GetEnvDecode", GetEnvDecode);
 
     using namespace IuCoreUtils;
     root
+        /** @squirrel md5 */
         .Func("md5", md5)
+        /** @squirrel Md5 */
         .Func("Md5", md5)
+        /** @squirrel Md5Crypt */
         .Func("Md5Crypt", Md5Crypt)
+        /** @squirrel md5_file */
         .Func("md5_file", &CryptoUtils::CalcMD5HashFromFile)
+        /** @squirrel Md5FromFile */
         .Func("Md5FromFile", &CryptoUtils::CalcMD5HashFromFile)
+        /** @squirrel sha1 */
         .Func("sha1", &CryptoUtils::CalcSHA1HashFromString)
+        /** @squirrel Sha1 */
         .Func("Sha1", &CryptoUtils::CalcSHA1HashFromString)
+        /** @squirrel sha1_file */
         .Func("sha1_file", &CryptoUtils::CalcSHA1HashFromFile)
+        /** @squirrel Sha1FromFile */
         .Func("Sha1FromFile", &CryptoUtils::CalcSHA1HashFromFile)
+        /** @squirrel sha1_file_prefix */
         .Func("sha1_file_prefix", &CryptoUtils::CalcSHA1HashFromFileWithPrefix)
+        /** @squirrel Sha1FromFileWithPrefix */
         .Func("Sha1FromFileWithPrefix", &CryptoUtils::CalcSHA1HashFromFileWithPrefix)
+        /** @squirrel hmac_sha1 */
         .Func("hmac_sha1", &CryptoUtils::CalcHMACSHA1HashFromString)
+        /** @squirrel HmacSha1 */
         .Func("HmacSha1", &CryptoUtils::CalcHMACSHA1HashFromString)
+        /** @squirrel Sha256 */
         .Func("Sha256", &CryptoUtils::CalcSHA256HashFromString)
+        /** @squirrel Sha256FromFile */
         .Func("Sha256FromFile", &CryptoUtils::CalcSHA256HashFromFile)
+        /** @squirrel Sha512 */
         .Func("Sha512", &CryptoUtils::CalcSHA512HashFromString)
+        /** @squirrel Sha512FromFile */
         .Func("Sha512FromFile", &CryptoUtils::CalcSHA512HashFromFile)
+        /** @squirrel XXH64 */
         .Func("XXH64", &CryptoUtils::CalcXXH64HashFromString)
+        /** @squirrel XXH64FromFile */
         .Func("XXH64FromFile", XXH64FromFile)
+        /** @squirrel Base64Decode */
         .Func("Base64Decode", &CryptoUtils::Base64Decode)
+        /** @squirrel Base64Encode */
         .Func("Base64Encode", &CryptoUtils::Base64Encode)
+        /** @squirrel CryptographicRandomBytes */
         .Func("CryptographicRandomBytes", &CryptoUtils::CryptographicRandomBytes)
+        /** @squirrel EncryptRfc8188 */
         .Func("EncryptRfc8188", &CryptoUtils::EncryptRfc8188)
+        /** @squirrel url_encode */
         .Func("url_encode", url_encode)
+        /** @squirrel UrlEncode */
         .Func("UrlEncode", url_encode)
+        /** @squirrel DebugMessage */
         .Func("DebugMessage", DebugMessage);
 }
 //    atexit(&CleanUpFunctions);
@@ -718,6 +791,7 @@ void RegisterShortTranslateFunctions(Sqrat::SqratVM& vm) {
 
     Function func(root, "tr");
     if (func.IsNull()) {
+        /** @squirrel tr */
         root.SquirrelFunc("tr", ScriptTranslate);
     }
 }
