@@ -150,15 +150,24 @@ Available as `ServerParams` in hosting scripts. Named settings are stored as str
 | `setParam(name: string, value: string)` | `void` |  |
 | `getParam(name: string)` | `string` | Reads a named setting, including the predefined `Login` and `Password` settings. |
 
+## ThreadSync
+
+`ThreadSync` is the base class that provides the shared string store. Call its methods on the `Sync` object provided by Uptooda or on a `ServerSync` instance. Squirrel exposes the constructor as `ServerSync()`.
+
+| Method | Return type | Details |
+| --- | --- | --- |
+| `setValue(name: string, value: string)` | `void` | Stores a string under `name`, replacing any previous value. |
+| `getValue(name: string)` | `string` | Reads the string stored under `name`. A missing key returns an empty string. |
+
+Workers that share the same `Sync` object see the same values. Each read or write is protected by a mutex.
+
 ## ServerSync
 
-Available as `Sync`. Exchange string values between threads and coordinate authentication for the same host.
+Available as `Sync`. Inherits [`ThreadSync`](#threadsync) for sharing string values and adds methods for coordinating authentication for the same host.
 
 | Method | Return type | Details |
 | --- | --- | --- |
 | `ServerSync()` | `ServerSync` | Constructs an instance. |
-| `setValue(name: string, value: string)` | `void` | Stores a string in the shared thread-safe map. |
-| `getValue(name: string)` | `string` | Reads a shared value. A missing key returns an empty string. |
 | `beginAuth()` | `bool` | Acquires the authentication lock. Raises an error if authentication was attempted and failed. |
 | `endAuth()` | `bool` | Releases the authentication lock acquired by `beginAuth()`. |
 | `isAuthPerformed()` | `bool` |  |

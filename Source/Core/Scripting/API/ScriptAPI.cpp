@@ -350,11 +350,12 @@ void RegisterUploadClasses(Sqrat::SqratVM& vm) {
                   /** @squirrel ServerSettingsStruct.getParam */
                   .Func("getParam", &ServerSettingsStruct::getParam));
 
+    /** @squirrel ThreadSync */
     Class<ThreadSync> threadSyncClass(vm.GetVM(), "ThreadSync");
-    /** @squirrel ServerSync.setValue */
+    /** @squirrel ThreadSync.setValue */
     threadSyncClass
         .Func("setValue", &ThreadSync::setValue)
-        /** @squirrel ServerSync.getValue */
+        /** @squirrel ThreadSync.getValue */
         .Func("getValue", &ThreadSync::getValue);
 
     /** @squirrel ServerSync */

@@ -12,4 +12,5 @@ Uptooda загружает скрипты [Squirrel 3](https://www.squirrel-lang
 - [Загрузка, альбомы и настройки](tasks.md)
 - [Разбор данных и регулярные выражения](parsing.md)
 - [Процессы и встроенный браузер](desktop.md)
+- [WebServer: локальный HTTP-сервер](webserver.md)
 - [Примеры скриптов](examples.md)

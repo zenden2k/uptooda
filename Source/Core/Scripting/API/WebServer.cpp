@@ -135,15 +135,21 @@ void RegisterWebServerClass(Sqrat::SqratVM& vm) {
         .Func("queryString", &WebServerRequest::queryString)
         .Func("httpVersion", &WebServerRequest::httpVersion)
     );*/
-	
-    root.Bind("WebServer", Class<WebServer>(vm.GetVM(), "WebServer")
-        .Ctor()
-        .Func("bind", &WebServer::bind)
-        .Func("start", &WebServer::start)
-        .Func("stop", &WebServer::stop)
-        .Func("port", &WebServer::port)
-        .Func("resource", &WebServer::resource)
-    );
-}
 
+    /** @squirrel WebServer */
+    root.Bind("WebServer",
+              Class<WebServer>(vm.GetVM(), "WebServer")
+                  /** @squirrel WebServer() */
+                  .Ctor()
+                  /** @squirrel WebServer.bind */
+                  .Func("bind", &WebServer::bind)
+                  /** @squirrel WebServer.start */
+                  .Func("start", &WebServer::start)
+                  /** @squirrel WebServer.stop */
+                  .Func("stop", &WebServer::stop)
+                  /** @squirrel WebServer.port */
+                  .Func("port", &WebServer::port)
+                  /** @squirrel WebServer.resource */
+                  .Func("resource", &WebServer::resource));
+}
 }

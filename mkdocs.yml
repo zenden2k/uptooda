@@ -28,6 +28,7 @@ nav:
       - Uploads, albums, and settings: scripting/tasks.md
       - Parsing and regular expressions: scripting/parsing.md
       - Processes and browser: scripting/desktop.md
+      - WebServer: scripting/webserver.md
       - Examples: scripting/examples.md
 
 plugins:
