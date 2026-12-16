@@ -10,15 +10,15 @@ Passed to upload, URL shortening, and image search callbacks. Use its setters to
 | `getFolderID()` | `string` |  |
 | `getFolder()` | `CFolderItem` |  |
 | `setDirectUrl(url: string)` | `void` |  |
-| `getDirectUrl()` | `string` |  |
+| `getDirectUrl()` | `string` | **Since** 1.3.2 |
 | `setThumbUrl(url: string)` | `void` |  |
-| `getThumbUrl()` | `string` |  |
+| `getThumbUrl()` | `string` | **Since** 1.3.2 |
 | `setViewUrl(url: string)` | `void` |  |
-| `getViewUrl()` | `string` |  |
-| `setDeleteUrl(url: string)` | `void` |  |
-| `getDeleteUrl()` | `string` |  |
-| `setEditUrl(url: string)` | `void` |  |
-| `getEditUrl()` | `string` |  |
+| `getViewUrl()` | `string` | **Since** 1.3.2 |
+| `setDeleteUrl(url: string)` | `void` | **Since** 1.3.2 |
+| `getDeleteUrl()` | `string` | **Since** 1.3.2 |
+| `setEditUrl(url: string)` | `void` | **Since** 1.3.2 |
+| `getEditUrl()` | `string` | **Since** 1.3.2 |
 | `getServerFileName()` | `string` |  |
 | `getTask()` | `UploadTaskUnion` |  |
 | `getParam(name: string)` | `string` | Reads an upload parameter such as `THUMBWIDTH`, `THUMBHEIGHT`, `THUMBCREATE`, `THUMBADDTEXT`, or `THUMBUSESERVER`. |
@@ -109,7 +109,7 @@ Inherits [UploadTaskWrapper](#uploadtaskwrapper).
 | `CFolderList()` | `CFolderList` | Constructs an instance. |
 | `AddFolder(title: string, summary: string, id: string, parentId: string, accessType: integer)` | `void` |  |
 | `AddFolderItem(item: CFolderItem)` | `void` |  |
-| `GetCount()` | `integer` |  |
+| `GetCount()` | `integer` | **Since** 1.3.2 |
 | `setParentFolder(parent: CFolderItem)` | `void` |  |
 | `parentFolder()` | `CFolderItem` |  |
 

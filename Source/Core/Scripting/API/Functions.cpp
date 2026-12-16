@@ -643,11 +643,17 @@ void RegisterFunctions(Sqrat::SqratVM& vm)
         .SquirrelFunc("Translate", ScriptTranslate)
         /** @squirrel GetAppVersion */
         .SquirrelFunc("GetAppVersion", GetAppVersion)
-        /** @squirrel random */
+        /**
+         * @squirrel random
+         * @deprecated Use Random instead.
+         */
         .Func("random", random)
         /** @squirrel Random */
         .Func("Random", random)
-        /** @squirrel sleep */
+        /**
+         * @squirrel sleep
+         * @deprecated Use Sleep instead.
+         */
         .Func("sleep", sleep)
         /** @squirrel Sleep */
         .Func("Sleep", sleep)
@@ -730,29 +736,47 @@ void RegisterFunctions(Sqrat::SqratVM& vm)
 
     using namespace IuCoreUtils;
     root
-        /** @squirrel md5 */
+        /**
+         * @squirrel md5
+         * @deprecated Use Md5 instead.
+         */
         .Func("md5", md5)
         /** @squirrel Md5 */
         .Func("Md5", md5)
         /** @squirrel Md5Crypt */
         .Func("Md5Crypt", Md5Crypt)
-        /** @squirrel md5_file */
+        /**
+         * @squirrel md5_file
+         * @deprecated Use Md5FromFile instead.
+         */
         .Func("md5_file", &CryptoUtils::CalcMD5HashFromFile)
         /** @squirrel Md5FromFile */
         .Func("Md5FromFile", &CryptoUtils::CalcMD5HashFromFile)
-        /** @squirrel sha1 */
+        /**
+         * @squirrel sha1
+         * @deprecated Use Sha1 instead.
+         */
         .Func("sha1", &CryptoUtils::CalcSHA1HashFromString)
         /** @squirrel Sha1 */
         .Func("Sha1", &CryptoUtils::CalcSHA1HashFromString)
-        /** @squirrel sha1_file */
+        /**
+         * @squirrel sha1_file
+         * @deprecated Use Sha1FromFile instead.
+         */
         .Func("sha1_file", &CryptoUtils::CalcSHA1HashFromFile)
         /** @squirrel Sha1FromFile */
         .Func("Sha1FromFile", &CryptoUtils::CalcSHA1HashFromFile)
-        /** @squirrel sha1_file_prefix */
+        /**
+         * @squirrel sha1_file_prefix
+         * @deprecated Use Sha1FromFileWithPrefix instead.
+         */
         .Func("sha1_file_prefix", &CryptoUtils::CalcSHA1HashFromFileWithPrefix)
         /** @squirrel Sha1FromFileWithPrefix */
         .Func("Sha1FromFileWithPrefix", &CryptoUtils::CalcSHA1HashFromFileWithPrefix)
-        /** @squirrel hmac_sha1 */
+        /**
+         * @squirrel hmac_sha1
+         * @deprecated Use HmacSha1 instead.
+         */
         .Func("hmac_sha1", &CryptoUtils::CalcHMACSHA1HashFromString)
         /** @squirrel HmacSha1 */
         .Func("HmacSha1", &CryptoUtils::CalcHMACSHA1HashFromString)
@@ -776,7 +800,10 @@ void RegisterFunctions(Sqrat::SqratVM& vm)
         .Func("CryptographicRandomBytes", &CryptoUtils::CryptographicRandomBytes)
         /** @squirrel EncryptRfc8188 */
         .Func("EncryptRfc8188", &CryptoUtils::EncryptRfc8188)
-        /** @squirrel url_encode */
+        /**
+         * @squirrel url_encode
+         * @deprecated Use UrlEncode instead.
+         */
         .Func("url_encode", url_encode)
         /** @squirrel UrlEncode */
         .Func("UrlEncode", url_encode)

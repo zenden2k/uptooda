@@ -2,6 +2,8 @@
 
 ## Process
 
+**Since** 1.3.2
+
 | Method | Return type | Details |
 | --- | --- | --- |
 | `Process()` | `Process` | Constructs an instance. |
@@ -18,6 +20,8 @@
 | `start()` | `bool` |  |
 
 ## CWebBrowser
+
+**Since** 1.3.1.4270
 
 Available on Windows. The browser callbacks receive one event table. The `context` value is stored for compatibility but is currently unused when invoking the function. Bind the desired environment to the closure directly if needed.
 

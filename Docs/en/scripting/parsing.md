@@ -32,11 +32,13 @@
 | `GetChildCount()` | `integer` | Slow function (it iterates over children) |
 | `GetChildByIndex(index: integer)` | `SimpleXmlNode` | Slow function (it iterates over children) |
 | `GetAttributeCount()` | `integer` |  |
-| `each(callback: function(index: integer, child: SimpleXmlNode): bool)` | `SimpleXmlNode` | The callback receives a zero-based index and a child node. Return `true` to stop. Returns the current node. |
-| `Each(callback: function(index: integer, child: SimpleXmlNode): bool)` | `SimpleXmlNode` | Compatibility alias for `each`. |
-| `GetChildren(name: string)` | `array<SimpleXmlNode>` | Returns matching children in an array of XML nodes. |
+| `each(callback: function(index: integer, child: SimpleXmlNode): bool)` | `SimpleXmlNode` | The callback receives a zero-based index and a child node. Return `true` to stop. Returns the current node.<br>**Since** 1.3.2 |
+| `Each(callback: function(index: integer, child: SimpleXmlNode): bool)` | `SimpleXmlNode` | Compatibility alias for `each`.<br>**Since** 1.3.2 |
+| `GetChildren(name: string)` | `array<SimpleXmlNode>` | Returns matching children in an array of XML nodes.<br>**Since** 1.3.2 |
 
 ## Document
+
+**Since** 1.3.2 build 4451
 
 | Method | Return type | Details |
 | --- | --- | --- |

@@ -30,7 +30,7 @@ An `OperationResult` is an `integer` status or a `table` with an integer `status
 | `Authenticate()` | `OperationResult` | Sign in or authorize the host. A status of `1` marks authorization as successful. |
 | `DoLogin()` | `OperationResult` | Legacy sign-in callback used when `Authenticate` is absent. |
 | `IsAuthenticated()` | `integer` | Report the current authentication state. Return `1` for authenticated or `0` otherwise. |
-| `RefreshToken()` | `OperationResult` | Optional callback to renew an authorization token. |
+| `RefreshToken()` | `OperationResult` | Optional callback to renew an authorization token.<br>**Since** 1.3.3 |
 | `DoLogout()` | `OperationResult` | Sign out or clear the saved authorization. |
 
 The host login and password are available as `ServerParams.getParam("Login")` and `ServerParams.getParam("Password")`. See the [OAuth example](examples.md#hosting-and-authentication).
@@ -66,6 +66,8 @@ function GetServerParamList() {
 ```
 
 ## Upload filters
+
+**Since** 1.3.2
 
 Filter callbacks run for upload tasks and their child tasks, such as thumbnails and URL shortening. The reserved argument is currently `0`.
 

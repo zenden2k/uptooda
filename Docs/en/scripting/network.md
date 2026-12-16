@@ -18,7 +18,7 @@ Use the global `nm` to configure requests and inspect the response. Check the re
 | `addPostFieldFile(name: string, fileName: string, displayName: string, contentType: string)` | `void` | Adds a file parameter to the MULTIPART/DATA POST request. |
 | `responseHeaderCount()` | `integer` | Returns number of headers in response. |
 | `urlEncode(str: string)` | `string` | Percent-encodes text for a URL component. |
-| `urlDecode(str: string)` | `string` | Decodes percent-encoded text. |
+| `urlDecode(str: string)` | `string` | Decodes percent-encoded text.<br>**Since** 1.3.2 |
 | `errorString()` | `string` | Returns the error text for the last request executed (for example, "HTTP 404 not found"). |
 | `doUpload(fileName: string, data: string)` | `bool` | Sending a file or data directly in the body of a PUT request |
 | `setMethod(str: string)` | `void` | Allows you to manually set the type of request - POST, GET, PUT ... |
@@ -26,8 +26,8 @@ Use the global `nm` to configure requests and inspect the response. Check the re
 | `setCurlOptionInt(option: integer, value: integer)` | `void` | Sets the numeric value for an option of the CURL object |
 | `doUploadMultipartData()` | `bool` | Sends a request to the address set by the function setUrl as parameters and files encoded in the MULTIPART/FORM-DATA format. Similar to sending a form with a file from a web page. |
 | `enableResponseCodeChecking(enable: bool)` | `void` | Enables HTTP error logging. |
-| `setChunkSize(size: integer)` | `void` | Sets size of current chunk. |
-| `setChunkOffset(offset: integer)` | `void` | Set the byte offset of current chunk, relative to the beginning of the full file. |
+| `setChunkSize(size: integer)` | `void` | Sets size of current chunk.<br>**Since** 1.3.0 |
+| `setChunkOffset(offset: integer)` | `void` | Set the byte offset of current chunk, relative to the beginning of the full file.<br>**Since** 1.3.0 |
 | `setUserAgent(userAgentStr: string)` | `void` |  |
 | `responseHeaderText()` | `string` | Returns all response headers |
 | `responseHeaderByName(name: string)` | `string` |  |
