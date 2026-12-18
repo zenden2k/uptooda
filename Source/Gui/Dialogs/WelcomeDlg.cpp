@@ -160,7 +160,7 @@ bool CWelcomeDlg::OnShow()
     ShowPrev(false);
     EnableNext();
     CMainDlg* mainPage = WizardDlg->getPage<CMainDlg>(CWizardDlg::wpMainPage);
-    ShowNext(mainPage && mainPage->FileList.GetCount() > 0);
+    ShowNext(mainPage && mainPage->fileList_.getFileCount() > 0);
     EnableExit();
 
     return 0;

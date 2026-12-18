@@ -113,6 +113,7 @@ set(SRC_LIST
         Controls/MultiServerSelectorControl.cpp
         Controls/TabListBox.cpp
         Controls/ThumbsView.cpp
+        Controls/ThumbnailCache.cpp
         ../WebBrowser/WTLBrowserView.cpp
         Controls/FileFormatErrorView.cpp
         Controls/ServerListView.cpp
@@ -285,6 +286,7 @@ set(HEADER_LIST
         Controls/MultiServerSelectorControl.h
         Controls/TabListBox.h
         Controls/ThumbsView.h
+        Controls/ThumbnailCache.h
         ../WebBrowser/WTLBrowserView.h
         Controls/FileFormatErrorView.h
         Controls/DialogIndirect.h

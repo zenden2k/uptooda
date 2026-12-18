@@ -22,25 +22,28 @@
 
 
 #include <ComDef.h>
+#include <algorithm>
 #include <boost/format.hpp>
+#include <chrono>
 #include <shlobj.h>
 
-#include "Core/Utils/StringUtils.h"
-#include "Core/Settings/WtlGuiSettings.h"
-#include "Func/CmdLine.h"
-#include "Func/ClipboardUtils.h"
-#include "Func/WinUtils.h"
-#include "Func/MyUtils.h"
-#include "ImageEditor/Gui/ImageEditorWindow.h"
-#include "Func/ImageEditorConfigurationProvider.h"
-#include "Gui/Components/NewStyleFolderDialog.h"
-#include "Gui/Dialogs/WizardDlg.h"
-#include "Gui/Dialogs/SearchByImageDlg.h"
-#include "Func/IuCommonFunctions.h"
-#include "Core/SearchByImage.h"
 #include "3rdpart/ShellPidl.h"
-#include "Gui/Components/MyFileDialog.h"
+#include "Core/SearchByImage.h"
+#include "Core/Settings/WtlGuiSettings.h"
+#include "Core/TaskDispatcher.h"
+#include "Core/Utils/StringUtils.h"
 #include "Core/WinServerIconCache.h"
+#include "Func/ClipboardUtils.h"
+#include "Func/CmdLine.h"
+#include "Func/ImageEditorConfigurationProvider.h"
+#include "Func/IuCommonFunctions.h"
+#include "Func/MyUtils.h"
+#include "Func/WinUtils.h"
+#include "Gui/Components/MyFileDialog.h"
+#include "Gui/Components/NewStyleFolderDialog.h"
+#include "Gui/Dialogs/SearchByImageDlg.h"
+#include "Gui/Dialogs/WizardDlg.h"
+#include "ImageEditor/Gui/ImageEditorWindow.h"
 #ifdef IU_ENABLE_MEDIAINFO
     #include "MediaInfoDlg.h"
 #endif
@@ -48,7 +51,6 @@
 #include "Gui/Helpers/DPIHelper.h"
 
 CMainDlg::CMainDlg(WinServerIconCache* iconCache):
-    m_EditorProcess(nullptr),
     listChanged_(false),
     callbackLastCallTime_(0),
     callbackLastCallType_(false),
@@ -61,7 +63,6 @@ CMainDlg::CMainDlg(WinServerIconCache* iconCache):
 LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
     PageWnd = m_hWnd;
-    GuiTools::SetWindowPointer(m_hWnd, this);
 
     // register object for message filtering
     CMessageLoop* pLoop = _Module.GetMessageLoop();
@@ -77,13 +78,16 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
     TRC(IDC_PROPERTIES, "Properties");
     TRC(IDC_DELETE, "Remove from list");
 
-    ThumbsView.SubclassWindow(GetDlgItem(IDC_FILELIST));
-    ThumbsView.Init(true);
+    fileListView_.SubclassWindow(GetDlgItem(IDC_FILELIST));
+    fileListView_.Init(fileList_, true);
     callbackLastCallTime_ = 0;
-    ThumbsView.SetOnItemCountChanged([&](CThumbsView*, bool selected) {
+    fileListView_.SetOnItemCountChanged([&](CThumbsView*, bool selected) {
         DWORD curTime = ::GetTickCount();
 
         listChanged_ = true;
+        if (IsWindowVisible()) {
+            EnableNext(fileList_.getFileCount() > 0);
+        }
         if (callbackLastCallType_ == selected && curTime - callbackLastCallTime_ < 150) {
             return;
         }
@@ -104,21 +108,20 @@ LRESULT CMainDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam
 
     hotkeys_.CreateAcceleratorTable(accels, std::size(accels));
 
-    WaitThreadStop.Create();
-    WaitThreadStop.ResetEvent();
     return TRUE;
 }
 
 LRESULT CMainDlg::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& bHandled)
 {
-    GuiTools::ClearWindowPointer(m_hWnd);
+    KillTimer(kStatusTimer);
+    monitoredEditors_.clear();
+    editorFileCheck_ = { };
     bHandled = FALSE;
-    WaitThreadStop.Close();
     return 0;
 }
 
 LRESULT CMainDlg::OnMyDpiChanged(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    ThumbsView.PostMessage(WM_MY_DPICHANGED, wParam, lParam);
+    fileListView_.PostMessage(WM_MY_DPICHANGED, wParam, lParam);
     return 0;
 }
 
@@ -143,10 +146,10 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
 
     if(lParam == -1)
     {
-        int nCurItem = ThumbsView.GetNextItem(-1, LVNI_ALL | LVNI_SELECTED);
+        int nCurItem = fileListView_.GetNextItem(-1, LVNI_ALL | LVNI_SELECTED);
         if (nCurItem >= 0) {
             CRect rc;
-            ThumbsView.GetItemRect(nCurItem, &rc, LVIR_ICON);
+            fileListView_.GetItemRect(nCurItem, &rc, LVIR_ICON);
             ClientPoint = rc.CenterPoint();
         } else {
             ClientPoint.x = 0;
@@ -165,7 +168,7 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
 
     LV_HITTESTINFO hti;
     hti.pt = ClientPoint;
-    ThumbsView.HitTest(&hti);
+    fileListView_.HitTest(&hti);
 
     if(hti.iItem < 0) { // no item selected
         CMenu contextMenu;
@@ -191,11 +194,11 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
 
         CString singleSelectedItem;
         bool isImage = false;
-        if ( ThumbsView.GetSelectedCount() == 1 ) {
+        if (fileListView_.GetSelectedCount() == 1) {
             singleSelectedItem = getSelectedFileName();
             isImage = ImageLoader::IsImage(singleSelectedItem);
         }
-        CString fileName = FileList[hti.iItem].FileName;
+        CString fileName = fileList_[hti.iItem].FileName;
         bool isImageFile = ImageLoader::IsImage(fileName);
         bool isVideoFile = IsVideoFile(fileName);
         bool isAudioFile = IsAudioFile(fileName);
@@ -287,27 +290,17 @@ LRESULT CMainDlg::OnEnableDropTarget(UINT, WPARAM wParam, LPARAM lParam, BOOL&) 
 
 bool CMainDlg::AddToFileList(LPCTSTR FileName, const CString& virtualFileName, bool ensureVisible, Gdiplus::Image* Img,
                              bool selectItem) {
-    CFileListItem fl; //internal list item
-
-    if (!FileName) return FALSE;
-
-    //if(!WinUtils::FileExists(FileName)) return FALSE;
-    fl.selected = false;
-
-    fl.FileName = FileName;
-
-    if (virtualFileName.IsEmpty())
-        fl.VirtualFileName = WinUtils::DoExtractFileName(FileName);
-    else
-        fl.VirtualFileName = virtualFileName;
-
-    FileList.Add(fl);
-
-    int itemIndex = ThumbsView.AddImage(fl.FileName, fl.VirtualFileName, ensureVisible, Img);
-
-    EnableNext(FileList.GetCount() > 0);
+    if (!FileName) {
+        return false;
+    }
+    CString title = virtualFileName.IsEmpty() ? WinUtils::DoExtractFileName(FileName) : virtualFileName;
+    int itemIndex = fileListView_.AddImage(FileName, title, ensureVisible, Img);
+    if (itemIndex < 0) {
+        return false;
+    }
+    EnableNext(fileList_.getFileCount() > 0);
     if (selectItem && itemIndex != -1) {
-        ThumbsView.SelectItem(itemIndex);
+        fileListView_.SelectItem(itemIndex);
     }
     listChanged_ = true;
     return TRUE;
@@ -315,7 +308,7 @@ bool CMainDlg::AddToFileList(LPCTSTR FileName, const CString& virtualFileName, b
 
 LRESULT CMainDlg::OnDelete(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-    ThumbsView.DeleteSelected();
+    fileListView_.DeleteSelected();
     return 0;
 }
 
@@ -323,10 +316,10 @@ LRESULT CMainDlg::OnEdit(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, B
 {
     int nCurItem;
 
-    if ((nCurItem=ThumbsView.GetNextItem(-1, LVNI_ALL|LVNI_SELECTED))<0)
+    if ((nCurItem = fileListView_.GetNextItem(-1, LVNI_ALL | LVNI_SELECTED)) < 0)
         return FALSE;
 
-    LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
     if(!FileName) return FALSE;
     using namespace ImageEditor;
     ImageEditorConfigurationProvider configProvider;
@@ -337,7 +330,7 @@ LRESULT CMainDlg::OnEdit(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, B
     auto settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     imageEditor.DoModal(WizardDlg->m_hWnd, nullptr, settings->ImageEditorSettings.AllowEditingInFullscreen ? ImageEditorWindow::wdmAuto :ImageEditorWindow::wdmWindowed);
 
-    ThumbsView.OutDateThumb(nCurItem);
+    fileListView_.OutDateThumb(nCurItem);
 
     return 0;
 }
@@ -354,41 +347,17 @@ bool CMainDlg::OnShow()
     ShowNext();
     EnablePrev();
     EnableExit();
-    EnableNext(FileList.GetCount()>0);
-    ThumbsView.SetFocus();
-//    ThumbsView.LoadThumbnails();
+    EnableNext(fileList_.getFileCount() > 0);
+    fileListView_.SetFocus();
+    //    ThumbsView.LoadThumbnails();
     return true;
-}
-
-LRESULT CMainDlg::OnLvnItemDelete(int /*idCtrl*/, LPNMHDR pNMHDR, BOOL& bHandled)
-{
-    NM_LISTVIEW * pnmv = reinterpret_cast<NM_LISTVIEW*>(pNMHDR);
-    if(!pnmv) return 0;
-
-    FileList.RemoveAt(pnmv->iItem);
-
-    EnableNext(FileList.GetCount()>0);
-    bHandled = false;
-    //UpdateStatusLabel();
-    return 0;
 }
 
 LRESULT CMainDlg::OnBnClickedDelete(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-    ThumbsView.DeleteSelected();
+    fileListView_.DeleteSelected();
     UpdateStatusLabel();
     return 0;
-}
-
-bool CMainDlg::OnHide()
-{
-    //ThumbsView.StopBackgroundThread();
-    if(IsRunning())
-    {
-        WaitThreadStop.SetEvent(); // Sending stop message destinated for child thread
-        WaitForThread(3500);
-    }
-    return false;
 }
 
 BOOL CMainDlg::FileProp(){
@@ -402,8 +371,8 @@ BOOL CMainDlg::FileProp(){
     int nCurItem = -1;
 
     std::vector<LPITEMIDLIST> list;
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if (!FileName) {
             continue;
         }
@@ -435,16 +404,20 @@ LRESULT CMainDlg::OnEditExternal(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWnd
 {
     int nCurItem;
 
-    if ((nCurItem=ThumbsView.GetNextItem(-1, LVNI_ALL|LVNI_SELECTED))<0)
-            return FALSE;
+    if ((nCurItem = fileListView_.GetNextItem(-1, LVNI_ALL | LVNI_SELECTED)) < 0)
+        return FALSE;
 
-    LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
-    if(!FileName) return FALSE;
+    auto item = fileList_.getItem(nCurItem);
+    if (!item) {
+        return FALSE;
+    }
 
+    checkExternalEditors();
+    auto initialStamp = getFileStamp(item->FileName);
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
 
     CString editorCmd = settings->ImageEditorPath;
-    editorCmd.Replace(_T("%1"), FileName);
+    editorCmd.Replace(_T("%1"), item->FileName);
     CString editorCmdLine = WinUtils::ExpandEnvironmentStrings(editorCmd);
 
     CCmdLine editorLine(editorCmdLine);
@@ -468,24 +441,34 @@ LRESULT CMainDlg::OnEditExternal(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWnd
         return 0;
     }
 
-    if(Sei.hProcess)
-    {
-        if(IsRunning())
-        {
-            WaitThreadStop.SetEvent();
-            (void)WaitForThread();
-        }
-        itemIndexThumbToBeUpdated_ = nCurItem;
-        m_EditorProcess = Sei.hProcess;
-        Release();
-        Start();
+    CHandle process(Sei.hProcess);
+    if (!process) {
+        LOG(WARNING) << "The external editor did not return a process handle for " << W2U(item->FileName);
+        return 0;
     }
+
+    // Reap completed monitors before applying the limit to a new editor.
+    checkExternalEditors();
+    if (monitoredEditors_.size() >= MAX_MONITORED_EDITORS) {
+        GuiTools::LocalizedMessageBox(m_hWnd,
+                                      TR("The limit of monitored external editors has been reached. Changes made in "
+                                         "this editor will not be tracked."),
+                                      APP_NAME, MB_ICONWARNING);
+        return 0;
+    }
+
+    auto editor = std::make_shared<MonitoredEditor>();
+    editor->FileName = item->FileName;
+    editor->Process.Attach(process.Detach());
+    editor->LastStamp = initialStamp;
+    monitoredEditors_.push_back(std::move(editor));
+    scheduleEditorFileCheck();
     return 0;
 }
 
 LRESULT CMainDlg::OnImageView(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-    ThumbsView.ViewSelectedImage();
+    fileListView_.ViewSelectedImage();
     return 0;
 }
 
@@ -503,27 +486,85 @@ LRESULT CMainDlg::OnAddFolder(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl
 
 LRESULT CMainDlg::OnBnClickedDeleteAll(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
-    ThumbsView.MyDeleteAllItems();
+    fileListView_.MyDeleteAllItems();
     UpdateStatusLabel();
     return 0;
 }
 
-DWORD CMainDlg::Run()
-{
-    HANDLE Events[2];
-    Events[0] = m_EditorProcess;
-    Events[1] = WaitThreadStop.m_hEvent;
-    WaitForMultipleObjects(2, Events, FALSE, INFINITE);
-    ServiceLocator::instance()->taskRunner()->runInGuiThread([wnd = m_hWnd, this] {
-        if (!GuiTools::CheckWindowPointer(wnd, this) || itemIndexThumbToBeUpdated_ < 0) {
-            return;
-        }
-        ThumbsView.OutDateThumb(itemIndexThumbToBeUpdated_);
-        itemIndexThumbToBeUpdated_ = -1;
-    }, true);
+std::optional<CMainDlg::FileStamp> CMainDlg::getFileStamp(const CString& fileName) {
+    WIN32_FILE_ATTRIBUTE_DATA data { };
+    if (!GetFileAttributesEx(fileName, GetFileExInfoStandard, &data)) {
+        return std::nullopt;
+    }
+    auto combine = [](DWORD high, DWORD low) { return (static_cast<ULONGLONG>(high) << 32) | low; };
+    return FileStamp { combine(data.ftLastWriteTime.dwHighDateTime, data.ftLastWriteTime.dwLowDateTime),
+                       combine(data.ftCreationTime.dwHighDateTime, data.ftCreationTime.dwLowDateTime),
+                       combine(data.nFileSizeHigh, data.nFileSizeLow) };
+}
 
-    WaitThreadStop.ResetEvent();
-    return 0;
+void CMainDlg::checkExternalEditors() {
+    std::vector<CString> changedFiles;
+    std::erase_if(monitoredEditors_, [&](const auto& editor) {
+        DWORD result = WaitForSingleObject(editor->Process, 0);
+        if (result == WAIT_TIMEOUT) {
+            return false;
+        }
+        if (result == WAIT_FAILED) {
+            LOG(WARNING) << "Could not wait for external editor: " << WinUtils::ErrorCodeToString(GetLastError());
+        }
+        // Refresh once after the process has finished, including its final save.
+        changedFiles.push_back(editor->FileName);
+        return true;
+    });
+
+    if (editorFileCheck_.valid()
+        && editorFileCheck_.wait_for(std::chrono::milliseconds(0)) == std::future_status::ready) {
+        for (auto& check : editorFileCheck_.get()) {
+            auto editor = check.Editor.lock();
+            if (!editor) {
+                continue;
+            }
+            // Wait for a stable, accessible file before reading its new contents.
+            if (!check.Stamp || check.Stamp != editor->LastStamp) {
+                editor->LastStamp = check.Stamp;
+                editor->RefreshPending = true;
+            } else if (editor->RefreshPending) {
+                changedFiles.push_back(editor->FileName);
+                editor->RefreshPending = false;
+            }
+        }
+    }
+
+    if (!changedFiles.empty()) {
+        for (size_t i = 0; i < fileList_.getFileCount(); ++i) {
+            const auto& fileName = fileList_[i].FileName;
+            if (std::find(changedFiles.begin(), changedFiles.end(), fileName) != changedFiles.end()) {
+                fileListView_.OutDateThumb(static_cast<int>(i));
+            }
+        }
+    }
+    scheduleEditorFileCheck();
+}
+
+void CMainDlg::scheduleEditorFileCheck() {
+    if (monitoredEditors_.empty() || editorFileCheck_.valid()) {
+        return;
+    }
+    std::vector<EditorFileCheck> checks;
+    checks.reserve(monitoredEditors_.size());
+    for (const auto& editor : monitoredEditors_) {
+        checks.push_back({ editor, editor->FileName, std::nullopt });
+    }
+    std::packaged_task<std::vector<EditorFileCheck>()> task([checks = std::move(checks)]() mutable {
+        for (auto& check : checks) {
+            if (!check.Editor.expired()) {
+                check.Stamp = getFileStamp(check.FileName);
+            }
+        }
+        return std::move(checks);
+    });
+    editorFileCheck_ = task.get_future();
+    ServiceLocator::instance()->taskDispatcher()->post([task = std::move(task)]() mutable { task(); });
 }
 
 // Executing Windows Explorer; file will be highlighted
@@ -540,8 +581,8 @@ LRESULT CMainDlg::OnOpenInFolder(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWnd
     }
 
     std::vector<LPCITEMIDLIST> list;
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if (!FileName) {
             continue;
         }
@@ -646,10 +687,10 @@ BOOL CMainDlg::PreTranslateMessage(MSG* pMsg) {
 CString CMainDlg::getSelectedFileName() {
     int nCurItem;
 
-    if ((nCurItem = ThumbsView.GetNextItem(-1, LVNI_ALL|LVNI_SELECTED))<0)
+    if ((nCurItem = fileListView_.GetNextItem(-1, LVNI_ALL | LVNI_SELECTED)) < 0)
         return {};
 
-    LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
     if ( !FileName ) {
         return CString();
     }
@@ -660,13 +701,12 @@ CString CMainDlg::getSelectedFileName() {
 int CMainDlg::getSelectedFiles(std::vector<CString>& selectedFiles) {
     int nCurItem = -1;
 
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if (!FileName) {
             continue;
         }
         selectedFiles.emplace_back(FileName);
-
     }
     return selectedFiles.size();
 }
@@ -675,13 +715,12 @@ LRESULT CMainDlg::OnCopyFileToClipboard(WORD /*wNotifyCode*/, WORD /*wID*/, HWND
     int nCurItem = -1;
 
     std::vector<CString> selectedFiles;
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL|LVNI_SELECTED)) >= 0 ) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if ( !FileName ) {
             continue;
         }
         selectedFiles.emplace_back(FileName);
-
     }
     if ( selectedFiles.empty() ) {
         return FALSE;
@@ -701,8 +740,8 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
     int nCurItem = -1;
 
     std::vector<CString> selectedFiles;
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL|LVNI_SELECTED)) >= 0 ) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if ( !FileName ) {
             continue;
         }
@@ -776,8 +815,8 @@ LRESULT CMainDlg::OnCopyFilePath(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWnd
 {
     int nCurItem = -1;
     CString result;
-    while ((nCurItem = ThumbsView.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
-        LPCTSTR FileName = ThumbsView.GetFileName(nCurItem);
+    while ((nCurItem = fileListView_.GetNextItem(nCurItem, LVNI_ALL | LVNI_SELECTED)) >= 0) {
+        LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
         if (!FileName) {
             continue;
         }
@@ -785,7 +824,6 @@ LRESULT CMainDlg::OnCopyFilePath(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWnd
             result += _T("\r\n");
         }
         result += FileName;
-
     }
 
     if (!result.IsEmpty()) {
@@ -840,8 +878,11 @@ LRESULT CMainDlg::OnFileInfo(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*
 }
 
 LRESULT CMainDlg::OnTimer(UINT, WPARAM wParam, LPARAM, BOOL&) {
-    if (wParam == kStatusTimer && listChanged_) {
-        UpdateStatusLabel();
+    if (wParam == kStatusTimer) {
+        if (listChanged_) {
+            UpdateStatusLabel();
+        }
+        checkExternalEditors();
     }
     return 0;
 }
@@ -859,8 +900,9 @@ LRESULT CMainDlg::OnListViewEndLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /*b
             GuiTools::LocalizedMessageBox(m_hWnd, TR("The file name contains forbidden characters."), APP_NAME, MB_ICONERROR);
             return 0;
         }
-        if (di->item.iItem >= 0 && di->item.iItem < FileList.GetCount()) {
-            FileList[di->item.iItem].VirtualFileName = di->item.pszText;
+        if (di->item.iItem >= 0 && di->item.iItem < fileList_.getFileCount()) {
+            fileList_[di->item.iItem].VirtualFileName = di->item.pszText;
+            fileListView_.RedrawItems(di->item.iItem, di->item.iItem);
             return TRUE;
         }
     }
@@ -869,9 +911,9 @@ LRESULT CMainDlg::OnListViewEndLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /*b
 
 LRESULT CMainDlg::OnListViewBeginLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /*bHandled*/) {
     auto* di = reinterpret_cast<NMLVDISPINFO*>(pnmh);
-    if (di->item.iItem >= 0 && di->item.iItem < FileList.GetCount()) {
+    if (di->item.iItem >= 0 && di->item.iItem < fileList_.getFileCount()) {
         // Select only file name without extension in the edit control
-        CEdit editControl = ThumbsView.GetEditControl();
+        CEdit editControl = fileListView_.GetEditControl();
         CString fileName;
         editControl.GetWindowText(fileName);
         int endPos = fileName.ReverseFind(_T('.'));
@@ -883,8 +925,8 @@ LRESULT CMainDlg::OnListViewBeginLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /
 }
 
 void CMainDlg::UpdateStatusLabel() {
-    int selectedItemsCount = ThumbsView.GetSelectedCount();
-    int totalCount = ThumbsView.GetItemCount();
+    int selectedItemsCount = fileListView_.GetSelectedCount();
+    int totalCount = fileListView_.GetItemCount();
     CString statusText;
 
     try {
@@ -917,10 +959,10 @@ LRESULT CMainDlg::OnPrintImages(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndC
 }
 
 LRESULT CMainDlg::OnRename(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    int itemIndex = ThumbsView.GetNextItem(-1, LVNI_ALL | LVNI_FOCUSED | LVNI_SELECTED);
+    int itemIndex = fileListView_.GetNextItem(-1, LVNI_ALL | LVNI_FOCUSED | LVNI_SELECTED);
     if (itemIndex < 0) {
         return 0;
     }
-    ThumbsView.EditLabel(itemIndex);
+    fileListView_.EditLabel(itemIndex);
     return 0;
 }

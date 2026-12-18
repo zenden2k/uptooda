@@ -23,8 +23,11 @@ limitations under the License.
 
 #pragma once
 
-#include <vector>
+#include <future>
+#include <memory>
+#include <optional>
 #include <string>
+#include <vector>
 
 #include "atlheaders.h"
 #include "Gui/Controls/MyImage.h"
@@ -35,9 +38,7 @@ limitations under the License.
 
 class WinServerIconCache;
 
-class CMainDlg : public CDialogImpl<CMainDlg>,public CThreadImpl<CMainDlg>,public CWizardPage,
-    public CMessageFilter
-{
+class CMainDlg : public CDialogImpl<CMainDlg>, public CWizardPage, public CMessageFilter {
 public:
     enum { IDD = IDD_MAINDLG };
     enum { MENUITEM_COPYFILEASDATAURI = 5000, MENUITEM_COPYFILEASDATAURIHTML,
@@ -97,7 +98,6 @@ public:
         COMMAND_HANDLER(MENUITEM_DELETE, BN_CLICKED, OnBnClickedDelete)
         COMMAND_ID_HANDLER_EX(MENUITEM_ADDFILES, OnAddFiles)
         COMMAND_ID_HANDLER_EX(IDC_ADDIMAGES, OnAddFiles)
-        NOTIFY_HANDLER(IDC_FILELIST, LVN_DELETEITEM, OnLvnItemDelete)
         NOTIFY_HANDLER(IDC_FILELIST, LVN_ENDLABELEDIT, OnListViewEndLabelEdit)
         NOTIFY_HANDLER(IDC_FILELIST, LVN_BEGINLABELEDIT, OnListViewBeginLabelEdit)
         REFLECT_NOTIFICATIONS()
@@ -114,13 +114,11 @@ public:
 
     LRESULT OnContextMenu(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnEnableDropTarget(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    DWORD Run();
     LRESULT OnBnClickedScreenshot(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnBnClickedAddvideo(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnBnClickedAddimages(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnBnClickedProperties(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnBnClickedDeleteAll(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
-    LRESULT OnLvnItemDelete(int /*idCtrl*/, LPNMHDR pNMHDR, BOOL& /*bHandled*/);
     LRESULT OnAddFolder(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnDelete(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnEdit(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
@@ -150,14 +148,10 @@ public:
     int getSelectedFiles(std::vector<CString>& fileNames);
     //CUploader Uploader;
     CListViewCtrl lv;
-    CFileList FileList;
+    FileList fileList_;
     bool OnShow() override;
-    bool OnHide() override;
     void UpdateStatusLabel();
-    CThumbsView ThumbsView;
-    CEvent WaitThreadStop;
-    HANDLE m_EditorProcess;
-    int itemIndexThumbToBeUpdated_ = -1;
+    CThumbsView fileListView_;
     CFont dialogFont_;
     LRESULT OnBnClickedDelete(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnAddFiles(WORD wNotifyCode, WORD wID, HWND hWndCtl);
@@ -169,6 +163,35 @@ protected:
     CAccelerator hotkeys_;
     BOOL PreTranslateMessage(MSG* pMsg) override;
     WinServerIconCache* iconCache_;
+
+private:
+    static constexpr size_t MAX_MONITORED_EDITORS = 16;
+
+    struct FileStamp {
+        ULONGLONG LastWriteTime;
+        ULONGLONG CreationTime;
+        ULONGLONG Size;
+        bool operator==(const FileStamp& other) const = default;
+    };
+
+    struct MonitoredEditor {
+        CString FileName;
+        CHandle Process;
+        std::optional<FileStamp> LastStamp;
+        bool RefreshPending = false;
+    };
+
+    struct EditorFileCheck {
+        std::weak_ptr<MonitoredEditor> Editor;
+        CString FileName;
+        std::optional<FileStamp> Stamp;
+    };
+
+    static std::optional<FileStamp> getFileStamp(const CString& fileName);
+    void checkExternalEditors();
+    void scheduleEditorFileCheck();
+    std::vector<std::shared_ptr<MonitoredEditor>> monitoredEditors_;
+    std::future<std::vector<EditorFileCheck>> editorFileCheck_;
 };
 
 #endif // IU_GUI_MAINDLG_H

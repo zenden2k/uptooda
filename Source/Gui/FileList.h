@@ -1,13 +1,18 @@
 #pragma once
 
-#include "Core/IFileList.h"
+#include <memory>
+#include <string>
+#include <vector>
 
-class CFileListItem: public IFileListItem {
+#include "Core/IFileList.h"
+#include "atlheaders.h"
+
+class FileListItem : public IFileListItem {
 public:
-    CString FilePath;
     CString FileName;
     CString VirtualFileName;
-    bool selected = false;
+    size_t ThumbnailRevision = 0;
+    bool ThumbnailRequested = false;
     std::string getFileName() const override;
     std::string getMimeType() const override;
     void setMimeType(const std::string& mimeType) override;
@@ -16,12 +21,27 @@ public:
     bool isSkipped() const override;
 
 private:
+    friend class FileList;
+    size_t index_ = 0;
     std::string mimeType_;
     bool skipped_ = false;
 };
 
-class CFileList : public CAtlArray<CFileListItem>, public IFileList {
+class FileList : public IFileList {
 public:
     size_t getFileCount() const override;
     IFileListItem* getFile(size_t index) override;
+    FileListItem& operator[](size_t index);
+    const FileListItem& operator[](size_t index) const;
+    std::shared_ptr<FileListItem> getItem(size_t index) const;
+    int indexOf(const FileListItem* item) const;
+    void add(LPCTSTR fileName, LPCTSTR title);
+    void removeItems(const std::vector<int>& indices);
+    void clear();
+    // Indices must be sorted and unique. Position refers to the original order.
+    size_t moveItems(const std::vector<int>& indices, size_t position);
+
+private:
+    void updateIndices();
+    std::vector<std::shared_ptr<FileListItem>> items_;
 };

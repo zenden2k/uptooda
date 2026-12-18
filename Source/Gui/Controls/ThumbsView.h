@@ -22,47 +22,39 @@
 
 #pragma once
 
-#include <deque>
 #include <condition_variable>
+#include <deque>
 #include <functional>
+#include <mutex>
 
-#include "atlheaders.h"
+#include "Gui/Controls/ThumbnailCache.h"
+#include "Gui/FileList.h"
+
 #include "3rdpart/thread.h"
 #include "Gui/Controls/ImageView.h"
+#include "atlheaders.h"
 
-struct ThumbsViewItem
-{
-    CString FileName;
-    std::atomic<BOOL> ThumbOutDate;
-    std::atomic<bool> ThumbnailRequested;
-    std::atomic<bool> ThumbLoaded;
-
-    ThumbsViewItem() {
-        ThumbOutDate = true;
-        ThumbnailRequested = false;
-        ThumbLoaded = false;
-    }
-};
-
-class CThumbsView :
-    public CWindowImpl<CThumbsView, CListViewCtrl>, public CThreadImpl<CThumbsView>, public CImageViewCallback
-{
+class CThumbsView : public CWindowImpl<CThumbsView, CListViewCtrl>,
+                    public CThreadImpl<CThumbsView>,
+                    public CImageViewCallback {
 public:
     CThumbsView();
     ~CThumbsView() override;
     DECLARE_WND_SUPERCLASS(_T("CThumbsView"), CListViewCtrl::GetWndClassName())
 
     BEGIN_MSG_MAP(CThumbsView)
-        MESSAGE_HANDLER(WM_MBUTTONUP, OnMButtonUp)
-        MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
-        MESSAGE_HANDLER(WM_MY_DPICHANGED, OnMyDpiChanged)
-        MSG_WM_KEYDOWN(OnKeyDown)
-        REFLECTED_NOTIFY_CODE_HANDLER(LVN_BEGINDRAG, OnLvnBeginDrag)
-        REFLECTED_NOTIFY_CODE_HANDLER(LVN_DELETEITEM, OnDeleteItem)
-        //REFLECTED_NOTIFY_CODE_HANDLER(LVN_DELETEALLITEMS, OnDeleteAllItems)
-        REFLECTED_NOTIFY_CODE_HANDLER(LVN_ITEMCHANGED, OnItemChanged)
-        REFLECTED_NOTIFY_CODE_HANDLER(NM_CUSTOMDRAW, OnCustomDraw)
-        REFLECTED_NOTIFY_CODE_HANDLER(NM_DBLCLK, OnDoubleClick)
+    MESSAGE_HANDLER(WM_MBUTTONUP, OnMButtonUp)
+    MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
+    MESSAGE_HANDLER(WM_MY_DPICHANGED, OnMyDpiChanged)
+    MSG_WM_KEYDOWN(OnKeyDown)
+    REFLECTED_NOTIFY_CODE_HANDLER(LVN_BEGINDRAG, OnLvnBeginDrag)
+    MESSAGE_HANDLER(WM_THUMBNAIL_READY, onThumbnailReady)
+    MESSAGE_HANDLER(WM_ADD_IMAGE, onAddImage)
+    REFLECTED_NOTIFY_CODE_HANDLER(LVN_GETDISPINFO, onGetDispInfo)
+    REFLECTED_NOTIFY_CODE_HANDLER(NM_CUSTOMDRAW, onCustomDraw)
+    REFLECTED_NOTIFY_CODE_HANDLER(LVN_ODSTATECHANGED, onOwnerDataStateChanged)
+    REFLECTED_NOTIFY_CODE_HANDLER(LVN_ITEMCHANGED, OnItemChanged)
+    REFLECTED_NOTIFY_CODE_HANDLER(NM_DBLCLK, OnDoubleClick)
     END_MSG_MAP()
 
     // Handler prototypes:
@@ -72,26 +64,20 @@ public:
     LRESULT OnLvnBeginDrag(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/);
     LRESULT OnDestroy(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
     LRESULT OnItemChanged(int /*idCtrl*/, LPNMHDR /*pnmh*/, BOOL& /*bHandled*/);
-    LRESULT OnCustomDraw(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
     LRESULT OnDoubleClick(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
     LRESULT OnMyDpiChanged(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
     using ItemCountChangedCallback = std::function<void(CThumbsView*, bool)>;
 
     void SetOnItemCountChanged(ItemCountChangedCallback&& callback);
-    CAutoCriticalSection ImageListCS;
     LRESULT OnMButtonUp(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    int maxwidth,maxheight;
-    void Init(bool Extended=false);
-    int AddImage(LPCTSTR FileName, LPCTSTR Title, bool ensureVisible =false, Gdiplus::Image* Img=NULL);
+    int maxwidth, maxheight;
+    void Init(FileList& model, bool extended = false);
+    int AddImage(LPCTSTR FileName, LPCTSTR Title, bool ensureVisible = false, Gdiplus::Image* Img = NULL);
     bool MyDeleteItem(int ItemIndex);
     int DeleteSelected();
-    void UpdateImageIndexes(int StartIndex = 0);
     void MyDeleteAllItems();
-    bool SimpleDelete(int ItemIndex, bool DeleteThumb = true, bool deleteFile = false);
     LPCTSTR GetFileName(int ItemIndex);
     LRESULT OnKeyDown(TCHAR vk, UINT cRepeat, UINT flags);
-    bool LoadThumbnail(int itemId, ThumbsViewItem* tvi, Gdiplus::Image *img = NULL);
-    int GetImageIndex(int ItemIndex) const;
     CImageViewWindow ImageView;
     DWORD Run();
     bool ViewSelectedImage();
@@ -100,35 +86,78 @@ public:
     bool StopBackgroundThread(bool wait = false);
     void SelectLastItem();
     bool CopySelectedItemsToClipboard() const;
-    LRESULT OnDeleteItem(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
-    //LRESULT OnDeleteAllItems(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
     void SetDeletePhysicalFiles(bool doDelete);
     CImageViewItem getNextImgViewItem(const CImageViewItem& currentItem) override;
     CImageViewItem getPrevImgViewItem(const CImageViewItem& currentItem) override;
-    void getThumbnail(int itemIndex);
     void beginAdd();
     void endAdd();
-protected:
-    ItemCountChangedCallback callback_;
-    DWORD callbackLastCallTime_;
-    bool deletePhysicalFiles_;
-    CBitmap defaultImage_;
+
+private:
+    static constexpr UINT WM_THUMBNAIL_READY = WM_APP + 1;
+    static constexpr UINT WM_ADD_IMAGE = WM_APP + 2;
+
+    struct ThumbnailRequest {
+        std::weak_ptr<FileListItem> Item;
+        CString FileName;
+        size_t Revision = 0;
+        int Width = 0;
+        int Height = 0;
+        int FullHeight = 0;
+        UINT Dpi = USER_DEFAULT_SCREEN_DPI;
+        bool Extended = false;
+    };
+    struct ThumbnailResult {
+        ThumbnailRequest Request;
+        std::unique_ptr<Gdiplus::Bitmap> Bitmap;
+        int ImageWidth = 0;
+        int ImageHeight = 0;
+    };
+    struct AddImageRequest {
+        LPCTSTR FileName;
+        LPCTSTR Title;
+        bool EnsureVisible;
+        Gdiplus::Image* Image;
+        int Result = -1;
+    };
+
+    LRESULT onGetDispInfo(int idCtrl, LPNMHDR hdr, BOOL& handled);
+    LRESULT onCustomDraw(int idCtrl, LPNMHDR hdr, BOOL& handled);
+    LRESULT onOwnerDataStateChanged(int idCtrl, LPNMHDR hdr, BOOL& handled);
+    LRESULT onThumbnailReady(UINT msg, WPARAM wParam, LPARAM lParam, BOOL& handled);
+    LRESULT onAddImage(UINT msg, WPARAM wParam, LPARAM lParam, BOOL& handled);
+    ThumbnailRequest makeThumbnailRequest(const std::shared_ptr<FileListItem>& item) const;
+    ThumbnailResult renderThumbnail(ThumbnailRequest request, Gdiplus::Image* image = nullptr);
+    void applyThumbnail(ThumbnailResult result);
+    void requestThumbnail(const std::shared_ptr<FileListItem>& item);
+    void deleteItems(const std::vector<int>& indices);
+    std::vector<int> selectedIndices() const;
+    int dragInsertionPosition(POINTL screenPoint, bool scroll);
+    void clearDragInsertionMark();
+    void revokeReorderDropTarget();
+    void updateThumbnailCapacity();
+    void moveSelectedItems(const std::vector<int>& indices, int position);
     void NotifyItemCountChanged(bool selected = true);
     void createResources();
-    std::deque<int> thumbQueue_;
+
+    FileList* model_ = nullptr;
+    ItemCountChangedCallback callback_;
+    bool deletePhysicalFiles_;
+    std::deque<ThumbnailRequest> thumbQueue_;
+    std::deque<ThumbnailResult> completedThumbnails_;
     std::mutex thumbQueueMutex_;
     std::condition_variable thumbQueueCondition_;
-    int thumbnailWidth_ = 0, thumbnailHeight_ = 0; // height without label
+    int thumbnailWidth_ = 0, thumbnailHeight_ = 0;
     int fullThumbHeight_ = 0;
     bool batchAdd_ = false;
-    bool isFFmpegAvailable_;
+    bool changingItems_ = false;
+    bool destroying_ = false;
+    bool reorderDropTargetRegistered_ = false;
+    size_t thumbnailCapacity_ = 256;
 
-    // The image list will be destroyed when the list-view control is destroyed,
-    // no need to use 'managed' class
+    // The image list is destroyed when the list-view control is destroyed.
     CImageList imageList_;
+    ThumbnailCache thumbnailCache_ { imageList_ };
 };
 
 
-
 #endif // THUMBSVIEW_H
-

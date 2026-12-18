@@ -123,7 +123,7 @@ bool CUploadDlg::startUpload() {
 
     SetDlgItemText(IDC_COMMONPROGRESS2, _T(""));
     showUploadProgressTab();
-    int n = MainDlg->FileList.GetCount();
+    int n = MainDlg->fileList_.getFileCount();
     uploadProgressBar_.SetState(PBST_NORMAL);
     uploadProgressBar_.SetPos(0);
     //uploadProgressBar_.SetRange(0, n);
@@ -138,13 +138,13 @@ bool CUploadDlg::startUpload() {
 
     int rowIndex = 0;
     for (int i = 0; i < n; i++) {
-        const auto& item = MainDlg->FileList[i];
+        const auto& item = MainDlg->fileList_[i];
         if (item.isSkipped()) {
             continue;
         }
         CString FileName = item.FileName;
         std::string fileNameUtf8 = WCstringToUtf8(FileName);
-        std::string displayName = WCstringToUtf8(MainDlg->FileList[i].VirtualFileName);
+        std::string displayName = WCstringToUtf8(MainDlg->fileList_[i].VirtualFileName);
 
         bool isImage = ImageLoader::IsImage(FileName);
         bool isVideo = !isImage && IuCoreUtils::GetFileMimeType(fileNameUtf8).find("video/") != std::string::npos;
@@ -377,7 +377,7 @@ bool CUploadDlg::OnNext() {
         CancelByUser = true;
     }
     else {
-        MainDlg->ThumbsView.MyDeleteAllItems();
+        MainDlg->fileListView_.MyDeleteAllItems();
         EnableExit();
         return true;
     }

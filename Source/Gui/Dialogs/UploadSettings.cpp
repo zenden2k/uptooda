@@ -87,7 +87,7 @@ namespace {
 
         TEXTMETRIC tm;
         GetTextMetrics(hdc, &tm);
-        int captionHeight = tm.tmHeight + MulDiv(2, dpi, USER_DEFAULT_SCREEN_DPI); // +4 для отступов
+        int captionHeight = tm.tmHeight + MulDiv(2, dpi, USER_DEFAULT_SCREEN_DPI); // Padding
 
         SelectObject(hdc, hOldFont);
         ReleaseDC(hGroupBox, hdc);
@@ -423,9 +423,8 @@ bool CUploadSettings::OnShow()
     auto* mainDlg = WizardDlg->getPage<CMainDlg>(CWizardDlg::wpMainPage);
 
     // Reset skip flag, which can be set when checkFileFormats on file list is called
-    // CAtlArray doesn't have begin() and end() methods.
-    for (size_t i = 0; i < mainDlg->FileList.GetCount(); i++) {
-        mainDlg->FileList[i].setSkipped(false);
+    for (size_t i = 0; i < mainDlg->fileList_.getFileCount(); i++) {
+        mainDlg->fileList_[i].setSkipped(false);
     }
 
     CString profileName = U2W(settings->DefaultImageUploadParams.ImageProfileName);

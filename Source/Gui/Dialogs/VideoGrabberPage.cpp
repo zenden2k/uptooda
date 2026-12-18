@@ -114,7 +114,7 @@ LRESULT CVideoGrabberPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam,
     ::ShowWindow(GetDlgItem(IDC_STOP), SW_HIDE);
     ::ShowWindow(GetDlgItem(IDC_PROGRESSBAR), SW_HIDE);
     ThumbsView.SubclassWindow(GetDlgItem(IDC_THUMBLIST));
-    ThumbsView.Init();
+    ThumbsView.Init(files_);
     ThumbsView.SetOnItemCountChanged([this](CThumbsView*, bool) { CheckEnableNext(); });
 
     /*toolTipCtrl_ = GuiTools::CreateToolTipForWindow(GetDlgItem(IDC_VIDEOENGINECOMBO),
@@ -295,6 +295,11 @@ LRESULT CVideoGrabberPage::OnDestroy(UINT uMsg, WPARAM wParam, LPARAM lParam, BO
     return 0;
 }
 
+LRESULT CVideoGrabberPage::onMyDpiChanged(UINT, WPARAM wParam, LPARAM lParam, BOOL&) {
+    ThumbsView.PostMessage(WM_MY_DPICHANGED, wParam, lParam);
+    return 0;
+}
+
 LRESULT CVideoGrabberPage::OnBnClickedGrabberparams(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/)
 {
     CSettingsDlg dlg(CSettingsDlg::spVideo, uploadEngineManager_);
@@ -303,14 +308,10 @@ LRESULT CVideoGrabberPage::OnBnClickedGrabberparams(WORD /*wNotifyCode*/, WORD /
 }
 
 bool CVideoGrabberPage::GenPicture(CString& outFileName) {
-    TCHAR buf[256] = _T("\0");
-    int n = ThumbsView.GetItemCount();
     std::vector<ImageGeneratorTask::FileItem> items;
-    for (int i = 0; i < n; i++) {
-        buf[0] = _T('\0');
-        LPCTSTR fileName = ThumbsView.GetFileName(i);
-        ThumbsView.GetItemText(i, 0, buf, 256);
-        items.emplace_back(fileName, buf);
+    for (size_t i = 0; i < files_.getFileCount(); ++i) {
+        const auto& item = files_[i];
+        items.emplace_back(item.FileName, item.VirtualFileName);
     }
     CString mediaFile = GuiTools::GetDlgItemText(m_hWnd, IDC_FILEEDIT);
     auto task
@@ -505,7 +506,7 @@ bool CVideoGrabberPage::OnNext() {
     }
 
     // Reset selection in the thumbs view
-    mainDlg->ThumbsView.SelectItem(-1);
+    mainDlg->fileListView_.SelectItem(-1);
 
     ThumbsView.MyDeleteAllItems();
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();

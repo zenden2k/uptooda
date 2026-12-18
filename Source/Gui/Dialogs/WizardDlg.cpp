@@ -697,7 +697,7 @@ LRESULT CWizardDlg::OnClickedCancel(WORD wNotifyCode, WORD wID, HWND hWndCtl, BO
     {
         ShowWindow(SW_HIDE);
         if (Pages[wpMainPage] && CurPage == wpUploadPage) {
-            getPage<CMainDlg>(wpMainPage)->ThumbsView.MyDeleteAllItems();
+            getPage<CMainDlg>(wpMainPage)->fileListView_.MyDeleteAllItems();
         }
         ShowPage(wpWelcomePage);
     } else {
@@ -1864,8 +1864,8 @@ void CWizardDlg::OnScreenshotFinished(int Result)
         CMainDlg* mainDlg = getPage<CMainDlg>(wpMainPage);
         if (mainDlg)
         {
-            mainDlg->ThumbsView.SetFocus();
-            mainDlg->ThumbsView.SelectLastItem();
+            mainDlg->fileListView_.SetFocus();
+            mainDlg->fileListView_.SelectLastItem();
         }
     }
     else if (m_bHandleCmdLineFunc)
@@ -2216,10 +2216,10 @@ bool CWizardDlg::startScreenRecording(const ScreenRecordingRuntimeParams& params
         CreatePage(wpMainPage);
         auto* mainDlg = getPage<CMainDlg>(wpMainPage);
         mainDlg->AddToFileList(screenRecorderWindow->outFileName());
-        mainDlg->ThumbsView.EnsureVisible(mainDlg->ThumbsView.GetItemCount() - 1, true);
-        mainDlg->ThumbsView.SelectLastItem();
+        mainDlg->fileListView_.EnsureVisible(mainDlg->fileListView_.GetItemCount() - 1, true);
+        mainDlg->fileListView_.SelectLastItem();
         ShowWindow(SW_SHOWNORMAL);
-        mainDlg->ThumbsView.SetFocus();
+        mainDlg->fileListView_.SetFocus();
         ShowPage(wpMainPage, wpWelcomePage, wpUploadSettingsPage);
         return true;
     }
@@ -2484,9 +2484,9 @@ bool CWizardDlg::CommonScreenshot(ScreenCapture::CaptureMode mode)
                 CreatePage(wpMainPage);
                 auto mainDlg = getPage<CMainDlg>(wpMainPage);
                 mainDlg->AddToFileList(outFileName);
-                mainDlg->ThumbsView.EnsureVisible(mainDlg->ThumbsView.GetItemCount() - 1, true);
+                mainDlg->fileListView_.EnsureVisible(mainDlg->fileListView_.GetItemCount() - 1, true);
                 //                mainDlg->ThumbsView.LoadThumbnails();
-                mainDlg->ThumbsView.SetFocus();
+                mainDlg->fileListView_.SetFocus();
                 ShowPage(wpMainPage, wpWelcomePage, wpUploadSettingsPage);
             } else if (fromTray && (dialogResult == ImageEditorWindow::drUpload || (!dialogResult && Settings.
                 TrayIconSettings.TrayScreenshotAction == TRAY_SCREENSHOT_UPLOAD))) {
@@ -2789,7 +2789,7 @@ void CWizardDlg::beginAddFiles() {
         return;
     }
 
-    MainDlg->ThumbsView.beginAdd();
+    MainDlg->fileListView_.beginAdd();
 }
 
 void  CWizardDlg::endAddFiles() {
@@ -2797,14 +2797,15 @@ void  CWizardDlg::endAddFiles() {
     if (!MainDlg) {
         return;
     }
-    MainDlg->ThumbsView.endAdd();
+    MainDlg->fileListView_.endAdd();
 }
 
 bool CWizardDlg::checkFileFormats(const ServerProfileGroup& imageServer, const ServerProfileGroup& fileServer, ImageUploadParams defaultImageUploadParams) {
     auto* mainDlg = getPage<CMainDlg>(CWizardDlg::wpMainPage);
 
     // Must be kept alive until fileFormatDlg is destroyed
-    auto task = std::make_shared<FileTypeCheckTask>(&mainDlg->FileList, imageServer, fileServer, std::move(defaultImageUploadParams));
+    auto task = std::make_shared<FileTypeCheckTask>(&mainDlg->fileList_, imageServer, fileServer,
+                                                    std::move(defaultImageUploadParams));
 
     auto dlg = CStatusDlg::create(task);
 
@@ -2813,14 +2814,14 @@ bool CWizardDlg::checkFileFormats(const ServerProfileGroup& imageServer, const S
         std::vector<BadFileFormat> errors = std::move(task->errors());
 
         if (!errors.empty()) {
-            CFileFormatCheckErrorDlg fileFormatDlg(&mainDlg->FileList, errors);
+            CFileFormatCheckErrorDlg fileFormatDlg(&mainDlg->fileList_, errors);
             if (fileFormatDlg.DoModal() != IDOK) {
                 return false;
             }
-            auto n = mainDlg->FileList.GetCount();
+            auto n = mainDlg->fileList_.getFileCount();
 
             for (size_t i = 0; i < n; i++) {
-                if (!mainDlg->FileList.getFile(i)->isSkipped()) {
+                if (!mainDlg->fileList_.getFile(i)->isSkipped()) {
                     return true;
                 }
             }

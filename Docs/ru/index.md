@@ -6,7 +6,7 @@
 
 *Внешний вид главного окна программы*
 
-Официальный сайт: [https://svistunov.dev/uptooda](https://svistunov.dev/uptooda)
+Официальный сайт: [https://svistunov.dev/uptooda](https://svistunov.dev/ru/uptooda)
 
 ## Возможности
 

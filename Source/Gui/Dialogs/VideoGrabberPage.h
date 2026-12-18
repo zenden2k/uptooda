@@ -61,7 +61,8 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 		BEGIN_MSG_MAP(CVideoGrabberPage)
 			MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
 			MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
-			COMMAND_HANDLER(IDCANCEL, BN_CLICKED, OnClickedCancel)
+            MESSAGE_HANDLER(WM_MY_DPICHANGED, onMyDpiChanged)
+            COMMAND_HANDLER(IDCANCEL, BN_CLICKED, OnClickedCancel)
 			COMMAND_HANDLER(IDC_GRAB, BN_CLICKED, OnBnClickedGrab)
             COMMAND_HANDLER(ID_VIDEOSETTINGS, BN_CLICKED, OnBnClickedGrabberparams)
 			COMMAND_HANDLER(IDC_SELECTVIDEO, BN_CLICKED, OnBnClickedBrowseButton)
@@ -109,10 +110,12 @@ class CVideoGrabberPage : public CWizardPage, public CDialogImpl<CVideoGrabberPa
 		bool SetGrabbingStatusText(LPCTSTR String);
 		int ThreadTerminated();
 		bool OnAddImage(Gdiplus::Bitmap *bm, CString title);
+        LRESULT onMyDpiChanged(UINT msg, WPARAM wParam, LPARAM lParam, BOOL& handled);
         bool GenPicture(CString& outFileName);
         static CString GenerateFileNameFromTemplate(const CString& templateStr, int index, const CPoint& size, const CString& originalName);
-		CThumbsView ThumbsView;
-		void CheckEnableNext();
+        FileList files_;
+        CThumbsView ThumbsView;
+        void CheckEnableNext();
 		bool OnNext() override; // Reimplemented function of CWizardPage
 		bool OnShow() override; // Reimplemented function of CWizardPage
 		void OnFrameGrabbed(const std::string&, int64_t, std::shared_ptr<AbstractImage>);
