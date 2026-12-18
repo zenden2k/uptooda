@@ -30,7 +30,7 @@ void CFFmpegSettingsPage::TranslateUI() {
     
 void CFFmpegSettingsPage::updateVideoQualityLabel() {
     int pos = videoQualityTrackBar_.GetPos();
-    std::wstring text = str(IuStringUtils::FormatWideNoExcept(TR("%d%%")) % pos);
+    std::wstring text = str(IuStringUtils::FormatWide(TR("%d%%")) % pos);
     videoQualityPercentLabel_.SetWindowText(text.c_str());
 }
 

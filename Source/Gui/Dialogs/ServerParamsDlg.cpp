@@ -242,7 +242,7 @@ LoginInfo CServerParamsDlg::readLogin() const {
 bool CServerParamsDlg::validateLogin(const LoginInfo& login) {
     if ((login.DoAuth || mode_ == Mode::ADD_ACCOUNT) && login.Login.empty()) {
         const auto label = m_ue->LoginLabel.empty() ? _("Login") : m_ue->LoginLabel;
-        const auto message = str(IuStringUtils::FormatNoExcept(_("The field '%s' cannot be empty.")) % label);
+        const auto message = str(IuStringUtils::Format(_("The field '%s' cannot be empty.")) % label);
         LocalizedMessageBox(U2WC(message), TR("Error"), MB_ICONERROR);
         return false;
     }
@@ -390,7 +390,7 @@ LRESULT CServerParamsDlg::onDeleteAccountClicked(WORD wNotifyCode, WORD wID, HWN
         return 0;
     }
     const auto text = str(
-        IuStringUtils::FormatWideNoExcept(TR("Are you sure you want to delete this account from %s's internal list?"))
+        IuStringUtils::FormatWide(TR("Are you sure you want to delete this account from %s's internal list?"))
         % APP_NAME);
     if (LocalizedMessageBox(text.c_str(), APP_NAME, MB_ICONQUESTION | MB_YESNO) == IDYES) {
         rollbackSettings();

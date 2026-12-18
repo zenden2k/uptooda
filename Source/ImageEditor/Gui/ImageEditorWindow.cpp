@@ -1060,7 +1060,7 @@ void ImageEditorWindow::createToolbars() {
             saveFormatStr += secondLine;
         }
 
-        const std::string saveButtonHint = str(IuStringUtils::FormatNoExcept(saveFormatStr) % "Ctrl+S");
+        const std::string saveButtonHint = str(IuStringUtils::Format(saveFormatStr) % "Ctrl+S");
         horizontalToolbar_.addButton(Toolbar::Item(TR("Save"), loadToolbarIcon(IDB_ICONSAVEPNG), ID_SAVE,
                                                    U2W(saveButtonHint), Toolbar::itComboButton));
 
@@ -1070,7 +1070,7 @@ void ImageEditorWindow::createToolbars() {
             copyFormatStr += secondLine;
         }
 
-        const std::string copyButtonHint = str(IuStringUtils::FormatNoExcept(copyFormatStr) % "Ctrl+C");
+        const std::string copyButtonHint = str(IuStringUtils::Format(copyFormatStr) % "Ctrl+C");
         horizontalToolbar_.addButton(Toolbar::Item(TR("Copy"), loadToolbarIcon(IDB_ICONCLIPBOARDPNG),
                                                    ID_COPYBITMAPTOCLIBOARD, U2W(copyButtonHint),
                                                    Toolbar::itComboButton));
@@ -1081,7 +1081,7 @@ void ImageEditorWindow::createToolbars() {
         }
 
         const std::string searchButtonText
-            = str(IuStringUtils::FormatNoExcept(_("Search on %s")) % searchEngine_.serverName());
+            = str(IuStringUtils::Format(_("Search on %s")) % searchEngine_.serverName());
         std::string searchFormatStr = doClose ? _("Search on %1% and close (%2%)") : _("Search on %1% (%2%)");
         if (canCloseAfterAction()) {
             searchFormatStr += "\r\n\r\n";
@@ -1089,7 +1089,7 @@ void ImageEditorWindow::createToolbars() {
         }
 
         const std::string searchButtonHint
-            = str(IuStringUtils::FormatNoExcept(searchFormatStr) % searchEngine_.serverName() % "Ctrl+F");
+            = str(IuStringUtils::Format(searchFormatStr) % searchEngine_.serverName() % "Ctrl+F");
 
         horizontalToolbar_.addButton(Toolbar::Item(U2W(searchButtonText), loadToolbarIcon(IDB_ICONSEARCH),
                                                    ID_SEARCHBYIMAGE, U2W(searchButtonHint), Toolbar::itComboButton));
@@ -2145,7 +2145,7 @@ std::string ImageEditorWindow::getUploadButtonText() const {
         return _("Upload to Web");
     }
 
-    return str(IuStringUtils::FormatNoExcept(_("Upload to %s")) % serverDisplayName_);
+    return str(IuStringUtils::Format(_("Upload to %s")) % serverDisplayName_);
 }
 
 bool ImageEditorWindow::wasOpenedAfterScreenshot() const { return displayMode_ == wdmFullscreen; }

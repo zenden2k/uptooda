@@ -413,7 +413,7 @@ LRESULT CResultsPanel::OnOptionsDropDown(int idCtrl, LPNMHDR pnmh, BOOL& bHandle
         if (server.folderTitle().empty() || server.folderUrl().empty()) {
             continue;
         }
-        std::string titleU8 = str(IuStringUtils::FormatNoExcept(_("Copy URL of %1%->%2%")) % CUploadEngineListBase::getServerDisplayName(ue) % server.folderTitle());
+        std::string titleU8 = str(IuStringUtils::Format(_("Copy URL of %1%->%2%")) % CUploadEngineListBase::getServerDisplayName(ue) % server.folderTitle());
         CString title = U2WC(titleU8);
         mi.wID = IDC_COPYFOLDERURL + i;
         mi.dwTypeData = const_cast<LPWSTR>(title.GetString());

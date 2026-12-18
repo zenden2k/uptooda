@@ -67,14 +67,14 @@ namespace IuStringUtils
         }
     }
 
-    // Версия для контейнеров с push_back (vector, list, deque...)
+    // Version for containers with push_back (vector, list, deque...)
     template <typename Container,
               typename std::enable_if<has_push_back<Container>::value, int>::type = 0>
     void Split(const std::string& str, const std::string& delimiters, Container& result) {
         SplitTo(str, delimiters, std::back_inserter(result));
     }
 
-    // Версия для контейнеров без push_back (set, unordered_set, map...)
+    // Version for containers without push_back (set, unordered_set, map...)
     template <typename Container,
               typename std::enable_if<!has_push_back<Container>::value, int>::type = 0>
     void Split(const std::string& str, const std::string& delimiters, Container& result) {
@@ -105,10 +105,12 @@ namespace IuStringUtils
     int StrCaseInsensitiveCompare(const std::string& s1, const std::string& s2);
     std::string ConvertUnixLineEndingsToWindows(const std::string& text);
     size_t LengthOfUtf8String(const std::string &utf8_string);
-    boost::format FormatNoExcept(const char* str);
-    boost::format FormatNoExcept(const std::string& str);
-    boost::wformat FormatWideNoExcept(const wchar_t* str);
-    boost::wformat FormatWideNoExcept(const std::wstring& str);
+    // Throws std::invalid_argument with a localized message if the UTF-8 file name is invalid.
+    void CheckFileName(const std::string& fileName);
+    boost::format Format(const char* str);
+    boost::format Format(const std::string& str);
+    boost::wformat FormatWide(const wchar_t* str);
+    boost::wformat FormatWide(const std::wstring& str);
 
     constexpr auto NoMatch = 1;
     constexpr auto FileName = 0x1;

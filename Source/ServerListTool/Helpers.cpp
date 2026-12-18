@@ -10,7 +10,7 @@ CString GetFileInfo(CString fileName, MyFileInfo* mfi) {
     std::string utf8FileName = W2U(fileName);
     int64_t fileSize = IuCoreUtils::GetFileSize(utf8FileName);
     std::string mimeType = IuCoreUtils::GetFileMimeTypeByContents(utf8FileName);
-    std::string result = str(IuStringUtils::FormatNoExcept("%1% (%2% bytes); %3%;") % IuCoreUtils::FileSizeToString(fileSize)
+    std::string result = str(IuStringUtils::Format("%1% (%2% bytes); %3%;") % IuCoreUtils::FileSizeToString(fileSize)
         % fileSize % mimeType);
 
     CString wideMimeType = U2W(mimeType);
@@ -28,7 +28,7 @@ CString GetFileInfo(CString fileName, MyFileInfo* mfi) {
                 mfi->width = width;
                 mfi->height = height;
             }
-            result += str(IuStringUtils::FormatNoExcept("%d x %d") % width % height);
+            result += str(IuStringUtils::Format("%d x %d") % width % height);
         }
     }
     return U2W(result);

@@ -20,11 +20,13 @@
 
 #include "StringUtils.h"
 
+#include <algorithm>
 #include <cctype>
 #include <cstdio>
-#include <algorithm>
 #include <random>
+#include <stdexcept>
 
+#include "Core/i18n/Translator.h"
 #include "CoreUtils.h"
 
 #ifdef _WIN32
@@ -276,7 +278,49 @@ size_t LengthOfUtf8String(const std::string &utf8_string) {
     return utf8::unchecked::distance(utf8_string.begin(), utf8_string.end());
 }
 
-boost::format FormatNoExcept(const char* str) {
+void CheckFileName(const std::string& fileName) {
+    if (fileName.find_first_not_of(" \t\r\n\v\f") == std::string::npos) {
+        throw std::invalid_argument(_("The file name cannot be empty.").str());
+    }
+
+    if (fileName.find_first_of("\\/:*?\"<>|") != std::string::npos
+        || !utf8::is_valid(fileName.begin(), fileName.end())) {
+        throw std::invalid_argument(_("The file name contains forbidden characters.").str());
+    }
+    for (auto it = fileName.begin(); it != fileName.end();) {
+        const auto ch = utf8::unchecked::next(it);
+        if (ch < 0x20 || (ch >= 0x7f && ch <= 0x9f)) {
+            throw std::invalid_argument(_("The file name contains forbidden characters.").str());
+        }
+    }
+
+    if (fileName.front() == ' ' || fileName.back() == ' ' || fileName.back() == '.') {
+        throw std::invalid_argument(_("The file name cannot begin or end with a space, or end with a period.").str());
+    }
+
+    // Windows device names remain reserved when followed by an extension.
+    std::string stem = fileName.substr(0, fileName.find('.'));
+    while (!stem.empty() && stem.back() == ' ') {
+        stem.pop_back();
+    }
+    std::transform(stem.begin(), stem.end(), stem.begin(),
+                   [](char ch) { return ch >= 'a' && ch <= 'z' ? static_cast<char>(ch - 'a' + 'A') : ch; });
+    constexpr std::string_view RESERVED_NAMES[]
+        = { "CON",  "PRN",  "AUX",         "NUL",         "CONIN$",      "CONOUT$",     "COM0",        "COM1",
+            "COM2", "COM3", "COM4",        "COM5",        "COM6",        "COM7",        "COM8",        "COM9",
+            "LPT0", "LPT1", "LPT2",        "LPT3",        "LPT4",        "LPT5",        "LPT6",        "LPT7",
+            "LPT8", "LPT9", "COM\xc2\xb9", "COM\xc2\xb2", "COM\xc2\xb3", "LPT\xc2\xb9", "LPT\xc2\xb2", "LPT\xc2\xb3" };
+    if (std::ranges::any_of(RESERVED_NAMES, [&](std::string_view name) { return stem == name; })) {
+        throw std::invalid_argument(_("The file name is reserved by the operating system.").str());
+    }
+
+    constexpr size_t MAX_FILE_NAME_BYTES = 255;
+    if (fileName.size() > MAX_FILE_NAME_BYTES) {
+        throw std::invalid_argument(_("The file name is too long. Maximum length is 255 bytes in UTF-8.").str());
+    }
+}
+
+boost::format Format(const char* str) {
     using namespace boost::io;
     try {
         boost::format fmter(str);
@@ -294,11 +338,11 @@ boost::format FormatNoExcept(const char* str) {
 
 }
 
-boost::format FormatNoExcept(const std::string& str) {
-    return FormatNoExcept(str.c_str());
+boost::format Format(const std::string& str) {
+    return Format(str.c_str());
 }
 
-boost::wformat FormatWideNoExcept(const wchar_t* str) {
+boost::wformat FormatWide(const wchar_t* str) {
     using namespace boost::io;
     try {
         boost::wformat fmter(str);
@@ -313,8 +357,8 @@ boost::wformat FormatWideNoExcept(const wchar_t* str) {
     return fmter;
 }
 
-boost::wformat FormatWideNoExcept(const std::wstring& str) {
-    return FormatWideNoExcept(str.c_str());
+boost::wformat FormatWide(const std::wstring& str) {
+    return FormatWide(str.c_str());
 }
 
 inline auto ToFolded(char ch, int opts) {
@@ -460,7 +504,7 @@ int PatternMatch(std::string_view pat, std::string_view str, int opts) {
 std::string RandomString(std::size_t length)
 {
     static constexpr char CHARACTERS[] = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
-    static constexpr std::size_t CHARACTERS_COUNT = sizeof(CHARACTERS) - 1; // без учёта '\0'
+    static constexpr std::size_t CHARACTERS_COUNT = sizeof(CHARACTERS) - 1; // Excluding '\0'
 
     thread_local std::mt19937 generator(std::random_device{}());
     std::uniform_int_distribution<std::size_t> distribution(0, CHARACTERS_COUNT - 1);

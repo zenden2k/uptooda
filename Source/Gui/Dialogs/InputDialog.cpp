@@ -20,20 +20,11 @@
 
 #include "InputDialog.h"
 
+#include <boost/locale/encoding_utf.hpp>
+
 #include "3rdpart/GdiPlusH.h"
+#include "Core/Utils/StringUtils.h"
 #include "Gui/GuiTools.h"
-
-namespace {
-
-void OffsetControl(HWND control, int offset) {
-    RECT rc;
-
-    GetWindowRect(control, &rc);
-    MapWindowPoints(0, GetParent(control), reinterpret_cast<LPPOINT>(&rc), 2);
-    SetWindowPos(control, 0, rc.left, rc.top + offset, 0, 0, SWP_NOSIZE);
-}
-
-}
 
 // CInputDialog
 CInputDialog::CInputDialog(const CString& title, const CString& descr, const CString& defaultValue,
@@ -87,9 +78,18 @@ LRESULT CInputDialog::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL
 LRESULT CInputDialog::OnClickedOK(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled)
 {
     CString val = GuiTools::GetWindowText(GetDlgItem(IDC_VALUEEDIT));
-    if (val.FindOneOf(forbiddenCharacters_) >= 0) {
-        LocalizedMessageBox(TR("Text contains forbidden characters!"), APP_NAME, MB_ICONERROR);
-        return 0;
+    if (fileNameMode_) {
+        try {
+            IuStringUtils::CheckFileName(W2U(val));
+        }
+        catch (const boost::locale::conv::conversion_error&) {
+            LocalizedMessageBox(U2W(_("The file name contains forbidden characters.").str()), APP_NAME, MB_ICONERROR);
+            return 0;
+        }
+        catch (const std::exception& ex) {
+            LocalizedMessageBox(U2W(ex.what()), APP_NAME, MB_ICONERROR);
+            return 0;
+        }
     }
     value_ = val;
     EndDialog(wID);
@@ -107,6 +107,6 @@ CString CInputDialog::getValue() const
     return value_;
 }
 
-void CInputDialog::setForbiddenCharacters(CString chars) {
-    forbiddenCharacters_ = chars;
+void CInputDialog::setFileNameMode(bool enabled) {
+    fileNameMode_ = enabled;
 }

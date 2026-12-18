@@ -53,7 +53,7 @@ LRESULT CUpdateDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& 
     // FIXME
     DlgResize_Init();
     m_UpdateEvent.Create();
-    std::wstring title = str(IuStringUtils::FormatWideNoExcept(TR("%s Updates")) % APP_NAME);
+    std::wstring title = str(IuStringUtils::FormatWide(TR("%s Updates")) % APP_NAME);
 
     SetWindowText(title.c_str());
     m_listView.AttachToDlgItem(m_hWnd, IDC_UPDATELISTVIEW);
@@ -183,7 +183,7 @@ void CUpdateDlg::CheckUpdates()
             SetDlgItemText(IDC_MANUALUPDATEINFO, message + _T("\r\n") + text2);
             ::ShowWindow(GetDlgItem(IDC_DOWNLOADBUTTON), SW_SHOW);
         } else {
-            std::wstring title = str(IuStringUtils::FormatWideNoExcept(TR("You are using the latest %s version.")) % APP_NAME);
+            std::wstring title = str(IuStringUtils::FormatWide(TR("You are using the latest %s version.")) % APP_NAME);
             SetDlgItemText(IDC_MANUALUPDATEINFO, title.c_str());
         }
     });
@@ -227,7 +227,7 @@ void CUpdateDlg::CheckUpdates()
                 return;
             }
             TRC(IDCANCEL, "Close");
-            std::wstring text = str(IuStringUtils::FormatWideNoExcept(TR("No updates for %s components are available")) % APP_NAME);
+            std::wstring text = str(IuStringUtils::FormatWide(TR("No updates for %s components are available")) % APP_NAME);
             SetDlgItemText(IDC_UPDATEINFO, text.c_str());
         });
     }

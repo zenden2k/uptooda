@@ -214,7 +214,7 @@ void CHistoryTreeControl::_DrawItem(TreeItem* item, HDC hdc, DWORD itemState, RE
     }
     std::string filesText;
     try {
-        filesText = str(IuStringUtils::FormatNoExcept(boost::locale::ngettext("%d file", "%d files", ses->entriesCount())) % ses->entriesCount());
+        filesText = str(IuStringUtils::Format(boost::locale::ngettext("%d file", "%d files", ses->entriesCount())) % ses->entriesCount());
     } catch (const std::exception& e) {
         LOG(ERROR) << e.what();
     }

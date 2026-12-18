@@ -52,7 +52,7 @@ class CInputDialog :
         END_DLGRESIZE_MAP()
 
         CString getValue() const;
-        void setForbiddenCharacters(CString chars);
+        void setFileNameMode(bool enabled = true);
 
     protected:
         // Handler prototypes:
@@ -66,7 +66,7 @@ class CInputDialog :
         CString description_;
         CString value_;
         CString image_;
-        CString forbiddenCharacters_;
+        bool fileNameMode_ = false;
         CMyImage imgControl;
 };
 

@@ -75,7 +75,7 @@ BackgroundTaskResult FileTypeCheckTask::doJob()
                 bff.mimeType = sf.mimeType;
                 bff.fileSize = sf.fileSize;
                 bff.index = i;
-                bff.message = str(IuStringUtils::FormatNoExcept(extension.empty() ?
+                bff.message = str(IuStringUtils::Format(extension.empty() ?
                     _("\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n")
                     : _("\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' extension)\n"))
                     % onlyName % uploadEngineData->Name % sf.mimeType % IuCoreUtils::FileSizeToString(size) % extension);

@@ -417,7 +417,7 @@ bool NetworkClient::doUploadMultipartData()
                 if (!file) {
                     const std::error_code ec(errno, std::system_category());
                     curl_mime_free(mime);
-                    internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+                    internalErrorString_ = str(IuStringUtils::Format(
                         "Could not open file '%1%' for reading: %2% (code %3)"
                         ) % param.value % ec.message() % ec.value()
                     );
@@ -429,7 +429,7 @@ bool NetworkClient::doUploadMultipartData()
                     const std::error_code ec(errno, std::system_category());
                     fclose(file);
                     curl_mime_free(mime);
-                    internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+                    internalErrorString_ = str(IuStringUtils::Format(
                         "Could not seek file '%1%' to the end: %2% (code %3)"
                         ) % param.value % ec.message() % ec.value()
                     );
@@ -440,7 +440,7 @@ bool NetworkClient::doUploadMultipartData()
                 if (fileSize < 0 || chunkOffset_ < 0 || chunkOffset_ > fileSize) {
                     if (fileSize < 0) {
                         const std::error_code ec(errno, std::system_category());
-                        internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+                        internalErrorString_ = str(IuStringUtils::Format(
                             "Cannot get size of file '%1%': %2% (code %3)"
                             ) % param.value % ec.message() % ec.value()
                         );
@@ -921,7 +921,7 @@ bool NetworkClient::doUpload(const std::string& fileName, const std::string &dat
         m_uploadingFile = IuCoreUtils::FopenUtf8(fileName.c_str(), "rb"); /* open file to upload */
         if (!m_uploadingFile) {
             const std::error_code ec(errno, std::system_category());
-            internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+            internalErrorString_ = str(IuStringUtils::Format(
                 "Could not open file '%1%' for reading: %2% (code %3)"
                 ) % fileName % ec.message() % ec.value()
             );
@@ -934,7 +934,7 @@ bool NetworkClient::doUpload(const std::string& fileName, const std::string &dat
         else {
             const std::error_code ec(errno, std::system_category());
             fclose(m_uploadingFile);
-            internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+            internalErrorString_ = str(IuStringUtils::Format(
                 "Could not seek file '%1%' to the end: %2% (code %3)"
                 ) % fileName % ec.message() % ec.value()
             );
@@ -946,7 +946,7 @@ bool NetworkClient::doUpload(const std::string& fileName, const std::string &dat
         if(m_CurrentFileSize < 0) {
             const std::error_code ec(errno, std::system_category());
             fclose(m_uploadingFile);
-            internalErrorString_ = str(IuStringUtils::FormatNoExcept(
+            internalErrorString_ = str(IuStringUtils::Format(
                 "Cannot get size of file '%1%': %2% (code %3)"
                 ) % fileName % ec.message() % ec.value()
             );

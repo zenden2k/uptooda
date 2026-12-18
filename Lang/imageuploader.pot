@@ -3412,10 +3412,6 @@ msgstr ""
 msgid "Text color:"
 msgstr ""
 
-#: ../Source/Gui/Dialogs/InputDialog.cpp:91
-msgid "Text contains forbidden characters!"
-msgstr ""
-
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
 msgid "Text direction"
 msgstr ""
@@ -3456,12 +3452,25 @@ msgstr ""
 msgid "The field '%s' cannot be empty."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:855
+#: ../Source/Core/Utils/StringUtils.cpp:283
 msgid "The file name cannot be empty."
 msgstr ""
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:859
+#: ../Source/Core/Utils/StringUtils.cpp:288 ../Source/Core/Utils/StringUtils.cpp:293
+#: ../Source/Gui/Dialogs/InputDialog.cpp:99 ../Source/Gui/Dialogs/MainDlg.cpp:903
 msgid "The file name contains forbidden characters."
+msgstr ""
+
+#: ../Source/Core/Utils/StringUtils.cpp:298
+msgid "The file name cannot begin or end with a space, or end with a period."
+msgstr ""
+
+#: ../Source/Core/Utils/StringUtils.cpp:314
+msgid "The file name is reserved by the operating system."
+msgstr ""
+
+#: ../Source/Core/Utils/StringUtils.cpp:319
+msgid "The file name is too long. Maximum length is 255 bytes in UTF-8."
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:161
@@ -3570,6 +3579,10 @@ msgstr ""
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:96
 msgid "Total size:"
+msgstr ""
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+msgid "Total width:"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:99

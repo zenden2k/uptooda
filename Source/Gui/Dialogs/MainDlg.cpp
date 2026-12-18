@@ -889,24 +889,27 @@ LRESULT CMainDlg::OnTimer(UINT, WPARAM wParam, LPARAM, BOOL&) {
 
 LRESULT CMainDlg::OnListViewEndLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /*bHandled*/) {
     auto* di = reinterpret_cast<NMLVDISPINFO*>(pnmh);
-    if (di->item.pszText) {
-        CString forbiddenCharacters { _T("\\/:*?\"<>|") };
-        CString fileName { di->item.pszText };
-        if (fileName.IsEmpty()) {
-            GuiTools::LocalizedMessageBox(m_hWnd, TR("The file name cannot be empty."), APP_NAME, MB_ICONERROR);
-            return 0;
-        }
-        if (fileName.FindOneOf(forbiddenCharacters) != -1) {
-            GuiTools::LocalizedMessageBox(m_hWnd, TR("The file name contains forbidden characters."), APP_NAME, MB_ICONERROR);
-            return 0;
-        }
-        if (di->item.iItem >= 0 && di->item.iItem < fileList_.getFileCount()) {
-            fileList_[di->item.iItem].VirtualFileName = di->item.pszText;
-            fileListView_.RedrawItems(di->item.iItem, di->item.iItem);
-            return TRUE;
-        }
+    if (!di->item.pszText || di->item.iItem < 0 || static_cast<size_t>(di->item.iItem) >= fileList_.getFileCount()) {
+        return FALSE;
     }
-    return 0;
+
+    CString fileName { di->item.pszText };
+    try {
+        IuStringUtils::CheckFileName(W2U(fileName));
+    }
+    catch (const boost::locale::conv::conversion_error&) {
+        GuiTools::LocalizedMessageBox(m_hWnd, U2W(_("The file name contains forbidden characters.").str()), APP_NAME,
+                                      MB_ICONERROR);
+        return FALSE;
+    }
+    catch (const std::exception& ex) {
+        GuiTools::LocalizedMessageBox(m_hWnd, U2W(ex.what()), APP_NAME, MB_ICONERROR);
+        return FALSE;
+    }
+
+    fileList_[di->item.iItem].VirtualFileName = fileName;
+    fileListView_.RedrawItems(di->item.iItem, di->item.iItem);
+    return TRUE;
 }
 
 LRESULT CMainDlg::OnListViewBeginLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /*bHandled*/) {
@@ -931,13 +934,13 @@ void CMainDlg::UpdateStatusLabel() {
 
     try {
         if (selectedItemsCount) {
-            std::string first = str(IuStringUtils::FormatNoExcept(boost::locale::ngettext("%d file selected", "%d files selected", selectedItemsCount)) % selectedItemsCount);
-            std::string second = str(IuStringUtils::FormatNoExcept(boost::locale::ngettext("%d file total", "%d files total", totalCount)) % totalCount);
+            std::string first = str(IuStringUtils::Format(boost::locale::ngettext("%d file selected", "%d files selected", selectedItemsCount)) % selectedItemsCount);
+            std::string second = str(IuStringUtils::Format(boost::locale::ngettext("%d file total", "%d files total", totalCount)) % totalCount);
 
             statusText = U2W(str(boost::format("%1%/%2%") % first % second));
         }
         else {
-            statusText = U2W(str(IuStringUtils::FormatNoExcept(boost::locale::ngettext("%d file", "%d files", totalCount)) % totalCount));
+            statusText = U2W(str(IuStringUtils::Format(boost::locale::ngettext("%d file", "%d files", totalCount)) % totalCount));
         }
     } catch (const std::exception& ex) {
         LOG(ERROR) << ex.what();

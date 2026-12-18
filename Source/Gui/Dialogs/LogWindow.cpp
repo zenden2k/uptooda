@@ -173,7 +173,7 @@ LRESULT CLogWindow::OnDblClick(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& b
     text.Format(_T("[%s] %s\r\n%s\r\n\r\n%s"), item->Time.GetString(), item->Info.GetString(),
         item->strTitle.GetString(), item->strText.GetString());
 
-    const std::wstring title = str(IuStringUtils::FormatWideNoExcept(TR("Log Record [%s]")) % item->Time.GetString());
+    const std::wstring title = str(IuStringUtils::FormatWide(TR("Log Record [%s]")) % item->Time.GetString());
     CTextViewDlg dlg(text, title.c_str(), item->Info.GetString(), _T(""));
 
     IMyFileDialog::FileFilterArray filters = {

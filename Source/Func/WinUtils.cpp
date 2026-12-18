@@ -222,18 +222,18 @@ DWORD MsgWaitForSingleObject(HANDLE pHandle, DWORD dwMilliseconds)
 }
 
 
-// Создание ярлыка
-// Входные параметры:
-//  pwzShortCutFileName - путь и имя ярлыка, например, "C:\\Блокнот.lnk"
-//  Если не указан путь, ярлык будет создан в папке, указанной в следующем параметре.
-//  Прим.: Windows сама НЕ добавляет к имени расширение .lnk
-//  pszPathAndFileName  - путь и имя exe-файла, например, "C:\\Windows\\NotePad.Exe"
-//  pszWorkingDirectory - рабочий каталог, например, "C:\\Windows"
-//  pszArguments        - аргументы командной строки, например, "C:\\Doc\\Text.Txt"
-//  wHotKey             - горячая клавиша, например, для Ctrl+Alt+A     HOTKEY(HOTKEYF_ALT|HOTKEYF_CONTROL,'A')
-//  iCmdShow            - начальный вид, например, SW_SHOWNORMAL
-//  pszIconFileName     - путь и имя файла, содержащего иконку, например, "C:\\Windows\\NotePad.Exe"
-//  int iIconIndex      - индекс иконки в файле, нумеруется с 0
+// Creates a shortcut.
+// Input parameters:
+//  pwzShortCutFileName - shortcut path and name, e.g. "C:\\Notepad.lnk"
+//  If no path is specified, the shortcut is created in the folder specified by the next parameter.
+//  Note: Windows does not append the .lnk extension automatically.
+//  pszPathAndFileName  - executable path and name, e.g. "C:\\Windows\\NotePad.Exe"
+//  pszWorkingDirectory - working directory, e.g. "C:\\Windows"
+//  pszArguments        - command-line arguments, e.g. "C:\\Doc\\Text.Txt"
+//  wHotKey             - hotkey, e.g. HOTKEY(HOTKEYF_ALT|HOTKEYF_CONTROL,'A') for Ctrl+Alt+A
+//  iCmdShow            - initial window state, e.g. SW_SHOWNORMAL
+//  pszIconFileName     - path and name of the file containing the icon, e.g. "C:\\Windows\\NotePad.Exe"
+//  int iIconIndex      - zero-based index of the icon in the file
 bool CreateShortCut(
                                          LPCWSTR pwzShortCutFileName,
                                          LPCTSTR pszPathAndFileName,
@@ -249,7 +249,7 @@ bool CreateShortCut(
     HRESULT hRes;
     CoInitialize(NULL);
 
-    // Получение экземпляра компонента "Ярлык"
+    // Create an instance of the shell link component.
     hRes = CoCreateInstance(CLSID_ShellLink, 0,  CLSCTX_INPROC_SERVER, IID_IShellLink, reinterpret_cast<LPVOID*>(&pSL));
 
     if ( SUCCEEDED(hRes) )
@@ -272,11 +272,11 @@ bool CreateShortCut(
                             hRes = pSL->SetShowCmd(iCmdShow);
                             if ( SUCCEEDED(hRes) )
                             {
-                                // Получение компонента хранилища параметров
+                                // Retrieve the persistent file interface.
                                 hRes = pSL->QueryInterface(IID_IPersistFile, reinterpret_cast<LPVOID*>(&pPF));
                                 if ( SUCCEEDED(hRes) )
                                 {
-                                    // Сохранение созданного ярлыка
+                                    // Save the shortcut.
                                     hRes = pPF->Save(pwzShortCutFileName, TRUE);
                                     pPF->Release();
                                 }
@@ -1504,11 +1504,6 @@ time_t SystemTimeToTime(const SYSTEMTIME &st) {
     tm.tm_isdst = -1;
 
     return std::mktime(&tm);
-}
-
-bool CheckFileName(const CString& fileName)
-{
-    return fileName.FindOneOf(_T("\\/:*?\"<>|")) < 0;
 }
 
 HRESULT IsElevated(/*__out_opt*/ BOOL* pbElevated) {

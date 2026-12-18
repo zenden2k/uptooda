@@ -23,9 +23,9 @@ CString FormatStorageTime(const StorageTime* storage) {
     const bool inDays = storage->Time % 24 == 0;
     const int count = inDays ? storage->Time / 24 : storage->Time;
     const auto duration = inDays ? _n("%d day", "%d days", count) : _n("%d hour", "%d hours", count);
-    const auto time = str(IuStringUtils::FormatNoExcept(duration) % count);
+    const auto time = str(IuStringUtils::Format(duration) % count);
     if (storage->AfterLastDownload) {
-        return U2WC(str(IuStringUtils::FormatNoExcept(_("%s since the last download")) % time));
+        return U2WC(str(IuStringUtils::Format(_("%s since the last download")) % time));
     }
     return U2WC(time);
 }

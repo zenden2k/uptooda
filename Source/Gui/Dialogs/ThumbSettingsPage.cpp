@@ -316,7 +316,7 @@ bool CThumbSettingsPage::CreateNewThumbnail() {
     std::string newName = IuCoreUtils::ExtractFileNameNoExt(fileName) + "_copy";
 
     CInputDialog dlg(TR("Creating new thumbnail preset"), TR("Enter new thumbnail preset name:"), Utf8ToWCstring(newName));
-    dlg.setForbiddenCharacters(_T("\\/:*?\"<>|"));
+    dlg.setFileNameMode();
 
     if (dlg.DoModal(m_hWnd) == IDOK) {
         newName = WCstringToUtf8(dlg.getValue());

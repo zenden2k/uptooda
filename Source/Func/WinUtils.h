@@ -110,7 +110,6 @@ namespace WinUtils {
     bool ShowFilesInFolder(const std::vector<CString>& files, HWND wnd);
     //SYSTEMTIME SystemTimeAdd(const SYSTEMTIME& s, double seconds);
     time_t SystemTimeToTime(const SYSTEMTIME &s);
-    bool CheckFileName(const CString& fileName);
     HRESULT IsElevated(/*__out_opt */ BOOL * pbElevated);
     CString TimestampToString(time_t t);
     BOOL TranslateAcceleratorForWindow(HWND hwnd, HACCEL hacc, LPMSG pmsg);

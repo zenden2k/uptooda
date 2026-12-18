@@ -21,6 +21,7 @@ limitations under the License.
 #include "WtlGuiSettings.h"
 
 #include <cassert>
+#include <climits>
 
 #include <Shlobj.h>
 
@@ -508,8 +509,8 @@ WtlGuiSettings::WtlGuiSettings() : CommonGuiSettings(), floatWnd_(nullptr) {
     VideoSettings.Font = _T("Tahoma,12,,204");
 
     VideoSettings.Columns = 3;
-    VideoSettings.TileWidth = 200;
     VideoSettings.GapWidth = 5;
+    VideoSettings.MosaicWidth = 620;
     VideoSettings.GapHeight = 7;
     VideoSettings.NumOfFrames = 8;
     VideoSettings.JPEGQuality = 100;
@@ -578,6 +579,17 @@ WtlGuiSettings::WtlGuiSettings() : CommonGuiSettings(), floatWnd_(nullptr) {
 bool WtlGuiSettings::PostLoadSettings(SimpleXml& xml) {
     CommonGuiSettings::PostLoadSettings(xml);
     SimpleXmlNode settingsNode = xml.getRoot(rootName_).GetChild("Settings");
+
+    auto videoNode = settingsNode.GetChild("VideoGrabber", false);
+    if (!videoNode.IsNull() && videoNode.GetChild("MosaicWidth", false).IsNull()) {
+        const auto tileWidthNode = videoNode.GetChild("TileWidth", false);
+        const int tileWidth = tileWidthNode.IsNull() ? 200 : IuStringUtils::StringToInt(tileWidthNode.Text());
+        const int64_t mosaicWidth
+            = VideoSettingsStruct::mosaicWidthForTileWidth(VideoSettings.Columns, tileWidth, VideoSettings.GapWidth);
+        if (tileWidth > 0 && mosaicWidth > 0 && mosaicWidth <= INT_MAX) {
+            VideoSettings.MosaicWidth = static_cast<int>(mosaicWidth);
+        }
+    }
 
     if (Language == L"T\u00FCrk\u00E7e") { // fixes
         Language = _T("Turkish");
@@ -840,7 +852,7 @@ void WtlGuiSettings::BindToManager() {
 
     SettingsNode& video = mgr_["VideoGrabber"];
     video.nm_bind(VideoSettings, Columns);
-    video.nm_bind(VideoSettings, TileWidth);
+    video.nm_bind(VideoSettings, MosaicWidth);
     video.nm_bind(VideoSettings, GapWidth);
     video.nm_bind(VideoSettings, GapHeight);
     video.nm_bind(VideoSettings, NumOfFrames);

@@ -4,13 +4,14 @@
 #pragma once
 
 
+#include <cstdint>
 #include <map>
 #include <unordered_set>
-#include "Core/SettingsManager.h"
-#include "Core/Upload/UploadEngine.h"
-#include "Core/Upload/ServerProfile.h"
 #include "BasicSettings.h"
+#include "Core/SettingsManager.h"
+#include "Core/Upload/ServerProfile.h"
 #include "Core/Upload/ServerProfileGroup.h"
+#include "Core/Upload/UploadEngine.h"
 #include "Gui/Interfaces/IFavoriteServers.h"
 
 #ifdef IU_QT
@@ -40,7 +41,7 @@ typedef std::map<SettingsString, ServerProfile> ServerProfilesMap;
 
 struct VideoSettingsStruct {
     int Columns;
-    int TileWidth;
+    int MosaicWidth;
     int GapWidth;
     int GapHeight;
     int NumOfFrames;
@@ -48,6 +49,14 @@ struct VideoSettingsStruct {
     std::string Engine;
     bool SeekToKeyFrame = true;
     bool CorrectAspectRatio = true;
+
+    static int64_t mosaicWidthForTileWidth(int columns, int tileWidth, int gapWidth) {
+        return static_cast<int64_t>(columns) * (static_cast<int64_t>(tileWidth) + gapWidth) + gapWidth;
+    }
+
+    static int64_t tileWidthForMosaicWidth(int columns, int mosaicWidth, int gapWidth) {
+        return (mosaicWidth - static_cast<int64_t>(gapWidth) * (static_cast<int64_t>(columns) + 1)) / columns;
+    }
 #ifndef IU_QT
     bool ShowMediaInfo;
     CString Font;

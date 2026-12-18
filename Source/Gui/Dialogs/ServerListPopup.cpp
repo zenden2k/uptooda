@@ -676,7 +676,7 @@ void CServerListPopup::showAddServerButtonMenu(HWND control) {
 
     CMenu popupMenu;
     popupMenu.CreatePopupMenu();
-    std::wstring itemTitle = str(IuStringUtils::FormatWideNoExcept(TR("Add server...")));
+    std::wstring itemTitle = str(IuStringUtils::FormatWide(TR("Add server...")));
     popupMenu.AppendMenu(MF_STRING, IDM_ADD_FTP_SERVER, itemTitle.c_str());
     popupMenu.AppendMenu(MF_STRING, IDM_ADD_DIRECTORY_AS_SERVER, TR("Add folder as new server..."));
     popupMenu.AppendMenu(MF_STRING, IDM_OPEN_SERVERS_FOLDER, TR("Open servers folder"));
@@ -742,7 +742,7 @@ LRESULT CServerListPopup::OnOpenServersFolder(WORD wNotifyCode, WORD wID, HWND h
         WinUtils::ShellOpenFileOrUrl(folder.c_str(), m_hWnd, { }, true);
     }
     catch (const Win32Exception& ex) {
-        const std::wstring msg = str(IuStringUtils::FormatWideNoExcept(TR("Cannot open folder '%1%'.\n%2%")) % folder
+        const std::wstring msg = str(IuStringUtils::FormatWide(TR("Cannot open folder '%1%'.\n%2%")) % folder
                                      % ex.getMessage().GetString());
         GuiTools::LocalizedMessageBox(m_hWnd, msg.c_str(), TR("Error"), MB_ICONERROR);
     }

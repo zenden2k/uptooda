@@ -216,7 +216,7 @@ std::string ScreenRecorderWindow::prepareFileName(int width, int height) {
     }
 
     if (!folderExists &&  !fs::create_directories(fullPath)){
-        std::string msg = str(IuStringUtils::FormatNoExcept(_("Failed to create the directory '%s'.")) % parentPath.string());
+        std::string msg = str(IuStringUtils::Format(_("Failed to create the directory '%s'.")) % parentPath.string());
         GuiTools::LocalizedMessageBox(m_hWnd, U2WC(msg), TR("Error"), MB_ICONERROR);
         return {};
     }
@@ -572,7 +572,7 @@ void ScreenRecorderWindow::registerHotkeys() {
         const auto& hotkey = (*hotkeys_)[i];
         if (hotkey.groupId == HOTKEY_GROUP_SCREEN_RECORDER_WINDOW && hotkey.globalKey.keyCode) {
             if (!RegisterHotKey(m_hWnd, i, hotkey.globalKey.keyModifier, hotkey.globalKey.keyCode)) {
-                const std::wstring msg = str(IuStringUtils::FormatWideNoExcept(
+                const std::wstring msg = str(IuStringUtils::FormatWide(
                     TR("Cannot register global hotkey:\n%s.\n Maybe it is being used by another process."))
                     % hotkey.globalKey.toString().GetString()
                 );
@@ -614,7 +614,7 @@ void ScreenRecorderWindow::createTrayIcon() {
     // guid = &trayIconGuid_;
 
 
-    std::wstring title = str(IuStringUtils::FormatWideNoExcept(TR("%s (screen recording)")) % APP_NAME);
+    std::wstring title = str(IuStringUtils::FormatWide(TR("%s (screen recording)")) % APP_NAME);
 
     if (!InstallIcon(title.c_str(), iconSmall_, NULL, guid)) {
         LOG(WARNING) << "Failed to create tray icon!";

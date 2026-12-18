@@ -3464,10 +3464,6 @@ msgstr "Цвет текста"
 msgid "Text color:"
 msgstr "Цвет текста:"
 
-#: ../Source/Gui/Dialogs/InputDialog.cpp:91
-msgid "Text contains forbidden characters!"
-msgstr "Текст содержит запрещенные символы!"
-
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
 msgid "Text direction"
 msgstr "Направление текста"
@@ -3508,13 +3504,26 @@ msgstr "Благодарности:"
 msgid "The field '%s' cannot be empty."
 msgstr "Поле '%s' не может быть пустым."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:855
+#: ../Source/Core/Utils/StringUtils.cpp:283
 msgid "The file name cannot be empty."
 msgstr "Имя файла не может быть пустым."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:859
+#: ../Source/Core/Utils/StringUtils.cpp:288 ../Source/Core/Utils/StringUtils.cpp:293
+#: ../Source/Gui/Dialogs/InputDialog.cpp:99 ../Source/Gui/Dialogs/MainDlg.cpp:903
 msgid "The file name contains forbidden characters."
 msgstr "Имя файла содержит запрещенные символы."
+
+#: ../Source/Core/Utils/StringUtils.cpp:298
+msgid "The file name cannot begin or end with a space, or end with a period."
+msgstr "Имя файла не должно начинаться или заканчиваться пробелом либо заканчиваться точкой."
+
+#: ../Source/Core/Utils/StringUtils.cpp:314
+msgid "The file name is reserved by the operating system."
+msgstr "Это имя файла зарезервировано операционной системой."
+
+#: ../Source/Core/Utils/StringUtils.cpp:319
+msgid "The file name is too long. Maximum length is 255 bytes in UTF-8."
+msgstr "Имя файла слишком длинное. Максимальная длина — 255 байт в кодировке UTF-8."
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:161
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:118
@@ -3623,6 +3632,10 @@ msgstr "Правый верхний угол"
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:96
 msgid "Total size:"
 msgstr "Общий объем:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+msgid "Total width:"
+msgstr "Общая ширина:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:99
 msgid "Translators:"
@@ -4216,6 +4229,9 @@ msgstr "ширина видео"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:162
 msgid "year"
 msgstr "год"
+
+#~ msgid "Text contains forbidden characters!"
+#~ msgstr "Текст содержит запрещенные символы!"
 
 #~ msgid "Open containing folder"
 #~ msgstr "Открыть папку с изображениями"

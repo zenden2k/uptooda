@@ -198,7 +198,7 @@ LRESULT CAboutDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
     memoText += MediaInfoHelper::GetLibraryVersion() + _T("\r\n");
 #endif
 #ifdef IU_ENABLE_MEGANZ
-    memoText += str(IuStringUtils::FormatWideNoExcept(L"MEGA SDK: v%d.%d.%d\r\n") % MEGA_MAJOR_VERSION % MEGA_MINOR_VERSION % MEGA_MICRO_VERSION).c_str();
+    memoText += str(IuStringUtils::FormatWide(L"MEGA SDK: v%d.%d.%d\r\n") % MEGA_MAJOR_VERSION % MEGA_MINOR_VERSION % MEGA_MICRO_VERSION).c_str();
 #endif
     memoText += _T("\r\n");
 
@@ -272,7 +272,7 @@ LRESULT CAboutDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
     TRC(IDC_AUTHORLABEL, "Author:");
     TRC(IDC_WEBSITELABEL, "Website:");
 
-    std::wstring title = str(IuStringUtils::FormatWideNoExcept(TR("About %s")) % APP_NAME);
+    std::wstring title = str(IuStringUtils::FormatWide(TR("About %s")) % APP_NAME);
     SetWindowText(title.c_str());
     return TRUE;
 }

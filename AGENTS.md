@@ -4,7 +4,7 @@
 
 - Uptooda is a C++20 application for uploading images, screenshots, and other files to multiple file-hosting services.
 - It can capture screenshots, record screen video, and edit images using its integrated image editor.
-- The UI stack consists of Qt 5 (qimageuploader project) and a legacy WTL UI (GUI project).
+- The UI stack consists of Qt 5 (qimageuploader project) and a legacy WTL UI (GUI project), the minimum supported Windows version is Windows 7 SP1.
 - All C++ source code is located under `Source/`.
 - Dependencies are managed with Conan 2. The main recipe is `Source/conanfile.py`.
 - The project is configured and built with CMake.
@@ -75,6 +75,7 @@ Apply these conventions to new code. Do not rename existing legacy symbols solel
 You can update .pot file and .po files using WSL in directory Lang with script "generate_pot.sh".
 The script "generate_mo.sh" generates .mo files.
 Squirrel scripts are localized differently: using JSON files in the "Data/Scripts/Lang" directory.
+Use CString/TCHAR* <-> std::string(utf-8) conversion macros from CommonDefs.h in Windows-specific code.
 
 ## CMake configuration and build
 

@@ -655,7 +655,7 @@ void CUploadSettings::UpdatePlaceSelector(bool ImageServer)
             serverButtonTitleWideStr = IuCoreUtils::Utf8ToWstring(CMyEngineList::getServerDisplayName(uploadEngine));
         } else {
             serverButtonTitleWideStr = IuCoreUtils::Utf8ToWstring(str(
-                IuStringUtils::FormatNoExcept(_c("upload_settings_wizard_page.server_button", "%1% + %2%"))
+                IuStringUtils::Format(_c("upload_settings_wizard_page.server_button", "%1% + %2%"))
                     % CMyEngineList::getServerDisplayName(uploadEngine)
                 % (serverProfileGroup.getCount() - 1)
             ));
@@ -1433,7 +1433,7 @@ void CUploadSettings::updateMoreServersLink(bool isImageServer) {
     if (serverGroup.getCount() == 1) {
         text = TR("Choose more servers...");
     } else {
-        text = IuCoreUtils::Utf8ToWstring(str(IuStringUtils::FormatNoExcept(
+        text = IuCoreUtils::Utf8ToWstring(str(IuStringUtils::Format(
                 _nc("upload_settings_wizard_page.more_servers_link", "%d server selected in total...",
                                                       "%d servers selected in total...", serverGroup.getCount()
                 ))

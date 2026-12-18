@@ -877,7 +877,7 @@ void CFloatingWindow::UploadScreenshot(const CString& realName, const CString& d
 
     CString onlyFileName = WinUtils::GetOnlyFileName(displayName);
     const std::wstring serverName = IuCoreUtils::Utf8ToWstring(Settings.quickScreenshotServer.getByIndex(0).serverName());
-    const std::wstring msg = str(IuStringUtils::FormatWideNoExcept(TR("Uploading file \"%1%\" to server \"%2%\"...")) % onlyFileName.GetString() % serverName);
+    const std::wstring msg = str(IuStringUtils::FormatWide(TR("Uploading file \"%1%\" to server \"%2%\"...")) % onlyFileName.GetString() % serverName);
 
     // Do not show the first baloon in Windows 10+ so the second baloon will appear immediately
     if (!IsWindows10OrGreater()) {

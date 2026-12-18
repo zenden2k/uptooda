@@ -96,10 +96,10 @@ void CMultiServerSelectorControl::updateInfoLabel() {
     if (serverProfileGroup_.getCount() == 0) {
         text = _("Server not chosen");
     } else if (serverProfileGroup_.getCount() == 1) {
-        text = str(IuStringUtils::FormatNoExcept(_("Selected server: %s")) % CMyEngineList::getServerDisplayName(serverProfileGroup_.getByIndex(0).uploadEngineData()));
+        text = str(IuStringUtils::Format(_("Selected server: %s")) % CMyEngineList::getServerDisplayName(serverProfileGroup_.getByIndex(0).uploadEngineData()));
     }
     else {
-        text = str(IuStringUtils::FormatNoExcept(_n("%d server selected", "%d servers selected", serverProfileGroup_.getCount())) % serverProfileGroup_.getCount());
+        text = str(IuStringUtils::Format(_n("%d server selected", "%d servers selected", serverProfileGroup_.getCount())) % serverProfileGroup_.getCount());
     }
 
     SetDlgItemText(IDC_LABEL, U2WC(text));

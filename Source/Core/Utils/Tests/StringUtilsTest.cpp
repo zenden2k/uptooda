@@ -1,5 +1,6 @@
-#include <gtest/gtest.h>
 #include <gmock/gmock.h>
+#include <gtest/gtest.h>
+#include <stdexcept>
 
 #include "Core/Utils/StringUtils.h"
 #include "Core/3rdpart/xdgmime/ports/fnmatch.h"
@@ -26,6 +27,20 @@ TEST_F(StringUtilsTest, LenghtOfUtf8String)
     EXPECT_EQ(11, LengthOfUtf8String("Hello world"));
     EXPECT_EQ(12, LengthOfUtf8String("\xD0\x9F\xD1\x80\xD0\xB8\xD0\xB2\xD0\xB5\xD1\x82\x2C\x20\xD0\xBC\xD0\xB8\xD1\x80\x21"));
     EXPECT_EQ(0, LengthOfUtf8String(""));
+}
+
+TEST_F(StringUtilsTest, CheckFileName) {
+    EXPECT_NO_THROW(CheckFileName("image.png"));
+    EXPECT_NO_THROW(CheckFileName(".hidden"));
+    EXPECT_NO_THROW(CheckFileName("\xd0\x90.png"));
+    EXPECT_NO_THROW(CheckFileName(std::string(253, 'a') + "\xd0\x90"));
+
+    for (const auto* name : { "", " \t", "dir/file.png", "file\r.png", "file\xc2\x85.png", "file\x80.png", " file.png",
+                              "file.png ", "file.", "con.png", "Lpt1 .png", "com\xc2\xb9.png" }) {
+        EXPECT_THROW(CheckFileName(name), std::invalid_argument) << name;
+    }
+    EXPECT_THROW(CheckFileName(std::string("file\0.png", 9)), std::invalid_argument);
+    EXPECT_THROW(CheckFileName(std::string(254, 'a') + "\xd0\x90"), std::invalid_argument);
 }
 
 TEST_F(StringUtilsTest, stricmp)

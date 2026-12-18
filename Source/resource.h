@@ -886,6 +886,8 @@
 #define IDC_SCREENSHOTMACROSBUTTON      1380
 #define IDC_CLOSEBUTTON                 1382
 #define IDC_SERVERINFORMATIONTEXT       1383
+#define IDC_MOSAICWIDTH                 1385
+#define IDC_MOSAICWIDTHLABEL            1386
 #define IDR_bottomLeftShadow            15001
 #define IDR_bottomRightShadow           15002
 #define IDR_bottomShadow                15003
@@ -934,7 +936,7 @@
 #ifndef APSTUDIO_READONLY_SYMBOLS
 #define _APS_NEXT_RESOURCE_VALUE        369
 #define _APS_NEXT_COMMAND_VALUE         32821
-#define _APS_NEXT_CONTROL_VALUE         1385
+#define _APS_NEXT_CONTROL_VALUE         1387
 #define _APS_NEXT_SYMED_VALUE           128
 #endif
 #endif
