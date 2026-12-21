@@ -1,3 +1,5 @@
 gitpython
 python-dotenv
+mkdocs
+mkdocs-static-i18n
 -r DocGen/requirements.txt

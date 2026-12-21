@@ -1441,5 +1441,12 @@ void CUploadSettings::updateMoreServersLink(bool isImageServer) {
         ));
     }
 
-    hyperLink.SetLabel(text.c_str());
+    if (GuiTools::GetWindowText(hyperLink) != text.c_str()) {
+        hyperLink.SetLabel(text.c_str());
+    }
+
+    // SetLabel sends WM_SETTEXT to the underlying static control, which can paint
+    // using its own font. Repaint the entire hyperlink to remove any leftover text.
+    hyperLink.Invalidate();
+    hyperLink.UpdateWindow();
 }

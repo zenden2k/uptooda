@@ -881,9 +881,6 @@ def main():
     if not os.path.exists(VERSION_HEADER_FILE):
         shutil.copyfile("../Source/versioninfo.h.dist", VERSION_HEADER_FILE)
 
-    version_file_abs_path = os.path.abspath(VERSION_HEADER_FILE)
-    env_file_abs_path = os.path.abspath(ENV_FILE)
-
     github_build_number = None
     if args.update_github_build_number:
         try:
@@ -909,8 +906,11 @@ def main():
     if proc.returncode != 0:
         print("Cannot generate language files")
 
-    if BUILD_DOCS or any(target["os"].lower() == "windows" for target in active_targets):
-        subprocess.run([sys.executable, "-m", "mkdocs", "build"], cwd=repo_dir_abs, check=True)
+    build_docs = BUILD_DOCS or any(target["os"].lower() == "windows" for target in active_targets)
+    docs_dir_abs = os.path.abspath(os.path.join(COMMON_BUILD_FOLDER, "Docs"))
+    if build_docs:
+        subprocess.run([sys.executable, "-m", "mkdocs", "build", "--site-dir", docs_dir_abs],
+                       cwd=repo_dir_abs, check=True)
 
     new_build_dir = outdir_abs + "/" + app_ver + "-build-" + build_number
     mkdir_if_not_exists(new_build_dir)
@@ -951,7 +951,17 @@ def main():
             link_path = repo_dir_abs + "/Build"
             if os.path.islink(link_path):
                 os.unlink(link_path)
-            os.symlink(build_dir_path_abs, link_path)
+            elif os.path.isdir(link_path) and set(os.listdir(link_path)).issubset({"Docs"}):
+                # Clean up the directory created by older versions of the MkDocs build step.
+                shutil.rmtree(link_path)
+            elif os.path.lexists(link_path):
+                raise RuntimeError(f"Cannot replace {link_path}: unexpected existing files")
+            os.symlink(build_dir_path_abs, link_path, target_is_directory=True)
+
+            if build_docs:
+                if os.path.isdir("Docs"):
+                    shutil.rmtree("Docs")
+                shutil.copytree(docs_dir_abs, "Docs")
 
             if target.get('ffmpeg_standalone'):
                 src_dir = dist_directory + "/Libs/FFmpeg/" + target.get("arch") + "/lib/"
