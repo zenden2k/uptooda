@@ -74,10 +74,17 @@ Gdiplus::Size ProportionalSize(const Gdiplus::Size& originalSize, const Gdiplus:
 std::unique_ptr<Gdiplus::Bitmap> BitmapFromMemory(BYTE* data, size_t size);
 
 /**
- * @throws IOException, runtime_error
+ * @throws IOException if encoding the bitmap or reading its stream fails.
+ * @throws std::runtime_error if the encoder is unavailable or the clipboard operation fails.
  */
-bool CopyBitmapToClipboardInDataUriFormat(Gdiplus::Bitmap* bm, SaveImageFormat Format, int Quality, bool html = false);
-bool CopyFileToClipboardInDataUriFormat(const CString& fileName, int Format, int Quality, bool html);
+void CopyBitmapToClipboardInDataUriFormat(HWND owner, Gdiplus::Bitmap* bm, SaveImageFormat format, int quality,
+                                          bool html = false);
+
+/**
+ * @throws IOException if the file cannot be read or exceeds 10 MiB.
+ * @throws std::runtime_error if the clipboard operation fails.
+ */
+void CopyFileToClipboardInDataUriFormat(HWND owner, const CString& fileName, bool html);
 bool SaveImageFromClipboardDataUriFormat(const CString& clipboardText, CString& fileName);
 // Load image from file with webp support
 std::unique_ptr<GdiPlusImage> LoadImageFromFileExtended(const CString& fileName);

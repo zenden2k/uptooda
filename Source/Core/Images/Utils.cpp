@@ -20,6 +20,8 @@
 
 #include "Utils.h"
 
+#include <algorithm>
+#include <array>
 #include <cmath>
 #include <cassert>
 #include <memory>
@@ -28,6 +30,7 @@
 
 #include <boost/format.hpp>
 #include <libbase64.h>
+#include <boost/scope/scope_exit.hpp>
 #include <webp/demux.h>
 #include <webp/encode.h>
 #include "3rdpart/GdiPlusH.h"
@@ -43,6 +46,7 @@
 #include "Core/AppRuntimeInfo.h"
 #include "ImageLoader.h"
 #include "Core/Utils/IOException.h"
+#include "Core/Utils/CryptoUtils.h"
 #include "3rdpart/FastGaussianBlurTemplate.h"
 
 namespace ImageUtils {
@@ -81,22 +85,18 @@ int GetEncoderClsid(const WCHAR* format, CLSID* pClsid)
 }
 
 std::unique_ptr<Gdiplus::Image> ImageFromResource(HINSTANCE hInstance, LPCTSTR szResName, LPCTSTR szResType) {
-    ImageLoader loader;
-    auto res = loader.loadFromResource(hInstance, szResName, szResType);
-    if (!res) {
-        return {};
-    }
-    return std::unique_ptr<Gdiplus::Image>(res->releaseImage());
+    return BitmapFromResource(hInstance, szResName, szResType);
 }
 
-std::unique_ptr<Gdiplus::Bitmap> BitmapFromResource(HINSTANCE hInstance, LPCTSTR szResName, LPCTSTR szResType)
-{
-    ImageLoader loader;
-    auto res = loader.loadFromResource(hInstance, szResName, szResType);
-    if (!res) {
-        return {};
+std::unique_ptr<Gdiplus::Bitmap> BitmapFromResource(HINSTANCE hInstance, LPCTSTR szResName, LPCTSTR szResType) {
+    try {
+        ImageLoader loader;
+        auto res = loader.loadFromResource(hInstance, szResName, szResType);
+        return std::unique_ptr<Gdiplus::Bitmap>(res->releaseBitmap());
     }
-    return std::unique_ptr<Gdiplus::Bitmap>(res->releaseBitmap());
+    catch (const std::exception&) {
+        return { };
+    }
 }
 
 void PrintRichEdit(HWND hwnd, Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Rect layoutArea) {
@@ -735,15 +735,15 @@ std::unique_ptr<GdiPlusImage> LoadImageFromFileExtended(const CString& fileName)
 }
 
 std::unique_ptr<GdiPlusImage> LoadImageFromFileExtended(const CString& fileName, ImageFrameMode frameMode) {
-    ImageLoader loader;
-    auto result = loader.loadFromFile(fileName, frameMode);
-    if (!result) {
-        ServiceLocator::instance()->logger()->write(ILogger::logWarning, _T("Image Loader"),
-                                                    _T("Cannot load image.") + CString(L"\r\n")
-                                                        + loader.getLastError().c_str(),
-                                                    CString(_T("File:")) + _T(" ") + fileName);
+    try {
+        ImageLoader loader;
+        return loader.loadFromFile(fileName, frameMode);
     }
-    return result;
+    catch (const std::exception& e) {
+        ServiceLocator::instance()->logger()->write(ILogger::logWarning, L"Image Loader",
+                                                    L"Cannot load image.\r\n" + U2W(e.what()), L"File: " + fileName);
+        return {};
+    }
 }
 
 using PropertyItemPtr = std::unique_ptr<PropertyItem, void(*)(PropertyItem*)>;
@@ -802,10 +802,10 @@ std::unique_ptr<Gdiplus::Bitmap> BitmapFromMemory(BYTE* data, size_t imageSize) 
 std::unique_ptr<Gdiplus::Bitmap> GetThumbnail(Gdiplus::Image* bm, int width, int height, Gdiplus::Size* realSize) {
     using namespace Gdiplus;
     if (realSize) {
-        realSize->Width = bm->GetWidth();
-        realSize->Height = bm->GetHeight();
+        realSize->Width = static_cast<int>(bm->GetWidth());
+        realSize->Height = static_cast<int>(bm->GetHeight());
     }
-    Size sz = AdaptProportionalSize(Size(width, height), Size(bm->GetWidth(), bm->GetHeight()));
+    Size sz = AdaptProportionalSize(Size(width, height), Size(static_cast<int>(bm->GetWidth()), static_cast<int>(bm->GetHeight())));
     std::unique_ptr<Bitmap> res = std::make_unique<Bitmap>(sz.Width, sz.Height);
     Graphics gr(res.get());
 
@@ -868,11 +868,11 @@ std::unique_ptr<Gdiplus::Bitmap> GetThumbnail(Gdiplus::Image* bm, int width, int
                 } else if (compression == ThumbCompressionRGB) {
                     auto widthItem = GetPropertyItemFromImage(bm, PropertyTagThumbnailImageWidth);
                     if (widthItem) {
-                        originalThumbWidth = VoidToInt(widthItem->value, widthItem->length);
+                        originalThumbWidth = static_cast<int>(VoidToInt(widthItem->value, widthItem->length));
                     }
                     auto heightItem = GetPropertyItemFromImage(bm, PropertyTagThumbnailImageHeight);
                     if (heightItem) {
-                        originalThumbHeight = VoidToInt(heightItem->value, heightItem->length);
+                        originalThumbHeight = static_cast<int>(VoidToInt(heightItem->value, heightItem->length));
                     }
                     if (originalThumbWidth && originalThumbHeight) {
                         BITMAPINFOHEADER bih;
@@ -975,263 +975,122 @@ Gdiplus::Size AdaptProportionalSize(const Gdiplus::Size& szMax, const Gdiplus::S
     return {nWidth, nHeight};
 }
 
-/*
-void DrawStrokedText(Graphics &gr, LPCTSTR Text,RectF Bounds,Font &font,Color &ColorText,Color &ColorStroke,int HorPos,int VertPos, int width)
-{
-RectF OriginalTextRect;
-//    , NewTextRect;
-FontFamily ff;
-font.GetFamily(&ff);
+namespace {
 
-gr.SetPageUnit(UnitPixel);
-gr.MeasureString(Text,-1,&font,PointF(0,0),&OriginalTextRect);
+using ClipboardMemory = std::unique_ptr<std::remove_pointer_t<HGLOBAL>, decltype(&GlobalFree)>;
 
-
-
-Font NewFont(&ff,48,font.GetStyle(),UnitPixel);
-Rect realSize = MeasureDisplayString(gr, Text, RectF(0,0,1000,200), NewFont);
-
-GraphicsPath path;
-StringFormat format;
-
-//format.SetAlignment(StringAlignmentCenter);
-//format.SetLineAlignment ( StringAlignmentCenter);
-StringFormat * f = format.GenericTypographic()->Clone();
-f->SetTrimming(StringTrimmingNone);
-f->SetFormatFlags( StringFormatFlagsMeasureTrailingSpaces);
-
-path.AddString(Text, -1,&ff, (int)NewFont.GetStyle(), NewFont.GetSize(), Point(0,0), f);
-RectF realTextBounds;
-path.GetBounds(&realTextBounds);
-
-float k = 2*width*realTextBounds.Height/OriginalTextRect.Height;
-Pen pen(ColorStroke,(float)k);
-realTextBounds.Inflate(k, k);
-pen.SetAlignment(PenAlignmentCenter);
-//path.GetBounds(&realTextBounds,0,&pen);
-k = 2*width*realTextBounds.Height/OriginalTextRect.Height; // recalculate K
-//Matrix matrix(1.0f, 0.0f, 0.0f, 1.0f, -realTextBounds.X,-realTextBounds.Y );
-//path.Transform(&matrix);
-//path.GetBounds(&realTextBounds,0,&pen);
-//gr.SetPageUnit(UnitPixel);
-
-
-//Font NewFont(&ff,48,font.GetStyle(),UnitPixel);
-
-RectF NewTextRect;
-
-gr.MeasureString(Text,-1,&NewFont,RectF(0,0,5000,1600),f, &NewTextRect);
-
-RectF RectWithPaddings;
-StringFormat f2;
-gr.MeasureString(Text,-1,&NewFont,RectF(0,0,5000,1600),&f2, &RectWithPaddings);
-
-
-OriginalTextRect.Height = OriginalTextRect.Height-OriginalTextRect.Y;
-float newwidth,newheight;
-newheight = OriginalTextRect.Height;
-newwidth=OriginalTextRect.Height/realTextBounds.Height*realTextBounds.Width;
-
-SolidBrush br(ColorText);
-
-Bitmap temp((int)(realTextBounds.Width+realTextBounds.X),(int)(realTextBounds.Height+realTextBounds.Y),&gr);
-//Bitmap temp((int)NewTextRect.Width,(int)NewTextRect.Height,&gr);
-
-Graphics gr_temp(&temp);
-
-gr_temp.SetPageUnit(UnitPixel);
-//    GraphicsPath path;
-gr_temp.SetSmoothingMode( SmoothingModeHighQuality);
-//path.AddString(Text, -1,&ff, (int)NewFont.GetStyle(), NewFont.GetSize(), Point(0,0), &format);
-gr_temp.SetSmoothingMode( SmoothingModeHighQuality);
-
-
-SolidBrush br2(Color(255,0,0));
-float x,y;
-//gr_temp.FillRectangle(&br2, (int)realTextBounds.X, (int)realTextBounds.Y,(int)(realTextBounds.Width),(int)(realTextBounds.Height));
-//gr_temp.Set( SmoothingModeHighQuality);
-gr_temp.SetInterpolationMode(InterpolationModeHighQualityBicubic  );
-gr_temp.DrawPath(&pen, &path);
-gr_temp.FillPath(&br, &path);
-
-gr.SetSmoothingMode( SmoothingModeHighQuality);
-gr.SetInterpolationMode(InterpolationModeHighQualityBicubic  );
-
-if(HorPos == 0)
-x = 2;
-else if(HorPos == 1)
-x = (Bounds.Width-newwidth)/2;
-else x=(Bounds.Width-newwidth)-2;
-
-if(VertPos==0)
-y=2;
-else if(VertPos==1)
-y=(Bounds.Height-newheight)/2;
-else y=(Bounds.Height-newheight)-2;
-
-
-Rect destRect ((int)(Bounds.GetLeft()+x), (int)(Bounds.GetTop()+y), (int)(newwidth),(int)(newheight));
-//    gr.SolidBrush br3(Color(0,255,0));
-
-//gr.FillRectangle(&br2, 0,0,(int)(realTextBounds.Width+realTextBounds.X),(int)(realTextBounds.Height+realTextBounds.Y));
-
-gr.DrawImage(&temp, destRect,(int)realTextBounds.X, (int)realTextBounds.Y,(int)(realTextBounds.Width),(int)(realTextBounds.Height), UnitPixel);
-}*/
-
-bool CopyDataToClipboardInDataUriFormat(ULONGLONG dataSize, const std::string& mimeType, bool html, const std::function<size_t(void*, size_t)>& readCallback) {
-    ULONGLONG offset = 0;
-    size_t leftBytes = dataSize;
-    const ULONG buf_size = 1024 * 32;
-    char buffer[buf_size];
-
-    const char* footer = R"(" alt="" />)";
-    size_t footerLen = strlen(footer);
-    const char* head = "<img src=\"";
-    size_t headLen = strlen(head);
-
-    HGLOBAL hglbCopy;
-    size_t cch = dataSize * 4 / 3 + 40;
-    if (html) {
-        cch += footerLen + headLen;
+ClipboardMemory MakeClipboardMemory(const std::string& text) {
+    ClipboardMemory memory(GlobalAlloc(GMEM_MOVEABLE, text.size() + 1), GlobalFree);
+    if (!memory) {
+        throw std::runtime_error("Failed to allocate clipboard memory");
     }
-    if (!OpenClipboard(NULL)) {
-        LOG(ERROR) << "Failed to open clipboard";
-        return FALSE;
+    auto* data = static_cast<char*>(GlobalLock(memory.get()));
+    if (!data) {
+        throw std::runtime_error("Failed to lock clipboard memory");
     }
-
-    EmptyClipboard();
-    size_t bytesToAlloc = (cch + 1) * sizeof(char);
-    hglbCopy = GlobalAlloc(GMEM_MOVEABLE, bytesToAlloc);
-    if (hglbCopy == nullptr) {
-        LOG(ERROR) << "Failed to alloc global memory (" << bytesToAlloc << " bytes).";
-        CloseClipboard();
-        return FALSE;
-    }
-
-    base64_state state{};
-    base64_stream_encode_init(&state, 0);
-    char* encodedData = static_cast<char*>(GlobalLock(hglbCopy));
-
-    if (encodedData == nullptr)
-    {
-        GlobalFree(encodedData);
-        CloseClipboard();
-        return false;
-    }
-
-    char* encodedDataCur = encodedData;
-
-    if (html) {
-        strncpy(encodedDataCur, head, headLen);
-        encodedDataCur += headLen;
-    }
-    strncpy(encodedDataCur, "data:", 5);
-    encodedDataCur += 5;
-
-    strncpy(encodedDataCur, mimeType.c_str(), mimeType.length());
-    encodedDataCur += mimeType.length();
-    strncpy(encodedDataCur, ";base64,", 8);
-    encodedDataCur += 8;
-    size_t outlen = 0;
-    while (offset < dataSize) {
-        size_t readBytes = readCallback(buffer, std::min<size_t>(buf_size, leftBytes));
-        if (!readBytes) {
-            break;
-        }
-        leftBytes -= readBytes;
-        offset += readBytes;
-        outlen = 0;
-        base64_stream_encode(&state, buffer, readBytes, encodedDataCur, &outlen);
-        encodedDataCur += outlen;
-    }
-    base64_stream_encode_final(&state, encodedDataCur, &outlen);
-    encodedDataCur += outlen;
-    if (html) {
-        strncpy(encodedDataCur, footer, footerLen);
-        encodedDataCur += footerLen;
-    }
-
-    *encodedDataCur = 0;
-
-    GlobalUnlock(hglbCopy);
-    SetClipboardData(CF_TEXT, hglbCopy);
-
-    if (html) {
-        std::string clipboardHtml = WinUtils::TextToClipboardHtmlFormat(encodedData, encodedDataCur - encodedData);
-        unsigned htmlClipboardFormatId = RegisterClipboardFormat(_T("HTML Format"));
-        size_t clipboardHtmlSize = clipboardHtml.size();
-        HGLOBAL hglbHtml = GlobalAlloc(GMEM_MOVEABLE, clipboardHtmlSize + 1);
-
-        char* htmlData = static_cast<char*>(GlobalLock(hglbHtml));
-        if (htmlData == nullptr) {
-            GlobalFree(hglbHtml);
-            CloseClipboard();
-            return false;
-        }
-
-        errno_t err = strncpy_s(htmlData, clipboardHtmlSize + 1, clipboardHtml.c_str(), clipboardHtmlSize);
-        if (err != 0) {
-            GlobalUnlock(hglbHtml);
-            GlobalFree(hglbHtml);
-            CloseClipboard();
-            return false;
-        }
-
-        htmlData[clipboardHtmlSize] = 0;
-        GlobalUnlock(hglbHtml);
-        SetClipboardData(htmlClipboardFormatId, hglbHtml);
-    }
-
-    CloseClipboard();
-    return true;
+    std::copy_n(text.c_str(), text.size() + 1, data);
+    GlobalUnlock(memory.get());
+    return memory;
 }
 
-bool CopyFileToClipboardInDataUriFormat(const CString& fileName, int Format, int Quality, bool html) {
-    std::string fileNameUtf8 = W2U(fileName);
-    std::string mimeType = IuCoreUtils::GetFileMimeType(fileNameUtf8);
-    FILE* f = IuCoreUtils::FopenUtf8(fileNameUtf8.c_str(), "rb");
-    if (!f) {
-        LOG(ERROR) << boost::format("Could not save xml to file '%s'.") % fileNameUtf8 << std::endl << "Reason: " << strerror(errno);
-        return false;
+void PublishClipboardData(UINT format, ClipboardMemory& memory) {
+    if (!SetClipboardData(format, memory.get())) {
+        throw std::runtime_error("Failed to set clipboard data");
     }
-    int64_t fileSize = IuCoreUtils::GetFileSize(fileNameUtf8);
+    memory.release();
+}
+
+/**
+ * @throws IOException if the input cannot be read in full.
+ * @throws std::runtime_error if preparing or publishing clipboard data fails.
+ */
+void CopyDataToClipboardInDataUriFormat(HWND owner, uint64_t dataSize, const std::string& mimeType, bool html,
+                                        auto readChunk) {
+    std::string text = html ? R"(<img src="data:)" : "data:";
+    text += mimeType;
+    text += ";base64,";
+
+    // Only the last Base64 chunk may contain padding.
+    std::array<char, 3 * 16384> buffer;
+    while (dataSize > 0) {
+        const auto count = static_cast<unsigned int>(std::min<uint64_t>(dataSize, buffer.size()));
+        readChunk(buffer.data(), count);
+        text += IuCoreUtils::CryptoUtils::Base64EncodeRaw(buffer.data(), count);
+        dataSize -= count;
+    }
+
+    UINT htmlFormat = 0;
+    ClipboardMemory htmlMemory(nullptr, GlobalFree);
+    if (html) {
+        text += R"(" alt="" />)";
+        htmlFormat = RegisterClipboardFormat(_T("HTML Format"));
+        if (!htmlFormat) {
+            throw std::runtime_error("Failed to register HTML clipboard format");
+        }
+        htmlMemory = MakeClipboardMemory(WinUtils::TextToClipboardHtmlFormat(text.data(), text.size()));
+    }
+    auto textMemory = MakeClipboardMemory(text);
+
+    if (!OpenClipboard(owner)) {
+        throw std::runtime_error("Failed to open clipboard");
+    }
+    boost::scope::scope_exit closeClipboard([] { CloseClipboard(); });
+    if (!EmptyClipboard()) {
+        throw std::runtime_error("Failed to empty clipboard");
+    }
+    PublishClipboardData(CF_TEXT, textMemory);
+    if (html) {
+        PublishClipboardData(htmlFormat, htmlMemory);
+    }
+}
+
+} // namespace
+
+void CopyFileToClipboardInDataUriFormat(HWND owner, const CString& fileName, bool html) {
+    const std::string fileNameUtf8 = W2U(fileName);
+    std::ifstream file(std::filesystem::path(fileName.GetString()), std::ios::binary | std::ios::ate);
+    if (!file) {
+        throw IOException("Cannot open file: " + fileNameUtf8);
+    }
+    const std::streamoff fileSize = file.tellg();
+    if (fileSize < 0 || !file.seekg(0)) {
+        throw IOException("Cannot determine file size or rewind file: " + fileNameUtf8);
+    }
     if (fileSize > 10 * 1024 * 1024) {
-        LOG(ERROR) << fileNameUtf8 << std::endl << "File is too big";
-        return false;
+        throw IOException("File exceeds the 10 MiB limit: " + fileNameUtf8);
     }
 
-    bool res = CopyDataToClipboardInDataUriFormat(fileSize, mimeType, html, [&](void* buffer, size_t size) -> size_t {
-        if (feof(f)) {
-            return 0;
-        }
-        return fread(buffer, 1, size, f);
-    });
-    fclose(f);
-    return res;
+    CopyDataToClipboardInDataUriFormat(owner, fileSize, IuCoreUtils::GetFileMimeType(fileNameUtf8), html,
+                                       [&](char* buffer, unsigned int size) {
+                                           if (!file.read(buffer, size)) {
+                                               throw IOException("Cannot read file: " + fileNameUtf8);
+                                           }
+                                       });
 }
 
-bool CopyBitmapToClipboardInDataUriFormat(Bitmap* bm, SaveImageFormat Format, int Quality, bool html) {
-    CComPtr<IStream> stream = CreateMemStream(nullptr, 0);
-    CString mimeType;
-    bool res = SaveImageToFile(bm, CString(), stream, Format, Quality, &mimeType);
-    std::string mimeTypeA = W2U(mimeType);
-    STATSTG stats;
-    HRESULT hr = stream->Stat(&stats, STATFLAG_NONAME);
-    if (SUCCEEDED(hr)) {
-        hr = stream->Seek({ 0, 0 }, STREAM_SEEK_SET, nullptr);
-        if (SUCCEEDED(hr)) {
-            CopyDataToClipboardInDataUriFormat(stats.cbSize.QuadPart, mimeTypeA, html, [&](void* buffer, size_t size) -> size_t {
-                unsigned long readBytes;
-                hr = stream->Read(buffer, size, &readBytes);
-                if (!SUCCEEDED(hr)) {
-                    return 0;
-                }
-                return readBytes;
-            });
-        }
+void CopyBitmapToClipboardInDataUriFormat(HWND owner, Bitmap* bm, SaveImageFormat format, int quality, bool html) {
+    auto stream = CreateMemStream(nullptr, 0);
+    if (!stream) {
+        throw IOException("Cannot create image stream");
     }
-    return res;
-
+    CString mimeType;
+    if (!bm || !SaveImageToFile(bm, CString(), stream, format, quality, &mimeType)) {
+        throw IOException("Cannot encode bitmap");
+    }
+    STATSTG stats { };
+    if (FAILED(stream->Stat(&stats, STATFLAG_NONAME))) {
+        throw IOException("Cannot determine image stream size");
+    }
+    if (FAILED(stream->Seek({ }, STREAM_SEEK_SET, nullptr))) {
+        throw IOException("Cannot rewind image stream");
+    }
+    CopyDataToClipboardInDataUriFormat(owner, stats.cbSize.QuadPart, W2U(mimeType), html,
+                                       [&](char* buffer, unsigned int size) {
+                                           ULONG bytesRead = 0;
+                                           if (FAILED(stream->Read(buffer, size, &bytesRead)) || bytesRead != size) {
+                                               throw IOException("Cannot read image stream");
+                                           }
+                                       });
 }
 
 ImageInfo GetImageInfo(const wchar_t* fileName) {

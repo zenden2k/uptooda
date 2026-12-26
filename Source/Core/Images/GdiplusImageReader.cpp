@@ -1,5 +1,6 @@
 #include "GdiplusImageReader.h"
 
+#include <limits>
 #include <vector>
 
 #include "Core/Utils/CoreUtils.h"
@@ -11,27 +12,23 @@ std::unique_ptr<GdiPlusImage> GdiplusImageReader::readFromFile(const wchar_t* fi
 }
 
 std::unique_ptr<GdiPlusImage> GdiplusImageReader::readFromMemory(uint8_t* data, size_t size) {
-    IStream* pStream = SHCreateMemStream(data, size);
-    if (pStream) {
-        auto bitmap = readFromStream(pStream);
-        pStream->Release();
-        return bitmap;
+    if (!data || !size || size > std::numeric_limits<UINT>::max()) {
+        throw IOException("Invalid GDI+ image buffer");
     }
-
-    return nullptr;
+    auto stream = ImageUtils::CreateMemStream(data, static_cast<UINT>(size));
+    if (!stream) {
+        throw IOException("Cannot create image stream");
+    }
+    return readFromStream(stream);
 }
 
 std::unique_ptr<GdiPlusImage> GdiplusImageReader::readFromStream(IStream* stream) {
     return finishLoad(std::unique_ptr<Gdiplus::Bitmap>(Gdiplus::Bitmap::FromStream(stream, FALSE)));
 }
 
-std::wstring GdiplusImageReader::getLastError() {
-    return lastError_;
-}
-
-bool GdiplusImageReader::checkLastStatus(Gdiplus::Bitmap* bm) {
+void GdiplusImageReader::checkLastStatus(Gdiplus::Bitmap* bm) {
     if (!bm) {
-        return false;
+        throw IOException("Cannot create GDI+ bitmap");
     }
     DWORD lastError = ::GetLastError();
     Gdiplus::Status status = bm->GetLastStatus();
@@ -42,17 +39,13 @@ bool GdiplusImageReader::checkLastStatus(Gdiplus::Bitmap* bm) {
         if (status == Gdiplus::Win32Error) {
             error += L"\r\n" + WinUtils::FormatWindowsErrorMessage(lastError);
         }
-        lastError_ = error;
-        return false;
+        throw IOException(W2U(error));
     }
-    return true;
 }
 
 std::unique_ptr<GdiPlusImage> GdiplusImageReader::finishLoad(std::unique_ptr<Gdiplus::Bitmap> bitmap) {
     using namespace Gdiplus;
-    if (!checkLastStatus(bitmap.get())) {
-        return { };
-    }
+    checkLastStatus(bitmap.get());
 
     auto result = std::make_unique<GdiPlusImage>();
     GUID format { };
@@ -81,16 +74,14 @@ std::unique_ptr<GdiPlusImage> GdiplusImageReader::finishLoad(std::unique_ptr<Gdi
     const auto framesToLoad = frameMode_ == ImageFrameMode::ALL_FRAMES ? frameCount : 1;
     for (UINT index = 0; index < framesToLoad; ++index) {
         if (bitmap->SelectActiveFrame(&FrameDimensionTime, index) != Ok) {
-            lastError_ = L"Could not select GIF animation frame";
-            return { };
+            throw IOException("Could not select GIF animation frame");
         }
         auto frame = std::make_unique<Bitmap>(width, height, PixelFormat32bppARGB);
         {
             Graphics graphics(frame.get());
             graphics.SetCompositingMode(CompositingModeSourceCopy);
             if (graphics.DrawImage(bitmap.get(), bounds, 0, 0, width, height, UnitPixel) != Ok) {
-                lastError_ = L"Could not decode GIF animation frame";
-                return { };
+                throw IOException("Could not decode GIF animation frame");
             }
         }
         const auto durationMs = hasDelays && index < property->length / sizeof(ULONG)

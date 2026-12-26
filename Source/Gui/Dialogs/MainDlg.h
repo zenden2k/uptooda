@@ -85,8 +85,8 @@ public:
 		COMMAND_ID_HANDLER(MENUITEM_EXTRACTFRAMES, OnExtractFramesFromSelectedFile)
         COMMAND_ID_HANDLER(MENUITEM_FILEINFO, OnFileInfo)
         COMMAND_ID_HANDLER(MENUITEM_COPYFILEASDATAURI, OnCopyFileAsDataUri)
-        COMMAND_ID_HANDLER(MENUITEM_COPYFILEASDATAURIHTML, OnCopyFileAsDataUriHtml)
-		COMMAND_ID_HANDLER(MENUITEM_COPYFILEPATH, OnCopyFilePath)
+        COMMAND_ID_HANDLER(MENUITEM_COPYFILEASDATAURIHTML, OnCopyFileAsDataUri)
+        COMMAND_ID_HANDLER(MENUITEM_COPYFILEPATH, OnCopyFilePath)
         COMMAND_ID_HANDLER(MENUITEM_RENAME, OnRename)
         COMMAND_RANGE_HANDLER(MENUITEM_SEARCHBYIMG_START, MENUITEM_SEARCHBYIMG_END, OnSearchByImage)
         COMMAND_HANDLER(IDC_DELETE, BN_CLICKED, OnDelete)
@@ -131,7 +131,6 @@ public:
     LRESULT OnMenuItemPaste(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnCopyFileAsDataUri(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
-    LRESULT OnCopyFileAsDataUriHtml(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnCopyFilePath(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnSearchByImage(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 	LRESULT OnExtractFramesFromSelectedFile(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);

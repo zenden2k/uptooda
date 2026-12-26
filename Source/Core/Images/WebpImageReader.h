@@ -11,10 +11,8 @@ public:
     std::unique_ptr<GdiPlusImage> readFromFile(const wchar_t* fileName) override;
     std::unique_ptr<GdiPlusImage> readFromMemory(uint8_t* data, size_t size) override;
     std::unique_ptr<GdiPlusImage> readFromStream(IStream* stream) override;
-    std::wstring getLastError() override;
 
 private:
-    std::wstring lastError_;
     std::unique_ptr<GdiPlusImage> readAnimation(const uint8_t* data, size_t size);
 };
 

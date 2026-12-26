@@ -1,9 +1,7 @@
 #include "ImageLoader.h"
 
-#include <Shlwapi.h>
-#include <boost/format.hpp>
-
 #include "Core/Upload/CommonTypes.h"
+#include "Core/Utils/IOException.h"
 #include "Core/Utils/StringUtils.h"
 #include "Func/WinUtils.h"
 #include "GdiplusImageReader.h"
@@ -40,65 +38,45 @@ bool ImageLoader::IsImage(const std::string& fileName) {
 }
 
 std::unique_ptr<GdiPlusImage> ImageLoader::loadFromFile(const wchar_t* fileName, ImageFrameMode frameMode) {
+    if (!fileName) {
+        throw IOException("Missing image file name");
+    }
     FILE* f = _wfopen(fileName, L"rb");
     if (!f) {
-        lastError_ = str(boost::wformat(L"Cannot open file %s for reading.") % std::wstring(fileName));
-        return nullptr;
+        throw IOException("Cannot open file " + W2U(fileName) + " for reading.");
     }
     uint8_t buffer[16];
     const auto bytesRead = fread(buffer, 1, sizeof(buffer), f);
     fclose(f);
     ImageFormat format = getImageFormatFromData(buffer, bytesRead);
     auto reader = createReaderForFormat(format, frameMode);
-    auto result = reader->readFromFile(fileName);
-    if (!result) {
-        lastError_ = reader->getLastError();
-    }
-    return result;
+    return reader->readFromFile(fileName);
 }
 
 std::unique_ptr<GdiPlusImage> ImageLoader::loadFromMemory(uint8_t* data, size_t size, ImageFrameMode frameMode) {
+    if (!data || !size) {
+        throw IOException("Empty image data");
+    }
     ImageFormat format = getImageFormatFromData(data, size);
     auto reader = createReaderForFormat(format, frameMode);
-    auto result = reader->readFromMemory(data, size);
-    if (!result) {
-        lastError_ = reader->getLastError();
-    }
-    return result;
+    return reader->readFromMemory(data, size);
 }
 
 std::unique_ptr<GdiPlusImage> ImageLoader::loadFromResource(HINSTANCE hInstance, LPCTSTR szResName, LPCTSTR szResType,
                                                             ImageFrameMode frameMode) {
-    using namespace Gdiplus;
-    HRSRC hrsrc = FindResource(hInstance, szResName, szResType);
-    if (!hrsrc)
-        return nullptr;
-    // "Fake" HGLOBAL - look at MSDN
-    HGLOBAL hg1 = LoadResource(hInstance, hrsrc);
-    DWORD sz = SizeofResource(hInstance, hrsrc);
-    void* ptr1 = LockResource(hg1);
-
-    ImageFormat format = getImageFormatFromData(static_cast<uint8_t*>(ptr1), sz);
-
-    IStream* pStream = ::SHCreateMemStream(static_cast<LPBYTE>(ptr1), sz);
-    if (!pStream) {
-        return nullptr;
+    HRSRC resource = FindResource(hInstance, szResName, szResType);
+    if (!resource) {
+        throw IOException("Cannot find image resource");
     }
-
-    // use load from IStream
-    auto reader = createReaderForFormat(format, frameMode);
-    auto result = reader->readFromStream(pStream);
-    if (!result) {
-        lastError_ = reader->getLastError();
+    HGLOBAL handle = LoadResource(hInstance, resource);
+    if (!handle) {
+        throw IOException("Cannot load image resource");
     }
-    pStream->Release();
-    // MSDN: It is not necessary to unlock resources because the system automatically deletes
-    // them when the process that created them terminates.
-    return result;
-}
-
-std::wstring ImageLoader::getLastError() const {
-    return lastError_;
+    auto* data = static_cast<uint8_t*>(LockResource(handle));
+    if (!data) {
+        throw IOException("Cannot access image resource");
+    }
+    return loadFromMemory(data, SizeofResource(hInstance, resource), frameMode);
 }
 
 ImageFormat ImageLoader::getImageFormatFromData(uint8_t* data, size_t size) {

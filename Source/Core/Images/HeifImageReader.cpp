@@ -7,8 +7,6 @@
 #include <limits>
 #include <vector>
 
-#include <boost/format.hpp>
-
 #include "Core/Images/GdiPlusImage.h"
 #include "Core/Utils/CoreUtils.h"
 #include "Utils.h"
@@ -70,21 +68,14 @@ bool HeifImageReader::canRead(const uint8_t* data, size_t size) {
 }
 
 std::unique_ptr<GdiPlusImage> HeifImageReader::readFromFile(const wchar_t* fileName) {
-    lastError_.clear();
     HeifContext context(heif_context_alloc(), heif_context_free);
     const auto err = heif_context_read_from_file(context.get(), IuCoreUtils::WstringToUtf8(fileName).c_str(), nullptr);
     if (err.code != heif_error_Ok) {
-        lastError_ = boost::str(boost::wformat(L"Could not read HEIF/AVIF file: %s") % err.message);
         if (err.subcode == heif_suberror_No_pitm_box) {
-            try {
-                auto [data, size] = ImageUtils::ExUtilReadFile(fileName);
-                return readFromMemory(data.get(), size);
-            }
-            catch (const std::exception&) {
-                return { };
-            }
+            auto [data, size] = ImageUtils::ExUtilReadFile(fileName);
+            return readFromMemory(data.get(), size);
         }
-        return { };
+        throw IOException(std::string("Could not read HEIF/AVIF file: ") + err.message);
     }
     return decode(context.get());
 }
@@ -98,8 +89,7 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::decode(heif_context* context) {
         const auto err = heif_context_get_primary_image_handle(context, &primary);
         handle.reset(primary);
         if (err.code != heif_error_Ok) {
-            lastError_ = boost::str(boost::wformat(L"Could not get the primary HEIF/AVIF image: %s") % err.message);
-            return { };
+            throw IOException(std::string("Could not get the primary HEIF/AVIF image: ") + err.message);
         }
     }
 
@@ -109,8 +99,7 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::decode(heif_context* context) {
     if (track && frameMode_ == ImageFrameMode::ALL_FRAMES) {
         options.reset(heif_decoding_options_alloc());
         if (!options) {
-            lastError_ = L"Could not allocate HEIF/AVIF decoding options";
-            return { };
+            throw IOException("Could not allocate HEIF/AVIF decoding options");
         }
         // Decode one cycle. The viewer handles repetition during playback.
         options->ignore_sequence_editlist = true;
@@ -128,13 +117,11 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::decode(heif_context* context) {
             break;
         }
         if (err.code != heif_error_Ok) {
-            lastError_ = boost::str(boost::wformat(L"Could not decode HEIF/AVIF file: %s") % err.message);
-            return { };
+            throw IOException(std::string("Could not decode HEIF/AVIF file: ") + err.message);
         }
         auto bitmap = decoded ? readHeif(decoded.get()) : nullptr;
         if (!bitmap) {
-            lastError_ = L"Could not create a bitmap from the HEIF/AVIF image";
-            return { };
+            throw IOException("Could not create a bitmap from the HEIF/AVIF image");
         }
         const auto durationMs
             = timescale ? (1000ULL * heif_image_get_duration(decoded.get()) + timescale / 2) / timescale : 0;
@@ -181,7 +168,6 @@ std::unique_ptr<Gdiplus::Bitmap> HeifImageReader::readHeif(heif_image* img) {
 }
 
 std::unique_ptr<GdiPlusImage> HeifImageReader::readFromMemory(uint8_t* data, size_t size) {
-    lastError_.clear();
     std::vector<uint8_t> sequenceData;
     HeifContext context(heif_context_alloc(), heif_context_free);
     auto err = heif_context_read_from_memory_without_copy(context.get(), data, size, nullptr);
@@ -193,8 +179,7 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::readFromMemory(uint8_t* data, siz
                 sequenceData.assign(data, data + size);
             }
             catch (const std::exception&) {
-                lastError_ = L"Could not allocate memory for the AVIF sequence";
-                return { };
+                throw IOException("Could not allocate memory for the AVIF sequence");
             }
             std::memcpy(sequenceData.data() + metaTypeOffset, "free", 4);
             context.reset(heif_context_alloc());
@@ -203,28 +188,25 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::readFromMemory(uint8_t* data, siz
         }
     }
     if (err.code != heif_error_Ok) {
-        lastError_ = boost::str(boost::wformat(L"Could not read HEIF/AVIF file: %s") % err.message);
-        return { };
+        throw IOException(std::string("Could not read HEIF/AVIF file: ") + err.message);
     }
     return decode(context.get());
 }
 
 std::unique_ptr<GdiPlusImage> HeifImageReader::readFromStream(IStream* stream) {
-    lastError_.clear();
     LARGE_INTEGER li;
     li.QuadPart = 0;
 
-    if (FAILED(stream->Seek(li, STREAM_SEEK_SET, nullptr))) {
-        return { };
+    if (!stream || FAILED(stream->Seek(li, STREAM_SEEK_SET, nullptr))) {
+        throw IOException("Cannot rewind image stream");
     }
 
     STATSTG stats;
     if (FAILED(stream->Stat(&stats, STATFLAG_NONAME))) {
-        return { };
+        throw IOException("Cannot determine image stream size");
     }
     if (stats.cbSize.QuadPart > std::numeric_limits<ULONG>::max()) {
-        lastError_ = L"HEIF/AVIF stream is too large";
-        return { };
+        throw IOException("HEIF/AVIF stream is too large");
     }
     const auto size = static_cast<ULONG>(stats.cbSize.QuadPart);
     ULONG bytesRead;
@@ -233,18 +215,12 @@ std::unique_ptr<GdiPlusImage> HeifImageReader::readFromStream(IStream* stream) {
         pBuffer = std::make_unique<uint8_t[]>(size);
     }
     catch (const std::exception&) {
-        lastError_ = str(boost::wformat(L"Unable to allocate %d bytes") % size);
-        return { };
+        throw IOException("Unable to allocate " + std::to_string(size) + " bytes");
     }
 
     if (FAILED(stream->Read(pBuffer.get(), size, &bytesRead)) || bytesRead != size) {
-        lastError_ = L"Failed to read from IStream";
-        return { };
+        throw IOException("Failed to read from IStream");
     }
 
     return readFromMemory(pBuffer.get(), size);
-}
-
-std::wstring HeifImageReader::getLastError() {
-    return lastError_;
 }

@@ -31,23 +31,14 @@ std::unique_ptr<Bitmap> CopyBgraBitmap(const uint8_t* data, int width, int heigh
 } // namespace
 
 std::unique_ptr<GdiPlusImage> WebpImageReader::readFromFile(const wchar_t* fileName) {
-    lastError_.clear();
-    try {
-        auto [data, size] = ImageUtils::ExUtilReadFile(fileName);
-        return readFromMemory(data.get(), size);
-    }
-    catch (const std::exception&) {
-        lastError_ = L"Could not load WebP file";
-        return { };
-    }
+    auto [data, size] = ImageUtils::ExUtilReadFile(fileName);
+    return readFromMemory(data.get(), size);
 }
 
 std::unique_ptr<GdiPlusImage> WebpImageReader::readFromMemory(uint8_t* data, size_t size) {
-    lastError_.clear();
     WebPBitstreamFeatures features;
     if (WebPGetFeatures(data, size, &features) != VP8_STATUS_OK) {
-        lastError_ = L"Could not read WebP image features";
-        return { };
+        throw IOException("Could not read WebP image features");
     }
 
     if (features.has_animation) {
@@ -57,8 +48,7 @@ std::unique_ptr<GdiPlusImage> WebpImageReader::readFromMemory(uint8_t* data, siz
     std::unique_ptr<uint8_t, decltype(&WebPFree)> pixels(WebPDecodeBGRA(data, size, nullptr, nullptr), WebPFree);
     auto bitmap = pixels ? CopyBgraBitmap(pixels.get(), features.width, features.height) : nullptr;
     if (!bitmap) {
-        lastError_ = L"Could not decode WebP image";
-        return { };
+        throw IOException("Could not decode WebP image");
     }
     auto result = std::make_unique<GdiPlusImage>();
     result->appendFrame(std::move(bitmap), 0);
@@ -69,8 +59,7 @@ std::unique_ptr<GdiPlusImage> WebpImageReader::readFromMemory(uint8_t* data, siz
 std::unique_ptr<GdiPlusImage> WebpImageReader::readAnimation(const uint8_t* data, size_t size) {
     WebPAnimDecoderOptions options;
     if (!WebPAnimDecoderOptionsInit(&options)) {
-        lastError_ = L"Could not initialize WebP animation options";
-        return { };
+        throw IOException("Could not initialize WebP animation options");
     }
     options.color_mode = MODE_BGRA;
     const WebPData webpData { data, size };
@@ -78,8 +67,7 @@ std::unique_ptr<GdiPlusImage> WebpImageReader::readAnimation(const uint8_t* data
                                                                                WebPAnimDecoderDelete);
     WebPAnimInfo info;
     if (!decoder || !WebPAnimDecoderGetInfo(decoder.get(), &info) || info.frame_count == 0) {
-        lastError_ = L"Could not read WebP animation";
-        return { };
+        throw IOException("Could not read WebP animation");
     }
 
     auto result = std::make_unique<GdiPlusImage>();
@@ -89,13 +77,11 @@ std::unique_ptr<GdiPlusImage> WebpImageReader::readAnimation(const uint8_t* data
         uint8_t* pixels;
         int timestamp;
         if (!WebPAnimDecoderGetNext(decoder.get(), &pixels, &timestamp) || timestamp < previousTimestamp) {
-            lastError_ = L"Could not decode WebP animation frame";
-            return { };
+            throw IOException("Could not decode WebP animation frame");
         }
         auto bitmap = CopyBgraBitmap(pixels, info.canvas_width, info.canvas_height);
         if (!bitmap) {
-            lastError_ = L"Could not create a bitmap from the WebP animation frame";
-            return { };
+            throw IOException("Could not create a bitmap from the WebP animation frame");
         }
         result->appendFrame(std::move(bitmap), timestamp - previousTimestamp);
         previousTimestamp = timestamp;
@@ -106,35 +92,27 @@ std::unique_ptr<GdiPlusImage> WebpImageReader::readAnimation(const uint8_t* data
 }
 
 std::unique_ptr<GdiPlusImage> WebpImageReader::readFromStream(IStream* stream) {
-    lastError_.clear();
     LARGE_INTEGER start { };
-    if (FAILED(stream->Seek(start, STREAM_SEEK_SET, nullptr))) {
-        return { };
+    if (!stream || FAILED(stream->Seek(start, STREAM_SEEK_SET, nullptr))) {
+        throw IOException("Cannot rewind image stream");
     }
     STATSTG stats;
     if (FAILED(stream->Stat(&stats, STATFLAG_NONAME))) {
-        return { };
+        throw IOException("Cannot determine image stream size");
     }
     if (stats.cbSize.QuadPart > std::numeric_limits<ULONG>::max()) {
-        lastError_ = L"WebP stream is too large";
-        return { };
+        throw IOException("WebP stream is too large");
     }
     const auto size = static_cast<ULONG>(stats.cbSize.QuadPart);
     try {
         auto buffer = std::make_unique<uint8_t[]>(size);
         ULONG bytesRead;
         if (FAILED(stream->Read(buffer.get(), size, &bytesRead)) || bytesRead != size) {
-            lastError_ = L"Failed to read WebP stream";
-            return { };
+            throw IOException("Failed to read WebP stream");
         }
         return readFromMemory(buffer.get(), size);
     }
     catch (const std::bad_alloc&) {
-        lastError_ = L"Could not allocate memory for WebP image";
-        return { };
+        throw IOException("Could not allocate memory for WebP image");
     }
-}
-
-std::wstring WebpImageReader::getLastError() {
-    return lastError_;
 }

@@ -6,6 +6,7 @@
 #include "Core/Images/ImageLoader.h"
 #include "Core/Images/Utils.h"
 #include "Core/Utils/CoreUtils.h"
+#include "Core/Utils/IOException.h"
 #include "Func/GdiPlusInitializer.h"
 #include "Tests/TestHelpers.h"
 #include "atlheaders.h"
@@ -61,10 +62,7 @@ TEST_F(HeifImageReaderTest, ReadFromMemory) {
         uint8_t data[size] { };
 
         HeifImageReader reader;
-        auto img = reader.readFromMemory(data, size);
-
-        ASSERT_TRUE(!img);
-        EXPECT_FALSE(reader.getLastError().empty());
+        EXPECT_THROW(reader.readFromMemory(data, size), IOException);
     }
 }
 
@@ -75,7 +73,7 @@ TEST_F(HeifImageReaderTest, ReadFromStream) {
         auto [dataPtr, size] = ImageUtils::ExUtilReadFile(IuCoreUtils::Utf8ToWstring(fileName).c_str());
 
         ASSERT_TRUE(!!dataPtr);
-        IStream* stream = SHCreateMemStream(dataPtr.get(), size);
+        auto stream = ImageUtils::CreateMemStream(dataPtr.get(), static_cast<UINT>(size));
         ASSERT_TRUE(stream != nullptr);
         HeifImageReader reader;
         auto img = reader.readFromStream(stream);
@@ -84,7 +82,6 @@ TEST_F(HeifImageReaderTest, ReadFromStream) {
 
         EXPECT_EQ(640, img->getWidth());
         EXPECT_EQ(428, img->getHeight());
-        stream->Release();
     }
 }
 
@@ -92,7 +89,7 @@ TEST_F(HeifImageReaderTest, ReadAnimatedAvifWithoutPrimaryImage) {
     const auto fileName = IuCoreUtils::Utf8ToWstring(TestHelpers::resolvePath("Images/animated-no-primary.avif"));
     ImageLoader loader;
     auto fileImage = loader.loadFromFile(fileName.c_str());
-    ASSERT_TRUE(fileImage) << IuCoreUtils::WstringToUtf8(loader.getLastError());
+    ASSERT_TRUE(fileImage);
     EXPECT_EQ(480, fileImage->getWidth());
     EXPECT_EQ(270, fileImage->getHeight());
     EXPECT_TRUE(fileImage->isSrcMultiFrame());
@@ -101,7 +98,7 @@ TEST_F(HeifImageReaderTest, ReadAnimatedAvifWithoutPrimaryImage) {
     auto [data, size] = ImageUtils::ExUtilReadFile(fileName.c_str());
     ASSERT_TRUE(data);
     auto memoryImage = loader.loadFromMemory(data.get(), size, ImageFrameMode::ALL_FRAMES);
-    ASSERT_TRUE(memoryImage) << IuCoreUtils::WstringToUtf8(loader.getLastError());
+    ASSERT_TRUE(memoryImage);
     EXPECT_EQ(fileImage->getWidth(), memoryImage->getWidth());
     EXPECT_EQ(fileImage->getHeight(), memoryImage->getHeight());
     EXPECT_TRUE(memoryImage->isSrcMultiFrame());
@@ -117,7 +114,7 @@ TEST_F(HeifImageReaderTest, ReadAnimatedAvifWithoutPrimaryImage) {
     ASSERT_TRUE(stream);
     HeifImageReader reader(ImageFrameMode::ALL_FRAMES);
     auto streamImage = reader.readFromStream(stream);
-    ASSERT_TRUE(streamImage) << IuCoreUtils::WstringToUtf8(reader.getLastError());
+    ASSERT_TRUE(streamImage);
     EXPECT_EQ(fileImage->getWidth(), streamImage->getWidth());
     EXPECT_EQ(fileImage->getHeight(), streamImage->getHeight());
     EXPECT_TRUE(streamImage->isSrcMultiFrame());
@@ -139,6 +136,6 @@ TEST_F(HeifImageReaderTest, DecodeOnlyOneCycleOfRepeatingAvif) {
 
     ImageLoader loader;
     auto image = loader.loadFromMemory(data.get(), size, ImageFrameMode::ALL_FRAMES);
-    ASSERT_TRUE(image) << IuCoreUtils::WstringToUtf8(loader.getLastError());
+    ASSERT_TRUE(image);
     EXPECT_EQ(2u, image->frameCount());
 }

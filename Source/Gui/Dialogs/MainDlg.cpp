@@ -791,20 +791,14 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
     return 0;
 }
 
-LRESULT CMainDlg::OnCopyFileAsDataUri(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    CString fileName = getSelectedFileName();
+LRESULT CMainDlg::OnCopyFileAsDataUri(WORD /*wNotifyCode*/, WORD id, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
+    const CString fileName = getSelectedFileName();
     if (!fileName.IsEmpty()) {
-        if (!ImageUtils::CopyFileToClipboardInDataUriFormat(fileName, 0, 85, false)) {
-            GuiTools::LocalizedMessageBox(m_hWnd, _T("Failed to copy file to clipboard"), APP_NAME, MB_ICONERROR);
+        try {
+            ImageUtils::CopyFileToClipboardInDataUriFormat(m_hWnd, fileName, id == MENUITEM_COPYFILEASDATAURIHTML);
         }
-    }
-    return 0;
-}
-
-LRESULT CMainDlg::OnCopyFileAsDataUriHtml(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    CString fileName = getSelectedFileName();
-    if (!fileName.IsEmpty()) {
-        if (!ImageUtils::CopyFileToClipboardInDataUriFormat(fileName, 0, 85, true)) {
+        catch (const std::exception& ex) {
+            LOG(ERROR) << ex.what();
             GuiTools::LocalizedMessageBox(m_hWnd, _T("Failed to copy file to clipboard"), APP_NAME, MB_ICONERROR);
         }
     }

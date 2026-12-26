@@ -6,6 +6,8 @@
 #include <memory>
 #include <string>
 
+#include "Core/Utils/IOException.h"
+
 #include "3rdpart/GdiPlusH.h"
 #include "Core/Images/ImageLoader.h"
 
@@ -18,7 +20,6 @@ public:
     virtual std::unique_ptr<GdiPlusImage> readFromFile(const wchar_t* fileName) = 0;
     virtual std::unique_ptr<GdiPlusImage> readFromMemory(uint8_t* data, size_t size) = 0;
     virtual std::unique_ptr<GdiPlusImage> readFromStream(IStream* stream) = 0;
-    virtual std::wstring getLastError() = 0;
 
 protected:
     ImageFrameMode frameMode_;

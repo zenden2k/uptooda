@@ -214,11 +214,12 @@ bool ImageEditorWindow::saveDocument(ClipboardFormat clipboardFormat, bool saveA
         return true;
     } else if (clipboardFormat == ClipboardFormat::DataUri || clipboardFormat == ClipboardFormat::DataUriHtml) {
         try {
-            ImageUtils::CopyBitmapToClipboardInDataUriFormat(resultingBitmap_.get(), ImageUtils::sifPNG, 85,
+            ImageUtils::CopyBitmapToClipboardInDataUriFormat(m_hWnd, resultingBitmap_.get(), ImageUtils::sifPNG, 85,
                                                              clipboardFormat == ClipboardFormat::DataUriHtml);
         }
         catch (const std::exception& ex) {
             ServiceLocator::instance()->logger()->write(ILogger::logError, _T("Image Editor"), U2W(ex.what()));
+            return false;
         }
         return true;
     }

@@ -32,6 +32,17 @@ public:
     }
 };
 
+TEST_F(UtilsTest, ImageLoaderThrowsOnInvalidInput) {
+    ImageLoader loader;
+    uint8_t invalidImage[16] { };
+    uint8_t truncatedWebp[] = { 'R', 'I', 'F', 'F', 4, 0, 0, 0, 'W', 'E', 'B', 'P' };
+    EXPECT_THROW(loader.loadFromFile(L"missing-image-uptooda-test.png"), IOException);
+    EXPECT_THROW(loader.loadFromMemory(invalidImage, sizeof(invalidImage)), IOException);
+    EXPECT_THROW(loader.loadFromMemory(truncatedWebp, sizeof(truncatedWebp)), IOException);
+    EXPECT_THROW(loader.loadFromResource(nullptr, L"MissingImageResource", RT_RCDATA), IOException);
+    EXPECT_FALSE(BitmapFromResource(nullptr, L"MissingImageResource", RT_RCDATA));
+}
+
 TEST_F(UtilsTest, LoadAnimatedGifAndWebp) {
     struct TestImage {
         const char* Path;
@@ -175,18 +186,25 @@ TEST_F(UtilsTest, GetThumbnail) {
 
 
 }
+TEST_F(UtilsTest, CopyDataUriRejectsMissingFile) {
+    EXPECT_THROW(CopyFileToClipboardInDataUriFormat(nullptr, _T(""), false), IOException);
+}
+
+TEST_F(UtilsTest, CopyDataUriRejectsNullBitmap) {
+    EXPECT_THROW(CopyBitmapToClipboardInDataUriFormat(nullptr, nullptr, sifPNG, 85, true), IOException);
+}
+
 /*
 TEST_F(UtilsTest, CopyBitmapToClipboardInDataUriFormat) {
     const char* fileName = "file_with_const_size.png";
     std::unique_ptr<Bitmap> bm(Bitmap::FromFile(U2W(fileName)));
     ASSERT_TRUE(bm != nullptr);
-    bool res = CopyBitmapToClipboardInDataUriFormat(bm.get(), 1, 85); 
-    EXPECT_TRUE(res);
+    ASSERT_NO_THROW(CopyBitmapToClipboardInDataUriFormat(GetActiveWindow(), bm.get(), sifPNG, 85));
 
     waitFormatAvailable();
     
     CString clipboardText;
-    res = WinUtils::GetClipboardText(clipboardText, 0, true);
+    bool res = WinUtils::GetClipboardText(clipboardText, 0, true);
     ASSERT_TRUE(res);
     std::string clipboardTextA = W2U(clipboardText);
     std::string md5 = IuCoreUtils::CryptoUtils::CalcMD5HashFromString(clipboardTextA);
@@ -194,8 +212,7 @@ TEST_F(UtilsTest, CopyBitmapToClipboardInDataUriFormat) {
 
     
     // Test HTML format
-    res = CopyBitmapToClipboardInDataUriFormat(bm.get(), 1, 85, true);
-    EXPECT_TRUE(res);
+    ASSERT_NO_THROW(CopyBitmapToClipboardInDataUriFormat(GetActiveWindow(), bm.get(), sifPNG, 85, true));
     waitFormatAvailable();
     CString clipboardText2;
     res = WinUtils::GetClipboardText(clipboardText2, 0, true);

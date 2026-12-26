@@ -30,6 +30,7 @@ Lang/*.new
 .vs/
 .vscode/
 .idea/
+/.openidea/
 /Dist/Packages/
 /Dist/Releases/
 /Dist/Build_Release_Temp/
