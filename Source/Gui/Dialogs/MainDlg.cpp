@@ -35,8 +35,6 @@
 #include "Core/WinServerIconCache.h"
 #include "Func/ClipboardUtils.h"
 #include "Func/CmdLine.h"
-#include "Func/ImageEditorConfigurationProvider.h"
-#include "Func/IuCommonFunctions.h"
 #include "Func/MyUtils.h"
 #include "Func/WinUtils.h"
 #include "Gui/Components/MyFileDialog.h"
@@ -189,7 +187,7 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
     }
     else
     {
-        const int dpi = DPIHelper::GetDpiForDialog(m_hWnd);
+        const UINT dpi = DPIHelper::GetDpiForDialog(m_hWnd);
         auto* engineList = ServiceLocator::instance()->engineList();
 
         CString singleSelectedItem;
@@ -268,7 +266,6 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
                         mi.fMask |= MIIM_BITMAP;
                     }
                     searchSubMenu.InsertMenuItem(i, true, &mi);
-                    //searchSubMenu.AppendMenu(MF_STRING, , itemText,);
                     i++;
                 }
             }
@@ -322,8 +319,7 @@ LRESULT CMainDlg::OnEdit(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, B
     LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
     if(!FileName) return FALSE;
     using namespace ImageEditor;
-    ImageEditorConfigurationProvider configProvider;
-    ImageEditor::ImageEditorWindow imageEditor(FileName, &configProvider);
+    ImageEditor::ImageEditorWindow imageEditor(FileName);
     imageEditor.showUploadButton(false);
     imageEditor.showAddToWizardButton(false);
 
@@ -692,7 +688,7 @@ CString CMainDlg::getSelectedFileName() {
 
     LPCTSTR FileName = fileListView_.GetFileName(nCurItem);
     if ( !FileName ) {
-        return CString();
+        return {};
     }
 
     return FileName;
@@ -708,7 +704,7 @@ int CMainDlg::getSelectedFiles(std::vector<CString>& selectedFiles) {
         }
         selectedFiles.emplace_back(FileName);
     }
-    return selectedFiles.size();
+    return static_cast<int>(selectedFiles.size());
 }
 
 LRESULT CMainDlg::OnCopyFileToClipboard(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
@@ -751,16 +747,16 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
         return FALSE;
     }
 
-    if ( selectedFiles.size() == 1 ) {
-        CString FileName = selectedFiles[0];
-        CString fileExt = WinUtils::GetFileExt(FileName);
+    if (selectedFiles.size() == 1 ) {
+        const CString& fileName = selectedFiles[0];
+        CString fileExt = WinUtils::GetFileExt(fileName);
         IMyFileDialog::FileFilterArray filters = {
             { TR("Files") + CString(" *.") + fileExt, CString(_T("*.")) + fileExt },
             { TR("All files"), _T("*.*") }
         };
 
         auto dlg = MyFileDialogFactory::createFileDialog(m_hWnd, CString(), CString(), filters, false, false);
-        dlg->setFileName(WinUtils::GetOnlyFileName(FileName));
+        dlg->setFileName(WinUtils::GetOnlyFileName(fileName));
         fileExt.MakeLower();
         dlg->setDefaultExtension(fileExt);
         dlg->setFileTypeIndex(1);
@@ -769,7 +765,7 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
             return 0;
         }
 
-        if (!CopyFile(FileName, dlg->getFile(), false)) {
+        if (!CopyFile(fileName, dlg->getFile(), false)) {
             GuiTools::LocalizedMessageBox(m_hWnd, TR("Cannot copy file: ") + WinUtils::GetLastErrorAsString(), APP_NAME, MB_ICONERROR);
         }
     } else {
@@ -922,7 +918,7 @@ LRESULT CMainDlg::OnListViewBeginLabelEdit(int /*idCtrl*/, LPNMHDR pnmh, BOOL& /
 }
 
 void CMainDlg::UpdateStatusLabel() {
-    int selectedItemsCount = fileListView_.GetSelectedCount();
+    UINT selectedItemsCount = fileListView_.GetSelectedCount();
     int totalCount = fileListView_.GetItemCount();
     CString statusText;
 
@@ -945,12 +941,8 @@ void CMainDlg::UpdateStatusLabel() {
 
 LRESULT CMainDlg::OnPrintImages(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
     std::vector<CString> selectedFiles;
-    if (getSelectedFiles(selectedFiles)) {
-        CString fileName = selectedFiles[0];
-        bool isImageFile = ImageLoader::IsImage(fileName);
-        if (isImageFile) {
-            WinUtils::DisplaySystemPrintDialogForImage(selectedFiles, m_hWnd);
-        }
+    if (getSelectedFiles(selectedFiles) && !selectedFiles.empty() && ImageLoader::IsImage(selectedFiles[0])) {
+        WinUtils::DisplaySystemPrintDialogForImage(selectedFiles, m_hWnd);
     }
     return 0;
 }

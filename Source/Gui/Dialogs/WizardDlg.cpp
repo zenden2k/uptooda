@@ -52,7 +52,6 @@
 #include "Func/IuCommonFunctions.h"
 #include "Gui/Dialogs/QuickSetupDlg.h"
 #include "ImageEditor/Gui/ImageEditorWindow.h"
-#include "Func/ImageEditorConfigurationProvider.h"
 #include "Core/Logging.h"
 #include "Core/Images/Utils.h"
 #include "Core/Upload/UploadManager.h"
@@ -592,8 +591,7 @@ bool CWizardDlg::ParseCmdLine()
         if(CmdLine.GetNextFile(imageFileName, nIndex))
         {
             using namespace ImageEditor;
-            ImageEditorConfigurationProvider configProvider;
-            ImageEditor::ImageEditorWindow imageEditor(imageFileName, &configProvider);
+            ImageEditor::ImageEditorWindow imageEditor(imageFileName);
             imageEditor.showUploadButton(false);
             m_bShowWindow=false;
             ImageEditorWindow::DialogResult dr = imageEditor.DoModal(m_hWnd, nullptr, ImageEditorWindow::wdmWindowed);
@@ -2397,8 +2395,8 @@ bool CWizardDlg::CommonScreenshot(ScreenCapture::CaptureMode mode)
 
     if(result && ( (mode == cmRectangles && !Settings.ScreenshotSettings.UseOldRegionScreenshotMethod) || (!fromTray && Settings.ScreenshotSettings.OpenInEditor ) || (fromTray && Settings.TrayIconSettings.TrayScreenshotAction == TRAY_SCREENSHOT_OPENINEDITOR) ))
     {
-        ImageEditorConfigurationProvider configProvider;
-        ImageEditor::ImageEditorWindow imageEditor(result, mode == cmFreeform ||   mode == cmActiveWindow, &configProvider, uploadEngineManager_);
+        ImageEditor::ImageEditorWindow imageEditor(result, mode == cmFreeform || mode == cmActiveWindow,
+                                                   uploadEngineManager_);
         imageEditor.setInitialDrawingTool((mode == cmRectangles && !Settings.ScreenshotSettings.UseOldRegionScreenshotMethod) ? ImageEditor::DrawingToolType::dtCrop : ImageEditor::DrawingToolType::dtBrush);
         imageEditor.showUploadButton(fromTray);
         imageEditor.setScreenshotData(screenshotData);

@@ -33,7 +33,6 @@
 #include "ScreenCapture/ScreenRecorder/FFMpegOptionsManager.h"
 #include "RegionSelect.h"
 #include "ImageEditor/Gui/ImageEditorWindow.h"
-#include "Func/ImageEditorConfigurationProvider.h"
 #include "ScreenCapture/WindowsHider.h"
 #include "Gui/Helpers/DPIHelper.h"
 
@@ -239,7 +238,6 @@ LRESULT CScreenRecordingDlg::OnClickedSelectRegion(WORD wNotifyCode, WORD wID, H
 
     WindowsHider hider(m_hWnd);
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
-    ImageEditorConfigurationProvider configProvider;
 
     CScreenCaptureEngine engine;
     engine.captureScreen(false);
@@ -251,7 +249,7 @@ LRESULT CScreenRecordingDlg::OnClickedSelectRegion(WORD wNotifyCode, WORD wID, H
     if (!res) {
         return 0;
     }
-    ImageEditorWindow imageEditor(res, false, &configProvider, nullptr, true);
+    ImageEditorWindow imageEditor(res, false, nullptr, true);
     imageEditor.setInitialDrawingTool(ImageEditor::DrawingToolType::dtCrop);
 
     auto dialogResult = imageEditor.DoModal(m_hWnd, nullptr, ImageEditorWindow::wdmFullscreen);

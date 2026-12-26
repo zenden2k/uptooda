@@ -19,12 +19,11 @@
 #include "resource.h"
 
 class UploadEngineManager;
+class WtlGuiSettings;
 
 namespace ImageEditor {
 
 class ColorsDelegate;
-
-class ConfigurationProvider;
 
 class ImageEditorWindow : public CWindowImpl<ImageEditorWindow>, CMessageFilter {
 public:
@@ -137,9 +136,8 @@ public:
     CImageEditorView m_view;
 
     ImageEditorWindow(std::shared_ptr<Gdiplus::Bitmap> bitmap, bool hasTransparentPixels,
-                      ConfigurationProvider* configurationProvider /* = 0*/, UploadEngineManager* uploadEngineManager,
-                      bool onlySelectRegion = false);
-    ImageEditorWindow(CString imageFileName, ConfigurationProvider* configurationProvider /* = 0*/);
+                      UploadEngineManager* uploadEngineManager, bool onlySelectRegion = false);
+    explicit ImageEditorWindow(CString imageFileName);
     ~ImageEditorWindow() override;
     void setInitialDrawingTool(DrawingToolType dt);
     void showUploadButton(bool show);
@@ -284,6 +282,7 @@ private:
     LRESULT OnDrawBorderChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnCancel(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 
+    WtlGuiSettings& settings_;
     Toolbar horizontalToolbar_;
     Toolbar verticalToolbar_;
     std::unique_ptr<ImageEditor::Canvas> canvas_;
@@ -311,10 +310,8 @@ private:
     HWND cropToolTip_;
     int imageQuality_;
     bool allowAltTab_;
-    ServerProfile searchEngine_;
     std::shared_ptr<Gdiplus::Bitmap> resultingBitmap_;
     std::wstring windowTitle_;
-    ConfigurationProvider* configurationProvider_;
     TextParamsWindow textParamsWindow_;
     HACCEL accelerators_;
     HMODULE richeditLib_;
@@ -371,84 +368,6 @@ private:
     std::string getUploadButtonText() const;
     bool wasOpenedAfterScreenshot() const;
     CString makeFileName() const;
-};
-
-class ConfigurationProvider {
-public:
-    ConfigurationProvider() {
-        penSize_ = 12;
-        roundingRadius_ = 5;
-        allowAltTab_ = false;
-        memset(&font_, 0, sizeof(font_));
-        fillTextBackground_ = false;
-        arrowMode_ = 0;
-        invertSelection_ = false;
-        blurRadius_ = 1.0f;
-        closeWindowAfterActionInFullScreen_ = false;
-    }
-    virtual ~ConfigurationProvider() = default;
-    virtual void saveConfiguration() { }
-    void setForegroundColor(Gdiplus::Color color) { foregroundColor_ = color; }
-    Gdiplus::Color foregroundColor() const { return foregroundColor_; }
-    void setBackgroundColor(Gdiplus::Color color) { backgroundColor_ = color; }
-    Gdiplus::Color backgroundColor() const { return backgroundColor_; }
-    void setTextColor(Gdiplus::Color color) { textColor_ = color; }
-    Gdiplus::Color textColor() const { return textColor_; }
-
-    void setStepForegroundColor(Gdiplus::Color color) { stepForegroundColor_ = color; }
-    Gdiplus::Color stepForegroundColor() const { return stepForegroundColor_; }
-    void setStepBackgroundColor(Gdiplus::Color color) { stepBackgroundColor_ = color; }
-    Gdiplus::Color stepBackgroundColor() const { return stepBackgroundColor_; }
-
-    void setPenSize(int size) { penSize_ = size; }
-    int penSize() const { return penSize_; }
-    void setRoundingRadius(int radius) { roundingRadius_ = radius; }
-    int roundingRadius() const { return roundingRadius_; }
-    void setBlurRadius(float radius) { blurRadius_ = radius; }
-    float blurRadius() const { return blurRadius_; }
-
-    bool allowAltTab() const { return allowAltTab_; }
-    void setFont(const LOGFONT& font) { font_ = font; }
-    LOGFONT font() const { return font_; }
-    void setSearchEngine(const ServerProfile& se) { searchEngine_ = se; }
-    const ServerProfile& searchEngine() const { return searchEngine_; }
-    void setFillTextBackground(bool fill) { fillTextBackground_ = fill; }
-    bool fillTextBackground() const { return fillTextBackground_; }
-
-    void setInvertSelection(bool invert) { invertSelection_ = invert; }
-    bool invertSelection() const { return invertSelection_; }
-    void setArrowMode(int mode) { arrowMode_ = mode; }
-    int getArrowMode() const { return arrowMode_; }
-
-    void setSpeechBalloonShape(SpeechBalloonShape shape) {
-        speechBalloonShape_ = shape;
-    }
-    SpeechBalloonShape getSpeechBalloonShape() const {
-        return speechBalloonShape_;
-    }
-
-    void setCloseWindowAfterActionInFullScreen(bool enable) { closeWindowAfterActionInFullScreen_ = enable; }
-
-    bool getCloseWindowAfterActionInFullScreen() const { return closeWindowAfterActionInFullScreen_; }
-
-    bool getDrawBorder() const { return drawBorder_; }
-    void setDrawBorder(bool val) { drawBorder_ = val; }
-
-protected:
-    Gdiplus::Color foregroundColor_, backgroundColor_, textColor_ { 255, 0, 0, 0 }, stepForegroundColor_,
-        stepBackgroundColor_;
-    int penSize_;
-    int roundingRadius_;
-    float blurRadius_;
-    int arrowMode_;
-    SpeechBalloonShape speechBalloonShape_ = SpeechBalloonShape::ELLIPSE;
-    LOGFONT font_;
-    bool allowAltTab_;
-    bool closeWindowAfterActionInFullScreen_;
-    ServerProfile searchEngine_;
-    bool fillTextBackground_;
-    bool invertSelection_;
-    bool drawBorder_ = true;
 };
 
 }

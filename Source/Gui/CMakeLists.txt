@@ -123,7 +123,6 @@ set(SRC_LIST
         ../3rdpart/vkCodes.cpp
         ../3rdpart/WinHotkeyCtrl.cpp
         ../Func/Common.cpp
-        ../Func/ImageEditorConfigurationProvider.cpp
         ../Func/IuCommonFunctions.cpp
         ../Func/LangClass.cpp
         ../Func/MyDataObject.cpp
@@ -300,7 +299,6 @@ set(HEADER_LIST
         ../3rdpart/WinHotkeyCtrl.h
         ../3rdpart/FastGaussianBlurTemplate.h
         ../Func/Common.h
-        ../Func/ImageEditorConfigurationProvider.h
         ../Func/IuCommonFunctions.h
         ../Func/LangClass.h
         ../Func/MyDataObject.h

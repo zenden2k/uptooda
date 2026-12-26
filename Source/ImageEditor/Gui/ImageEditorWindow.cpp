@@ -26,30 +26,27 @@ const auto UPLOAD_BUTTON_MAX_LENGTH = 35;
 
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 ImageEditorWindow::ImageEditorWindow(std::shared_ptr<Gdiplus::Bitmap> bitmap, bool hasTransparentPixels,
-                                     ConfigurationProvider* configurationProvider,
                                      UploadEngineManager* uploadEngineManager, bool onlySelectRegion) :
+    settings_(*ServiceLocator::instance()->settings<WtlGuiSettings>()),
     horizontalToolbar_(Toolbar::orHorizontal, !onlySelectRegion), verticalToolbar_(Toolbar::orVertical),
     uploadEngineManager_(uploadEngineManager) {
     currentDoc_ = std::make_unique<ImageEditor::Document>(std::move(bitmap), hasTransparentPixels);
-    configurationProvider_ = configurationProvider;
     askBeforeClose_ = true;
     allowAltTab_ = false;
     onlySelectRegion_ = onlySelectRegion;
 
-    auto settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
-    serverDisplayName_
-        = CUploadEngineListBase::getServerDisplayName(settings->quickScreenshotServer.getByIndex(0).uploadEngineData());
+    serverDisplayName_ = CUploadEngineListBase::getServerDisplayName(settings_.quickScreenshotServer.getByIndex(0).uploadEngineData());
 
     init();
 }
 
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
-ImageEditorWindow::ImageEditorWindow(CString imageFileName, ConfigurationProvider* configurationProvider) :
-    horizontalToolbar_(Toolbar::orHorizontal), verticalToolbar_(Toolbar::orVertical), uploadEngineManager_(nullptr) {
+ImageEditorWindow::ImageEditorWindow(CString imageFileName) :
+    settings_(*ServiceLocator::instance()->settings<WtlGuiSettings>()), horizontalToolbar_(Toolbar::orHorizontal),
+    verticalToolbar_(Toolbar::orVertical), uploadEngineManager_(nullptr) {
     currentDoc_ = std::make_unique<ImageEditor::Document>(imageFileName);
 
     sourceFileName_ = imageFileName;
-    configurationProvider_ = configurationProvider;
     askBeforeClose_ = true;
     allowAltTab_ = false;
     init();
@@ -138,22 +135,9 @@ void ImageEditorWindow::init() {
     item2.hint = TR("Pixelation");
     subMenuItems_[DrawingToolType::dtPixelateRectangle] = item2;
 
-    /*SubMenuItem textItem;
-    textItem.parentCommand = ID_TEXT;
-    textItem.icon = loadToolbarIcon(IDB_ICONTOOLTEXTPNG);
-    textItem.command = ID_TEXT;
-    textItem.hint = TR("Text");
-    subMenuItems_[DrawingToolType::dtText] = textItem;
-
-    textItem.icon = loadToolbarIcon(IDB_ICONTOOLSPEECHBALLOON);
-    textItem.command = ID_SPEECHBALLOON;
-    textItem.hint = TR("Speech balloon");
-    subMenuItems_[DrawingToolType::dtSpeechBalloon] = textItem;*/
-
     selectedSubMenuItems_[ID_RECTANGLE] = ID_RECTANGLE;
     selectedSubMenuItems_[ID_FILLEDRECTANGLE] = ID_FILLEDRECTANGLE;
     selectedSubMenuItems_[ID_BLURRINGRECTANGLE] = ID_BLURRINGRECTANGLE;
-    // selectedSubMenuItems_[ID_TEXT] = ID_TEXT;
 
     drawingToolsHotkeys_[kMoveKey] = ID_MOVE /*DrawingToolType::dtMove*/;
     drawingToolsHotkeys_[kBrushKey] = ID_BRUSH /*DrawingToolType::dtBrush*/;
@@ -482,26 +466,26 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
 
     textParamsWindow_.Create(m_hWnd);
 
-    if (configurationProvider_) {
-        canvas_->setPenSize(configurationProvider_->penSize());
-        canvas_->setForegroundColor(configurationProvider_->foregroundColor());
-        canvas_->setBackgroundColor(configurationProvider_->backgroundColor());
-        canvas_->setTextColor(configurationProvider_->textColor());
-        canvas_->setFont(configurationProvider_->font());
-        canvas_->setRoundingRadius(configurationProvider_->roundingRadius());
-        canvas_->setBlurRadius(configurationProvider_->blurRadius());
-        canvas_->setFillTextBackground(configurationProvider_->fillTextBackground());
-        canvas_->setInvertSelection(configurationProvider_->invertSelection());
-        canvas_->setStepColors(configurationProvider_->stepForegroundColor(),
-                               configurationProvider_->stepBackgroundColor());
-        canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(configurationProvider_->getArrowMode()));
-        canvas_->setSpeechBalloonShape(configurationProvider_->getSpeechBalloonShape());
-        canvas_->setDrawBorder(configurationProvider_->getDrawBorder());
-        allowAltTab_ = configurationProvider_->allowAltTab();
-        textParamsWindow_.setFont(configurationProvider_->font());
-        textParamsWindow_.setTextColor(configurationProvider_->textColor());
-        searchEngine_ = configurationProvider_->searchEngine();
-    }
+    const auto& editorSettings = settings_.ImageEditorSettings;
+    canvas_->setPenSize(editorSettings.PenSize);
+    canvas_->setForegroundColor(editorSettings.ForegroundColor);
+    canvas_->setBackgroundColor(editorSettings.BackgroundColor);
+    canvas_->setTextColor(editorSettings.TextColor);
+    canvas_->setFont(editorSettings.Font);
+    canvas_->setRoundingRadius(editorSettings.RoundingRadius);
+    canvas_->setBlurRadius(editorSettings.BlurRadius);
+    canvas_->setFillTextBackground(editorSettings.FillTextBackground);
+    canvas_->setInvertSelection(editorSettings.InvertSelection);
+    canvas_->setStepColors(editorSettings.StepForegroundColor, editorSettings.StepBackgroundColor);
+    canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(editorSettings.ArrowType));
+    canvas_->setSpeechBalloonShape(editorSettings.SpeechBalloonShape
+                                           == static_cast<int>(SpeechBalloonShape::ROUNDED_RECTANGLE)
+                                       ? SpeechBalloonShape::ROUNDED_RECTANGLE
+                                       : SpeechBalloonShape::ELLIPSE);
+    canvas_->setDrawBorder(editorSettings.DrawBorder);
+    allowAltTab_ = editorSettings.AllowAltTab;
+    textParamsWindow_.setFont(editorSettings.Font);
+    textParamsWindow_.setTextColor(editorSettings.TextColor);
     m_view.setCanvas(canvas_.get());
     createToolbars();
     RECT horToolbarRect;
@@ -982,16 +966,14 @@ LRESULT ImageEditorWindow::OnDropDownMouseDown(UINT /*uMsg*/, WPARAM wParam, LPA
     } else if (item->command == ID_MOREACTIONS) {
         showMoreActionsDropdownMenu(item);
     } else if (item->command == ID_UPLOAD) {
-        auto serviceLocator = ServiceLocator::instance();
-        auto* settings = serviceLocator->settings<WtlGuiSettings>();
         CServerSelectorControl serverSelectorControl(uploadEngineManager_, false, false);
         serverSelectorControl.setServersMask(CUploadEngineData::TypeImageServer | CUploadEngineData::TypeFileServer);
         serverSelectorControl.setTitle(TR("Server for quick screenshot uploading"));
-        serverSelectorControl.setServerProfile(settings->quickScreenshotServer.getByIndex(0));
+        serverSelectorControl.setServerProfile(settings_.quickScreenshotServer.getByIndex(0));
         RECT rc = item->rect;
         horizontalToolbar_.ClientToScreen(&rc);
         serverSelectorControl.showPopup(m_hWnd, rc, true);
-        settings->quickScreenshotServer.getByIndex(0) = serverSelectorControl.serverProfile();
+        settings_.quickScreenshotServer.getByIndex(0) = serverSelectorControl.serverProfile();
         serverDisplayName_
             = CUploadEngineListBase::getServerDisplayName(serverSelectorControl.serverProfile().uploadEngineData());
         item->title = U2WC(getUploadButtonText());
@@ -1082,7 +1064,7 @@ void ImageEditorWindow::createToolbars() {
         }
 
         const std::string searchButtonText
-            = str(IuStringUtils::Format(_("Search on %s")) % searchEngine_.serverName());
+            = str(IuStringUtils::Format(_("Search on %s")) % settings_.imageSearchServer.serverName());
         std::string searchFormatStr = doClose ? _("Search on %1% and close (%2%)") : _("Search on %1% (%2%)");
         if (canCloseAfterAction()) {
             searchFormatStr += "\r\n\r\n";
@@ -1090,7 +1072,7 @@ void ImageEditorWindow::createToolbars() {
         }
 
         const std::string searchButtonHint
-            = str(IuStringUtils::Format(searchFormatStr) % searchEngine_.serverName() % "Ctrl+F");
+            = str(IuStringUtils::Format(searchFormatStr) % settings_.imageSearchServer.serverName() % "Ctrl+F");
 
         horizontalToolbar_.addButton(Toolbar::Item(U2W(searchButtonText), loadToolbarIcon(IDB_ICONSEARCH),
                                                    ID_SEARCHBYIMAGE, U2W(searchButtonHint), Toolbar::itComboButton));
@@ -1432,7 +1414,7 @@ void ImageEditorWindow::updateSearchButton() {
     int buttonIndex = horizontalToolbar_.getItemIndexByCommand(ID_SEARCHBYIMAGE);
     if (buttonIndex != -1) {
         Toolbar::Item* item = horizontalToolbar_.getItem(buttonIndex);
-        CString searchEngineName = U2W(searchEngine_.serverName());
+        CString searchEngineName = U2W(settings_.imageSearchServer.serverName());
         item->title.Format(TR("Search on %s"), searchEngineName.GetString());
         horizontalToolbar_.AutoSize();
         // horizontalToolbar_.Invalidate(FALSE);
@@ -1635,7 +1617,7 @@ LRESULT ImageEditorWindow::OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWnd
         for (const auto& engine : *engineList) {
             if (engine->hasType(CUploadEngineData::TypeSearchByImageServer)) {
                 if (i == serverIndex) {
-                    searchEngine_ = ServerProfile(engine->Name);
+                    settings_.imageSearchServer = ServerProfile(engine->Name);
 
                     break;
                 }
@@ -1644,7 +1626,7 @@ LRESULT ImageEditorWindow::OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWnd
         }
     }
 
-    if (searchEngine_.isNull()) {
+    if (settings_.imageSearchServer.isNull()) {
         return 0;
     }
 
@@ -1655,7 +1637,7 @@ LRESULT ImageEditorWindow::OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWnd
         return 0;
     }
     auto uploadManager = ServiceLocator::instance()->uploadManager();
-    CSearchByImageDlg dlg(uploadManager, searchEngine_, fileName);
+    CSearchByImageDlg dlg(uploadManager, settings_.imageSearchServer, fileName);
     if (dlg.DoModal(m_hWnd) == IDOK) {
         if (canCloseAfterAction() && (closeFlag ^ checkCloseWindowAfterAction())) {
             EndDialog(drSearch);
@@ -1733,10 +1715,6 @@ bool ImageEditorWindow::onSaveAs(bool closeFlag) {
     outFileName_ = dlg->getFile();
 
     if (saveDocument(ClipboardFormat::None, true)) {
-        auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
-        /*setSuggestedFileName(IuCommonFunctions::GenerateFileName(settings->ScreenshotSettings.FilenameTemplate,
-           ++IuCommonFunctions::screenshotIndex, CPoint(canvas_->currentDocument()->getWidth(),
-           canvas_->currentDocument()->getHeight())));*/
         if (canCloseAfterAction() && (closeFlag ^ checkCloseWindowAfterAction())) {
             EndDialog(drSave);
         }
@@ -1745,24 +1723,21 @@ bool ImageEditorWindow::onSaveAs(bool closeFlag) {
 }
 
 void ImageEditorWindow::saveSettings() {
-    if (configurationProvider_) {
-        configurationProvider_->setPenSize(canvas_->getPenSize());
-        configurationProvider_->setForegroundColor(canvas_->getForegroundColor());
-        configurationProvider_->setBackgroundColor(canvas_->getBackgroundColor());
-        configurationProvider_->setTextColor(canvas_->getTextColor());
-        configurationProvider_->setFont(canvas_->getFont());
-        configurationProvider_->setRoundingRadius(canvas_->getRoundingRadius());
-        configurationProvider_->setBlurRadius(canvas_->getBlurRadius());
-        configurationProvider_->setSearchEngine(searchEngine_);
-        configurationProvider_->setFillTextBackground(canvas_->getFillTextBackground());
-        configurationProvider_->setInvertSelection(canvas_->getInvertSelection());
-        configurationProvider_->setStepForegroundColor(canvas_->getStepForegroundColor());
-        configurationProvider_->setStepBackgroundColor(canvas_->getStepBackgroundColor());
-        configurationProvider_->setArrowMode(static_cast<int>(canvas_->getArrowMode()));
-        configurationProvider_->setSpeechBalloonShape(canvas_->getSpeechBalloonShape());
-        configurationProvider_->setDrawBorder(canvas_->getDrawBorder());
-        configurationProvider_->saveConfiguration();
-    }
+    auto& editorSettings = settings_.ImageEditorSettings;
+    editorSettings.PenSize = canvas_->getPenSize();
+    editorSettings.ForegroundColor = canvas_->getForegroundColor();
+    editorSettings.BackgroundColor = canvas_->getBackgroundColor();
+    editorSettings.TextColor = canvas_->getTextColor();
+    editorSettings.Font = canvas_->getFont();
+    editorSettings.RoundingRadius = canvas_->getRoundingRadius();
+    editorSettings.BlurRadius = canvas_->getBlurRadius();
+    editorSettings.FillTextBackground = canvas_->getFillTextBackground();
+    editorSettings.InvertSelection = canvas_->getInvertSelection();
+    editorSettings.StepForegroundColor = canvas_->getStepForegroundColor();
+    editorSettings.StepBackgroundColor = canvas_->getStepBackgroundColor();
+    editorSettings.DrawBorder = canvas_->getDrawBorder();
+    editorSettings.ArrowType = static_cast<int>(canvas_->getArrowMode());
+    editorSettings.SpeechBalloonShape = static_cast<int>(canvas_->getSpeechBalloonShape());
 }
 
 bool ImageEditorWindow::copyBitmapToClipboard(ClipboardFormat format, bool closeFlag) {
@@ -2135,7 +2110,7 @@ void ImageEditorWindow::createIcons() {
 }
 
 bool ImageEditorWindow::checkCloseWindowAfterAction() const {
-    return wasOpenedAfterScreenshot() && configurationProvider_->getCloseWindowAfterActionInFullScreen()
+    return wasOpenedAfterScreenshot() && settings_.ImageEditorSettings.CloseWindowAfterActionInFullScreen
         && sourceFileName_.IsEmpty();
 }
 
@@ -2152,8 +2127,7 @@ std::string ImageEditorWindow::getUploadButtonText() const {
 bool ImageEditorWindow::wasOpenedAfterScreenshot() const { return displayMode_ == wdmFullscreen; }
 
 CString ImageEditorWindow::makeFileName() const {
-    const auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
-    const ScreenshotSettingsStruct& screenshotSettings = settings->ScreenshotSettings;
+    const ScreenshotSettingsStruct& screenshotSettings = settings_.ScreenshotSettings;
     CString suggestingFileName;
 
     if (sourceFileName_.IsEmpty()) {
