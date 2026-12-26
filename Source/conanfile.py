@@ -13,7 +13,10 @@ class ImageUploaderRecipe(ConanFile):
 		"ffmpeg/*:disable_all_encoders": True,
 		"ffmpeg/*:disable_all_muxers": True,
 		"ffmpeg/*:with_programs": False,
-		"ffmpeg/*:disable_protocols": True,
+		# Frame grabbing only needs local files. RTSP and SDP both pull in rtsp.o.
+		"ffmpeg/*:disable_all_protocols": True,
+		"ffmpeg/*:enable_protocols": "file",
+		"ffmpeg/*:disable_demuxers": "rtsp,sdp,rtp,sap",
 		"ffmpeg/*:with_libmp3lame": False,
 		"ffmpeg/*:with_libfdk_aac": False,
 		"ffmpeg/*:avdevice": False,
@@ -76,7 +79,7 @@ class ImageUploaderRecipe(ConanFile):
         self.requires("gumbo-parser/0.10.1@zenden2k/stable")
         self.requires("squirrel/3.0.0@zenden2k/stable")
         self.requires("tinyxml2/11.0.0", force=True)
-        self.requires("ffmpeg/5.1.3")
+        self.requires("ffmpeg/9.1")
         self.requires("libidn2/2.3.8", force=True)
 
         self.requires("openssl/1.1.1w", force=True)

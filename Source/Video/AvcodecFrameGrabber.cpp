@@ -407,7 +407,7 @@ public:
             timestamp = pFrame->best_effort_timestamp;
             const bool atTarget
                 = timestamp == AV_NOPTS_VALUE || av_compare_ts(timestamp, stream->time_base, targetTime, timeBase) >= 0;
-            if (seekToKeyFrame ? pFrame->key_frame != 0 : atTarget) {
+            if (seekToKeyFrame ? (pFrame->flags & AV_FRAME_FLAG_KEY) != 0 : atTarget) {
                 break;
             }
         }
