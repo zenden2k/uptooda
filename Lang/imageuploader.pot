@@ -377,16 +377,23 @@ msgstr ""
 msgid "Aero only (Windows Vista or later)"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:132
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
 msgid "Align center"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:130
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Align left"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:131
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
 msgid "Align right"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:47
+msgid "Alignment"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:145
@@ -482,11 +489,10 @@ msgstr ""
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:335
 msgid "Apply crop"
 msgstr ""
 
@@ -583,6 +589,10 @@ msgstr ""
 msgid "Backend:"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:27
+msgid "Background color"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:50
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:64
 msgid "Background color:"
@@ -606,8 +616,7 @@ msgstr ""
 msgid "Bitrate:"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:223
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:33
 msgid "Blur radius"
 msgstr ""
 
@@ -651,6 +660,7 @@ msgstr ""
 msgid "Brush"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:336
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:32
@@ -675,7 +685,6 @@ msgstr ""
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
 msgid "Cancel"
 msgstr ""
 
@@ -1323,6 +1332,20 @@ msgstr ""
 msgid "Do nothing"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+msgid "Dock options"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:217
+msgid "Hide options"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:194
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:196
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:214
+msgid "Undock options"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2891
 msgid "Documentation"
 msgstr ""
@@ -1354,7 +1377,7 @@ msgstr ""
 msgid "Downloading file "
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:267
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:37
 msgid "Draw border"
 msgstr ""
 
@@ -1392,9 +1415,9 @@ msgstr ""
 msgid "Edit login credentials..."
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:127
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
 msgid "Ellipse"
 msgstr ""
 
@@ -1680,8 +1703,12 @@ msgstr ""
 msgid "Filesize: "
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:257
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:49
 msgid "Fill background"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:134
+msgid "Filled arrow"
 msgstr ""
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
@@ -1760,7 +1787,11 @@ msgstr ""
 msgid "Folder:"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:232
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:43
+msgid "Font"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:51
 msgid "Font size:"
 msgstr ""
 
@@ -1768,6 +1799,10 @@ msgstr ""
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:48
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
 msgid "Font..."
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:25
+msgid "Foreground color"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:41
@@ -1830,6 +1865,7 @@ msgstr ""
 msgid "Generating image..."
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:258
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
@@ -2069,7 +2105,7 @@ msgstr ""
 msgid "Information about file \"%s\" :"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:247
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:53
 msgid "Initial value:"
 msgstr ""
 
@@ -2097,7 +2133,7 @@ msgid ""
 "https,etc)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:262
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:35
 msgid "Invert selection"
 msgstr ""
 
@@ -2160,8 +2196,7 @@ msgstr ""
 msgid "Line"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:207
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:29
 msgid "Line thickness"
 msgstr ""
 
@@ -2279,6 +2314,7 @@ msgstr ""
 msgid "Monitor:"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:257
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
@@ -2415,6 +2451,10 @@ msgstr ""
 msgid "Older than 30 days"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:135
+msgid "Open arrow"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
 msgstr ""
@@ -2483,6 +2523,7 @@ msgstr ""
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:427
 msgid "Options"
 msgstr ""
 
@@ -2806,16 +2847,15 @@ msgstr ""
 msgid "Rotate or flip"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:128
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
 msgid "Rounded rectangle"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:215
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:219
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:31
 msgid "Rounding radius"
 msgstr ""
 
@@ -3165,6 +3205,10 @@ msgstr ""
 msgid "Settings..."
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:41
+msgid "Shape"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:50
 msgid "Shell context menu integration"
 msgstr ""
@@ -3402,6 +3446,7 @@ msgstr ""
 msgid "Text Settings:"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:45
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
 msgid "Text color"
 msgstr ""
@@ -3602,7 +3647,7 @@ msgstr ""
 msgid "Type"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:275
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:39
 msgid "Type of arrow"
 msgstr ""
 

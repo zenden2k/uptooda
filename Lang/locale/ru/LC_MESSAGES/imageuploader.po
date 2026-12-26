@@ -385,17 +385,24 @@ msgstr "Совет:"
 msgid "Aero only (Windows Vista or later)"
 msgstr "Только для Aero (Windows Vista и новее)"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:132
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
 msgid "Align center"
 msgstr "Выравнивание по центру"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:130
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Align left"
 msgstr "Выравнивание по левому краю"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:131
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
 msgid "Align right"
 msgstr "Выравнивание по правому краю"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:47
+msgid "Alignment"
+msgstr "Выравнивание"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:145
 msgctxt "serverlist.servertype"
@@ -493,11 +500,10 @@ msgstr "Настройки внешнего вида"
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "Применить"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:335
 msgid "Apply crop"
 msgstr "Применить обрезку"
 
@@ -598,6 +604,10 @@ msgstr "Автоматически проверять обновления"
 msgid "Backend:"
 msgstr "Бэкенд:"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:27
+msgid "Background color"
+msgstr "Цвет фона"
+
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:50
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:64
 msgid "Background color:"
@@ -621,8 +631,7 @@ msgstr "Бета-тестерам:"
 msgid "Bitrate:"
 msgstr "Битрейт:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:223
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:33
 msgid "Blur radius"
 msgstr "Радиус размытия"
 
@@ -666,6 +675,7 @@ msgstr "Обзор..."
 msgid "Brush"
 msgstr "Кисть"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:336
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:32
@@ -690,7 +700,6 @@ msgstr "Кисть"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
 msgid "Cancel"
 msgstr "Отмена"
 
@@ -1354,6 +1363,20 @@ msgstr "Не запускать новые копии программы из т
 msgid "Do nothing"
 msgstr "Нет действия"
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+msgid "Dock options"
+msgstr "Закрепить панель параметров"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:217
+msgid "Hide options"
+msgstr "Скрыть панель параметров"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:194
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:196
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:214
+msgid "Undock options"
+msgstr "Открепить панель параметров"
+
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2891
 msgid "Documentation"
 msgstr "Документация"
@@ -1385,7 +1408,7 @@ msgstr "Скачано: "
 msgid "Downloading file "
 msgstr "Скачивание файла "
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:267
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:37
 msgid "Draw border"
 msgstr "Обводить в рамку"
 
@@ -1423,9 +1446,9 @@ msgstr "Редактировать..."
 msgid "Edit login credentials..."
 msgstr "Изменить учетные данные..."
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:127
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
 msgid "Ellipse"
 msgstr "Эллипс"
 
@@ -1718,9 +1741,13 @@ msgstr "Всего файлов:"
 msgid "Filesize: "
 msgstr "Размер файла: "
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:257
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:49
 msgid "Fill background"
 msgstr "Залить фон"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:134
+msgid "Filled arrow"
+msgstr "Закрашенная стрелка"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
@@ -1798,7 +1825,11 @@ msgstr "Папка/альбом:"
 msgid "Folder:"
 msgstr "Папка:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:232
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:43
+msgid "Font"
+msgstr "Шрифт"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:51
 msgid "Font size:"
 msgstr "Шрифт:"
 
@@ -1807,6 +1838,10 @@ msgstr "Шрифт:"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
 msgid "Font..."
 msgstr "Шрифт..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:25
+msgid "Foreground color"
+msgstr "Основной цвет"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:41
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:36
@@ -1868,6 +1903,7 @@ msgstr "Основные"
 msgid "Generating image..."
 msgstr "Генерирование изображения..."
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:258
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
@@ -2109,7 +2145,7 @@ msgstr "Информация о файле"
 msgid "Information about file \"%s\" :"
 msgstr "Информация о файле \"%s\" :"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:247
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:53
 msgid "Initial value:"
 msgstr "Нач. значение:"
 
@@ -2139,7 +2175,7 @@ msgstr ""
 "Недопустимый URL источника '%s'. Нужно ввести полный URL, включая схему "
 "(http,https и т.п.)"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:262
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:35
 msgid "Invert selection"
 msgstr "Инвертировать выделение"
 
@@ -2204,8 +2240,7 @@ msgstr "Библиотеки:"
 msgid "Line"
 msgstr "Линия"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:207
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:29
 msgid "Line thickness"
 msgstr "Толщина линии"
 
@@ -2325,6 +2360,7 @@ msgstr "Монитор"
 msgid "Monitor:"
 msgstr "Монитор:"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:257
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
@@ -2461,6 +2497,10 @@ msgstr "OK"
 msgid "Older than 30 days"
 msgstr "Старше 30 дней"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:135
+msgid "Open arrow"
+msgstr "Открытая стрелка"
+
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
 msgstr "Открыть страницу загрузки"
@@ -2529,6 +2569,7 @@ msgstr "Операция была прервана пользователем."
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:427
 msgid "Options"
 msgstr "Опции"
 
@@ -2858,16 +2899,15 @@ msgstr "Повернуть против часовой стрелки (-90°)"
 msgid "Rotate or flip"
 msgstr "Повернуть или отразить"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:128
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
 msgid "Rounded rectangle"
 msgstr "Скругленный прямоугольник"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:215
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:219
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:31
 msgid "Rounding radius"
 msgstr "Радиус закругления"
 
@@ -3217,6 +3257,10 @@ msgstr "Настройки сохранены."
 msgid "Settings..."
 msgstr "Параметры..."
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:41
+msgid "Shape"
+msgstr "Форма"
+
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:50
 msgid "Shell context menu integration"
 msgstr "Интеграция в контекстное меню оболочки"
@@ -3454,6 +3498,7 @@ msgstr "Параметры текста"
 msgid "Text Settings:"
 msgstr "Параметры текста:"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:45
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
 msgid "Text color"
 msgstr "Цвет текста"
@@ -3654,7 +3699,7 @@ msgstr "Контекстное меню значка"
 msgid "Type"
 msgstr "Тип"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:275
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:39
 msgid "Type of arrow"
 msgstr "Вид стрелки"
 

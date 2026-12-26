@@ -7,7 +7,8 @@ namespace ImageEditor {
 
 class SpeechBalloon : public TextElement {
 public:
-    SpeechBalloon(Canvas* canvas, int startX, int startY, int endX, int endY);
+    void applyOption(OptionId id, DWORD fontMask, bool restoring) override;
+    SpeechBalloon(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
 
     void render(Painter* gr) override;
     void resize(int width, int height) override;

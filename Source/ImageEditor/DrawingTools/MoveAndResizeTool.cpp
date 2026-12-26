@@ -388,75 +388,67 @@ void MoveAndResizeTool::render( Painter* gr ) {
 }
 
 void MoveAndResizeTool::createElement() {
-    //delete currentElement_;
-    currentElement_ = 0;
-    switch( elementType_ ) {
-        case ElementType::etArrow:
-            currentElement_ = new Arrow(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getArrowMode());
-            break;
-        case ElementType::etLine:
-            currentElement_ = new Line(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
-            break;
-        case ElementType::etText:
-            currentElement_ = new TextElement(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y,
-                                              canvas_->getFillTextBackground());
-            break;
-        case ElementType::etSpeechBalloon:
-            currentElement_ = new SpeechBalloon(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
-            break;
-        case ElementType::etSelection:
-            currentElement_ = new Selection(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
-            break;
-        case ElementType::etCrop:
-            /*if ( !cropOverlay_ ) {
-                cropOverlay_ = new CropOverlay(canvas_, 0,0, canvas_->getWidth(), canvas_->getHeigth());
-
-                atexit(&cleanUp);
-            }*/
-            canvas_->showOverlay(true);
-            currentElement_ = new Crop(canvas_, 0, 0, 0, 0 );
-            break;
-        case ElementType::etRectangle:
-            currentElement_ = new Rectangle(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
-            break;
-        case ElementType::etRoundedRectangle:
-            currentElement_ = new RoundedRectangle(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y);
-            currentElement_->setRoundingRadius(roundingRadius_);
-            break;
-        case ElementType::etFilledRoundedRectangle:
-            currentElement_ = new FilledRoundedRectangle(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getDrawBorder());
-            currentElement_->setRoundingRadius(roundingRadius_);
-            break;
-        case ElementType::etEllipse:
-            currentElement_ = new Ellipse(canvas_);
-            break;
-        case ElementType::etFilledEllipse:
-            currentElement_ = new FilledEllipse(canvas_, canvas_->getDrawBorder());
-            break;
-        case ElementType::etPixelateRectangle:
-            currentElement_ = new PixelateRectangle(canvas_, /*float(canvas_->getPixelateBlockSize())*/canvas_->getBlurRadius(), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getInvertSelection());
-            break;
-        case ElementType::etBlurringRectangle:
-            currentElement_ = new BlurringRectangle(canvas_, canvas_->getBlurRadius(), startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y, false, canvas_->getInvertSelection());
-            break;
-        case ElementType::etFilledRectangle:
-            currentElement_ = new FilledRectangle(canvas_, startPoint_.x,startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getDrawBorder());
-            break;
-        case ElementType::etStepNumber:
-            currentElement_ = new StepNumber(canvas_, startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y, canvas_->getNextNumber(), canvas_->getStepFontSize());
-            break;
-        /*default:
-            LOG(ERROR) << "Unsupported element type";*/
-    }
-    if ( currentElement_ ) {
-        currentElement_->setPenSize(penSize_);
-        Gdiplus::Color fgColor = foregroundColor_;
-        Gdiplus::Color bgColor = backgroundColor_;
-        if (elementType_ == ElementType::etStepNumber && !canvas_->isStepColorSet()) {
-            canvas_->setStepColors(fgColor, bgColor);
-        }
-        currentElement_->setColor(fgColor);
-        currentElement_->setBackgroundColor(bgColor);
+    auto options = std::make_unique<OptionList>(*options_);
+    switch (elementType_) {
+    case ElementType::etArrow:
+        currentElement_
+            = new Arrow(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etLine:
+        currentElement_ = new Line(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etText:
+        currentElement_
+            = new TextElement(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etSpeechBalloon:
+        currentElement_
+            = new SpeechBalloon(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etSelection:
+        currentElement_
+            = new Selection(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etCrop:
+        canvas_->showOverlay(true);
+        currentElement_ = new Crop(canvas_, std::move(options), 0, 0, 0, 0);
+        break;
+    case ElementType::etRectangle:
+        currentElement_
+            = new Rectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etRoundedRectangle:
+        currentElement_
+            = new RoundedRectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etFilledRoundedRectangle:
+        currentElement_ = new FilledRoundedRectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y,
+                                                     endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etEllipse:
+        currentElement_ = new Ellipse(canvas_, std::move(options));
+        break;
+    case ElementType::etFilledEllipse:
+        currentElement_ = new FilledEllipse(canvas_, std::move(options));
+        break;
+    case ElementType::etPixelateRectangle:
+        currentElement_ = new PixelateRectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x,
+                                                endPoint_.y);
+        break;
+    case ElementType::etBlurringRectangle:
+        currentElement_ = new BlurringRectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x,
+                                                endPoint_.y);
+        break;
+    case ElementType::etFilledRectangle:
+        currentElement_
+            = new FilledRectangle(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x, endPoint_.y);
+        break;
+    case ElementType::etStepNumber:
+        currentElement_ = new StepNumber(canvas_, std::move(options), startPoint_.x, startPoint_.y, endPoint_.x,
+                                         endPoint_.y, canvas_->getNextNumber());
+        break;
+    default:
+        currentElement_ = nullptr;
     }
 }
 

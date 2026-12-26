@@ -12,7 +12,7 @@
 namespace ImageEditor {
 class Line : public MovableElement {
 public:
-    Line(Canvas* canvas, int startX, int startY, int endX, int endY);
+    Line(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     void render(Painter* gr) override;
     void setEndPoint(POINT endPoint) override;
     void getAffectedSegments(AffectedSegments* segments) override;
@@ -22,9 +22,22 @@ public:
     DISALLOW_COPY_AND_ASSIGN(Line);
 };
 
+struct TextSnapshot {
+    std::string RawText;
+    Gdiplus::Size InputSize;
+    LOGFONT Font { };
+    Gdiplus::Color Color;
+    WORD Alignment = PFA_LEFT;
+    bool Empty = true;
+};
+
 class TextElement : public MovableElement {
+    friend class Canvas;
+
 public:
-    TextElement(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled = false);
+    void applyOption(OptionId id, DWORD fontMask, bool restoring) override;
+    TextElement(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+                bool filled = false);
     void render(Painter* gr) override;
     void getAffectedSegments(AffectedSegments* segments) override;
     void resize(int width, int height) override;
@@ -39,8 +52,8 @@ public:
     ElementType getType() const override;
     void setSelected(bool selected) override;
     void beginEdit();
-    void restoreTextAndGeometry(const std::string& rawText, bool empty, Gdiplus::Size inputSize, const LOGFONT& font,
-                                POINT startPoint, POINT endPoint);
+    TextSnapshot snapshot() const;
+    void restoreSnapshot(const TextSnapshot& snapshot, POINT startPoint, POINT endPoint);
     void setColor(Gdiplus::Color color) override;
     bool isEmpty() const override;
     void setFillBackground(bool fill);
@@ -86,7 +99,7 @@ private:
 
 class Crop : public MovableElement {
 public:
-    Crop(Canvas* canvas, int startX, int startY, int endX, int endY);
+    Crop(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     void render(Painter* gr) override;
     void getAffectedSegments(AffectedSegments* segments) override;
     ElementType getType() const override;
@@ -109,8 +122,9 @@ private:
 
 class BlurringRectangle : public MovableElement {
 public:
-    BlurringRectangle(Canvas* canvas, float blurRadius, int startX, int startY, int endX, int endY,
-                      bool pixelate = false, bool invertSelection = false);
+    void applyOption(OptionId id, DWORD fontMask, bool restoring) override;
+    BlurringRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+                      bool pixelate = false);
     ~BlurringRectangle() override;
     void setBlurRadius(float radius);
     float getBlurRadius() const;
@@ -129,8 +143,7 @@ protected:
 
 class PixelateRectangle : public BlurringRectangle {
 public:
-    PixelateRectangle(Canvas* canvas, float blurRadius, int startX, int startY, int endX, int endY,
-                      bool invertSelection = false);
+    PixelateRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     ElementType getType() const override;
 
 protected:
@@ -139,7 +152,8 @@ protected:
 
 class Rectangle : public MovableElement {
 public:
-    Rectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled = false, bool drawBorder = true);
+    Rectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+              bool filled = false);
     void render(Painter* gr) override;
     void getAffectedSegments(AffectedSegments* segments) override;
     bool isItemAtPos(int x, int y) override;
@@ -154,15 +168,15 @@ protected:
 
 class FilledRectangle : public Rectangle {
 public:
-    FilledRectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool drawBorder);
+    FilledRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     ElementType getType() const override;
     DISALLOW_COPY_AND_ASSIGN(FilledRectangle);
 };
 
 class RoundedRectangle : public Rectangle {
 public:
-    RoundedRectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled = false,
-                     bool drawBorder = true);
+    RoundedRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+                     bool filled = false);
     void render(Painter* gr) override;
     ElementType getType() const override;
     DISALLOW_COPY_AND_ASSIGN(RoundedRectangle);
@@ -170,16 +184,18 @@ public:
 
 class FilledRoundedRectangle : public RoundedRectangle {
 public:
-    FilledRoundedRectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool drawBorder);
+    FilledRoundedRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX,
+                           int endY);
     ElementType getType() const override;
     DISALLOW_COPY_AND_ASSIGN(FilledRoundedRectangle);
 };
 
 class Arrow : public Line {
 public:
+    void applyOption(OptionId id, DWORD fontMask, bool restoring) override;
     enum class ArrowMode { Mode1, Mode2 };
 
-    Arrow(Canvas* canvas, int startX, int startY, int endX, int endY, ArrowMode mode = ArrowMode::Mode1);
+    Arrow(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     void render(Painter* gr) override;
     RECT getPaintBoundingRect() override;
     ElementType getType() const override;
@@ -193,7 +209,7 @@ protected:
 
 class Ellipse : public MovableElement {
 public:
-    explicit Ellipse(Canvas* canvas, bool filled = false, bool drawBorder = true);
+    explicit Ellipse(Canvas* canvas, std::unique_ptr<OptionList> options, bool filled = false);
     void render(Painter* gr) override;
     bool isItemAtPos(int x, int y) override;
     ElementType getType() const override;
@@ -208,14 +224,14 @@ protected:
 
 class FilledEllipse : public Ellipse {
 public:
-    explicit FilledEllipse(Canvas* canvas, bool drawBorder);
+    explicit FilledEllipse(Canvas* canvas, std::unique_ptr<OptionList> options);
     ElementType getType() const override;
     DISALLOW_COPY_AND_ASSIGN(FilledEllipse);
 };
 
 class Selection : public MovableElement {
 public:
-    Selection(Canvas* canvas, int startX, int startY, int endX, int endY);
+    Selection(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY);
     void render(Painter* gr) override;
     ElementType getType() const override;
     void createGrips() override;
@@ -224,7 +240,9 @@ public:
 
 class StepNumber : public MovableElement {
 public:
-    StepNumber(Canvas* canvas, int startX, int startY, int endX, int endY, int number, int fontSize);
+    void applyOption(OptionId id, DWORD fontMask, bool restoring) override;
+    StepNumber(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+               int number);
     void setFontSize(int size);
     void render(Painter* gr) override;
     RECT getPaintBoundingRect() override;

@@ -44,7 +44,7 @@ LONG ZoomedToImagePixel(LONG position, LONG zoomedExtent, int imageExtent) {
 }
 }
 
-Canvas::Canvas(HWND parent) {
+Canvas::Canvas(HWND parent, const OptionCollection& options) : defaults_(options) {
     parentWindow_ = parent;
     callback_ = nullptr;
     drawingToolType_ = DrawingToolType::dtNone;
@@ -56,33 +56,17 @@ Canvas::Canvas(HWND parent) {
     overlay_ = nullptr;
     showOverlay_ = false;
     zoomFactor_ = 1;
-    foregroundColor_ = Gdiplus::Color(255, 0, 0);
-    backgroundColor_ = Gdiplus::Color(255, 255, 255);
-    textColor_ = Gdiplus::Color(255, 0, 0, 0);
-    stepColorsSet_ = false;
-    penSize_ = 12;
-    originalPenSize_ = 0;
-    roundingRadius_ = 12;
-    originalRoundingRadius_ = 0;
-    originalBlurRadius_ = 0;
     selection_ = nullptr;
     canvasChanged_ = true;
     fullRender_ = true;
-    blurRadius_ = 1.0f;
     blurRectanglesCount_ = 0;
     currentDrawingTool_ = nullptr;
     isDocumentModified_ = false;
-    memset(&font_, 0, sizeof(font_));
     doc_ = nullptr;
     canvasWidth_ = 1;
     canvasHeight_ = 1;
-    nextNumber_ = 1;
-    stepFontSize_ = kDefaultStepFontSize;
-    stepInitialValue_ = 1;
-    fillTextBackground_ = false;
+    nextNumber_ = defaults_.forTool(DrawingToolType::dtStepNumber).get<int>(OptionId::FIRST_NUMBER);
     cropOnExport_ = true;
-    invertSelection_ = false;
-    arrowMode_ = Arrow::ArrowMode::Mode1;
     manipulationStarted_ = false;
     dpiX_ = 1.0f;
     dpiY_ = 1.0f;
@@ -92,6 +76,7 @@ Canvas::Canvas(HWND parent) {
 Canvas::~Canvas() {
     delete currentDrawingTool_;
     delete overlay_;
+    delete selection_;
     for (auto& i : elementsToDelete_) {
         delete i;
     }
@@ -379,17 +364,6 @@ Gdiplus::Rect Canvas::currentRenderingRect() const {
     return currentRenderingRect_;
 }
 
-bool Canvas::isRoundingRectangleSelected() const {
-    for (auto el : elementsOnCanvas_) {
-        if (el->isSelected()
-            && (el->getType() == ElementType::etRoundedRectangle
-                || el->getType() == ElementType::etFilledRoundedRectangle)) {
-            return true;
-        }
-    }
-    return false;
-}
-
 bool Canvas::isDocumentModified() const {
     return isDocumentModified_;
 }
@@ -403,271 +377,117 @@ void Canvas::setCallback(Callback* callback) {
     callback_ = callback;
 }
 
-void Canvas::setPenSize(int size) {
-    if (size < 1 || size > kMaxPenSize) {
-        return;
+MovableElement* Canvas::selectedElement() const {
+    for (auto* element : elementsOnCanvas_) {
+        if (element->isSelected())
+            return element;
     }
-    penSize_ = size;
+    return nullptr;
+}
+
+const OptionList& Canvas::activeOptions() const {
+    if (auto* element = selectedElement())
+        return element->options();
+    return defaults_.forTool(drawingToolType_ == DrawingToolType::dtColorPicker ? previousDrawingTool_
+                                                                                : drawingToolType_);
+}
+
+void Canvas::updateToolOptions() {
     if (currentDrawingTool_) {
-        currentDrawingTool_->setPenSize(size);
-    }
-    for (auto& el : elementsOnCanvas_) {
-        if (el->isSelected() && el->isPenSizeUsed()) {
-            RECT paintRect = el->getPaintBoundingRect();
-            el->setPenSize(size);
-            RECT newPaintRect = el->getPaintBoundingRect();
-            UnionRect(&paintRect, &paintRect, &newPaintRect);
-            updateView(paintRect);
-        }
+        currentDrawingTool_->setOptions(defaults_.forTool(drawingToolType_));
     }
 }
 
 int Canvas::getPenSize() const {
-    return penSize_;
-}
-
-void Canvas::beginPenSizeChanging() {
-    if (!originalPenSize_) {
-        originalPenSize_ = penSize_;
-    }
-}
-
-void Canvas::endPenSizeChanging(int penSize) {
-    penSize_ = penSize;
-    if (originalPenSize_ == 0 || originalPenSize_ == penSize_) {
-        return;
-    }
-    int updatedElementsCount = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitPenSizeChanged;
-    for (auto& element : elementsOnCanvas_) {
-        if (element->isSelected()) {
-            UndoHistoryItemElement uhie;
-            uhie.penSize = originalPenSize_;
-            RECT paintRect = element->getPaintBoundingRect();
-            uhie.movableElement = element;
-            element->setPenSize(penSize);
-            RECT newPaintRect = element->getPaintBoundingRect();
-            uhi->elements.push_back(uhie);
-            UnionRect(&paintRect, &paintRect, &newPaintRect);
-            updatedElementsCount++;
-            updateView(paintRect);
-        }
-    }
-    if (updatedElementsCount) {
-        addUndoHistoryItem(std::move(uhi));
-    }
-    originalPenSize_ = 0;
-}
-
-void Canvas::setRoundingRadius(int radius) {
-    if (radius < 1 || radius > kMaxRoundingRadius) {
-        return;
-    }
-
-    roundingRadius_ = radius;
-    if (currentDrawingTool_) {
-        currentDrawingTool_->setRoundingRadius(radius);
-    }
-    for (const auto& el : elementsOnCanvas_) {
-        if (el->isSelected() && el->isPenSizeUsed()) {
-            RECT paintRect = el->getPaintBoundingRect();
-            el->setRoundingRadius(radius);
-            RECT newPaintRect = el->getPaintBoundingRect();
-            UnionRect(&paintRect, &paintRect, &newPaintRect);
-            updateView(paintRect);
-        }
-    }
-}
-
-int Canvas::getRoundingRadius() const {
-    return roundingRadius_;
-}
-
-void Canvas::beginRoundingRadiusChanging() {
-    if (!originalRoundingRadius_) {
-        originalRoundingRadius_ = roundingRadius_;
-    }
-}
-
-void Canvas::endRoundingRadiusChanging(int radius) {
-    roundingRadius_ = radius;
-    if (originalRoundingRadius_ == 0 || originalRoundingRadius_ == roundingRadius_) {
-        return;
-    }
-    int updatedElementsCount = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitRoundingRadiusChanged;
-    for (auto* element : elementsOnCanvas_) {
-        if (element->isSelected()
-            && (element->getType() == ElementType::etRoundedRectangle
-                || element->getType() == ElementType::etFilledRoundedRectangle)) {
-            UndoHistoryItemElement uhie;
-            uhie.penSize = originalRoundingRadius_;
-            RECT paintRect = element->getPaintBoundingRect();
-            uhie.movableElement = element;
-            element->setRoundingRadius(radius);
-            RECT newPaintRect = element->getPaintBoundingRect();
-            uhi->elements.push_back(uhie);
-            UnionRect(&paintRect, &paintRect, &newPaintRect);
-            updatedElementsCount++;
-            updateView(paintRect);
-        }
-    }
-    if (updatedElementsCount) {
-        addUndoHistoryItem(std::move(uhi));
-    }
-    originalRoundingRadius_ = 0;
+    return activeOptions().get<int>(OptionId::PEN_SIZE, 1);
 }
 
 void Canvas::setForegroundColor(Gdiplus::Color color) {
-    if (drawingToolType_ == DrawingToolType::dtStepNumber) {
-        stepForegroundColor_ = color;
-    } else {
-        foregroundColor_ = color;
-    }
-    if (currentDrawingTool_) {
-        currentDrawingTool_->setForegroundColor(color);
-    }
-    int updatedElementsCount = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitElementForegroundColorChanged;
-    for (size_t i = 0; i < elementsOnCanvas_.size(); i++) {
-        MovableElement* element = elementsOnCanvas_[i];
-        if (element->isSelected() && element->isColorUsed()) {
-            UndoHistoryItemElement uhie;
-            uhie.color = element->getColor();
-            uhie.pos = i;
-            uhie.movableElement = element;
-            element->setColor(color);
-            if (!IsTextElementType(element->getType())) {
-                // TextElements saves it's color by itself
-                uhi->elements.push_back(std::move(uhie));
-                updatedElementsCount++;
-            }
-        }
-    }
-    if (updatedElementsCount) {
-        addUndoHistoryItem(std::move(uhi));
-        updateView();
-    }
+    changeOption(activeOptions().type() == DrawingToolType::dtText ? OptionId::TEXT_COLOR : OptionId::FOREGROUND,
+                 color);
 }
 
 void Canvas::setBackgroundColor(Gdiplus::Color color) {
-    if (drawingToolType_ == DrawingToolType::dtStepNumber) {
-        stepBackgroundColor_ = color;
-    } else {
-        backgroundColor_ = color;
-    }
+    changeOption(OptionId::BACKGROUND, color);
+}
 
-    if (currentDrawingTool_) {
-        currentDrawingTool_->setBackgroundColor(color);
+void Canvas::changeOption(OptionId id, const OptionValue& value, DWORD fontMask) {
+    if (auto* element = selectedElement()) {
+        element->options().set(id, value, fontMask);
+        return;
     }
-    size_t updatedElementsCount = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitElementBackgroundColorChanged;
-    for (size_t i = 0; i < elementsOnCanvas_.size(); i++) {
-        MovableElement* element = elementsOnCanvas_[i];
-        if (element->isSelected() && element->isBackgroundColorUsed()) {
-            UndoHistoryItemElement uhie;
-            uhie.color = element->getBackgroundColor();
-            uhie.pos = i;
-            uhie.movableElement = element;
-            element->setBackgroundColor(color);
-            uhi->elements.push_back(uhie);
-            updatedElementsCount++;
+    auto& list = defaults_.forTool(activeOptions().type());
+    const auto* option = list.find(id);
+    if (!option)
+        return;
+    const auto old = option->value();
+    if (!list.set(id, value, fontMask))
+        return;
+    if (id == OptionId::FIRST_NUMBER) {
+        // The first number affects the entire sequence, even without a selection.
+        elementOptionChanged(nullptr, *option, old, 0);
+        return;
+    }
+    updateToolOptions();
+    onOptionsChanged();
+}
+
+void Canvas::beginOptionEdit() {
+    editingOption_ = true;
+}
+
+void Canvas::endOptionEdit() {
+    editingOption_ = false;
+    if (!pendingEdit_)
+        return;
+    auto item = std::move(pendingEdit_);
+    const auto& change = item->elements.front();
+    const auto& list
+        = change.movableElement ? change.movableElement->options() : defaults_.forTool(DrawingToolType::dtStepNumber);
+    if (!EqualOptionValues(change.PreviousValue, list.find(change.Id)->value()))
+        addUndoHistoryItem(std::move(item));
+}
+
+void Canvas::elementOptionChanged(MovableElement* element, const AbstractOption& option, const OptionValue& previous,
+                                  DWORD fontMask) {
+    const auto id = option.Id;
+    if (pendingEdit_
+        && (pendingEdit_->elements.front().Id != id || pendingEdit_->elements.front().movableElement != element)) {
+        endOptionEdit();
+    }
+    auto* text = dynamic_cast<TextElement*>(element);
+    const bool formatting = text && (id == OptionId::FONT || id == OptionId::TEXT_COLOR || id == OptionId::ALIGNMENT);
+    if (!pendingEdit_ && (element || hasElementOfType(ElementType::etStepNumber))) {
+        if (text && text->inputBox_)
+            text->storeText(true);
+        pendingEdit_ = std::make_unique<UndoHistoryItem>();
+        pendingEdit_->type = UndoHistoryItemType::OPTION_CHANGED;
+        auto& change = pendingEdit_->elements.emplace_back();
+        change.movableElement = element;
+        change.Id = id;
+        change.PreviousValue = previous;
+        if (element) {
+            change.startPoint = element->getStartPoint();
+            change.endPoint = element->getEndPoint();
+        }
+        if (formatting) {
+            change.Text = text->snapshot();
+            change.Text->Font = text->getFont();
         }
     }
-    if (updatedElementsCount) {
-        addUndoHistoryItem(std::move(uhi));
-        updateView();
+    if (element) {
+        element->applyOption(id, fontMask, false);
+        if (formatting && text->inputBox_)
+            text->storeText(false);
+        defaults_.remember(element->options());
     }
-}
-
-Gdiplus::Color Canvas::getForegroundColor() const {
-    return foregroundColor_;
-}
-
-Gdiplus::Color Canvas::getBackgroundColor() const {
-    return backgroundColor_;
-}
-
-void Canvas::setTextColor(Gdiplus::Color color) {
-    textColor_ = color;
-    for (auto* element : elementsOnCanvas_) {
-        if (element->isSelected() && IsTextElementType(element->getType())) {
-            if (auto* textElement = dynamic_cast<TextElement*>(element)) {
-                textElement->setTextColor(color);
-            }
-        }
-    }
-    onTextColorChanged(color);
+    if (id == OptionId::FIRST_NUMBER)
+        recalcStepNumbers();
+    if (!editingOption_)
+        endOptionEdit();
+    updateToolOptions();
     updateView();
-}
-
-Gdiplus::Color Canvas::getTextColor() const {
-    return textColor_;
-}
-
-Gdiplus::Color Canvas::getStepForegroundColor() const {
-    return stepForegroundColor_;
-}
-
-Gdiplus::Color Canvas::getStepBackgroundColor() const {
-    return stepBackgroundColor_;
-}
-
-void Canvas::setStepColors(Gdiplus::Color fgColor, Gdiplus::Color bgColor) {
-    stepForegroundColor_ = fgColor;
-    stepBackgroundColor_ = bgColor;
-    stepColorsSet_ = true;
-}
-
-bool Canvas::isStepColorSet() const {
-    return stepColorsSet_;
-}
-
-void Canvas::setFont(LOGFONT font, DWORD changeMask) {
-    font_ = font;
-    /*if ( currentDrawingTool_ ) {
-        currentDrawingTool_->setForegroundColor(color);
-    }*/
-    /*    UndoHistoryItem uhi;
-        uhi.type = uitFontChanged;*/
-    for (auto& element : elementsOnCanvas_) {
-        if (element->isSelected() && IsTextElementType(element->getType())) {
-            /*UndoHistoryItemElement uhie;
-            uhie.color = elementsOnCanvas_[i]->getColor();
-            uhie.pos = i;
-            uhie.movableElement = elementsOnCanvas_[i];*/
-            auto textItem = dynamic_cast<TextElement*>(element);
-            if (textItem) {
-                textItem->setFont(font, changeMask);
-            }
-
-            /*uhi.elements.push_back(uhie);
-            updatedElementsCount++;*/
-        }
-    }
-    /*if ( updatedElementsCount ) {
-        addUndoHistoryItem(uhi);
-        updateView();
-    }*/
-}
-
-void Canvas::setTextAlignment(WORD alignment) {
-    for (auto& element : elementsOnCanvas_) {
-        if (element->isSelected() && IsTextElementType(element->getType())) {
-            if (auto* textItem = dynamic_cast<TextElement*>(element)) {
-                textItem->setTextAlignment(alignment);
-            }
-        }
-    }
-    updateView();
-}
-
-LOGFONT Canvas::getFont() const {
-    return font_;
+    onOptionsChanged();
 }
 
 AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool notify) {
@@ -757,26 +577,8 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
 
         // currentDrawingTool_ = new VectorElementTool( this, type );
     }
-    Gdiplus::Color fgColor = foregroundColor_;
-    Gdiplus::Color bgColor = backgroundColor_;
-
-    if (toolType == DrawingToolType::dtStepNumber) {
-        if (stepColorsSet_) {
-            fgColor = stepForegroundColor_;
-            bgColor = stepBackgroundColor_;
-
-            onForegroundColorChanged(fgColor);
-            onBackgroundColorChanged(bgColor);
-        }
-    } else if (previousDrawingTool_ == DrawingToolType::dtStepNumber) {
-        onForegroundColorChanged(fgColor);
-        onBackgroundColorChanged(bgColor);
-    }
-
-    currentDrawingTool_->setPenSize(penSize_);
-    currentDrawingTool_->setRoundingRadius(roundingRadius_);
-    currentDrawingTool_->setForegroundColor(fgColor);
-    currentDrawingTool_->setBackgroundColor(bgColor);
+    updateToolOptions();
+    onOptionsChanged();
     if (notify) {
         onDrawingToolChanged(toolType);
     }
@@ -805,6 +607,10 @@ void Canvas::addMovableElement(MovableElement* element) {
     auto it = std::find(elementsOnCanvas_.begin(), elementsOnCanvas_.end(), element);
 
     if (it == elementsOnCanvas_.end()) {
+        element->options().setListener(
+            [this, element](const AbstractOption& option, const OptionValue& previous, DWORD fontMask) {
+                elementOptionChanged(element, option, previous, fontMask);
+            });
         elementsOnCanvas_.push_back(element);
         if (element->getType() == ElementType::etBlurringRectangle
             || element->getType() == ElementType::etPixelateRectangle) {
@@ -868,6 +674,8 @@ int Canvas::deleteSelectedElements() {
             uhie.pos = std::distance(elementsOnCanvas_.begin(), it);
             uhi->elements.push_back(uhie);
             it = elementsOnCanvas_.erase(it);
+            if (dynamic_cast<BlurringRectangle*>(uhie.movableElement))
+                --blurRectanglesCount_;
             if (uhie.movableElement->getType() == ElementType::etStepNumber) {
                 isStepNumberRemoved = true;
             }
@@ -887,53 +695,6 @@ int Canvas::deleteSelectedElements() {
     return deletedCount;
 }
 
-float Canvas::getBlurRadius() const {
-    return blurRadius_;
-}
-
-void Canvas::setBlurRadius(float radius) {
-    blurRadius_ = radius;
-}
-
-void Canvas::beginBlurRadiusChanging() {
-    if (originalBlurRadius_ == 0) {
-        originalBlurRadius_ = blurRadius_;
-    }
-}
-
-void Canvas::endBlurRadiusChanging(float radius) {
-    blurRadius_ = radius;
-    if (fabs(originalBlurRadius_) < 0.0001 || fabs(originalBlurRadius_ - blurRadius_) < 0.0001) {
-        return;
-    }
-    int updatedElementsCount = 0;
-    auto uhi = std::make_unique<Canvas::UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitBlurRadiusChanged;
-    for (auto& element : elementsOnCanvas_) {
-        if (element->isSelected()
-            && (element->getType() == ElementType::etBlurringRectangle
-                || element->getType() == ElementType::etPixelateRectangle)) {
-            auto el = dynamic_cast<BlurringRectangle*>(element);
-            if (el) {
-                UndoHistoryItemElement uhie;
-                uhie.floatVal = originalBlurRadius_;
-                RECT paintRect = element->getPaintBoundingRect();
-                uhie.movableElement = element;
-                el->setBlurRadius(radius);
-                RECT newPaintRect = element->getPaintBoundingRect();
-                uhi->elements.push_back(uhie);
-                UnionRect(&paintRect, &paintRect, &newPaintRect);
-                updatedElementsCount++;
-                updateView(paintRect);
-            }
-        }
-    }
-    if (updatedElementsCount) {
-        addUndoHistoryItem(std::move(uhi));
-    }
-    originalBlurRadius_ = 0;
-}
-
 bool Canvas::hasBlurRectangles() const {
     return blurRectanglesCount_ != 0;
 }
@@ -947,6 +708,7 @@ void Canvas::showOverlay(bool show) {
 }
 
 void Canvas::selectionChanged() {
+    endOptionEdit();
     onSelectionChanged();
 }
 
@@ -1389,22 +1151,33 @@ CursorType Canvas::getCursor() const {
 }
 
 bool Canvas::undo() {
-    if (inputBoxOwner_) {
-        inputBoxOwner_->setSelected(false);
-    }
+    endOptionEdit();
+    auto* previousText = inputBoxOwner_;
+    const bool editingText = getCurrentlyEditedTextElement() != nullptr;
+    if (previousText)
+        previousText->setSelected(false);
 
     if (undoHistory_.empty()) {
+        if (previousText)
+            selectionChanged();
         return false;
     }
     bool result = false;
     auto& item = undoHistory_.top();
 
     result = undoItem(*item);
-
+    const bool reselect = previousText && item->type == UndoHistoryItemType::OPTION_CHANGED
+        && item->elements.front().movableElement == previousText;
     if (result) {
         undoHistory_.pop();
         setDocumentModified(true);
+        if (reselect) {
+            previousText->setSelected(true);
+            if (editingText)
+                previousText->beginEdit();
+        }
     }
+    selectionChanged();
     updateView();
     return result;
 }
@@ -1451,36 +1224,25 @@ bool Canvas::undoItem(UndoHistoryItem& item) {
         }
         recalcStepNumbers();
         result = true;
-    } else if (item.type == UndoHistoryItemType::uitElementForegroundColorChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            it->movableElement->setColor(it->color);
-        }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitElementBackgroundColorChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            it->movableElement->setBackgroundColor(it->color);
-        }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitPenSizeChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            it->movableElement->setPenSize(it->penSize);
-        }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitRoundingRadiusChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            if (it->movableElement->getType() == ElementType::etFilledRoundedRectangle
-                || it->movableElement->getType() == ElementType::etRoundedRectangle) {
-                it->movableElement->setRoundingRadius(it->penSize);
-            }
-        }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitBlurRadiusChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            if (it->movableElement->getType() == ElementType::etBlurringRectangle
-                || it->movableElement->getType() == ElementType::etPixelateRectangle) {
-                auto blurRectangleItem = dynamic_cast<BlurringRectangle*>(it->movableElement);
-                if (blurRectangleItem) {
-                    blurRectangleItem->setBlurRadius(it->floatVal);
+    } else if (item.type == UndoHistoryItemType::OPTION_CHANGED) {
+        auto& change = item.elements.front();
+        auto* element = change.movableElement;
+        if (change.Id == OptionId::FIRST_NUMBER) {
+            defaults_.forTool(DrawingToolType::dtStepNumber).set(change.Id, change.PreviousValue);
+            recalcStepNumbers();
+        } else {
+            if (change.Text) {
+                static_cast<TextElement*>(element)->restoreSnapshot(*change.Text, change.startPoint, change.endPoint);
+            } else {
+                if (change.Id == OptionId::SHAPE) {
+                    element->setStartPoint(change.startPoint);
+                    element->setEndPoint(change.endPoint);
+                }
+                element->options().sync(change.Id, change.PreviousValue);
+                element->applyOption(change.Id, 0, true);
+                if (change.Id == OptionId::STEP_SIZE) {
+                    element->setStartPoint(change.startPoint);
+                    element->setEndPoint(change.endPoint);
                 }
             }
         }
@@ -1499,31 +1261,8 @@ bool Canvas::undoItem(UndoHistoryItem& item) {
     } else if (item.type == UndoHistoryItemType::uitTextChanged) {
         for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
             auto* textElement = dynamic_cast<TextElement*>(it->movableElement);
-            textElement->restoreTextAndGeometry(it->rawText, it->TextEmpty, it->TextInputSize, it->TextFont,
-                                                it->startPoint, it->endPoint);
+            textElement->restoreSnapshot(*it->Text, it->startPoint, it->endPoint);
         }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitFillBackgroundChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            dynamic_cast<TextElement*>(it->movableElement)->setFillBackground(it->penSize);
-        }
-        result = true;
-    } else if (item.type == UndoHistoryItemType::uitInvertSelectionChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            dynamic_cast<BlurringRectangle*>(it->movableElement)->setInvertSelection(it->penSize);
-        }
-    } else if (item.type == UndoHistoryItemType::uitDrawBorderChanged) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            it->movableElement->setDrawBorder(it->penSize);
-        }
-    } else if (item.type == UndoHistoryItemType::SPEECH_BALLOON_SHAPE_CHANGED) {
-        for (auto it = item.elements.rbegin(); it != item.elements.rend(); ++it) {
-            auto* balloon = static_cast<SpeechBalloon*>(it->movableElement);
-            balloon->setStartPoint(it->startPoint);
-            balloon->setEndPoint(it->endPoint);
-            balloon->setShape(it->PreviousSpeechBalloonShape, /*fitToInput=*/false);
-        }
-        selectionChanged();
         result = true;
     }
     return result;
@@ -1636,6 +1375,7 @@ bool Canvas::unselectElement(MovableElement* element) {
     if (element->isSelected()) {
         element->setSelected(false);
         updateView(element->getPaintBoundingRect());
+        selectionChanged();
         return true;
     }
     selectionChanged();
@@ -1651,12 +1391,14 @@ int Canvas::getNextNumber() {
 }
 
 void Canvas::recalcStepNumbers() {
-    nextNumber_ = stepInitialValue_;
+    const int first = defaults_.forTool(DrawingToolType::dtStepNumber).get<int>(OptionId::FIRST_NUMBER);
+    nextNumber_ = first;
     int count = 0;
     for (const auto& el : elementsOnCanvas_) {
         if (el->getType() == ElementType::etStepNumber) {
             auto* stepNumberElement = dynamic_cast<StepNumber*>(el);
             if (stepNumberElement) {
+                stepNumberElement->options().sync(OptionId::FIRST_NUMBER, first);
                 stepNumberElement->setNumber(nextNumber_++);
                 count++;
             }
@@ -1665,11 +1407,6 @@ void Canvas::recalcStepNumbers() {
     if (count) {
         updateView();
     }
-}
-
-void Canvas::setStepInitialValue(int value) {
-    stepInitialValue_ = value;
-    recalcStepNumbers();
 }
 
 Gdiplus::Graphics* Canvas::getGraphicsDevice() const {
@@ -1690,182 +1427,6 @@ Gdiplus::Rect Canvas::lastCrop() const {
         }
     }
     return lastAppliedCrop();
-}
-
-void Canvas::setStepFontSize(int fontSize) {
-    stepFontSize_ = fontSize;
-    for (const auto& el : elementsOnCanvas_) {
-        if (el->getType() == ElementType::etStepNumber) {
-            auto stepItem = dynamic_cast<StepNumber*>(el);
-            if (stepItem) {
-                stepItem->setFontSize(fontSize);
-            }
-        }
-    }
-    updateView();
-}
-
-int Canvas::getStepFontSize() const {
-    return stepFontSize_;
-}
-
-void Canvas::setFillTextBackground(bool fill) {
-    fillTextBackground_ = fill;
-    size_t count = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitFillBackgroundChanged;
-
-    for (auto& el : elementsOnCanvas_) {
-        if (el->isSelected() && el->getType() == ElementType::etText) {
-            auto* textEl = dynamic_cast<TextElement*>(el);
-            if (textEl) {
-                bool prev = textEl->getFillBackground();
-                if (prev == fill) {
-                    continue;
-                }
-                textEl->setFillBackground(fill);
-
-                UndoHistoryItemElement uhie;
-                uhie.pos = 0;
-                uhie.movableElement = el;
-                uhie.penSize = prev;
-                uhi->elements.push_back(uhie);
-                count++;
-            }
-        }
-    }
-    if (count) {
-        addUndoHistoryItem(std::move(uhi));
-        updateView();
-    }
-}
-
-bool Canvas::getFillTextBackground() const {
-    return fillTextBackground_;
-}
-
-void Canvas::setInvertSelection(bool invert) {
-    invertSelection_ = invert;
-    int count = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitInvertSelectionChanged;
-
-    for (auto& el : elementsOnCanvas_) {
-        if (el->isSelected()
-            && (el->getType() == ElementType::etBlurringRectangle
-                || el->getType() == ElementType::etPixelateRectangle)) {
-            auto* blurEl = dynamic_cast<BlurringRectangle*>(el);
-            if (blurEl) {
-                bool prev = blurEl->getInvertSelection();
-                if (prev == invert) {
-                    continue;
-                }
-                blurEl->setInvertSelection(invert);
-
-                UndoHistoryItemElement uhie;
-                uhie.pos = 0;
-                uhie.movableElement = el;
-                uhie.penSize = prev;
-                uhi->elements.push_back(uhie);
-                count++;
-            }
-        }
-    }
-    if (count) {
-        addUndoHistoryItem(std::move(uhi));
-        updateView();
-    }
-}
-
-bool Canvas::getInvertSelection() const {
-    return invertSelection_;
-}
-
-void Canvas::setDrawBorder(bool enable) {
-    drawBorder_ = enable;
-    int count = 0;
-    auto uhi = std::make_unique<UndoHistoryItem>();
-    uhi->type = UndoHistoryItemType::uitDrawBorderChanged;
-
-    for (auto& el : elementsOnCanvas_) {
-        if (el->isSelected()
-            && (el->getType() == ElementType::etFilledRectangle
-                || el->getType() == ElementType::etFilledRoundedRectangle || el->getType() == ElementType::etEllipse)) {
-            auto* blurEl = dynamic_cast<Rectangle*>(el);
-            if (blurEl) {
-                bool prev = blurEl->getDrawBorder();
-                if (prev == enable) {
-                    continue;
-                }
-                blurEl->setDrawBorder(enable);
-
-                UndoHistoryItemElement uhie;
-                uhie.pos = 0;
-                uhie.movableElement = el;
-                uhie.penSize = prev;
-                uhi->elements.push_back(uhie);
-                count++;
-            }
-        }
-    }
-    if (count) {
-        addUndoHistoryItem(std::move(uhi));
-        updateView();
-    }
-}
-
-bool Canvas::getDrawBorder() const {
-    return drawBorder_;
-}
-
-void Canvas::setArrowMode(Arrow::ArrowMode arrowMode) {
-    arrowMode_ = arrowMode;
-}
-
-Arrow::ArrowMode Canvas::getArrowMode() const {
-    return arrowMode_;
-}
-
-void Canvas::setSpeechBalloonShape(SpeechBalloonShape shape) {
-    auto history = std::make_unique<UndoHistoryItem>();
-    history->type = UndoHistoryItemType::SPEECH_BALLOON_SHAPE_CHANGED;
-    bool hasSelectedBalloon = false;
-    for (auto* element : elementsOnCanvas_) {
-        if (!element->isSelected() || element->getType() != ElementType::etSpeechBalloon) {
-            continue;
-        }
-        hasSelectedBalloon = true;
-        auto* balloon = static_cast<SpeechBalloon*>(element);
-        if (balloon->getShape() == shape) {
-            continue;
-        }
-
-        UndoHistoryItemElement previous;
-        previous.movableElement = balloon;
-        previous.startPoint = balloon->getStartPoint();
-        previous.endPoint = balloon->getEndPoint();
-        previous.PreviousSpeechBalloonShape = balloon->getShape();
-        history->elements.push_back(previous);
-        balloon->setShape(shape);
-    }
-    if (!hasSelectedBalloon) {
-        speechBalloonShape_ = shape;
-    } else if (!history->elements.empty()) {
-        addUndoHistoryItem(std::move(history));
-    }
-}
-
-SpeechBalloonShape Canvas::getSpeechBalloonShape() const {
-    return speechBalloonShape_;
-}
-
-std::optional<SpeechBalloonShape> Canvas::getSelectedSpeechBalloonShape() const {
-    for (const auto* element : elementsOnCanvas_) {
-        if (element->isSelected() && element->getType() == ElementType::etSpeechBalloon) {
-            return static_cast<const SpeechBalloon*>(element)->getShape();
-        }
-    }
-    return std::nullopt;
 }
 
 bool Canvas::applyCurrentOperation() {

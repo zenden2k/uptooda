@@ -41,13 +41,7 @@ void PenTool::continueDraw(int x, int y, DWORD flags) {
     if (flags & MK_CONTROL) {
         y = oldPoint_.y;
     }
-    Line* line = new Line(canvas_, oldPoint_.x, oldPoint_.y, x, y);
-
-    line->setPenSize(1);
-    line->setColor(foregroundColor_);
-    line->setBackgroundColor(backgroundColor_);
-
-    line->setCanvas(canvas_);
+    auto* line = new Line(canvas_, std::make_unique<OptionList>(*options_), oldPoint_.x, oldPoint_.y, x, y);
     canvas_->currentDocument()->addDrawingElement(line);
 
     oldPoint_.x = x;

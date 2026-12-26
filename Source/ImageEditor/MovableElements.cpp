@@ -31,14 +31,13 @@
 
 namespace ImageEditor {
 
-Line::Line(Canvas* canvas, int startX, int startY, int endX, int endY) :
-    MovableElement(canvas) {
+Line::Line(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY) :
+    MovableElement(canvas, std::move(options)) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
     drawDashedRectangle_ = false;
-    isBackgroundColorUsed_ = false;
     grips_.resize(2);
 }
 
@@ -165,16 +164,32 @@ ImageEditor::ElementType Line::getType() const {
     return ElementType::etLine;
 }
 
-TextElement::TextElement(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled) :
-    MovableElement(canvas), font_(canvas->getFont()), storedFont_(font_) {
+TextElement::TextElement(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX,
+                         int endY, bool filled) :
+    MovableElement(canvas, std::move(options)), font_(options_->get<LOGFONT>(OptionId::FONT)), storedFont_(font_) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
     firstEdit_ = true;
-    fillBackground_ = filled;
-    textColor_ = canvas_->getTextColor();
-    isColorUsed_ = false;
+    fillBackground_ = options_->get<bool>(OptionId::FILL, filled);
+    textColor_ = options_->get<Gdiplus::Color>(OptionId::TEXT_COLOR);
+    textAlignment_ = static_cast<WORD>(options_->get<int>(OptionId::ALIGNMENT));
+}
+
+void TextElement::applyOption(OptionId id, DWORD fontMask, bool restoring) {
+    MovableElement::applyOption(id, fontMask, restoring);
+    if (id == OptionId::FONT) {
+        constexpr DWORD FULL_MASK
+            = CFM_FACE | CFM_SIZE | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_UNDERLINE | CFM_STRIKEOUT | CFM_OFFSET;
+        setFont(options_->get<LOGFONT>(id), fontMask ? fontMask : FULL_MASK);
+    }
+    if (id == OptionId::TEXT_COLOR)
+        setTextColor(options_->get<Gdiplus::Color>(id));
+    if (id == OptionId::ALIGNMENT)
+        setTextAlignment(static_cast<WORD>(options_->get<int>(id)));
+    if (id == OptionId::FILL)
+        setFillBackground(options_->get<bool>(id));
 }
 
 void TextElement::render(Painter* gr) {
@@ -247,6 +262,8 @@ void TextElement::attachInputBox() {
         return;
     }
     control->resize(layout.X, layout.Y, layout.Width, layout.Height, grips_);
+    if (rawText_.empty())
+        control->setTextAlignment(textAlignment_);
     inputBox_ = control;
     originalRawText_ = inputBox_->getRawText();
     originalTextStartPoint_ = startPoint_;
@@ -264,12 +281,15 @@ void TextElement::attachInputBox() {
 
 void TextElement::setFont(LOGFONT font, DWORD changeMask) {
     font_ = font;
+    if (!inputBox_ || inputBox_->isEmpty())
+        storedFont_ = font;
     if (inputBox_) {
         inputBox_->setFont(font, changeMask);
     }
 }
 
 void TextElement::setTextAlignment(WORD alignment) {
+    textAlignment_ = alignment;
     if (inputBox_) {
         inputBox_->setTextAlignment(alignment);
     }
@@ -304,11 +324,13 @@ void TextElement::onEditCanceled() {
     if (deleteElement) {
         canvas_->cancelAddingMovableElement(this);
     }
+    canvas_->selectionChanged();
     canvas_->updateView(paintRect);
 }
 
 void TextElement::onEditFinished() {
     setSelected(false);
+    canvas_->selectionChanged();
 
     canvas_->updateView(getPaintBoundingRect());
 }
@@ -339,9 +361,12 @@ void TextElement::applyTextColor() {
 
 void TextElement::onSelectionChanged(int min, int max, LOGFONT font, Gdiplus::Color color) {
     font_ = font;
-    canvas_->onFontChanged(font_);
-    canvas_->onTextAlignmentChanged(getTextAlignment());
-    canvas_->onTextColorChanged(color);
+    textColor_ = color;
+    textAlignment_ = getTextAlignment();
+    options_->sync(OptionId::FONT, font);
+    options_->sync(OptionId::TEXT_COLOR, color);
+    options_->sync(OptionId::ALIGNMENT, int(textAlignment_));
+    canvas_->onOptionsChanged();
 }
 
 void TextElement::setColor(Gdiplus::Color color) {
@@ -400,10 +425,8 @@ void TextElement::storeText(bool saveToHistory) {
         Canvas::UndoHistoryItemElement uhie;
         uhi->type = Canvas::UndoHistoryItemType::uitTextChanged;
         uhie.movableElement = this;
-        uhie.rawText = rawText_;
-        uhie.TextEmpty = storedTextEmpty_;
-        uhie.TextInputSize = originalInputSize_;
-        uhie.TextFont = storedFont_;
+        uhie.Text = snapshot();
+        uhie.Text->InputSize = originalInputSize_;
         uhie.startPoint = originalTextStartPoint_;
         uhie.endPoint = originalTextEndPoint_;
         uhi->elements.push_back(uhie);
@@ -423,12 +446,20 @@ void TextElement::storeText(bool saveToHistory) {
     originalInputSize_ = measuredInputSize_;
 }
 
-void TextElement::restoreTextAndGeometry(const std::string& rawText, bool empty, Gdiplus::Size inputSize,
-                                         const LOGFONT& font, POINT startPoint, POINT endPoint) {
-    rawText_ = rawText;
-    storedTextEmpty_ = empty;
-    measuredInputSize_ = inputSize;
-    font_ = storedFont_ = font;
+TextSnapshot TextElement::snapshot() const {
+    return { rawText_, measuredInputSize_, storedFont_, textColor_, textAlignment_, storedTextEmpty_ };
+}
+
+void TextElement::restoreSnapshot(const TextSnapshot& snapshot, POINT startPoint, POINT endPoint) {
+    rawText_ = snapshot.RawText;
+    storedTextEmpty_ = snapshot.Empty;
+    measuredInputSize_ = snapshot.InputSize;
+    font_ = storedFont_ = snapshot.Font;
+    textColor_ = snapshot.Color;
+    textAlignment_ = snapshot.Alignment;
+    options_->sync(OptionId::FONT, font_);
+    options_->sync(OptionId::TEXT_COLOR, textColor_);
+    options_->sync(OptionId::ALIGNMENT, int(textAlignment_));
     startPoint_ = startPoint;
     endPoint_ = endPoint;
     renderCache_ = { };
@@ -436,7 +467,6 @@ void TextElement::restoreTextAndGeometry(const std::string& rawText, bool empty,
 
 void TextElement::setFillBackground(bool fill) {
     fillBackground_ = fill;
-    isBackgroundColorUsed_ = fill;
 }
 
 bool TextElement::getFillBackground() const {
@@ -482,15 +512,12 @@ Gdiplus::Rect TextElement::getInputBoxRect() {
     return { getX() + 3, getY() + 3, (std::max)(1, getWidth() - 6), (std::max)(1, getHeight() - 6) };
 }
 
-Crop::Crop(Canvas* canvas, int startX, int startY, int endX, int endY) :
-    MovableElement(canvas) {
+Crop::Crop(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY) :
+    MovableElement(canvas, std::move(options)) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
-    isColorUsed_ = false;
-    isPenSizeUsed_ = false;
-    isBackgroundColorUsed_ = false;
 }
 
 void Crop::render(Painter* gr) {
@@ -572,14 +599,12 @@ RECT Crop::getPaintBoundingRect() {
     return rect;
 }
 
-CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int endY) : MovableElement(canvas) {
+CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int endY) :
+    MovableElement(canvas, std::make_unique<OptionList>(DrawingToolType::dtCrop, "Overlay")) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
-    isColorUsed_ = false;
-    isPenSizeUsed_ = false;
-    isBackgroundColorUsed_ = false;
     using namespace Gdiplus;
     FontFamily ff(L"Arial");
     font_ = std::make_unique<Font>(&ff, GetCropLabelFontSize(*canvas), FontStyleBold, UnitPixel);
@@ -642,16 +667,14 @@ void CropOverlay::render(Painter* gr) {
 
 // Rectangle
 //
-Rectangle::Rectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled, bool drawBorder) :
-    MovableElement(canvas) {
+Rectangle::Rectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+                     bool filled) : MovableElement(canvas, std::move(options)) {
     startPoint_.x = startX;
     startPoint_.y = startY;
     endPoint_.x = endX;
     endPoint_.y = endY;
     drawDashedRectangle_ = false;
     filled_ = filled;
-    drawBorder_ = drawBorder;
-    isBackgroundColorUsed_ = filled;
 }
 
 void Rectangle::render(Painter* gr) {
@@ -721,9 +744,15 @@ ImageEditor::ElementType Rectangle::getType() const {
     return ElementType::etRectangle;
 }
 
-Arrow::Arrow(Canvas* canvas, int startX, int startY, int endX, int endY, ArrowMode mode) :
-    Line(canvas, startX, startY, endX, endY), mode_(mode) {
-    isBackgroundColorUsed_ = false;
+Arrow::Arrow(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY) :
+    Line(canvas, std::move(options), startX, startY, endX, endY),
+    mode_(static_cast<ArrowMode>(options_->get<int>(OptionId::ARROW))) {
+}
+
+void Arrow::applyOption(OptionId id, DWORD fontMask, bool restoring) {
+    Line::applyOption(id, fontMask, restoring);
+    if (id == OptionId::ARROW)
+        mode_ = static_cast<ArrowMode>(options_->get<int>(id));
 }
 
 void Arrow::render(Painter* gr) {
@@ -792,11 +821,8 @@ ImageEditor::ElementType Arrow::getType() const {
     return ElementType::etArrow;
 }
 
-Selection::Selection(Canvas* canvas, int startX, int startY, int endX, int endY) :
-    MovableElement(canvas) {
-    isColorUsed_ = false;
-    isPenSizeUsed_ = false;
-    isBackgroundColorUsed_ = false;
+Selection::Selection(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY) :
+    MovableElement(canvas, std::move(options)) {
 }
 
 void Selection::render(Painter* gr) {
@@ -810,23 +836,19 @@ void Selection::createGrips() {
     throw std::logic_error("The method or operation is not implemented.");
 }
 
-FilledRectangle::FilledRectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool drawBorder) :
-    Rectangle(canvas, startX, startY, endX, endY, true, drawBorder) {
+FilledRectangle::FilledRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX,
+                                 int endY) : Rectangle(canvas, std::move(options), startX, startY, endX, endY, true) {
 }
 
 ElementType FilledRectangle::getType() const {
-    return ElementType::etBlurringRectangle;
+    return ElementType::etFilledRectangle;
 }
 
-BlurringRectangle::BlurringRectangle(Canvas* canvas, float blurRadius, int startX, int startY, int endX, int endY,
-                                     bool pixelate, bool invertSelection) :
-    MovableElement(canvas) {
-    blurRadius_ = blurRadius;
-    isPenSizeUsed_ = false;
-    isBackgroundColorUsed_ = false;
-    isColorUsed_ = false;
+BlurringRectangle::BlurringRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY,
+                                     int endX, int endY, bool pixelate) : MovableElement(canvas, std::move(options)) {
+    blurRadius_ = options_->get<float>(OptionId::BLUR);
     pixelate_ = pixelate;
-    invertSelection_ = invertSelection;
+    invertSelection_ = options_->get<bool>(OptionId::INVERT);
 }
 
 BlurringRectangle::~BlurringRectangle() = default;
@@ -852,6 +874,14 @@ RECT BlurringRectangle::getPaintBoundingRect() {
         return { 0, 0, canvas_->getWidth(), canvas_->getHeigth() };
     }
     return MovableElement::getPaintBoundingRect();
+}
+
+void BlurringRectangle::applyOption(OptionId id, DWORD fontMask, bool restoring) {
+    MovableElement::applyOption(id, fontMask, restoring);
+    if (id == OptionId::BLUR)
+        setBlurRadius(options_->get<float>(id));
+    if (id == OptionId::INVERT)
+        setInvertSelection(options_->get<bool>(id));
 }
 
 void BlurringRectangle::render(Painter* gr) {
@@ -898,9 +928,9 @@ ImageEditor::ElementType BlurringRectangle::getType() const {
 }
 
 
-PixelateRectangle::PixelateRectangle(Canvas* canvas, float blurRadius, int startX, int startY, int endX, int endY,
-                                     bool invertSelection) :
-    BlurringRectangle(canvas, blurRadius, startX, startY, endX, endY, true, invertSelection) {
+PixelateRectangle::PixelateRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY,
+                                     int endX, int endY) :
+    BlurringRectangle(canvas, std::move(options), startX, startY, endX, endY, true) {
 }
 
 ElementType PixelateRectangle::getType() const {
@@ -908,10 +938,9 @@ ElementType PixelateRectangle::getType() const {
 }
 
 
-RoundedRectangle::RoundedRectangle(Canvas* canvas, int startX, int startY, int endX, int endY, bool filled /*= false */,
-                                   bool drawBorder) :
-    Rectangle(canvas, startX, startY, endX, endY, filled, drawBorder) {
-    isBackgroundColorUsed_ = filled;
+RoundedRectangle::RoundedRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY,
+                                   int endX, int endY, bool filled /*= false */) :
+    Rectangle(canvas, std::move(options), startX, startY, endX, endY, filled) {
 }
 
 void RoundedRectangle::render(Painter* gr) {
@@ -937,20 +966,18 @@ ElementType RoundedRectangle::getType() const {
     return ElementType::etRoundedRectangle;
 }
 
-FilledRoundedRectangle::FilledRoundedRectangle(Canvas* canvas, int startX, int startY, int endX, int endY,
-                                               bool drawBorder) :
-    RoundedRectangle(canvas, startX, startY, endX, endY, true, drawBorder) {
+FilledRoundedRectangle::FilledRoundedRectangle(Canvas* canvas, std::unique_ptr<OptionList> options, int startX,
+                                               int startY, int endX, int endY) :
+    RoundedRectangle(canvas, std::move(options), startX, startY, endX, endY, true) {
 }
 
 ElementType FilledRoundedRectangle::getType() const {
     return ElementType::etFilledRoundedRectangle;
 }
 
-Ellipse::Ellipse(Canvas* canvas, bool filled /*= false */, bool drawBorder) :
-    MovableElement(canvas) {
+Ellipse::Ellipse(Canvas* canvas, std::unique_ptr<OptionList> options, bool filled /*= false */) :
+    MovableElement(canvas, std::move(options)) {
     filled_ = filled;
-    setDrawBorder(drawBorder);
-    isBackgroundColorUsed_ = filled;
 }
 
 void Ellipse::render(Painter* gr) {
@@ -1043,19 +1070,19 @@ bool Ellipse::isItemAtPos(int x, int y) {
     }
 }
 
-FilledEllipse::FilledEllipse(Canvas* canvas, bool drawBorder) :
-    Ellipse(canvas, true, drawBorder) {
+FilledEllipse::FilledEllipse(Canvas* canvas, std::unique_ptr<OptionList> options) :
+    Ellipse(canvas, std::move(options), true) {
 }
 
 ImageEditor::ElementType FilledEllipse::getType() const {
     return ElementType::etFilledEllipse;
 }
 
-StepNumber::StepNumber(Canvas* canvas, int startX, int startY, int endX, int endY, int number, int fontSize) :
-    MovableElement(canvas) {
+StepNumber::StepNumber(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX, int endY,
+                       int number) : MovableElement(canvas, std::move(options)) {
     using namespace Gdiplus;
     number_ = number;
-    fontSize_ = fontSize;
+    fontSize_ = options_->get<int>(OptionId::STEP_SIZE);
     int radius = recalcRadius();
 
     startPoint_.x = startX - radius;
@@ -1064,7 +1091,12 @@ StepNumber::StepNumber(Canvas* canvas, int startX, int startY, int endX, int end
     endPoint_.y = startY + radius;
     drawDashedRectangle_ = true;
     drawDashedRectangleWhenSelected_ = true;
-    isBackgroundColorUsed_ = true;
+}
+
+void StepNumber::applyOption(OptionId id, DWORD fontMask, bool restoring) {
+    MovableElement::applyOption(id, fontMask, restoring);
+    if (id == OptionId::STEP_SIZE)
+        setFontSize(options_->get<int>(id));
 }
 
 void StepNumber::render(Painter* gr) {

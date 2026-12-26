@@ -64,9 +64,6 @@ void TextTool::endDraw(int x, int y) {
     if (!textElement) {
         return;
     }
-    if (elementJustCreated_) {
-        textElement->setColor(foregroundColor_);
-    }
     if (!textElement->isSelected()) {
         textElement->setSelected(true);
         canvas_->selectionChanged();

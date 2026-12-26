@@ -343,7 +343,7 @@ HFONT GetSystemDialogFont(UINT dpi) {
                 user32.GetProcAddress<SystemParametersInfoForDpiFunc>("SystemParametersInfoForDpi");
 
             if (pSystemParametersInfoForDpi) {
-                // Windows 10 Anniversary Update (1607) и новее
+                // Windows 10 Anniversary Update (1607) and later
                 if (pSystemParametersInfoForDpi(SPI_GETNONCLIENTMETRICS,
                                                sizeof(NONCLIENTMETRICS),
                                                &ncm,

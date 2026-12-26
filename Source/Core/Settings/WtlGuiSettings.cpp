@@ -19,6 +19,7 @@ limitations under the License.
 */
 
 #include "WtlGuiSettings.h"
+#include "ImageEditor/Options.h"
 
 #include <cassert>
 #include <climits>
@@ -566,6 +567,7 @@ WtlGuiSettings::WtlGuiSettings() : CommonGuiSettings(), floatWnd_(nullptr) {
     ImageEditorSettings.AllowEditingInFullscreen = false;
     WinUtils::StringToFont(_T("Arial,12,b,204"), &ImageEditorSettings.Font);
     ImageEditorSettings.ArrowType = 0; // default arrow
+    ImageEditorSettings.Options = std::make_shared<ImageEditor::OptionCollection>(ImageEditorSettings);
 
     ImageReuploaderSettings.PasteHtmlOnCtrlV = true;
     Hotkeys_changed = false;
@@ -579,6 +581,18 @@ WtlGuiSettings::WtlGuiSettings() : CommonGuiSettings(), floatWnd_(nullptr) {
 bool WtlGuiSettings::PostLoadSettings(SimpleXml& xml) {
     CommonGuiSettings::PostLoadSettings(xml);
     SimpleXmlNode settingsNode = xml.getRoot(rootName_).GetChild("Settings");
+
+    // Load the old common values first, then overlay the individual tool settings.
+    ImageEditorSettings.Options = std::make_shared<ImageEditor::OptionCollection>(ImageEditorSettings);
+    SettingsManager options;
+    ImageEditorSettings.Options->bind(options["ImageEditor"]["Options"]);
+    options.loadFromXmlNode(settingsNode);
+    auto editorNode = settingsNode.GetChild("ImageEditor", false);
+    if (!editorNode.IsNull() && editorNode.GetChild("OptionsPanelMode", false).IsNull()) {
+        const auto floating = editorNode.GetChild("FloatingOptions", false);
+        if (!floating.IsNull())
+            ImageEditorSettings.OptionsPanelMode = floating.Text() == "1" ? 1 : 0;
+    }
 
     auto videoNode = settingsNode.GetChild("VideoGrabber", false);
     if (!videoNode.IsNull() && videoNode.GetChild("MosaicWidth", false).IsNull()) {
@@ -687,6 +701,9 @@ bool WtlGuiSettings::PostLoadSettings(SimpleXml& xml) {
 
 bool WtlGuiSettings::PostSaveSettings(SimpleXml& xml) {
     CommonGuiSettings::PostSaveSettings(xml);
+    SettingsManager options;
+    ImageEditorSettings.Options->bind(options["ImageEditor"]["Options"]);
+    options.saveToXmlNode(xml.getRoot(rootName_).GetChild("Settings"));
 
     SaveConvertProfiles(xml.getRoot(rootName_).GetChild("Settings").GetChild("Image").GetChild("Profiles"));
 
@@ -811,7 +828,7 @@ void WtlGuiSettings::BindToManager() {
     imageEditor.nm_bind(ImageEditorSettings, ForegroundColor);
     imageEditor.nm_bind(ImageEditorSettings, BackgroundColor);
     imageEditor.nm_bind(ImageEditorSettings, TextColor);
-    imageEditor.nm_bind(ImageEditorSettings, StepBackgroundColor);
+    imageEditor.nm_bind(ImageEditorSettings, StepForegroundColor);
     imageEditor.nm_bind(ImageEditorSettings, StepBackgroundColor);
     imageEditor.nm_bind(ImageEditorSettings, PenSize);
     imageEditor.nm_bind(ImageEditorSettings, RoundingRadius);
@@ -823,6 +840,7 @@ void WtlGuiSettings::BindToManager() {
     imageEditor.nm_bind(ImageEditorSettings, InvertSelection);
     imageEditor.nm_bind(ImageEditorSettings, DrawBorder);
 
+    imageEditor.nm_bind(ImageEditorSettings, OptionsPanelMode);
     imageEditor.nm_bind(ImageEditorSettings, AllowAltTab);
     imageEditor.nm_bind(ImageEditorSettings, CloseWindowAfterActionInFullScreen);
     screenshot.nm_bind(ImageEditorSettings, AllowEditingInFullscreen);

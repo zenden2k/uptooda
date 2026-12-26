@@ -132,6 +132,8 @@ set(SRC_LIST
         ../Func/ClipboardUtils.cpp
         ../Func/WebUtils.cpp
         ../Func/UpdatePackage.cpp
+        ../ImageEditor/Options.cpp
+        ../ImageEditor/Gui/OptionsPanel.cpp
         ../ImageEditor/Canvas.cpp
         ../ImageEditor/Document.cpp
         ../ImageEditor/DrawingElement.cpp
@@ -308,6 +310,8 @@ set(HEADER_LIST
         ../Func/ClipboardUtils.h
         ../Func/WebUtils.h
         ../Func/UpdatePackage.h
+        ../ImageEditor/Options.h
+        ../ImageEditor/Gui/OptionsPanel.h
         ../ImageEditor/Canvas.h
         ../ImageEditor/Document.h
         ../ImageEditor/DrawingElement.h

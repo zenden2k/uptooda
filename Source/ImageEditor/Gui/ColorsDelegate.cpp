@@ -150,9 +150,12 @@ Gdiplus::Rect ColorsDelegate::getSwapColorsRect(int x, int y, float dpiScaleX, f
 }
 
 void ColorsDelegate::swapColors() {
-    std::swap(foregroundColor_, backgroundColor_);
+    // Each change can synchronously refresh both swatches.
+    const auto previousForeground = foregroundColor_;
+    foregroundColor_ = backgroundColor_;
     canvas_->setForegroundColor(foregroundColor_);
-    canvas_->setBackgroundColor(backgroundColor_);
+    backgroundColor_ = previousForeground;
+    canvas_->setBackgroundColor(previousForeground);
     foregroundColorButton_.SetColor(foregroundColor_.ToCOLORREF());
     backgroundColorButton_.SetColor(backgroundColor_.ToCOLORREF());
     toolbar_->repaintItem(toolbarItemIndex_);

@@ -34,7 +34,6 @@ MarkerTool::MarkerTool(Canvas* canvas) : AbstractDrawingTool(canvas) {
     circleStride_ = 0;
     oldPoint_.x = -1;
     oldPoint_.y = -1;
-    createCircle();
 }
 
 void MarkerTool::beginDraw(int x, int y) {
@@ -157,6 +156,8 @@ void MarkerTool::drawLine(int x0, int y0, int x1, int y1) {
 }
 
 void MarkerTool::highlightRegion(RECT rc) {
+    if (!circleData_)
+        return;
     Bitmap* canvasBm = canvas_->currentDocument()->getBitmap();
     BitmapData canvasData;
     int w = std::min(static_cast<int>(canvasBm->GetWidth() - rc.left), static_cast<int>(rc.right - rc.left));
@@ -196,6 +197,8 @@ void MarkerTool::highlightRegion(RECT rc) {
                 uint8_t dstG = source[offset + 1];
                 uint8_t dstB = source[offset + 2];
                 float outA = srcA + dstA * (1 - srcA);
+                if (outA == 0)
+                    continue;
                 auto outR = static_cast<uint8_t>((srcR * srcA + dstR * dstA * (1 - srcA)) / outA);
                 auto outG = static_cast<uint8_t>((srcG * srcA + dstG * dstA * (1 - srcA)) / outA);
                 auto outB = static_cast<uint8_t>((srcB * srcA + dstB * dstA * (1 - srcA)) / outA);
@@ -221,7 +224,7 @@ void MarkerTool::createCircle() {
     circleStride_ = 0;
     Bitmap circle(penSize_, penSize_, PixelFormat32bppARGB);
     Graphics gr2(&circle);
-    SolidBrush br(Color(255, 255, 0));
+    SolidBrush br(foregroundColor_);
     if (penSize_ == 1) {
         gr2.FillRectangle(&br, 0, 0, 1, 1);
     } else {

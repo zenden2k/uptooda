@@ -1,5 +1,6 @@
 #include "ImageEditorWindow.h"
 
+#include <VersionHelpers.h>
 #include <boost/format.hpp>
 
 #include "ColorsDelegate.h"
@@ -18,6 +19,7 @@
 #include "ImageEditor/Gui/Toolbar.h"
 #include "ImageEditor/MovableElements.h"
 #include "ImageEditorView.h"
+#include "OptionsPanel.h"
 #include "ScreenCapture/MonitorEnumerator.h"
 
 namespace ImageEditor {
@@ -27,9 +29,8 @@ const auto UPLOAD_BUTTON_MAX_LENGTH = 35;
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 ImageEditorWindow::ImageEditorWindow(std::shared_ptr<Gdiplus::Bitmap> bitmap, bool hasTransparentPixels,
                                      UploadEngineManager* uploadEngineManager, bool onlySelectRegion) :
-    settings_(*ServiceLocator::instance()->settings<WtlGuiSettings>()),
-    horizontalToolbar_(Toolbar::orHorizontal, !onlySelectRegion), verticalToolbar_(Toolbar::orVertical),
-    uploadEngineManager_(uploadEngineManager) {
+    settings_(*ServiceLocator::instance()->settings<WtlGuiSettings>()), horizontalToolbar_(Toolbar::orHorizontal),
+    verticalToolbar_(Toolbar::orVertical, !onlySelectRegion), uploadEngineManager_(uploadEngineManager) {
     currentDoc_ = std::make_unique<ImageEditor::Document>(std::move(bitmap), hasTransparentPixels);
     askBeforeClose_ = true;
     allowAltTab_ = false;
@@ -43,7 +44,7 @@ ImageEditorWindow::ImageEditorWindow(std::shared_ptr<Gdiplus::Bitmap> bitmap, bo
 // NOLINTNEXTLINE(cppcoreguidelines-pro-type-member-init)
 ImageEditorWindow::ImageEditorWindow(CString imageFileName) :
     settings_(*ServiceLocator::instance()->settings<WtlGuiSettings>()), horizontalToolbar_(Toolbar::orHorizontal),
-    verticalToolbar_(Toolbar::orVertical), uploadEngineManager_(nullptr) {
+    verticalToolbar_(Toolbar::orVertical, true), uploadEngineManager_(nullptr) {
     currentDoc_ = std::make_unique<ImageEditor::Document>(imageFileName);
 
     sourceFileName_ = imageFileName;
@@ -58,9 +59,6 @@ void ImageEditorWindow::init() {
     cropToolTip_ = 0;
     showUploadButton_ = true;
     showAddToWizardButton_ = true;
-    prevPenSize_ = 0;
-    prevRoundingRadius_ = 0;
-    prevBlurRadius_ = 0;
     imageQuality_ = 85;
     currentDrawingTool_ = DrawingToolType::dtNone;
     initialDrawingTool_ = DrawingToolType::dtBrush;
@@ -230,8 +228,7 @@ void ImageEditorWindow::updateToolbarDrawingTool(DrawingToolType dt) {
     }
 
     currentDrawingTool_ = dt;
-    updateRoundingRadiusSlider();
-    updateFontSizeControls();
+    refreshOptions();
 
     const auto submenuIter = subMenuItems_.find(dt);
     if (submenuIter != subMenuItems_.end()) {
@@ -270,20 +267,6 @@ void ImageEditorWindow::updateToolbarDrawingTool(DrawingToolType dt) {
         cropToolTip_ = nullptr;
     }
 }
-
-void ImageEditorWindow::OnForegroundColorChanged(Gdiplus::Color color) {
-    colorsDelegate_->setForegroundColor(color);
-    verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
-    verticalToolbar_.UpdateWindow();
-}
-
-void ImageEditorWindow::OnBackgroundColorChanged(Gdiplus::Color color) {
-    colorsDelegate_->setBackgroundColor(color);
-    verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
-    verticalToolbar_.UpdateWindow();
-}
-
-void ImageEditorWindow::onFontChanged(LOGFONT font) { textParamsWindow_.setFont(font); }
 
 ImageEditorWindow::~ImageEditorWindow() { FreeLibrary(richeditLib_); }
 
@@ -457,7 +440,8 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
     /*HWND m_hWndClient = */ m_view.Create(m_hWnd, rc, _T("ImageEditor_Canvas"),
                                            WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 0);
 
-    canvas_ = std::make_unique<ImageEditor::Canvas>(m_view);
+    const auto& editorSettings = settings_.ImageEditorSettings;
+    canvas_ = std::make_unique<ImageEditor::Canvas>(m_view, *editorSettings.Options);
     canvas_->setSize(currentDoc_->getWidth(), currentDoc_->getHeight());
     canvas_->setDocument(currentDoc_.get());
     canvas_->setCropOnExport(displayMode_ == wdmFullscreen);
@@ -466,26 +450,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
 
     textParamsWindow_.Create(m_hWnd);
 
-    const auto& editorSettings = settings_.ImageEditorSettings;
-    canvas_->setPenSize(editorSettings.PenSize);
-    canvas_->setForegroundColor(editorSettings.ForegroundColor);
-    canvas_->setBackgroundColor(editorSettings.BackgroundColor);
-    canvas_->setTextColor(editorSettings.TextColor);
-    canvas_->setFont(editorSettings.Font);
-    canvas_->setRoundingRadius(editorSettings.RoundingRadius);
-    canvas_->setBlurRadius(editorSettings.BlurRadius);
-    canvas_->setFillTextBackground(editorSettings.FillTextBackground);
-    canvas_->setInvertSelection(editorSettings.InvertSelection);
-    canvas_->setStepColors(editorSettings.StepForegroundColor, editorSettings.StepBackgroundColor);
-    canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(editorSettings.ArrowType));
-    canvas_->setSpeechBalloonShape(editorSettings.SpeechBalloonShape
-                                           == static_cast<int>(SpeechBalloonShape::ROUNDED_RECTANGLE)
-                                       ? SpeechBalloonShape::ROUNDED_RECTANGLE
-                                       : SpeechBalloonShape::ELLIPSE);
-    canvas_->setDrawBorder(editorSettings.DrawBorder);
     allowAltTab_ = editorSettings.AllowAltTab;
-    textParamsWindow_.setFont(editorSettings.Font);
-    textParamsWindow_.setTextColor(editorSettings.TextColor);
     m_view.setCanvas(canvas_.get());
     createToolbars();
     RECT horToolbarRect;
@@ -503,21 +468,15 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         repositionToolbar(verticalToolbar_, horToolbarRect);
     }
 
-    m_view.SetWindowPos(0, &rc, SWP_NOSIZE);
-
-    using namespace std::placeholders;
 
     if (!onlySelectRegion_) {
         canvas_->onDrawingToolChanged.connect(
             [this](auto&& PH1) { OnDrawingToolChanged(std::forward<decltype(PH1)>(PH1)); });
-        canvas_->onForegroundColorChanged.connect(
-            [this](auto&& PH1) { OnForegroundColorChanged(std::forward<decltype(PH1)>(PH1)); });
-        canvas_->onBackgroundColorChanged.connect(
-            [this](auto&& PH1) { OnBackgroundColorChanged(std::forward<decltype(PH1)>(PH1)); });
-        canvas_->onTextColorChanged.connect([this](Gdiplus::Color color) { textParamsWindow_.setTextColor(color); });
-        canvas_->onFontChanged.connect([this](auto&& PH1) { onFontChanged(std::forward<decltype(PH1)>(PH1)); });
-        canvas_->onTextAlignmentChanged.connect(
-            [this](WORD alignment) { textParamsWindow_.setTextAlignment(alignment); });
+        optionsPanel_
+            = std::make_unique<OptionsPanel>(m_hWnd, verticalToolbar_, m_view, *canvas_, displayMode_ == wdmWindowed,
+                                             static_cast<OptionsPanelMode>(editorSettings.OptionsPanelMode));
+        verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
+        canvas_->onOptionsChanged.connect([this] { refreshOptions(); });
         canvas_->onTextEditStarted.connect([this](auto&& PH1) { OnTextEditStarted(std::forward<decltype(PH1)>(PH1)); });
         canvas_->onTextEditFinished.connect(
             [this](auto&& PH1) { OnTextEditFinished(std::forward<decltype(PH1)>(PH1)); });
@@ -537,13 +496,11 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         verticalToolbar_.ShowWindow(SW_SHOW);
         horizontalToolbar_.ShowWindow(SW_SHOW);
     }
-    if (!onlySelectRegion_) {
-        updatePixelLabels();
-    }
     canvas_->setDrawingToolType(initialDrawingTool_);
     if (!onlySelectRegion_) {
         updateToolbarDrawingTool(initialDrawingTool_);
     }
+    layoutView();
     if (displayMode_ == wdmWindowed) {
         MONITORINFO mi { };
         mi.cbSize = sizeof(mi);
@@ -575,6 +532,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
     CMessageLoop loop;
     loop.AddMessageFilter(this);
     loop.Run();
+    canvas_->endOptionEdit();
     saveSettings();
     if (parent) {
         ::EnableWindow(parent, true);
@@ -635,25 +593,41 @@ LRESULT ImageEditorWindow::OnClose(UINT uMsg, WPARAM /*wParam*/, LPARAM /*lParam
 }
 
 LRESULT ImageEditorWindow::OnSize(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& bHandled) {
-    if (horizontalToolbar_.m_hWnd) { // It is possible that toolbars are not created yet
-        RECT rc;
-        GetClientRect(&rc);
-        RECT horToolbarRect;
-        RECT vertToolbarRect;
-        horizontalToolbar_.GetClientRect(&horToolbarRect);
-        verticalToolbar_.GetClientRect(&vertToolbarRect);
+    layoutView();
+    return 0;
+}
 
-        rc.left = displayMode_ == wdmWindowed ? vertToolbarRect.right + kCanvasMargin : 0;
-        rc.top = displayMode_ == wdmWindowed ? horToolbarRect.bottom + kCanvasMargin : 0;
-
-        m_view.SetWindowPos(0, &rc, SWP_NOZORDER);
-
-        // rc.right -=  (displayMode_ == wdmWindowed ? vertToolbarRect.right+kCanvasMargin : 0);
-        // rc.bottom -=  (displayMode_ == wdmWindowed ? horToolbarRect.bottom+kCanvasMargin : 0);
-
-        m_view.SetWindowPos(0, &rc, SWP_NOZORDER);
-        // m_view.Invalidate(TRUE);
+void ImageEditorWindow::layoutView() {
+    if (!verticalToolbar_.IsWindow() || !m_view.IsWindow())
+        return;
+    CRect rc;
+    GetClientRect(rc);
+    if (rc.IsRectEmpty())
+        return;
+    if (displayMode_ == wdmWindowed) {
+        CRect hor, vert;
+        horizontalToolbar_.GetClientRect(hor);
+        verticalToolbar_.GetClientRect(vert);
+        rc.left = vert.Width() + kCanvasMargin;
+        rc.top = hor.Height() + kCanvasMargin;
     }
+    m_view.SetWindowPos(nullptr, rc, SWP_NOZORDER | SWP_NOACTIVATE);
+    if (optionsPanel_)
+        optionsPanel_->reposition();
+}
+
+LRESULT ImageEditorWindow::onSetOptionsMode(UINT, WPARAM mode, LPARAM, BOOL&) {
+    if (optionsPanel_) {
+        optionsPanel_->setMode(static_cast<OptionsPanelMode>(mode));
+        verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
+        m_view.SetFocus();
+    }
+    return 0;
+}
+
+LRESULT ImageEditorWindow::onToolbarMoved(UINT, WPARAM, LPARAM, BOOL&) {
+    if (optionsPanel_)
+        optionsPanel_->reposition();
     return 0;
 }
 
@@ -734,7 +708,7 @@ LRESULT ImageEditorWindow::OnGetMinMaxInfo(UINT /*uMsg*/, WPARAM /*wParam*/, LPA
 
 LRESULT ImageEditorWindow::OnClickedOK(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
     if (!wasOpenedAfterScreenshot() && canvas_->applyCurrentOperation()) {
-        updateApplyButtons();
+        refreshOptions();
         return 0;
     }
     if (showUploadButton_ || showAddToWizardButton_) {
@@ -762,17 +736,9 @@ LRESULT ImageEditorWindow::OnKeyDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BO
 
     switch (wParam) {
     case VK_OEM_6:
-        canvas_->beginPenSizeChanging();
-        canvas_->setPenSize(canvas_->getPenSize() + 1);
-        horizontalToolbar_.penSizeSlider_.SetPos(canvas_->getPenSize());
-        updatePixelLabels();
-        m_view.SendMessage(WM_SETCURSOR, reinterpret_cast<LPARAM>(m_view.m_hWnd), 0);
-        break;
     case VK_OEM_4:
-        canvas_->beginPenSizeChanging();
-        canvas_->setPenSize(canvas_->getPenSize() - 1);
-        horizontalToolbar_.penSizeSlider_.SetPos(canvas_->getPenSize());
-        updatePixelLabels();
+        canvas_->beginOptionEdit();
+        canvas_->changeOption(OptionId::PEN_SIZE, canvas_->getPenSize() + (wParam == VK_OEM_6 ? 1 : -1));
         m_view.SendMessage(WM_SETCURSOR, reinterpret_cast<LPARAM>(m_view.m_hWnd), 0);
         break;
     default:;
@@ -786,7 +752,7 @@ LRESULT ImageEditorWindow::OnKeyUp(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL
         return 0;
     }
     if (wParam == VK_OEM_4 || wParam == VK_OEM_6) {
-        canvas_->endPenSizeChanging(canvas_->getPenSize());
+        canvas_->endOptionEdit();
     }
     return 0;
 }
@@ -806,6 +772,8 @@ LRESULT ImageEditorWindow::OnActivateApp(UINT /*uMsg*/, WPARAM wParam, LPARAM /*
             SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOSIZE | SWP_NOMOVE);
             LONG exStyle = GetWindowLong(GWL_EXSTYLE);
             SetWindowLong(GWL_EXSTYLE, exStyle | WS_EX_TOPMOST);
+            if (optionsPanel_)
+                optionsPanel_->reposition();
         }
     }
     return 0;
@@ -835,6 +803,7 @@ LRESULT ImageEditorWindow::OnDPICHanged(UINT /*uMsg*/, WPARAM wParam, LPARAM /*l
             verticalToolbar_.SetWindowPos(0, 0, rc.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
         }
     }
+    layoutView();
     createIcons();
     if (m_view.IsWindow()) {
         m_view.SendMessage(WM_MY_DPICHANGED, wParam);
@@ -998,9 +967,10 @@ LRESULT ImageEditorWindow::OnFileExit(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /
 void ImageEditorWindow::createToolbars() {
     CRect rc;
     GetClientRect(&rc);
-    bool child = displayMode_ == wdmWindowed;
+    const bool child = displayMode_ == wdmWindowed;
+    const bool rounded = IsWindows8OrGreater();
     if (!horizontalToolbar_.Create(m_hWnd, !allowAltTab_, child,
-                                   child ? GetSysColor(COLOR_APPWORKSPACE) : RGB(255, 50, 56))) {
+                                   child ? GetSysColor(COLOR_APPWORKSPACE) : RGB(255, 50, 56), rounded)) {
         LOG(ERROR) << "Failed to create horizontal toolbar";
         return;
     }
@@ -1091,7 +1061,7 @@ void ImageEditorWindow::createToolbars() {
     }
 
     if (!verticalToolbar_.Create(m_hWnd, !allowAltTab_, child,
-                                 child ? GetSysColor(COLOR_APPWORKSPACE) : RGB(255, 50, 56))) {
+                                 child ? GetSysColor(COLOR_APPWORKSPACE) : RGB(255, 50, 56), rounded)) {
         LOG(ERROR) << "Failed to create vertical toolbar";
     }
 
@@ -1164,24 +1134,13 @@ void ImageEditorWindow::createToolbars() {
         const int colorsIndex = verticalToolbar_.addButton(
             Toolbar::Item(CString(), loadToolbarIcon(IDB_ICONUNDOPNG), ID_UNDO, { }, Toolbar::itButton, false));
         colorsDelegate_ = std::make_unique<ColorsDelegate>(&verticalToolbar_, colorsIndex, canvas_.get());
+        colorsDelegate_->setBackgroundColor(settings_.ImageEditorSettings.BackgroundColor);
+        colorsDelegate_->setForegroundColor(settings_.ImageEditorSettings.ForegroundColor);
         verticalToolbar_.getItem(colorsIndex)->itemDelegate = colorsDelegate_.get();
-        colorsDelegate_->setBackgroundColor(canvas_->getBackgroundColor());
-        colorsDelegate_->setForegroundColor(canvas_->getForegroundColor());
-
         verticalToolbar_.AutoSize();
         if (displayMode_ != wdmFullscreen) {
             verticalToolbar_.ShowWindow(SW_SHOW);
         }
-        horizontalToolbar_.penSizeSlider_.SetPos(canvas_->getPenSize());
-        horizontalToolbar_.roundRadiusSlider_.SetPos(canvas_->getRoundingRadius());
-        horizontalToolbar_.blurRadiusSlider_.SetPos(round(canvas_->getBlurRadius() * BLUR_RADIUS_PRECISION));
-        horizontalToolbar_.setStepFontSize(canvas_->getStepFontSize());
-        horizontalToolbar_.setStepInitialValue(1);
-        horizontalToolbar_.setArrowType(static_cast<int>(canvas_->getArrowMode()));
-        horizontalToolbar_.setSpeechBalloonShape(canvas_->getSpeechBalloonShape());
-        horizontalToolbar_.setFillBackgroundCheckbox(canvas_->getFillTextBackground());
-        horizontalToolbar_.setInvertSelectionCheckbox(canvas_->getInvertSelection());
-        horizontalToolbar_.setDrawBorderCheckbox(canvas_->getDrawBorder());
     }
 }
 
@@ -1302,18 +1261,13 @@ void ImageEditorWindow::OnCropChanged(int x, int y, int w, int h) {
 }
 
 void ImageEditorWindow::OnCropFinished(int x, int y, int w, int h) {
-    if (!onlySelectRegion_) {
-        updateApplyButtons(TR("Apply crop"));
-    }
-
     OnCropChanged(x, y, w, h);
-    if (displayMode_ != wdmFullscreen) {
-        return;
-    }
-    if (!horizontalToolbar_.IsWindowVisible() || !verticalToolbar_.IsWindowVisible()) {
+    if (displayMode_ == wdmFullscreen
+        && (!horizontalToolbar_.IsWindowVisible() || !verticalToolbar_.IsWindowVisible())) {
         verticalToolbar_.ShowWindow(SW_SHOW);
         horizontalToolbar_.ShowWindow(SW_SHOW);
     }
+    refreshOptions(w > 0 && h > 0);
 }
 
 void ImageEditorWindow::OnDrawingToolChanged(DrawingToolType drawingTool) {
@@ -1353,61 +1307,29 @@ void ImageEditorWindow::OnTextEditStarted(ImageEditor::TextElement* textElement)
 
 void ImageEditorWindow::OnTextEditFinished(ImageEditor::TextElement* textElement) {
     textParamsWindow_.ShowWindow(SW_HIDE);
-    if (textElement->getType() == ElementType::etSpeechBalloon) {
-        updateSpeechBalloonShapeCombo();
-    }
 }
 
 void ImageEditorWindow::OnSelectionChanged() {
-    updateRoundingRadiusSlider();
-    updateFontSizeControls();
+    refreshOptions();
 }
 
-void ImageEditorWindow::updateRoundingRadiusSlider() {
-    bool showLineWidth
-        = (currentDrawingTool_ != DrawingToolType::dtStepNumber && currentDrawingTool_ != DrawingToolType::dtText
-           && currentDrawingTool_ != DrawingToolType::dtCrop
-           && currentDrawingTool_ != DrawingToolType::dtBlurringRectangle
-           && currentDrawingTool_ != DrawingToolType::dtPixelateRectangle);
-    horizontalToolbar_.showPenSize(showLineWidth);
-
-    bool showRoundingRadiusSlider = currentDrawingTool_ == DrawingToolType::dtRoundedRectangle
-        || currentDrawingTool_ == DrawingToolType::dtFilledRoundedRectangle || canvas_->isRoundingRectangleSelected();
-    horizontalToolbar_.roundRadiusLabel_.ShowWindow(showRoundingRadiusSlider ? SW_SHOW : SW_HIDE);
-    horizontalToolbar_.roundRadiusSlider_.ShowWindow(showRoundingRadiusSlider ? SW_SHOW : SW_HIDE);
-
-    bool showBlurRadiusSlider = currentDrawingTool_ == DrawingToolType::dtBlurringRectangle
-        || currentDrawingTool_ == DrawingToolType::dtPixelateRectangle;
-
-    horizontalToolbar_.blurRadiusSlider_.ShowWindow(showBlurRadiusSlider ? SW_SHOW : SW_HIDE);
-    horizontalToolbar_.blurRadiusLabel_.ShowWindow(showBlurRadiusSlider ? SW_SHOW : SW_HIDE);
-    horizontalToolbar_.showInvertSelectionCheckbox(showBlurRadiusSlider);
-
-    bool showFillBackgound = currentDrawingTool_ == DrawingToolType::dtText;
-    horizontalToolbar_.showFillBackgroundCheckbox(showFillBackgound);
-
-    bool showDrawBorder = currentDrawingTool_ == DrawingToolType::dtFilledRectangle
-        || currentDrawingTool_ == DrawingToolType::dtFilledRoundedRectangle
-        || currentDrawingTool_ == DrawingToolType::dtFilledEllipse;
-
-    horizontalToolbar_.showDrawBorderCheckbox(showDrawBorder);
-
-    horizontalToolbar_.showArrowTypeCombo(currentDrawingTool_ == DrawingToolType::dtArrow);
-    updateSpeechBalloonShapeCombo();
-
-    updateApplyButtons();
-}
-
-void ImageEditorWindow::updateSpeechBalloonShapeCombo() {
-    const auto selectedShape = canvas_->getSelectedSpeechBalloonShape();
-    horizontalToolbar_.setSpeechBalloonShape(selectedShape.value_or(canvas_->getSpeechBalloonShape()));
-    horizontalToolbar_.showSpeechBalloonShapeCombo(selectedShape.has_value()
-                                                   || currentDrawingTool_ == DrawingToolType::dtSpeechBalloon);
-}
-
-void ImageEditorWindow::updateFontSizeControls() {
-    bool showFontSizeControls = currentDrawingTool_ == DrawingToolType::dtStepNumber;
-    horizontalToolbar_.showStepFontSize(showFontSizeControls);
+void ImageEditorWindow::refreshOptions(bool cropFinished) {
+    if (!optionsPanel_)
+        return;
+    const auto& options = canvas_->activeOptions();
+    const auto foreground = options.type() == DrawingToolType::dtText ? OptionId::TEXT_COLOR : OptionId::FOREGROUND;
+    if (options.find(foreground))
+        colorsDelegate_->setForegroundColor(options.get<Gdiplus::Color>(foreground));
+    if (options.find(OptionId::BACKGROUND))
+        colorsDelegate_->setBackgroundColor(options.get<Gdiplus::Color>(OptionId::BACKGROUND));
+    verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
+    if (canvas_->getCurrentlyEditedTextElement() && options.find(OptionId::FONT)) {
+        textParamsWindow_.setFont(options.get<LOGFONT>(OptionId::FONT));
+        textParamsWindow_.setTextColor(options.get<Gdiplus::Color>(OptionId::TEXT_COLOR));
+        textParamsWindow_.setTextAlignment(static_cast<WORD>(options.get<int>(OptionId::ALIGNMENT)));
+    }
+    optionsPanel_->refresh(cropFinished);
+    verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
 }
 
 void ImageEditorWindow::updateSearchButton() {
@@ -1647,15 +1569,6 @@ LRESULT ImageEditorWindow::OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWnd
     return 0;
 }
 
-LRESULT ImageEditorWindow::OnFontSizeChanged(UINT, WPARAM, LPARAM, BOOL&) {
-    int fontSize = horizontalToolbar_.getFontSize();
-    if (!fontSize) {
-        fontSize = Canvas::kDefaultStepFontSize;
-    }
-    canvas_->setStepFontSize(fontSize);
-    return 0;
-}
-
 bool ImageEditorWindow::createTooltip() {
     // Create a tooltip.
     cropToolTip_ = ::CreateWindowEx(WS_EX_TOPMOST, TOOLTIPS_CLASS, NULL, WS_POPUP | TTS_NOPREFIX | TTS_ALWAYSTIP,
@@ -1677,13 +1590,6 @@ bool ImageEditorWindow::createTooltip() {
     // Associate the tooltip with the "tool" window.
     SendMessage(cropToolTip_, TTM_ADDTOOL, 0, (LPARAM)(LPTOOLINFO)&ti);
     return true;
-}
-
-void ImageEditorWindow::updatePixelLabels() {
-    horizontalToolbar_.pixelLabel_.SetWindowText(WinUtils::IntToStr(canvas_->getPenSize()) + L" px");
-    horizontalToolbar_.roundRadiusLabel_.SetWindowText(WinUtils::IntToStr(canvas_->getRoundingRadius()) + L" px");
-    std::string s = str(boost::format("%0.2f") % canvas_->getBlurRadius());
-    horizontalToolbar_.blurRadiusLabel_.SetWindowText(IuCoreUtils::Utf8ToWstring(s).c_str());
 }
 
 bool ImageEditorWindow::onSaveAs(bool closeFlag) {
@@ -1723,21 +1629,13 @@ bool ImageEditorWindow::onSaveAs(bool closeFlag) {
 }
 
 void ImageEditorWindow::saveSettings() {
+    if (!optionsPanel_)
+        return;
     auto& editorSettings = settings_.ImageEditorSettings;
-    editorSettings.PenSize = canvas_->getPenSize();
-    editorSettings.ForegroundColor = canvas_->getForegroundColor();
-    editorSettings.BackgroundColor = canvas_->getBackgroundColor();
-    editorSettings.TextColor = canvas_->getTextColor();
-    editorSettings.Font = canvas_->getFont();
-    editorSettings.RoundingRadius = canvas_->getRoundingRadius();
-    editorSettings.BlurRadius = canvas_->getBlurRadius();
-    editorSettings.FillTextBackground = canvas_->getFillTextBackground();
-    editorSettings.InvertSelection = canvas_->getInvertSelection();
-    editorSettings.StepForegroundColor = canvas_->getStepForegroundColor();
-    editorSettings.StepBackgroundColor = canvas_->getStepBackgroundColor();
-    editorSettings.DrawBorder = canvas_->getDrawBorder();
-    editorSettings.ArrowType = static_cast<int>(canvas_->getArrowMode());
-    editorSettings.SpeechBalloonShape = static_cast<int>(canvas_->getSpeechBalloonShape());
+    editorSettings.Options = std::make_shared<OptionCollection>(canvas_->defaults());
+    editorSettings.OptionsPanelMode = static_cast<int>(optionsPanel_->preferredMode());
+    if (!settings_.SaveSettings())
+        LOG(ERROR) << "Could not save image editor settings";
 }
 
 bool ImageEditorWindow::copyBitmapToClipboard(ClipboardFormat format, bool closeFlag) {
@@ -1753,14 +1651,14 @@ bool ImageEditorWindow::copyBitmapToClipboard(ClipboardFormat format, bool close
 
 BOOL ImageEditorWindow::PreTranslateMessage(MSG* pMsg) {
     const HWND parent = ::GetParent(pMsg->hwnd);
-    if ((pMsg->message == WM_KEYDOWN || pMsg->message == WM_SYSKEYDOWN)
-        && (parent == horizontalToolbar_.m_hWnd || parent == verticalToolbar_.m_hWnd)) {
-        if (::GetDlgCtrlID(pMsg->hwnd) == Toolbar::ID_SPEECHBALLOONSHAPECOMBOBOX
-            && ::SendMessage(pMsg->hwnd, CB_GETDROPPEDSTATE, 0, 0)) {
-            return FALSE;
-        }
-        TCHAR className[MAX_PATH] { };
-        if (GetClassName(pMsg->hwnd, className, MAX_PATH) && !lstrcmp(className, _T("Edit"))) {
+    if (optionsPanel_) {
+        if (optionsPanel_->preTranslate(pMsg))
+            return TRUE;
+        if (optionsPanel_->contains(pMsg->hwnd)) {
+            if (pMsg->message == WM_KEYDOWN && pMsg->wParam == 'Z' && ::GetKeyState(VK_CONTROL) < 0) {
+                canvas_->undo();
+                return TRUE;
+            }
             return FALSE;
         }
     }
@@ -1810,106 +1708,22 @@ bool ImageEditorWindow::onSave(bool closeFlag) {
     return res;
 }
 
-LRESULT ImageEditorWindow::OnHScroll(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    HWND hwndSender = reinterpret_cast<HWND>(lParam);
-    if (hwndSender == horizontalToolbar_.penSizeSlider_.m_hWnd) {
-        int penSize = HIWORD(wParam);
-        switch (LOWORD(wParam)) {
-        case TB_ENDTRACK:
-            penSize = horizontalToolbar_.penSizeSlider_.GetPos();
-        case TB_THUMBPOSITION:
-            canvas_->endPenSizeChanging(penSize);
-            updatePixelLabels();
-            prevPenSize_ = 0;
-            break;
-        case TB_PAGEDOWN:
-        case TB_PAGEUP:
-        case TB_TOP:
-        case TB_LINEDOWN:
-        case TB_LINEUP:
-        case TB_BOTTOM:
-            penSize = horizontalToolbar_.penSizeSlider_.GetPos();
-        case TB_THUMBTRACK:
-            if (!prevPenSize_) {
-                prevPenSize_ = canvas_->getPenSize();
-                canvas_->beginPenSizeChanging();
-            }
-            canvas_->setPenSize(penSize);
-            updatePixelLabels();
-            break;
-        }
-    } else if (hwndSender == horizontalToolbar_.roundRadiusSlider_.m_hWnd) {
-        int roundingRadius = HIWORD(wParam);
-        switch (LOWORD(wParam)) {
-        case TB_ENDTRACK:
-            roundingRadius = horizontalToolbar_.roundRadiusSlider_.GetPos();
-        case TB_THUMBPOSITION:
-            canvas_->endRoundingRadiusChanging(roundingRadius);
-            updatePixelLabels();
-            prevRoundingRadius_ = 0;
-            break;
-        case TB_PAGEDOWN:
-        case TB_PAGEUP:
-        case TB_TOP:
-        case TB_LINEDOWN:
-        case TB_LINEUP:
-        case TB_BOTTOM:
-            roundingRadius = horizontalToolbar_.roundRadiusSlider_.GetPos();
-        case TB_THUMBTRACK:
-            if (!prevRoundingRadius_) {
-                prevRoundingRadius_ = canvas_->getRoundingRadius();
-                canvas_->beginRoundingRadiusChanging();
-            }
-            canvas_->setRoundingRadius(roundingRadius);
-            updatePixelLabels();
-            break;
-        }
-    } else if (hwndSender == horizontalToolbar_.blurRadiusSlider_.m_hWnd) {
-        float blurRadius = HIWORD(wParam) / BLUR_RADIUS_PRECISION;
-        switch (LOWORD(wParam)) {
-        case TB_ENDTRACK:
-            blurRadius = horizontalToolbar_.blurRadiusSlider_.GetPos() / BLUR_RADIUS_PRECISION;
-        case TB_THUMBPOSITION:
-            canvas_->endBlurRadiusChanging(blurRadius);
-            updatePixelLabels();
-            prevBlurRadius_ = 0;
-            break;
-        case TB_PAGEDOWN:
-        case TB_PAGEUP:
-        case TB_TOP:
-        case TB_LINEDOWN:
-        case TB_LINEUP:
-        case TB_BOTTOM:
-            blurRadius = horizontalToolbar_.blurRadiusSlider_.GetPos() / BLUR_RADIUS_PRECISION;
-        case TB_THUMBTRACK:
-            if (!prevRoundingRadius_) {
-                prevBlurRadius_ = canvas_->getBlurRadius();
-                canvas_->beginBlurRadiusChanging();
-            }
-            canvas_->setBlurRadius(blurRadius);
-            updatePixelLabels();
-            break;
-        }
-    }
-
-    return 0;
-}
-
 LRESULT ImageEditorWindow::OnTextParamWindowFontChanged(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM lParam,
                                                         BOOL& /*bHandled*/) {
     DWORD changeMask = lParam;
-    canvas_->setFont(textParamsWindow_.getFont(), changeMask);
+    canvas_->changeOption(OptionId::FONT, textParamsWindow_.getFont(), changeMask);
     return 0;
 }
 
 LRESULT ImageEditorWindow::OnTextParamWindowAlignmentChanged(UINT, WPARAM, LPARAM lParam, BOOL&) {
-    canvas_->setTextAlignment(static_cast<WORD>(lParam));
+    canvas_->changeOption(OptionId::ALIGNMENT, static_cast<int>(lParam));
     return 0;
 }
 
 LRESULT ImageEditorWindow::OnTextParamWindowTextColorChanged(UINT, WPARAM, LPARAM lParam, BOOL&) {
     const COLORREF color = static_cast<COLORREF>(lParam);
-    canvas_->setTextColor(Gdiplus::Color(255, GetRValue(color), GetGValue(color), GetBValue(color)));
+    canvas_->changeOption(OptionId::TEXT_COLOR,
+                          Gdiplus::Color(255, GetRValue(color), GetGValue(color), GetBValue(color)));
     return 0;
 }
 
@@ -1919,41 +1733,9 @@ LRESULT ImageEditorWindow::OnUnselectAll(WORD wNotifyCode, WORD wID, HWND hWndCt
     return 0;
 }
 
-LRESULT ImageEditorWindow::OnStepInitialValueChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
-                                                    BOOL& /*bHandled*/) {
-    int stepInitialValue = horizontalToolbar_.getStepInitialValue();
-    if (!stepInitialValue) {
-        stepInitialValue = 1;
-    }
-    canvas_->setStepInitialValue(stepInitialValue);
-    return 0;
-}
-
-
-LRESULT ImageEditorWindow::OnFillBackgroundChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
-                                                  BOOL& /*bHandled*/) {
-    canvas_->setFillTextBackground(horizontalToolbar_.isFillBackgroundChecked());
-    return 0;
-}
-
-LRESULT ImageEditorWindow::OnInvertSelectionChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/,
-                                                   BOOL& /*bHandled*/) {
-    canvas_->setInvertSelection(horizontalToolbar_.isInvertSelectionChecked());
-    return 0;
-}
-
-LRESULT ImageEditorWindow::OnArrowTypeChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
-    canvas_->setArrowMode(static_cast<Arrow::ArrowMode>(horizontalToolbar_.getArrowType()));
-    return 0;
-}
-
-LRESULT ImageEditorWindow::OnSpeechBalloonShapeChange(UINT /*uMsg*/, WPARAM wParam, LPARAM /*lParam*/,
-                                                      BOOL& /*bHandled*/) {
-    canvas_->setSpeechBalloonShape(static_cast<SpeechBalloonShape>(wParam));
-    return 0;
-}
-
 void ImageEditorWindow::enableToolbarsIfNecessary(bool enable) {
+    if (optionsPanel_)
+        optionsPanel_->enable(enable);
     if (displayMode_ == wdmFullscreen) {
         horizontalToolbar_.EnableWindow(enable);
         verticalToolbar_.EnableWindow(enable);
@@ -1989,20 +1771,14 @@ void ImageEditorWindow::updateWindowTitle() {
 
 LRESULT ImageEditorWindow::OnApplyOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
     canvas_->applyCurrentOperation();
-    updateApplyButtons();
+    refreshOptions();
     return 0;
 }
 
 LRESULT ImageEditorWindow::OnCancelOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
     canvas_->cancelCurrentOperation();
-    updateApplyButtons();
+    refreshOptions();
     return 0;
-}
-
-void ImageEditorWindow::updateApplyButtons(const CString& applyButtonText) {
-    horizontalToolbar_.setApplyButtonText(applyButtonText.IsEmpty() ? CString(TR("Apply")) : applyButtonText);
-    horizontalToolbar_.showApplyButtons(currentDrawingTool_ == DrawingToolType::dtCrop && displayMode_ == wdmWindowed
-                                        && canvas_->hasElementOfType(ElementType::etCrop));
 }
 
 void ImageEditorWindow::repositionToolbar(Toolbar& toolbar, const CRect& otherToolbarRect) {
@@ -2209,14 +1985,9 @@ LRESULT ImageEditorWindow::OnClickedContinue(WORD /*wNotifyCode*/, WORD /*wID*/,
     return 0;
 }
 
-LRESULT ImageEditorWindow::OnDrawBorderChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
-    canvas_->setDrawBorder(horizontalToolbar_.isDrawBorderChecked());
-    return 0;
-}
-
 LRESULT ImageEditorWindow::OnCancel(WORD, WORD, HWND, BOOL&) {
     if (!wasOpenedAfterScreenshot() && canvas_->cancelCurrentOperation()) {
-        updateApplyButtons();
+        refreshOptions();
         return 0;
     }
 

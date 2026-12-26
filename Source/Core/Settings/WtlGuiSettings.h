@@ -17,6 +17,10 @@
 #define TRAY_SCREENSHOT_ADDTOWIZARD 3
 #define TRAY_SCREENSHOT_OPENINEDITOR 4
 
+namespace ImageEditor {
+class OptionCollection;
+}
+
 class CFloatingWindow;
 
 struct ImageReuploaderSettingsStruct {
@@ -24,6 +28,9 @@ struct ImageReuploaderSettingsStruct {
 };
 
 struct ImageEditorSettingsStruct {
+    std::shared_ptr<ImageEditor::OptionCollection> Options;
+    int OptionsPanelMode = 0;
+    // Used to seed per-tool options when reading older settings files.
     Gdiplus::Color ForegroundColor, BackgroundColor, TextColor, StepForegroundColor, StepBackgroundColor;
     int PenSize;
     int RoundingRadius;

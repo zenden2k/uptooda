@@ -43,7 +43,7 @@ class SettingsNodeBase
         virtual ~SettingsNodeBase() = default;
 };
 
-// Проверка: есть ли у типа begin()/end()
+// Detect types that provide begin() and end().
 template <typename T, typename = void>
 struct has_begin_end : std::false_type {};
 
@@ -52,14 +52,14 @@ struct has_begin_end<T, std::void_t<decltype(std::begin(std::declval<T>()),
                                               std::end(std::declval<T>()))>>
     : std::true_type {};
 
-// "Настоящий контейнер" = есть begin/end И это не std::string
+// Treat std::string as a scalar even though it has iterators.
 template <typename T>
 struct is_container
     : std::integral_constant<bool,
           has_begin_end<T>::value && !std::is_same<std::decay_t<T>, std::string>::value>
 {};
 
-// Перегрузка для контейнеров
+// Container overload.
 template <typename Container,
           typename std::enable_if<is_container<Container>::value, int>::type = 0>
 std::string myToString(const Container& value)
@@ -67,7 +67,7 @@ std::string myToString(const Container& value)
     return IuStringUtils::Join(value, ";");
 }
 
-// Перегрузка для всего остального (включая std::string, int, double и т.п.)
+// Scalar overload, including std::string.
 template <typename T,
           typename std::enable_if<!is_container<T>::value, int>::type = 0>
 std::string myToString(const T& value)
@@ -77,7 +77,7 @@ std::string myToString(const T& value)
     return str.str();
 }
 
-// Перегрузка для контейнеров
+// Container overload.
 template <typename Container,
           typename std::enable_if<is_container<Container>::value, int>::type = 0>
 void myFromString(const std::string& text, Container& value)
@@ -86,7 +86,7 @@ void myFromString(const std::string& text, Container& value)
     IuStringUtils::Split(text, ";", value);
 }
 
-// Перегрузка для всего остального (включая std::string, int, double и т.п.)
+// Scalar overload, including std::string.
 template <typename T,
           typename std::enable_if<!is_container<T>::value, int>::type = 0>
 void myFromString(const std::string& text, T& value)

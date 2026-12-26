@@ -6,6 +6,7 @@
 #include "3rdpart/GdiPlusH.h"
 #include "BasicTypes.h"
 #include "DrawingElement.h"
+#include "Options.h"
 
 namespace ImageEditor {
 class Canvas;
@@ -30,7 +31,11 @@ class MovableElement: public DrawingElement {
                 gpt = GripPointType::gptNone;
             }
         };
-        MovableElement(Canvas* canvas_);
+        MovableElement(Canvas* canvas, std::unique_ptr<OptionList> options);
+        OptionList& options() {
+            return *options_;
+        }
+        virtual void applyOption(OptionId id, DWORD fontMask, bool restoring);
         void render(Painter* gr) override;
         void renderGrips(Painter* gr);
         Grip hitTestGrip(POINT clientPoint);
@@ -51,9 +56,6 @@ class MovableElement: public DrawingElement {
         virtual void createGrips();
         virtual void beginMove();
         virtual void endMove();
-        bool isPenSizeUsed() const;
-        bool isColorUsed() const;
-        bool isBackgroundColorUsed() const;
         virtual bool isResizable() const;
         virtual bool isEmpty() const;
 
@@ -63,6 +65,7 @@ class MovableElement: public DrawingElement {
         bool getDrawBorder() const;
 
     protected:
+        std::unique_ptr<OptionList> options_;
         bool isSelected_;
         bool drawDashedRectangle_;
         bool drawDashedRectangleWhenSelected_;
@@ -72,9 +75,6 @@ class MovableElement: public DrawingElement {
         POINT* getMaxPoint(Axis axis);
         POINT* getMinPoint(Axis axis);
         bool isMoving_;
-        bool isPenSizeUsed_;
-        bool isColorUsed_;
-        bool isBackgroundColorUsed_;
         bool drawBorder_ = false;
 };
 

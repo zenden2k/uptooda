@@ -24,6 +24,7 @@ class WtlGuiSettings;
 namespace ImageEditor {
 
 class ColorsDelegate;
+class OptionsPanel;
 
 class ImageEditorWindow : public CWindowImpl<ImageEditorWindow>, CMessageFilter {
 public:
@@ -161,19 +162,13 @@ public:
     MESSAGE_HANDLER(WM_KEYUP, OnKeyUp)
     MESSAGE_HANDLER(WM_SIZE, OnSize)
     // MESSAGE_HANDLER( WM_PAINT, OnPaint )
-    MESSAGE_HANDLER(WM_HSCROLL, OnHScroll)
     // MESSAGE_HANDLER( WM_ACTIVATE, OnActivate )
     MESSAGE_HANDLER(WM_ACTIVATEAPP, OnActivateApp)
     MESSAGE_HANDLER(WM_GETMINMAXINFO, OnGetMinMaxInfo)
     MESSAGE_HANDLER(MTBM_DROPDOWNMOUSEDOWN, OnDropDownMouseDown)
     MESSAGE_HANDLER(MTBM_DROPDOWNCLICKED, OnDropDownClicked)
-    MESSAGE_HANDLER(MTBM_FONTSIZECHANGE, OnFontSizeChanged)
-    MESSAGE_HANDLER(MTBM_STEPINITIALVALUECHANGE, OnStepInitialValueChange)
-    MESSAGE_HANDLER(MTBM_FILLBACKGROUNDCHANGE, OnFillBackgroundChange)
-    MESSAGE_HANDLER(MTBM_INVERTSELECTIONCHANGE, OnInvertSelectionChange)
-    MESSAGE_HANDLER(MTBM_DRAWBORDERCHANGE, OnDrawBorderChange)
-    MESSAGE_HANDLER(MTBM_ARROWTYPECHANGE, OnArrowTypeChange)
-    MESSAGE_HANDLER(MTBM_SPEECHBALLOONSHAPECHANGE, OnSpeechBalloonShapeChange)
+    MESSAGE_HANDLER(MTBM_SET_OPTIONS_MODE, onSetOptionsMode)
+    MESSAGE_HANDLER(MTBM_TOOLBAR_MOVED, onToolbarMoved)
     MESSAGE_HANDLER(MTBM_APPLY, OnApplyOperation)
     MESSAGE_HANDLER(MTBM_CANCEL, OnCancelOperation)
     MESSAGE_HANDLER(TextParamsWindow::TPWM_FONTCHANGED, OnTextParamWindowFontChanged);
@@ -255,17 +250,12 @@ private:
     LRESULT OnClickedCopyToClipboardAsDataUri(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnClickedCopyToClipboardAsDataUriHtml(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
                                                   BOOL& /*bHandled*/);
-    LRESULT OnHScroll(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/);
     LRESULT OnTextParamWindowFontChanged(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnUnselectAll(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnPrintImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
-    LRESULT OnFontSizeChanged(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    LRESULT OnStepInitialValueChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    LRESULT OnFillBackgroundChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    LRESULT OnInvertSelectionChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    LRESULT OnArrowTypeChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
-    LRESULT OnSpeechBalloonShapeChange(UINT /*uMsg*/, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/);
+    LRESULT onSetOptionsMode(UINT, WPARAM, LPARAM, BOOL&);
+    LRESULT onToolbarMoved(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT OnEnable(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnApplyOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnCancelOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
@@ -279,13 +269,13 @@ private:
     // LRESULT ReflectedCommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnRecordScreen(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnClickedContinue(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
-    LRESULT OnDrawBorderChange(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnCancel(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 
     WtlGuiSettings& settings_;
     Toolbar horizontalToolbar_;
     Toolbar verticalToolbar_;
     std::unique_ptr<ImageEditor::Canvas> canvas_;
+    std::unique_ptr<OptionsPanel> optionsPanel_;
     std::map<int, DrawingToolType> menuItems_;
     std::map<DrawingToolType, SubMenuItem> subMenuItems_;
     std::map<int, int> selectedSubMenuItems_;
@@ -299,9 +289,6 @@ private:
     bool showAddToWizardButton_;
     bool askBeforeClose_;
     std::string serverDisplayName_;
-    int prevPenSize_;
-    int prevRoundingRadius_;
-    float prevBlurRadius_;
     CIcon icon_;
     CIcon iconSmall_;
     std::unique_ptr<ColorsDelegate> colorsDelegate_;
@@ -326,10 +313,9 @@ private:
     void OnTextEditStarted(ImageEditor::TextElement* textElement);
     void OnTextEditFinished(ImageEditor::TextElement* textElement);
     void OnSelectionChanged();
-    void updateRoundingRadiusSlider();
-    void updateSpeechBalloonShapeCombo();
+    void refreshOptions(bool cropFinished = false);
+    void layoutView();
     void updateSearchButton();
-    void updateFontSizeControls();
     std::shared_ptr<Gdiplus::Bitmap> loadToolbarIcon(int resource, bool resize = false);
     std::shared_ptr<Gdiplus::Bitmap> loadMenuIcon(int resource, bool resize = false);
     void EndDialog(DialogResult dr);
@@ -337,13 +323,9 @@ private:
     bool saveDocument(ClipboardFormat clipboardFormat = ClipboardFormat::None, bool saveAs = false);
     CString saveToTempFile();
     void updateToolbarDrawingTool(DrawingToolType dt);
-    void OnForegroundColorChanged(Gdiplus::Color color);
-    void OnBackgroundColorChanged(Gdiplus::Color color);
-    void onFontChanged(LOGFONT font);
     LRESULT OnTextParamWindowAlignmentChanged(UINT, WPARAM, LPARAM lParam, BOOL&);
     LRESULT OnTextParamWindowTextColorChanged(UINT, WPARAM, LPARAM lParam, BOOL&);
     bool createTooltip();
-    void updatePixelLabels();
     bool onSaveAs(bool closeFlag);
     void saveSettings();
     bool copyBitmapToClipboard(ClipboardFormat format = ClipboardFormat::None, bool closeFlag = true);
@@ -352,7 +334,6 @@ private:
     void onClose();
     void enableToolbarsIfNecessary(bool enable);
     void updateWindowTitle();
-    void updateApplyButtons(const CString& applyButtonText = { });
 
     /**
      * Reposition toolbar in full screen mode so it becomes fully visible

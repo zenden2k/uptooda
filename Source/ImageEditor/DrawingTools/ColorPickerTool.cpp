@@ -35,7 +35,6 @@ void ColorPickerTool::endDraw(int x, int y) {
     Gdiplus::Color color;
     if (canvas_->sampleImageColor({ x, y }, color)) {
         canvas_->setForegroundColor(color);
-        canvas_->onForegroundColorChanged(color);
         canvas_->setPreviousDrawingTool();
     }
 }
@@ -51,7 +50,6 @@ void ColorPickerTool::rightButtonClick(int x, int y) {
     Gdiplus::Color color;
     if (canvas_->sampleImageColor({ x, y }, color)) {
         canvas_->setBackgroundColor(color);
-        canvas_->onBackgroundColorChanged(color);
         canvas_->setPreviousDrawingTool();
     }
 }

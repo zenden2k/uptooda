@@ -63,11 +63,17 @@ int ClampValue(int value, int minValue, int maxValue) {
 }
 }
 
-SpeechBalloon::SpeechBalloon(Canvas* canvas, int startX, int startY, int endX, int endY) :
-    TextElement(canvas, startX, startY, endX, endY, true), shape_(canvas->getSpeechBalloonShape()) {
+SpeechBalloon::SpeechBalloon(Canvas* canvas, std::unique_ptr<OptionList> options, int startX, int startY, int endX,
+                             int endY) :
+    TextElement(canvas, std::move(options), startX, startY, endX, endY, true),
+    shape_(static_cast<SpeechBalloonShape>(options_->get<int>(OptionId::SHAPE))) {
     fillBackground_ = true;
-    isColorUsed_ = true;
-    isBackgroundColorUsed_ = true;
+}
+
+void SpeechBalloon::applyOption(OptionId id, DWORD fontMask, bool restoring) {
+    TextElement::applyOption(id, fontMask, restoring);
+    if (id == OptionId::SHAPE)
+        setShape(static_cast<SpeechBalloonShape>(options_->get<int>(id)), !restoring);
 }
 
 void SpeechBalloon::render(Painter* gr) {

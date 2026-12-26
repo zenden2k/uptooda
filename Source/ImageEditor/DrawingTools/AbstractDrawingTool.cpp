@@ -33,7 +33,6 @@ AbstractDrawingTool::AbstractDrawingTool( Canvas *canvas ) {
     //assert( canvas );
     canvas_ = canvas;
     penSize_ = 1;
-    roundingRadius_ = penSize_;
 }
 
 void AbstractDrawingTool::beginDraw( int x, int y ) {
@@ -66,19 +65,10 @@ void AbstractDrawingTool::setPenSize(int size)
     penSize_ = size;
 }
 
-void AbstractDrawingTool::setRoundingRadius(int radius)
-{
-    roundingRadius_  = radius;
-}
-
-void AbstractDrawingTool::setForegroundColor(Gdiplus::Color color)
-{
-    foregroundColor_ = color;
-}
-
-void AbstractDrawingTool::setBackgroundColor(Gdiplus::Color color)
-{
-    backgroundColor_ = color;
+void AbstractDrawingTool::setOptions(const OptionList& options) {
+    options_ = &options;
+    foregroundColor_ = options.get<Gdiplus::Color>(OptionId::FOREGROUND);
+    setPenSize(options.get<int>(OptionId::PEN_SIZE, 1));
 }
 
 bool AbstractDrawingTool::applyOperation() {

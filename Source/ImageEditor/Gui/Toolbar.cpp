@@ -1,5 +1,7 @@
 #include "Toolbar.h"
 
+#include "OptionsPanel.h"
+
 #include <strsafe.h>
 
 #include "Core/Logging.h"
@@ -9,7 +11,6 @@
 #include "resource.h"
 #include "Core/Images/Utils.h"
 #include "Func/WinUtils.h"
-#include "../Canvas.h"
 #include "Core/i18n/Translator.h"
 #include "Gui/Helpers/DPIHelper.h"
 
@@ -20,25 +21,19 @@ constexpr auto kItemHorPadding = 5;
 constexpr auto kVertItemHorPadding = 4;
 constexpr auto kItemVertPadding = 3;
 constexpr auto kIconSize = 20;
+constexpr int BUTTON_BORDER_GRAY = 195;
+constexpr int BUTTON_RADIUS = 4;
 constexpr auto kTinyDropdownIconSize = 9;
 constexpr auto kDropdownIconSize = 16;
 
-Toolbar::Toolbar(Toolbar::Orientation orientation, bool createSubPanel)
-{
+Toolbar::Toolbar(Toolbar::Orientation orientation, bool showOptionsToggle) {
     using namespace Gdiplus;
     orientation_ = orientation;
-    createSubPanel_ = createSubPanel;
+    showOptionsToggle_ = showOptionsToggle;
     selectedItemIndex_ = -1;
     trackMouse_ = false;
     //dropDownIcon_ = ImageUtils::BitmapFromResource(GetModuleHandle(0), MAKEINTRESOURCE(IDB_DROPDOWNICONPNG),_T("PNG"));
 
-    if ( !WinUtils::IsWine() ) {
-        subpanelColor_ = Color(252,252,252);
-    } else {
-        subpanelColor_.SetFromCOLORREF(GetSysColor(COLOR_BTNFACE));
-    }
-
-    subpanelBrush_.CreateSolidBrush(subpanelColor_.ToCOLORREF());
     memset(&buttonsRect_, 0, sizeof(buttonsRect_));
     textRenderingHint_ = Gdiplus::TextRenderingHintSystemDefault;
     oldSelectedBm_ = nullptr;
@@ -47,8 +42,6 @@ Toolbar::Toolbar(Toolbar::Orientation orientation, bool createSubPanel)
     itemVertPadding_ = 0;
     iconSizeX_ = 0;
     iconSizeY_ = 0;
-    subpanelHeight_ = 0;
-    subpanelLeftOffset_ = 0;
     movable_ = true;
     showButtonText_ = true;
     moveParent_ = false;
@@ -87,7 +80,7 @@ bool Toolbar::Create(HWND parent, bool topMost, bool child, COLORREF backgroundC
     roundedBorder_ = roundedBorder;
     DWORD style, exStyle;
     if (child) {
-        style = WS_CHILD;
+        style = WS_CHILD | WS_CLIPCHILDREN;
         exStyle = 0;
     } else {
         style = WS_POPUP | WS_CLIPCHILDREN | WS_CLIPSIBLINGS;
@@ -198,123 +191,79 @@ LRESULT Toolbar::OnCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, B
     tooltip_.Create(m_hWnd, rcDefault, nullptr, WS_POPUP | TTS_NOPREFIX | TTS_ALWAYSTIP, WS_EX_TOPMOST);
     tooltip_.SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 
-    if (createSubPanel_) {
-        subpanelHeight_ = static_cast<int>(27 * dpiScaleY_);
-        subpanelLeftOffset_ = static_cast<int>(50 * dpiScaleX_);
-        RECT sliderRect = { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 2 * dpiScaleY_) };
-        if (orientation_ == orHorizontal) {
-            penSizeSlider_.Create(m_hWnd, sliderRect, 0, WS_CHILD | WS_VISIBLE | TBS_NOTICKS);
-            createHintForControl(penSizeSlider_.m_hWnd, TR("Line thickness"));
-            RECT pixelLabelRect = { 0, 0, static_cast<LONG>(45 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 5 * dpiScaleY_) };
-            pixelLabel_.Create(m_hWnd, pixelLabelRect, L"px", WS_CHILD | WS_VISIBLE | SS_NOTIFY);
-            pixelLabel_.SetFont(systemFont_);
-            createHintForControl(pixelLabel_, TR("Line thickness"));
+    if (showOptionsToggle_)
+        toggle_.create(m_hWnd, ID_TOGGLE_OPTIONS, OptionsPanelMode::FLOATING, false);
+    return 0;
+}
 
-            RECT radiusSliderRect = { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 2 * dpiScaleY_) };
-            roundRadiusSlider_.Create(m_hWnd, radiusSliderRect, 0, WS_CHILD | TBS_NOTICKS);
-            createHintForControl(roundRadiusSlider_.m_hWnd, TR("Rounding radius"));
-            //RECT radiusLabelRect = { 0, 0, static_cast<LONG>(45 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 5 * dpiScaleY_) };
-            roundRadiusLabel_.Create(m_hWnd, pixelLabelRect, L"px", WS_CHILD | SS_NOTIFY);
-            roundRadiusLabel_.SetFont(systemFont_);
-            createHintForControl(roundRadiusLabel_, TR("Rounding radius"));
+int Toolbar::firstItemY() const {
+    return itemMargin_ + (showOptionsToggle_ ? MulDiv(OptionsButton::HEIGHT, dpiY_, 96) + itemMargin_ : 0);
+}
 
-            RECT blurRadiusSliderRect = { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 2 * dpiScaleY_) };
-            blurRadiusSlider_.Create(m_hWnd, blurRadiusSliderRect, 0, WS_CHILD | TBS_NOTICKS);
-            createHintForControl(blurRadiusSlider_.m_hWnd, TR("Blur radius"));
-            //RECT radiusLabelRect = { 0, 0, static_cast<LONG>(45 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 5 * dpiScaleY_) };
+void Toolbar::setOptionsAction(OptionsPanelMode action) {
+    if (toggle_.IsWindow())
+        toggle_.setAction(action);
+}
 
-            blurRadiusLabel_.Create(m_hWnd, pixelLabelRect, L"px", WS_CHILD | SS_NOTIFY);
-            blurRadiusLabel_.SetFont(systemFont_);
-            createHintForControl(blurRadiusLabel_, TR("Blur radius"));
+void OptionsButton::create(HWND parent, UINT id, OptionsPanelMode action, bool tabStop) {
+    CButton button;
+    button.Create(parent, CRect(0, 0, 0, 0), nullptr, WS_CHILD | WS_VISIBLE | BS_OWNERDRAW | (tabStop ? WS_TABSTOP : 0),
+                  0, id);
+    SubclassWindow(button);
+    tooltip_.Create(parent, rcDefault, nullptr, WS_POPUP | TTS_NOPREFIX | TTS_ALWAYSTIP, WS_EX_TOPMOST);
+    tooltip_.AddTool(m_hWnd, L"");
+    setAction(action);
+}
 
-            RECT fontSizeLabelRect = { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 2 * dpiScaleY_) };
+void OptionsButton::setAction(OptionsPanelMode action) {
+    if (action == action_ && GetWindowTextLength())
+        return;
+    action_ = action;
+    CString hint;
+    switch (action) {
+    case OptionsPanelMode::DOCKED:
+        hint = TR("Dock options");
+        break;
+    case OptionsPanelMode::FLOATING:
+        hint = TR("Undock options");
+        break;
+    case OptionsPanelMode::HIDDEN:
+        hint = TR("Hide options");
+        break;
+    }
+    SetWindowText(hint);
+    tooltip_.UpdateTipText(hint.GetString(), m_hWnd);
+    Invalidate(FALSE);
+}
 
-            fontSizeLabel_.Create(m_hWnd, fontSizeLabelRect, TR("Font size:"), WS_CHILD);
-            fontSizeLabel_.SetFont(systemFont_);
+void OptionsButton::invoke(HWND editor) const {
+    ::SendMessage(editor, MTBM_SET_OPTIONS_MODE, static_cast<WPARAM>(action_), 0);
+}
 
-            RECT fontSizeEditRect = { 0, 0, static_cast<LONG>(63 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            fontSizeEdit_.Create(m_hWnd, fontSizeEditRect, nullptr, WS_CHILD | ES_NUMBER | ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, (HMENU)ID_FONTSIZEEDITCONTROL);
-            fontSizeEdit_.SetFont(systemFont_);
-
-            RECT fontSizeUpDownRect = { 0, 0, static_cast<LONG>(30 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 4 * dpiScaleY_) };
-
-            fontSizeUpDownCtrl_.Create(m_hWnd, fontSizeUpDownRect, _T(""), WS_CHILD | UDS_SETBUDDYINT | /* UDS_ALIGNRIGHT | */ UDS_ARROWKEYS | UDS_HOTTRACK);
-            fontSizeUpDownCtrl_.SetRange(1, 100);
-
-            RECT initialValueLabelRect { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 4 * dpiScaleY_) };
-
-            initialValueLabel_.Create(m_hWnd, initialValueLabelRect, TR("Initial value:"), WS_CHILD);
-            initialValueLabel_.SetFont(systemFont_);
-
-            RECT initialValueEditRect { 0, 0, static_cast<LONG>(40 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            initialValueEdit_.Create(m_hWnd, initialValueEditRect, _T(""), WS_CHILD | ES_NUMBER | ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, ID_STEPINITIALVALUE);
-            initialValueEdit_.SetFont(systemFont_);
-
-            RECT fillBackgroundCheckboxRect { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            fillBackgroundCheckbox_.Create(m_hWnd, fillBackgroundCheckboxRect, TR("Fill background"), WS_CHILD | BS_CHECKBOX | BS_AUTOCHECKBOX, 0, ID_FILLBACKGROUNDCHECKBOX);
-            fillBackgroundCheckbox_.SetFont(systemFont_);
-
-            RECT invertSelectionCheckboxRect { 0, 0, static_cast<LONG>(200 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            invertSelectionCheckbox_.Create(m_hWnd, invertSelectionCheckboxRect, TR("Invert selection"), WS_CHILD | BS_CHECKBOX | BS_AUTOCHECKBOX, 0, ID_INVERTSELECTIONCHECKBOX);
-            invertSelectionCheckbox_.SetFont(systemFont_);
-
-            RECT drawBorderCheckboxRect { 0, 0, static_cast<LONG>(170 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            drawBorderCheckbox_.Create(m_hWnd, drawBorderCheckboxRect, TR("Draw border"), WS_CHILD | BS_CHECKBOX | BS_AUTOCHECKBOX, 0, ID_DRAWBORDERCHECKBOX);
-            drawBorderCheckbox_.SetFont(systemFont_);
-
-            RECT arrowTypeComboRect { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-
-            arrowTypeCombobox_.Create(m_hWnd, arrowTypeComboRect, _T(""), WS_CHILD | CBS_DROPDOWNLIST | CBS_OWNERDRAWFIXED | CBS_HASSTRINGS, 0, ID_ARROWTYPECOMBOBOX);
-            arrowTypeCombobox_.SetFont(systemFont_);
-
-            createHintForControl(arrowTypeCombobox_, TR("Type of arrow"));
-            int itemIndex = arrowTypeCombobox_.AddString(_T(""));
-            setArrowComboboxMode(itemIndex, static_cast<int>(Arrow::ArrowMode::Mode1));
-            itemIndex = arrowTypeCombobox_.AddString(_T(""));
-            setArrowComboboxMode(itemIndex, static_cast<int>(Arrow::ArrowMode::Mode2));
-
-            RECT speechBalloonShapeRect { 0, 0, static_cast<LONG>(200 * dpiScaleX_),
-                                          static_cast<LONG>(100 * dpiScaleY_) };
-            speechBalloonShapeCombobox_.Create(m_hWnd, speechBalloonShapeRect, nullptr, WS_CHILD | CBS_DROPDOWNLIST, 0,
-                                               ID_SPEECHBALLOONSHAPECOMBOBOX);
-            speechBalloonShapeCombobox_.SetFont(systemFont_);
-            speechBalloonShapeCombobox_.AddString(TR("Ellipse"));
-            speechBalloonShapeCombobox_.AddString(TR("Rounded rectangle"));
-
-            RECT applyButtonRect { 0, 0, static_cast<LONG>(160 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-            applyButton_.Create(m_hWnd, applyButtonRect, TR("Apply"), WS_CHILD | BS_PUSHBUTTON | BS_DEFPUSHBUTTON, 0, ID_APPLYBUTTON);
-            applyButton_.SetFont(systemFont_);
-
-            RECT cancelButtonRect { 0, 0, static_cast<LONG>(160 * dpiScaleX_), static_cast<LONG>(22 * dpiScaleY_) };
-            cancelOperationButton_.Create(m_hWnd, cancelButtonRect, TR("Cancel"), WS_CHILD | BS_PUSHBUTTON, 0, ID_CANCELOPERATIONBUTTON);
-            cancelOperationButton_.SetFont(systemFont_);
+LRESULT OptionsButton::onMouse(UINT message, WPARAM, LPARAM, BOOL& handled) {
+    handled = FALSE;
+    const bool hovered = message == WM_MOUSEMOVE;
+    if (hovered != hovered_) {
+        if (hovered) {
+            TRACKMOUSEEVENT track { sizeof(track), TME_LEAVE, m_hWnd };
+            ::TrackMouseEvent(&track);
         }
+        hovered_ = hovered;
+        Invalidate(FALSE);
     }
     return 0;
 }
 
-LRESULT Toolbar::OnHScroll(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/)
-{
-    if ( (HWND)lParam == penSizeSlider_.m_hWnd ||   (HWND)lParam == roundRadiusSlider_.m_hWnd
-        || (HWND)lParam == blurRadiusSlider_.m_hWnd) {
-        ::SendMessage(GetParent(),uMsg, wParam, lParam);
-    }
+LRESULT Toolbar::onToggleOptions(WORD, WORD, HWND, BOOL&) {
+    toggle_.invoke(GetParent());
     return 0;
 }
 
-LRESULT Toolbar::OnColorStatic(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
-{
-    if ( WinUtils::IsWine() ) {
-        HDC dc = (HDC) wParam;
-        SetBkMode(dc, TRANSPARENT);
-        return (LRESULT)GetSysColorBrush(COLOR_BTNFACE);
-    }
-    return (LRESULT)(HBRUSH)subpanelBrush_;
+LRESULT Toolbar::onPositionChanged(UINT, WPARAM, LPARAM, BOOL& handled) {
+    handled = FALSE;
+    if (showOptionsToggle_ && toggle_.IsWindow())
+        ::SendMessage(GetParent(), MTBM_TOOLBAR_MOVED, 0, 0);
+    return 0;
 }
 
 LRESULT Toolbar::OnActivate(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
@@ -340,10 +289,12 @@ LRESULT Toolbar::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BO
     gr.SetPageUnit(Gdiplus::UnitPixel);
     gr.SetTextRenderingHint(textRenderingHint_);
 
-    Rect rect( 0, 0, clientRect.right, clientRect.bottom);
+    Rect rect(0, 0, clientRect.right, clientRect.bottom);
     SolidBrush br1(transparentColor_);
     gr.FillRectangle(&br1, rect);
-        Pen p(Color(1,87,124));
+    Color border;
+    border.SetFromCOLORREF(BORDER_COLOR);
+    Pen p(border);
 
     auto brushRectWidth = static_cast<float>(buttonsRect_.right);
     auto brushRectHeight = static_cast<float>(buttonsRect_.bottom);
@@ -361,15 +312,6 @@ LRESULT Toolbar::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BO
     //br.SetWrapMode(orientation_ == orHorizontal ? WrapModeTileFlipX : WrapModeTileFlipY);
     br.SetWrapMode(WrapModeTileFlipX);
 
-    rect = Rect(subpanelLeftOffset_, static_cast<INT>(buttonsRect_.bottom - 2 * dpiScaleY_), static_cast<INT>(kSubpanelWidth*dpiScaleX_), clientRect.bottom);
-    rect.Height -= rect.Y;
-
-    SolidBrush br2 (subpanelColor_);
-    rect.Width--;
-    rect.Height --;
-    ImageUtils::DrawRoundedRectangle(&gr,rect,7,&p, &br2);
-
-
     rect = Rect( 0, 0, buttonsRect_.right, buttonsRect_.bottom);
     rect.Width--;
     rect.Height --;
@@ -378,7 +320,7 @@ LRESULT Toolbar::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BO
 
     gr.SetSmoothingMode(GetStyle()&WS_CHILD ? SmoothingModeAntiAlias : SmoothingModeDefault);
     if (roundedBorder_) {
-        ImageUtils::DrawRoundedRectangle(&gr, rect, 7, &p, &br);
+        ImageUtils::DrawRoundedRectangle(&gr, rect, CORNER_DIAMETER, &p, &br);
     } else {
         gr.FillRectangle(&br, rect);
         gr.DrawRectangle(&p, rect);
@@ -390,7 +332,7 @@ LRESULT Toolbar::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BO
 
     //gr.FillRectangle(&br,rect);
     int x = itemMargin_;
-    int y = itemMargin_;
+    int y = firstItemY();
     for (size_t i = 0; i < buttons_.size(); i++) {
         SIZE s = CalcItemSize(&gr, i, x, y);
         drawItem(i, &gr, x, y);
@@ -403,10 +345,10 @@ LRESULT Toolbar::OnPaint(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BO
         //y+= s.cy;cli
     }
 
-    if ( !(GetStyle()&WS_CHILD)  ) { // fix artefacts
+    if (roundedBorder_ && !(GetStyle() & WS_CHILD)) { // Fix artifacts at the rounded edge.
         SolidBrush br(transparentColor_);
         gr.SetPixelOffsetMode(PixelOffsetModeHighQuality);
-        gr.FillRectangle(&br, Rect(buttonsRect_.right-1, buttonsRect_.bottom-1, 1,1));
+        gr.FillRectangle(&br, Rect(buttonsRect_.right - 1, buttonsRect_.bottom - 1, 1, 1));
     }
 
     CPaintDC realDc(m_hWnd);
@@ -551,6 +493,8 @@ LRESULT Toolbar::OnLButtonUp(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& 
     }
     if (selectedItemIndex_ != -1) {
         selectedItemIndex_ = getItemAtPos(xPos, yPos);
+        if (selectedItemIndex_ < 0)
+            return 0;
         Item& item = buttons_[selectedItemIndex_];
 
         if (item.enabled) {
@@ -683,7 +627,7 @@ int Toolbar::AutoSize() {
     }
 
     int x = itemMargin_;
-    int y = itemMargin_;
+    int y = firstItemY();
 
     for (size_t i = 0; i < buttons_.size(); i++) {
         SIZE s = CalcItemSize(&gr, i, x, y);
@@ -696,7 +640,7 @@ int Toolbar::AutoSize() {
 
         if (orientation_ == orHorizontal) {
             x += s.cx + itemMargin_;
-            width = std::max<int>(x, subpanelLeftOffset_ + static_cast<int>((kSubpanelWidth + 20) * dpiScaleX_));
+            width = x;
             height = std::max<int>(s.cy + itemMargin_ * 2, height);
         }
         else {
@@ -722,100 +666,8 @@ int Toolbar::AutoSize() {
         }
     }
 
-    if ( orientation_ == orHorizontal && createSubPanel_) {
-        SetWindowPos(0, 0,0,width,height + subpanelHeight_,SWP_NOMOVE|SWP_NOZORDER);
-        penSizeSlider_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(3 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE|SWP_NOZORDER);
-        penSizeSlider_.SetRange(1,Canvas::kMaxPenSize);
-        RECT penSizeSliderRect;
-        penSizeSlider_.GetClientRect(&penSizeSliderRect);
-        penSizeSlider_.ClientToScreen(&penSizeSliderRect);
-        ScreenToClient(&penSizeSliderRect);
-        pixelLabel_.SetWindowPos(0, penSizeSliderRect.right, static_cast<int>(buttonsRect_.bottom + 3 * dpiScaleY_), 0, 0, SWP_NOSIZE);
-
-        RECT pixelLabelRect_;
-        pixelLabel_.GetClientRect(&pixelLabelRect_);
-        pixelLabel_.ClientToScreen(&pixelLabelRect_);
-        ScreenToClient(&pixelLabelRect_);
-
-        roundRadiusSlider_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(150 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + 1 * dpiScaleY_), 0, 0, SWP_NOSIZE| SWP_NOZORDER);
-        roundRadiusSlider_.SetRange(1,Canvas::kMaxRoundingRadius);
-        RECT radiusSliderRect;
-        roundRadiusSlider_.GetClientRect(&radiusSliderRect);
-        roundRadiusSlider_.ClientToScreen(&radiusSliderRect);
-        ScreenToClient(&radiusSliderRect);
-        roundRadiusLabel_.SetWindowPos(0, radiusSliderRect.right, buttonsRect_.bottom + static_cast<int>(3 * dpiScaleY_), 0, 0, SWP_NOSIZE| SWP_NOZORDER);
-
-        RECT roundRadiusLabelRect;
-        roundRadiusLabel_.GetClientRect(&roundRadiusLabelRect);
-        roundRadiusLabel_.ClientToScreen(&roundRadiusLabelRect);
-        ScreenToClient(&roundRadiusLabelRect);
-
-        // Blur radius
-        blurRadiusSlider_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(3 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + 1 * dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-        blurRadiusSlider_.SetRange(BLUR_RADIUS_PRECISION, Canvas::kMaxBlurRadius * BLUR_RADIUS_PRECISION);
-        RECT blurRadiusSliderRect;
-        blurRadiusSlider_.GetClientRect(&blurRadiusSliderRect);
-        blurRadiusSlider_.ClientToScreen(&blurRadiusSliderRect);
-        ScreenToClient(&blurRadiusSliderRect);
-        blurRadiusLabel_.SetWindowPos(0, blurRadiusSliderRect.right, buttonsRect_.bottom + static_cast<int>(3 * dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        RECT blurRadiusLabelRect;
-        blurRadiusLabel_.GetClientRect(&blurRadiusLabelRect);
-        blurRadiusLabel_.ClientToScreen(&blurRadiusLabelRect);
-        ScreenToClient(&blurRadiusLabelRect);
-        //RECT fontSizeLabelRect = { 0, 0, static_cast<LONG>(100 * dpiScaleX_), static_cast<LONG>(subpanelHeight_ - 2 * dpiScaleY_) };
-
-        GuiTools::AutoSizeStaticControl(fontSizeLabel_);
-        RECT fontSizeLabelRect;
-        fontSizeLabel_.GetWindowRect(&fontSizeLabelRect);
-        ScreenToClient(&fontSizeLabelRect);
-        fontSizeLabel_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(6 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + (subpanelHeight_ - fontSizeLabelRect.bottom + fontSizeLabelRect.top)/2), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-        fontSizeLabel_.GetWindowRect(&fontSizeLabelRect);
-        ScreenToClient(&fontSizeLabelRect);
-
-        fontSizeEdit_.SetWindowPos(0, fontSizeLabelRect.right + static_cast<int>(8 * dpiScaleX_), buttonsRect_.bottom + static_cast<int>(2 * dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        if (!fontSizeUpDownCtrl_.GetBuddy()) {
-            fontSizeUpDownCtrl_.SetBuddy(fontSizeEdit_);
-        }
-        CRect editRect;
-        fontSizeEdit_.GetWindowRect(&editRect);
-        ScreenToClient(&editRect);
-
-        int spinWidth = DPIHelper::GetSystemMetricsForDpi(SM_CXVSCROLL, dpiX_);
-        fontSizeUpDownCtrl_.SetWindowPos(nullptr,
-            editRect.right, editRect.top,
-            spinWidth, editRect.Height(),
-            SWP_NOZORDER | SWP_NOACTIVATE);
-
-        RECT upDownRect, rect;
-        fontSizeUpDownCtrl_.GetWindowRect(&upDownRect);
-        ScreenToClient(&upDownRect);
-        GuiTools::AutoSizeStaticControl(initialValueLabel_);
-        initialValueLabel_.GetWindowRect(&rect);
-        ScreenToClient(&rect);
-
-        initialValueLabel_.SetWindowPos(nullptr, upDownRect.right + static_cast<int>(38 * dpiScaleX_), buttonsRect_.bottom + (subpanelHeight_ - rect.bottom + rect.top) / 2, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        initialValueLabel_.GetWindowRect(&rect);
-        ScreenToClient(&rect);
-
-        initialValueEdit_.SetWindowPos(0, rect.right + static_cast<int>(8 * dpiScaleX_), buttonsRect_.bottom + static_cast<int>(2 * dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        // Moving fill background checkbox
-        fillBackgroundCheckbox_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(3 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        invertSelectionCheckbox_.SetWindowPos(0, blurRadiusLabelRect.right + static_cast<int>(6 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-        drawBorderCheckbox_.SetWindowPos(0, pixelLabelRect_.right + static_cast<int>(15 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-
-        arrowTypeCombobox_.SetWindowPos(0, pixelLabelRect_.right+ int(3 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-        speechBalloonShapeCombobox_.SetWindowPos(nullptr, pixelLabelRect_.right + static_cast<int>(6 * dpiScaleX_),
-                                                 buttonsRect_.bottom + static_cast<int>(dpiScaleY_),
-                                                 static_cast<int>(200 * dpiScaleX_), static_cast<int>(100 * dpiScaleY_),
-                                                 SWP_NOZORDER | SWP_NOACTIVATE);
-
-        applyButton_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(8 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_*2), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
-        cancelOperationButton_.SetWindowPos(0, subpanelLeftOffset_ + static_cast<int>(175 * dpiScaleX_), static_cast<int>(buttonsRect_.bottom + dpiScaleY_ * 2), 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+    if (toggle_.IsWindow()) {
+        toggle_.MoveWindow(itemMargin_, itemMargin_, width - 2 * itemMargin_, firstItemY() - 2 * itemMargin_);
     }
 
     for (size_t i = 0; i < buttons_.size(); i++) {
@@ -838,9 +690,6 @@ int Toolbar::AutoSize() {
 
 void Toolbar::setDPI(int newDpiX, int newDpiY) {
     if (newDpiX && newDpiY) {
-        int oldDpiX = dpiX_;
-        int oldDpiY = dpiY_;
-
         dpiX_ = newDpiX;
         dpiY_ = newDpiY;
         dpiScaleX_ = newDpiX / 96.0f;
@@ -850,11 +699,6 @@ void Toolbar::setDPI(int newDpiX, int newDpiY) {
         systemFont_ = GuiTools::GetSystemDialogFont(newDpiX);
         CClientDC dc(m_hWnd);
         font_ = std::make_unique<Gdiplus::Font>(dc, systemFont_);
-        if (createSubPanel_) {
-            subpanelHeight_ = static_cast<int>(27 * dpiScaleY_);
-            subpanelLeftOffset_ = static_cast<int>(50 * dpiScaleX_);
-        }
-
         itemMargin_ = static_cast<int>(kItemMargin * dpiScaleX_);
         itemHorPadding_ = orientation_ == orHorizontal ? static_cast<int>(kItemHorPadding * dpiScaleX_) : static_cast<int>(kVertItemHorPadding * dpiScaleX_);
         //vertItemHorPadding_ = static_cast<int>(kVertItemHorPadding * dpiScaleX_);
@@ -863,61 +707,6 @@ void Toolbar::setDPI(int newDpiX, int newDpiY) {
         dropDownIcon_ = GuiTools::CreateDropDownArrowBitmap(m_hWnd, kDropdownIconSize * dpiScaleX_, kDropdownIconSize * dpiScaleY_);
         tinyDropDownIcon_ = GuiTools::CreateDropDownArrowBitmap(m_hWnd, kTinyDropdownIconSize * dpiScaleX_, kTinyDropdownIconSize * dpiScaleY_);
 
-        if (orientation_ == orHorizontal && createSubPanel_ && oldDpiX && oldDpiY) {
-            struct SomeInfo {
-                Toolbar* pthis;
-                HFONT newFont;
-                int oldDpiX, oldDpiY;
-                int newDpiX, newDpiY;
-            } si = {
-                this, systemFont_, oldDpiX, oldDpiY, newDpiX, newDpiY
-            };
-
-            EnumChildWindows(m_hWnd, [](HWND hChild, LPARAM lParam) -> BOOL {
-                auto si = reinterpret_cast<SomeInfo*>(lParam);
-                ::SendMessage(hChild, WM_SETFONT, (WPARAM)si->newFont, TRUE);
-
-                if (si->oldDpiX && si->oldDpiY) {
-                    CRect rc {};
-
-                    if (::GetWindowRect(hChild, &rc)) {
-                        si->pthis->ScreenToClient(&rc);
-                        int x = MulDiv(rc.left, si->newDpiX, si->oldDpiX);
-                        int y = MulDiv(rc.top, si->newDpiY, si->oldDpiY);
-                        int width = MulDiv(rc.Width(), si->newDpiX, si->oldDpiX);
-                        int height = MulDiv(rc.Height(), si->newDpiY, si->oldDpiY);
-                        ::SetWindowPos(hChild, nullptr, x, y, width, height, SWP_NOZORDER | SWP_NOACTIVATE);
-                    }
-                }
-
-                return TRUE; 
-            },
-            reinterpret_cast<LPARAM>(&si));
-
-            if (fontSizeUpDownCtrl_ && fontSizeEdit_) {
-                CRect editRect;
-                fontSizeEdit_.GetWindowRect(&editRect);
-                ScreenToClient(&editRect);
-
-                int spinWidth = DPIHelper::GetSystemMetricsForDpi(SM_CXVSCROLL, newDpiX);
-                fontSizeUpDownCtrl_.SetWindowPos(nullptr,
-                    editRect.right, editRect.top,
-                    spinWidth, editRect.Height(),
-                    SWP_NOZORDER | SWP_NOACTIVATE);
-            }
-            /*pixelLabel_.SetFont(systemFont_);
-            roundRadiusLabel_.SetFont(systemFont_);
-            blurRadiusLabel_.SetFont(systemFont_);
-            fontSizeLabel_.SetFont(systemFont_);
-            fontSizeEdit_.SetFont(systemFont_);
-            initialValueLabel_.SetFont(systemFont_);
-            initialValueEdit_.SetFont(systemFont_);
-            fillBackgroundCheckbox_.SetFont(systemFont_);
-            invertSelectionCheckbox_.SetFont(systemFont_);
-            arrowTypeCombobox_.SetFont(systemFont_);
-            applyButton_.SetFont(systemFont_);
-            cancelOperationButton_.SetFont(systemFont_);*/
-        }
     }
 }
 
@@ -951,7 +740,8 @@ void Toolbar::drawItem(int itemIndex, Gdiplus::Graphics* gr, int x, int y)
         br.SetWrapMode(WrapModeTileFlipX);
 
         CRoundRect roundRect;
-        roundRect.FillRoundRect(gr, &br, Rect(x, y, size.cx, size.cy), Color(195, 195, 195), 4);
+        roundRect.FillRoundRect(gr, &br, Rect(x, y, size.cx, size.cy),
+                                Color(BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY), BUTTON_RADIUS);
 
         if (item.type == itComboButton) {
             gr->DrawLine(&p, bounds.X + bounds.Width - kDropdownIconSize * dpiScaleX_ - 2 * dpiScaleX_, bounds.Y + 1,
@@ -1016,20 +806,6 @@ void Toolbar::drawItem(int itemIndex, Gdiplus::Graphics* gr, int x, int y)
     }
 }
 
-void Toolbar::createHintForControl(HWND slider, CString hint) {
-    TOOLINFO ti = {};
-    ti.cbSize   = sizeof(TOOLINFO);
-    ti.uFlags   = TTF_SUBCLASS;
-    ti.hwnd     = slider;
-    ti.hinst    = _Module.GetModuleInstance();
-    auto textBuffer = std::make_unique<TCHAR[]>(hint.GetLength() + 1);
-    StringCchCopy(textBuffer.get(), hint.GetLength() + 1, hint);
-    ti.lpszText = textBuffer.get();
-    ::GetClientRect(slider, &ti.rect);
-
-    tooltip_.AddTool(&ti);
-}
-
 void Toolbar::CreateToolTipForItem(size_t index)
 {
     Item& item = buttons_[index];
@@ -1067,63 +843,9 @@ void Toolbar::updateTooltipForItem(size_t index) {
     tooltip_.UpdateTipText(item.hint.GetString(), m_hWnd, static_cast<UINT_PTR>(index));
 }
 
-LRESULT Toolbar::OnFontSizeEditControlChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_FONTSIZECHANGE, 0, 0);
-    return 0;
-}
-
-int Toolbar::getFontSize() const {
-    CString text = GuiTools::GetWindowText(fontSizeEdit_);
-    return _ttoi(text);
-}
-
-void Toolbar::setStepFontSize(int fontSize) {
-    fontSizeEdit_.SetWindowText(WinUtils::IntToStr(fontSize));
-}
-
-void Toolbar::showStepFontSize(bool show) {
-    fontSizeEdit_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-    fontSizeLabel_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-    fontSizeUpDownCtrl_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-
-    initialValueLabel_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-    initialValueEdit_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::showPenSize(bool show) {
-    penSizeSlider_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-    pixelLabel_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::setStepInitialValue(int value) {
-    initialValueEdit_.SetWindowText(WinUtils::IntToStr(value));
-}
-
-int Toolbar::getStepInitialValue() const {
-    CString text = GuiTools::GetWindowText(initialValueEdit_);
-    return _ttoi(text);
-}
-
-LRESULT Toolbar::OnStepInitialValueChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_STEPINITIALVALUECHANGE, 0, 0);
-    return 0;
-}
-
 LRESULT Toolbar::OnClose(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
     return 0;
 }
-
-SIZE Toolbar::getArrowComboBoxBitmapSize(int dpiX, int dpiY) {
-    return {
-        MulDiv(70, dpiX, USER_DEFAULT_SCREEN_DPI),
-        MulDiv(18, dpiY, USER_DEFAULT_SCREEN_DPI)
-    };
-}
-
-void Toolbar::setArrowComboboxMode(int itemIndex, int arrowType) {
-    arrowTypeCombobox_.SetItemData(itemIndex, static_cast<DWORD_PTR>(arrowType));
-}
-
 
 bool Toolbar::isPointInComboButtonDropdownArea(int x, int y, const Item& item) {
     return x > static_cast<int>(item.rect.right - dropDownIcon_->GetWidth() - itemMargin_);
@@ -1134,98 +856,55 @@ bool Toolbar::isPointInTinyComboButtonDropdownArea(int x, int y, const Item& ite
     return x > item.rect.right - 6 * dpiScaleX_ - itemMargin_ && y > item.rect.bottom - 6 * dpiScaleY_ - itemMargin_;
 }
 
-LRESULT Toolbar::OnMeasureItem(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
-    LPMEASUREITEMSTRUCT lpmis = reinterpret_cast<LPMEASUREITEMSTRUCT>(lParam);
-    //CClientDC dc(m_hWnd);
-    int dpiX = DPIHelper::GetDpiForWindow(m_hWnd);
-    int dpiY = dpiX;  //dc.GetDeviceCaps(LOGPIXELSY);
-    if (wParam == ID_ARROWTYPECOMBOBOX) {
-
-        SIZE sz = getArrowComboBoxBitmapSize(dpiX, dpiY);
-        int paddingY = /*/ MulDiv(2, dpiX, USER_DEFAULT_SCREEN_DPI)*/0;
-        lpmis->itemWidth = std::max<int>(MulDiv(200, dpiX, USER_DEFAULT_SCREEN_DPI), sz.cx);
-
-        if (lpmis->itemHeight < sz.cy + paddingY) {
-            lpmis->itemHeight = sz.cy + paddingY;
-        }
-
-        return TRUE;
+LRESULT Toolbar::OnDrawItem(UINT, WPARAM id, LPARAM lParam, BOOL& handled) {
+    if (id != ID_TOGGLE_OPTIONS) {
+        handled = FALSE;
+        return 0;
     }
-    return FALSE;
+    const auto& item = *reinterpret_cast<DRAWITEMSTRUCT*>(lParam);
+    CDCHandle dc(item.hDC);
+    CRect rect(item.rcItem);
+    // Continue the toolbar gradient around the rounded corners.
+    dc.BitBlt(0, 0, rect.Width(), rect.Height(), backBufferDc_, itemMargin_, itemMargin_, SRCCOPY);
+    toggle_.draw(item);
+    return TRUE;
 }
 
-LRESULT Toolbar::OnDrawItem(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOOL& /*bHandled*/) {
+void OptionsButton::draw(const DRAWITEMSTRUCT& item) {
     using namespace Gdiplus;
-    LPDRAWITEMSTRUCT lpdis = reinterpret_cast<LPDRAWITEMSTRUCT>(lParam);
-
-    if (wParam == ID_ARROWTYPECOMBOBOX) {
-        COLORREF clrBackground;
-        COLORREF clrForeground;
-        TEXTMETRIC tm;
-        int x;
-        int y;
-        HRESULT hr;
-        size_t itemLength, cch;
-
-        if (lpdis->itemID == -1) { // Empty item
-            return FALSE;
-        }
-
-        auto arrowMode = static_cast<Arrow::ArrowMode>(lpdis->itemData);
-
-        // The colors depend on whether the item is selected.
-        clrForeground = SetTextColor(lpdis->hDC,
-            GetSysColor((lpdis->itemState & ODS_SELECTED) ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
-
-        clrBackground = SetBkColor(lpdis->hDC,
-            GetSysColor(lpdis->itemState & ODS_SELECTED ? COLOR_HIGHLIGHT : COLOR_WINDOW));
-
-        // Calculate the vertical and horizontal position.
-        GetTextMetrics(lpdis->hDC, &tm);
-        y = (lpdis->rcItem.bottom + lpdis->rcItem.top - tm.tmHeight) / 2;
-        x = LOWORD(GetDialogBaseUnits()) / 4;
-
-        itemLength = ::SendMessage(lpdis->hwndItem, CB_GETLBTEXTLEN, lpdis->itemID, 0);
-        if (itemLength == CB_ERR) {
-            return FALSE;
-        }
-        CString buf;
-        auto b = buf.GetBuffer(itemLength + 1);
-        // Get and display the text for the list item.
-        ::SendMessage(lpdis->hwndItem, CB_GETLBTEXT, lpdis->itemID, (LPARAM)b);
-        buf.ReleaseBuffer(itemLength);
-        int dpiX = DPIHelper::GetDpiForWindow(m_hWnd);
-        int dpiY = dpiX; 
-        SIZE bitmapSize = getArrowComboBoxBitmapSize(dpiX, dpiY);
-        ExtTextOut(lpdis->hDC, bitmapSize.cx + 2 * x, y,
-            ETO_CLIPPED | ETO_OPAQUE, &lpdis->rcItem,
-            buf, buf.GetLength(), NULL);
-
-        {
-            Graphics gr(lpdis->hDC);
-            gr.SetPageUnit(Gdiplus::UnitPixel);
-            gr.SetSmoothingMode(SmoothingModeAntiAlias);
-            Color clr;
-            clr.SetFromCOLORREF(GetSysColor((lpdis->itemState & ODS_SELECTED) ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
-
-            int bitmapY = (lpdis->rcItem.bottom + lpdis->rcItem.top) / 2;
-            Arrow::render(&gr, clr, 3, { 1, bitmapY }, { bitmapSize.cx + 1, bitmapY }, arrowMode);
-        }
-
-        // Restore the previous colors.
-        SetTextColor(lpdis->hDC, clrForeground);
-        SetBkColor(lpdis->hDC, clrBackground);
-
-        // If the item has the focus, draw the focus rectangle.
-        if (lpdis->itemState & ODS_FOCUS) {
-            DrawFocusRect(lpdis->hDC, &lpdis->rcItem);
-        }
-
-        return TRUE;
+    const CRect rect(item.rcItem);
+    const bool down = (item.itemState & ODS_SELECTED) != 0;
+    const bool hot = hovered_ || (item.itemState & ODS_FOCUS);
+    const BYTE gray = down ? 207 : hot ? 228 : 244;
+    SolidBrush fill(Color(gray, gray, gray));
+    Graphics gr(item.hDC);
+    gr.SetSmoothingMode(SmoothingModeAntiAlias);
+    CRoundRect roundRect;
+    roundRect.FillRoundRect(&gr, &fill, Rect(0, 0, rect.Width(), rect.Height()),
+                            Color(BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY), BUTTON_RADIUS);
+    const float scale = DPIHelper::GetDpiForWindow(m_hWnd) / 96.0f;
+    const Color accent(1, 87, 124);
+    // Show the target layout, leaving room for the button border at every DPI.
+    gr.SetSmoothingMode(SmoothingModeNone);
+    gr.TranslateTransform(rect.Width() / 2.f, rect.Height() / 2.f + (down ? scale : 0));
+    gr.ScaleTransform(scale, scale);
+    Pen outline(accent);
+    SolidBrush ink(accent);
+    if (action_ == OptionsPanelMode::HIDDEN) {
+        outline.SetWidth(1.5f);
+        gr.SetSmoothingMode(SmoothingModeAntiAlias);
+        gr.DrawLine(&outline, -4, -4, 4, 4);
+        gr.DrawLine(&outline, 4, -4, -4, 4);
+    } else if (action_ == OptionsPanelMode::DOCKED) {
+        gr.DrawRectangle(&outline, -7, -5, 14, 10);
+        gr.FillRectangle(&ink, -6, -4, 3, 9);
+    } else {
+        gr.DrawRectangle(&outline, -7, -5, 11, 7);
+        gr.FillRectangle(&fill, -4, -2, 11, 7);
+        gr.DrawRectangle(&outline, -4, -2, 11, 7);
+        gr.FillRectangle(&ink, -4, -2, 11, 2);
     }
-    return FALSE;
 }
-
 
 LRESULT Toolbar::OnDPICHanged(UINT /*uMsg*/, WPARAM wParam, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
     int dpiX = LOWORD(wParam);
@@ -1259,111 +938,8 @@ void Toolbar::updateTextRenderingHint() {
     }
 }
 
-void Toolbar::showFillBackgroundCheckbox(bool show) {
-    fillBackgroundCheckbox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::showInvertSelectionCheckbox(bool show) {
-    invertSelectionCheckbox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::showDrawBorderCheckbox(bool show) {
-    drawBorderCheckbox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::showArrowTypeCombo(bool show) {
-    arrowTypeCombobox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::showSpeechBalloonShapeCombo(bool show) {
-    speechBalloonShapeCombobox_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::setSpeechBalloonShape(SpeechBalloonShape shape) {
-    speechBalloonShapeCombobox_.SetCurSel(static_cast<int>(shape));
-}
-
-LRESULT Toolbar::OnFillBackgroundCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_FILLBACKGROUNDCHANGE, 0, 0);
-    return 0;
-}
-
-LRESULT Toolbar::OnInvertSelectionCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_INVERTSELECTIONCHANGE, 0, 0);
-    return 0;
-}
-
-
-LRESULT Toolbar::OnDrawBorderCheckboxClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_DRAWBORDERCHANGE, 0, 0);
-    return 0;
-}
-
-LRESULT Toolbar::OnArrowTypeComboChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_ARROWTYPECHANGE, 0, 0);
-    return 0;
-}
-
-LRESULT Toolbar::OnSpeechBalloonShapeComboChange(WORD notifyCode, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    if (notifyCode == CBN_SELCHANGE && speechBalloonShapeCombobox_.GetDroppedState()) {
-        return 0;
-    }
-    const int selection = speechBalloonShapeCombobox_.GetCurSel();
-    if (selection != CB_ERR) {
-        ::SendMessage(GetParent(), MTBM_SPEECHBALLOONSHAPECHANGE, selection, 0);
-    }
-    return 0;
-}
-
-LRESULT Toolbar::OnApplyButtonClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_APPLY, 0, 0);
-    return 0;
-}
-
-LRESULT Toolbar::OnCancelOperationButtonClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
-    ::SendMessage(GetParent(), MTBM_CANCEL, 0, 0);
-    return 0;
-}
-
-bool Toolbar::isFillBackgroundChecked() const {
-    return fillBackgroundCheckbox_.GetCheck() == BST_CHECKED;
-}
-
-bool Toolbar::isInvertSelectionChecked() const {
-    return invertSelectionCheckbox_.GetCheck() == BST_CHECKED;
-}
-
-int Toolbar::getArrowType() const {
-    return arrowTypeCombobox_.GetCurSel();
-}
-
-void Toolbar::setArrowType(int type) {
-    arrowTypeCombobox_.SetCurSel(type);
-}
-
 void Toolbar::setMovable(bool value) {
     movable_ = value;
-}
-
-void Toolbar::showApplyButtons(bool show) {
-    applyButton_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-    cancelOperationButton_.ShowWindow(show ? SW_SHOW : SW_HIDE);
-}
-
-void Toolbar::setFillBackgroundCheckbox(bool fill) {
-    fillBackgroundCheckbox_.SetCheck(fill ? BST_CHECKED : BST_UNCHECKED);
-}
-
-void Toolbar::setInvertSelectionCheckbox(bool invert) {
-    invertSelectionCheckbox_.SetCheck(invert ? BST_CHECKED : BST_UNCHECKED);
-}
-
-bool Toolbar::isDrawBorderChecked() const {
-    return drawBorderCheckbox_.GetCheck() == BST_CHECKED;
-}
-
-void Toolbar::setDrawBorderCheckbox(bool enable) {
-    drawBorderCheckbox_.SetCheck(enable ? BST_CHECKED : BST_UNCHECKED);
 }
 
 void Toolbar::setShowButtonText(bool show) {
@@ -1391,10 +967,6 @@ void Toolbar::setMoveParent(bool move) {
 void Toolbar::update() {
     AutoSize();
     Invalidate();
-}
-
-void Toolbar::setApplyButtonText(const CString& text) {
-    applyButton_.SetWindowText(text);
 }
 
 }

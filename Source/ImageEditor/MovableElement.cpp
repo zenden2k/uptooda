@@ -39,15 +39,18 @@ POINT AlignToPixelEdge(POINT position, BoundaryType boundary, float zoomFactor) 
 }
 }
 
-MovableElement::MovableElement(Canvas* canvas) {
+MovableElement::MovableElement(Canvas* canvas, std::unique_ptr<OptionList> options) : options_(std::move(options)) {
     drawDashedRectangle_ = true;
     startPoint_.x = 0;
     startPoint_.y = 0;
     endPoint_.x = 0;
     endPoint_.y = 0;
 
-    color_ = Color(0, 0, 0);
-    penSize_ = 1;
+    color_ = options_->get<Color>(OptionId::FOREGROUND, Color(0, 0, 0));
+    backgroundColor_ = options_->get<Color>(OptionId::BACKGROUND);
+    penSize_ = options_->get<int>(OptionId::PEN_SIZE, 1);
+    roundingRadius_ = options_->get<int>(OptionId::ROUNDING, 1);
+    drawBorder_ = options_->get<bool>(OptionId::BORDER, true);
     isSelected_ = false;
     auto [dpiX, dpiY] = canvas->getDpi();
     gripWidth_ = dpiX * kGripSize;
@@ -55,10 +58,29 @@ MovableElement::MovableElement(Canvas* canvas) {
     grips_.resize(8);
     canvas_ = canvas;
     isMoving_ = false;
-    isPenSizeUsed_ = true;
-    isBackgroundColorUsed_ = true;
-    isColorUsed_ = true;
     drawDashedRectangleWhenSelected_ = false;
+}
+
+void MovableElement::applyOption(OptionId id, DWORD, bool) {
+    switch (id) {
+    case OptionId::FOREGROUND:
+        setColor(options_->get<Color>(id));
+        break;
+    case OptionId::BACKGROUND:
+        setBackgroundColor(options_->get<Color>(id));
+        break;
+    case OptionId::PEN_SIZE:
+        setPenSize(options_->get<int>(id));
+        break;
+    case OptionId::ROUNDING:
+        setRoundingRadius(options_->get<int>(id));
+        break;
+    case OptionId::BORDER:
+        setDrawBorder(options_->get<bool>(id));
+        break;
+    default:
+        break;
+    }
 }
 
 void MovableElement::render(Painter* gr) {
@@ -164,9 +186,7 @@ int MovableElement::getY() {
 
 RECT MovableElement::getPaintBoundingRect() {
     int radius = (std::max<int>)(penSize_, gripWidth_);
-    if (canvas_->hasBlurRectangles()) {
-        radius += static_cast<int>(canvas_->getBlurRadius());
-    }
+    radius += static_cast<int>(std::ceil(options_->get<float>(OptionId::BLUR)));
     RECT res = { getX() - radius, getY() - radius, getWidth() + radius * 2, getHeight() + radius * 2 };
     res.right += res.left;
     res.bottom += res.top;
@@ -288,17 +308,8 @@ bool MovableElement::isMoving() const {
     return isMoving_;
 }
 
-bool MovableElement::isPenSizeUsed() const {
-    return isPenSizeUsed_;
-}
 
-bool MovableElement::isColorUsed() const {
-    return isColorUsed_;
-}
 
-bool MovableElement::isBackgroundColorUsed() const {
-    return isBackgroundColorUsed_;
-}
 
 bool MovableElement::isResizable() const {
     return true;

@@ -24,32 +24,6 @@ class DrawingTool;
 class TextElement;
 class InputBoxControl;
 
-enum class DrawingToolType {
-    dtNone,
-    dtPen,
-    dtBrush,
-    dtLine,
-    dtArrow,
-    dtRectangle,
-    dtFilledRectangle,
-    dtText,
-    dtCrop,
-    dtMove,
-    dtSelection,
-    dtBlur,
-    dtBlurringRectangle,
-    dtPixelateRectangle,
-    dtColorPicker,
-    dtRoundedRectangle,
-    dtEllipse,
-    dtFilledRoundedRectangle,
-    dtFilledEllipse,
-    dtMarker,
-    dtStepNumber,
-    dtSpeechBalloon,
-    ZOOM
-};
-
 class Canvas {
 public:
     class Callback {
@@ -65,40 +39,20 @@ public:
         uitElementAdded,
         uitElementRemoved,
         uitElementPositionChanged,
-        uitElementForegroundColorChanged,
-        uitElementBackgroundColorChanged,
-        uitPenSizeChanged,
-        uitFontChanged,
         uitTextChanged,
-        uitRoundingRadiusChanged,
-        uitFillBackgroundChanged,
         uitCropApplied,
-        uitInvertSelectionChanged,
-        uitBlurRadiusChanged,
         uitMultipleChanges,
-        uitDrawBorderChanged,
-        SPEECH_BALLOON_SHAPE_CHANGED
+        OPTION_CHANGED
     };
-    static constexpr int kMaxPenSize = 50;
-    static constexpr int kMaxRoundingRadius = 50;
-    static constexpr int kMaxBlurRadius = 10;
-    static constexpr int kDefaultStepFontSize = 14;
 
     struct UndoHistoryItemElement {
         MovableElement* movableElement;
         size_t pos;
         POINT startPoint { };
         POINT endPoint { };
-        Gdiplus::Color color;
-        union {
-            int penSize; // pen size or rounding radius or fill background
-            float floatVal;
-            SpeechBalloonShape PreviousSpeechBalloonShape;
-        };
-        std::string rawText;
-        Gdiplus::Size TextInputSize;
-        LOGFONT TextFont { };
-        bool TextEmpty = true;
+        OptionId Id { };
+        OptionValue PreviousValue;
+        std::optional<TextSnapshot> Text;
 
         UndoHistoryItemElement() {
             pos = 0;
@@ -106,7 +60,6 @@ public:
             startPoint.y = -1;
             endPoint.x = -1;
             endPoint.y = -1;
-            penSize = -1;
             movableElement = nullptr;
         }
     };
@@ -121,7 +74,7 @@ public:
         std::vector<std::unique_ptr<UndoHistoryItem>> changes;
     };
 
-    explicit Canvas(HWND parent);
+    Canvas(HWND parent, const OptionCollection& options);
     ~Canvas();
     void setDocument(Document* doc);
     void setSize(int x, int y);
@@ -136,32 +89,16 @@ public:
     Document* currentDocument() const;
     void render(HDC dc, const RECT& rect, POINT scrollOffset);
     void setCallback(Callback* callback);
-    void setPenSize(int size);
+    const OptionCollection& defaults() const {
+        return defaults_;
+    }
+    const OptionList& activeOptions() const;
+    void changeOption(OptionId id, const OptionValue& value, DWORD fontMask = 0);
+    void beginOptionEdit();
+    void endOptionEdit();
     int getPenSize() const;
-    void beginPenSizeChanging();
-    void endPenSizeChanging(int penSize);
-
-    void setRoundingRadius(int radius);
-    int getRoundingRadius() const;
-    void beginRoundingRadiusChanging();
-    void endRoundingRadiusChanging(int radius);
-
     void setForegroundColor(Gdiplus::Color color);
     void setBackgroundColor(Gdiplus::Color color);
-    Gdiplus::Color getForegroundColor() const;
-    Gdiplus::Color getBackgroundColor() const;
-    void setTextColor(Gdiplus::Color color);
-    Gdiplus::Color getTextColor() const;
-
-    Gdiplus::Color getStepForegroundColor() const;
-    Gdiplus::Color getStepBackgroundColor() const;
-    void setStepColors(Gdiplus::Color fgColor, Gdiplus::Color bgColor);
-    bool isStepColorSet() const;
-    void setFont(LOGFONT font,
-                 DWORD changeMask = CFM_FACE | CFM_SIZE | CFM_CHARSET | CFM_BOLD | CFM_ITALIC | CFM_UNDERLINE
-                     | CFM_STRIKEOUT | CFM_OFFSET);
-    void setTextAlignment(WORD alignment);
-    LOGFONT getFont() const;
     AbstractDrawingTool* setDrawingToolType(DrawingToolType tool, bool notify = false);
 
     // This method is used by ColorPickerTool
@@ -204,38 +141,14 @@ public:
     void beginDocDrawing();
     void endDocDrawing();
     int deleteSelectedElements();
-    float getBlurRadius() const;
-    void setBlurRadius(float radius);
-    void beginBlurRadiusChanging();
-    void endBlurRadiusChanging(float radius);
     bool hasBlurRectangles() const;
     void showOverlay(bool show);
     void selectionChanged();
     Gdiplus::Rect currentRenderingRect() const;
-    bool isRoundingRectangleSelected() const;
     bool isDocumentModified() const;
     void setDocumentModified(bool modified);
     int getNextNumber();
 
-    void setStepFontSize(int fontSize);
-    int getStepFontSize() const;
-
-    void setStepInitialValue(int value);
-
-    void setFillTextBackground(bool fill);
-    bool getFillTextBackground() const;
-
-    void setInvertSelection(bool invert);
-    bool getInvertSelection() const;
-
-    void setDrawBorder(bool enable);
-    bool getDrawBorder() const;
-
-    void setArrowMode(Arrow::ArrowMode arrowMode);
-    Arrow::ArrowMode getArrowMode() const;
-    void setSpeechBalloonShape(SpeechBalloonShape shape);
-    SpeechBalloonShape getSpeechBalloonShape() const;
-    std::optional<SpeechBalloonShape> getSelectedSpeechBalloonShape() const;
     Gdiplus::Graphics* getGraphicsDevice() const;
 
     Gdiplus::Rect lastAppliedCrop() const;
@@ -260,11 +173,7 @@ public:
     boost::signals2::signal<void(int, int, int, int)> onCropChanged;
     boost::signals2::signal<void(int, int, int, int)> onCropFinished;
     boost::signals2::signal<void(DrawingToolType)> onDrawingToolChanged;
-    boost::signals2::signal<void(Gdiplus::Color)> onForegroundColorChanged;
-    boost::signals2::signal<void(Gdiplus::Color)> onBackgroundColorChanged;
-    boost::signals2::signal<void(Gdiplus::Color)> onTextColorChanged;
-    boost::signals2::signal<void(LOGFONT)> onFontChanged;
-    boost::signals2::signal<void(WORD)> onTextAlignmentChanged;
+    boost::signals2::signal<void()> onOptionsChanged;
     boost::signals2::signal<void(TextElement*)> onTextEditStarted;
     boost::signals2::signal<void(TextElement*)> onTextEditFinished;
     boost::signals2::signal<void()> onSelectionChanged;
@@ -293,7 +202,13 @@ private:
     std::shared_ptr<Gdiplus::Bitmap> buffer_;
     Document* doc_;
     std::unique_ptr<Gdiplus::Graphics> bufferedGr_;
-    float blurRadius_;
+    OptionCollection defaults_;
+    MovableElement* selectedElement() const;
+    void elementOptionChanged(MovableElement* element, const AbstractOption& option, const OptionValue& previous,
+                              DWORD fontMask);
+    void updateToolOptions();
+    std::unique_ptr<UndoHistoryItem> pendingEdit_;
+    bool editingOption_ = false;
     int canvasWidth_, canvasHeight_;
     bool isDocumentModified_;
     Callback* callback_;
@@ -312,30 +227,14 @@ private:
     bool textMouseCaptured_ = false;
     std::unique_ptr<InputBoxControl> inputBox_;
     TextElement* inputBoxOwner_ = nullptr;
-    Gdiplus::Color foregroundColor_, backgroundColor_, textColor_, stepForegroundColor_, stepBackgroundColor_;
-    bool stepColorsSet_;
     Gdiplus::Rect currentRenderingRect_;
     std::stack<std::unique_ptr<UndoHistoryItem>> undoHistory_;
     std::vector<MovableElement*> elementsToDelete_;
-    int penSize_;
-    int originalPenSize_;
-    int roundingRadius_;
-    int originalRoundingRadius_;
-    float originalBlurRadius_;
     bool canvasChanged_;
     bool fullRender_;
     int blurRectanglesCount_;
-    int stepInitialValue_;
-    int nextNumber_; // next number for element StepNumber
-    int stepFontSize_;
-    bool fillTextBackground_;
-    bool invertSelection_;
-    bool drawBorder_;
-    Arrow::ArrowMode arrowMode_;
-    SpeechBalloonShape speechBalloonShape_ = SpeechBalloonShape::ELLIPSE;
-
+    int nextNumber_;
     Gdiplus::Rect updatedRect_;
-    LOGFONT font_;
     POINT scrollOffset_;
 
     HWND parentWindow_;
