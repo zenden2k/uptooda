@@ -19,6 +19,7 @@
  */
 
 #include "Common.h"
+#include "Core/Utils/StringUtils.h"
 
 #include "atlheaders.h"
 #include "Func/CmdLine.h"
@@ -313,7 +314,10 @@ void OpenDocumentation(HWND parent, const CString& file, const CString& id /*= {
     try {
         WinUtils::ShellOpenFileOrUrl(actualFile, parent, {}, true);
     } catch (const Win32Exception& ex) {
-        GuiTools::LocalizedMessageBox(parent, TR("Cannot open documentation: ") + ex.getMessage(), TR("Error"), MB_ICONERROR); 
+        GuiTools::LocalizedMessageBox(
+            parent,
+            str(IuStringUtils::FormatWide(TR("Cannot open documentation: %1%")) % ex.getMessage().GetString()).c_str(),
+            TR("Error"), MB_ICONERROR);
     }
 }
 

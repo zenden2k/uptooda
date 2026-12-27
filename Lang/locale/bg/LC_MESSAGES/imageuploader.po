@@ -1,12 +1,12 @@
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: imageuploader\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:37+0300\n"
+"POT-Creation-Date: 2026-12-27 07:04+0300\n"
 "PO-Revision-Date: 2026-07-03 16:03+0300\n"
 "Last-Translator: Sergey Svistunov <zenden2k@gmail.com>\n"
-"Language-Team: Russian <https://hosted.weblate.org/projects/image-uploader/"
-"image-uploader/ru/>\n"
+"Language-Team: Russian <https://hosted.weblate.org/projects/image-uploader/image-uploader/ru/>\n"
 "Language: bg\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -48,14 +48,14 @@ msgid ""
 "\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' "
 "extension)\n"
 msgstr ""
-"\"%1%\": сървърът %2% не поддържа този тип файл (%3% %4% с разширение '."
-"%5%')\n"
+"\"%1%\": сървърът %2% не поддържа този тип файл (%3% %4% с разширение "
+"'.%5%')\n"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:79
 msgid "\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n"
 msgstr "\"%1%\": сървърът %2% не поддържа този тип файл (%3% %4%)\n"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:659
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:663
 msgctxt "upload_settings_wizard_page.server_button"
 msgid "%1% + %2%"
 msgstr "%1% + %2%"
@@ -68,21 +68,21 @@ msgstr[0] "%d ден"
 msgstr[1] "%d дни"
 
 #: ../Source/Gui/Controls/HistoryTreeControl.cpp:217
-#: ../Source/Gui/Dialogs/MainDlg.cpp:898
+#: ../Source/Gui/Dialogs/MainDlg.cpp:938
 #, c-format
 msgid "%d file"
 msgid_plural "%d files"
 msgstr[0] "%d файл"
 msgstr[1] "%d файла"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:892
+#: ../Source/Gui/Dialogs/MainDlg.cpp:932
 #, c-format
 msgid "%d file selected"
 msgid_plural "%d files selected"
 msgstr[0] "%d избран файл"
 msgstr[1] "%d избрани файла"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:893
+#: ../Source/Gui/Dialogs/MainDlg.cpp:933
 #, c-format
 msgid "%d file total"
 msgid_plural "%d files total"
@@ -103,13 +103,13 @@ msgid_plural "%d servers selected"
 msgstr[0] "%d избран сървър"
 msgstr[1] "%d избрани сървъра"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1438
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1442
 #, c-format
 msgctxt "upload_settings_wizard_page.more_servers_link"
 msgid "%d server selected in total..."
 msgid_plural "%d servers selected in total..."
-msgstr[0] "Всего %d сервер выбран..."
-msgstr[1] "Всего %d сервера выбрано..."
+msgstr[0] "Общо %d избран сървър..."
+msgstr[1] "Общо %d избрани сървъра..."
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:29
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:33
@@ -117,7 +117,7 @@ msgstr[1] "Всего %d сервера выбрано..."
 msgid "%d%%"
 msgstr "%d%%"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:617
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:618
 #, c-format
 msgid "%s (screen recording)"
 msgstr "%s (запис на екрана)"
@@ -127,7 +127,7 @@ msgstr "%s (запис на екрана)"
 msgid "%s - Quick Setup"
 msgstr "%s - Бърза настройка"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:978
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:980
 #, c-format
 msgid "%s - Updates available"
 msgstr "%s - Налични са актуализации"
@@ -150,41 +150,41 @@ msgstr "%s настройки на сървъра"
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:28
 #, c-format
 msgid "%s since the last download"
-msgstr ""
+msgstr "%s от последната зареждане"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:115
 #, c-format
 msgid "%u error has not been fixed."
 msgid_plural "%u errors have not been fixed."
-msgstr[0] "%u ошибка не была исправлена."
-msgstr[1] "%u ошибки не были исправлены."
+msgstr[0] "Неотстранени грешки: %u."
+msgstr[1] "Неотстранени грешки: %u."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:440
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:444
 msgid "&Upload"
 msgstr "&Качване"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:346
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:347
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1302
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1303
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:350
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:351
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1306
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1307
 msgid "(edited)"
 msgstr "(редактирано)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1021
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1022
 msgid "(the code has been copied to the clipboard)"
 msgstr "(кодът е копиран в клипборда)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:998
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:999
 msgid "(the link has been copied to the clipboard)"
 msgstr "(линкът е копиран в клипборда)"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:526
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:529
 msgid "< Back"
 msgstr "< Назад"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:411
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:852
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:856
 msgid "<no authentication>"
 msgstr "<без удостоверяване>"
 
@@ -192,12 +192,16 @@ msgstr "<без удостоверяване>"
 msgid "A new version is available:"
 msgstr "Налична е нова версия:"
 
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:329
+msgid "A profile with this name already exists!"
+msgstr "Профил с такова име вече съществува!"
+
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:275
 #, c-format
 msgid "About %s"
 msgstr "Относно %s"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2892
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2896
 msgid "About..."
 msgstr "Относно..."
 
@@ -210,20 +214,14 @@ msgstr "Достъп:"
 msgid "Account"
 msgstr "Профил"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:789
-#, fuzzy
-#| msgid "Server settings..."
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:793
 msgid "Account and server settings..."
-msgstr "Настройки на сървъра..."
+msgstr "Настройки на акаунт и сървър..."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:705
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:709
 #: ../Source/ServerListTool/ServersChecker.cpp:81
 msgid "Account is not enabled"
 msgstr "Профилът не е активиран"
-
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
-msgid "Account with such name already exists."
-msgstr "Вече съществува акаунт с такова име."
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:253
 msgid "Account..."
@@ -233,9 +231,9 @@ msgstr "Профил..."
 msgid "Action"
 msgstr "Действие"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:63
-msgid "Action:"
-msgstr "Действие:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:66
+msgid "Action: #%1%"
+msgstr "Действие: #%1%"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
 msgid "Active connection"
@@ -246,7 +244,7 @@ msgstr "Активна връзка"
 msgid "Add"
 msgstr "Добавяне"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:74
+#: ../Source/Gui/Dialogs/MainDlg.cpp:73
 msgid "Add Files"
 msgstr "Добавяне на файлове"
 
@@ -271,86 +269,78 @@ msgid "Add Menu Item"
 msgstr "Добавяне на елемент от менюто"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:870
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:874
 msgid "Add account..."
 msgstr "Добавяне на акаунт..."
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
-#, fuzzy
-#| msgid "Add account..."
 msgid "Add an account"
-msgstr "Добавяне на акаунт..."
+msgstr "Добави акаунт"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:53
+msgid "Add an item to the context menu for video files"
+msgstr "Елемент в менюто на видеофайлове"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:211
 msgid "Add an item to the context menu of Windows Explorer"
-msgstr "Добавяне на елемент към контекстното меню на Windows Explorer"
+msgstr "Елемент в контекстното меню на Explorer"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:174
+#: ../Source/Gui/Dialogs/MainDlg.cpp:175
 msgid "Add files..."
 msgstr "Добавяне на файлове..."
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:681
-msgid "Add folder as new server..."
+msgid "Add folder as a new server..."
 msgstr "Добавяне на папка като нов сървър..."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:175
+#: ../Source/Gui/Dialogs/MainDlg.cpp:176
 msgid "Add folder..."
 msgstr "Добавяне на папка..."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:173
+#: ../Source/Gui/Dialogs/MainDlg.cpp:174
 msgid "Add images..."
 msgstr "Добавяне на изображения..."
-
-#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:53
-msgid "Add item to video files' context menu"
-msgstr "Добавяне на елемент към контекстното меню на видео файловете"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:28
 msgid "Add server"
 msgstr "Добавяне на сървър"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:679
-#, fuzzy
-#| msgid "Add %s server..."
 msgid "Add server..."
-msgstr "Добавяне на %s сървър..."
+msgstr "Добави сървър..."
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:49
 msgid "Add text"
 msgstr "Добавяне на текст"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:196
-msgid "Add text on thumbnail"
-msgstr "Добавяне на текст към миниатюрата"
-
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:46
 msgid "Add text to image"
 msgstr "Добавяне на текст към изображение"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:641
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:196
+msgid "Add text to thumbnail"
+msgstr "Добавяне на текст към миниатюрата"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:642
 msgid "Add to Wizard"
 msgstr "Добавяне към съветника"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:808
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Add to blacklist"
-msgstr "Добави към списъка"
+msgstr "Добави към черната листа"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:802
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Add to favorites"
-msgstr "Добави към списъка"
+msgstr "Добави към предпочитанията"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:535
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1035
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:538
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:988
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:990
 msgid "Add to the list"
 msgstr "Добави към списъка"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:42
-msgid "Add video files to the list after Drag'n'Drop"
+msgid "Add video files to the list after drag and drop"
 msgstr "Добавяне на видео файлове към списъка след плъзгане и пускане"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:44
@@ -358,15 +348,15 @@ msgid "Add watermark"
 msgstr "Добавяне на воден знак"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:45
-msgid "Adding directory as server"
+msgid "Adding a directory as a server"
 msgstr "Добавяне на директория като сървър"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
 msgid "Additional options..."
 msgstr "Допълнителни опции..."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:60
-msgid "Additional params"
+msgid "Additional parameters"
 msgstr "Допълнителни параметри"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:33
@@ -386,22 +376,20 @@ msgid "Aero only (Windows Vista or later)"
 msgstr "Само Aero (Windows Vista или по-нова версия)"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
-#, fuzzy
-#| msgid "Top center"
 msgid "Align center"
-msgstr "Горе в центъра"
+msgstr "Центриране"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
-#, fuzzy
-#| msgid "Right button click:"
 msgid "Align left"
-msgstr "Щракване с десен бутон:"
+msgstr "Подравняване отляво"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
-#, fuzzy
-#| msgid "image height"
 msgid "Align right"
-msgstr "височина на изображението"
+msgstr "Подравняване отдясно"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:52
+msgid "Alignment"
+msgstr "Подравняване"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:145
 msgctxt "serverlist.servertype"
@@ -414,24 +402,24 @@ msgid ""
 "All account data will be deleted, including logins, passwords and other "
 "settings. The following server types' settings will also be deleted: %s."
 msgstr ""
-"Всички данни за акаунта ще бъдат изтрити, включително данни за вход, пароли "
-"и други настройки. Настройките на следните типове сървъри също ще бъдат "
+"Всички данни за акаунта ще бъдат изтрити, включително данни за вход, пароли и"
+" други настройки. Настройките на следните типове сървъри също ще бъдат "
 "изтрити: %s."
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:96
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:99
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:172
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:207
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:282
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:89
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:132
 #: ../Source/Gui/Dialogs/LogWindow.cpp:181
-#: ../Source/Gui/Dialogs/MainDlg.cpp:720
+#: ../Source/Gui/Dialogs/MainDlg.cpp:755
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1791
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2082
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1709
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:333
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1601
 msgid "All files"
 msgstr "Всички файлове"
 
@@ -439,8 +427,8 @@ msgstr "Всички файлове"
 msgid "All files have been successfully uploaded."
 msgstr "Всички файлове са успешно качени."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:592
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:178
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:177
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
 msgstr "Всички монитори"
@@ -450,39 +438,26 @@ msgid "All the time"
 msgstr "През цялото време"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:29
-msgid "Allow Alt+Tab in fullscreen editor"
+msgid "Allow Alt+Tab in the full-screen editor"
 msgstr "Разрешаване на Alt+Tab в редактора на цял екран"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:30
-#, fuzzy
-#| msgid "Allow editing images in fullscreen mode"
-msgid "Allow opening existing images in fullscreen mode"
-msgstr "Разрешаване на редактиране на изображения в режим на цял екран"
+msgid "Allow opening existing images in full-screen mode"
+msgstr "Позволи отваряне на съществуващи изображения в пълен екран"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:43
-msgid "Always copy captured image to clipboard"
+msgid "Always copy the captured image to the clipboard"
 msgstr "Винаги копирай заснетото изображение в клипборда"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:105
-#, fuzzy
-#| msgid "Account is not enabled"
 msgid "An account is required."
-msgstr "Профилът не е активиран"
+msgstr "Нужен е акаунт."
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
-msgid "An error occured while extracting video frames."
-msgstr "Възникна грешка при извличане на видеокадри."
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
+msgid "An account with this name already exists."
+msgstr "Вече съществува акаунт с такова име."
 
-#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:104
-msgid "An error occured while loading script."
-msgstr "Възникна грешка при зареждане на скрипта."
-
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:165
-msgid "An error occured while receiving update information from server."
-msgstr ""
-"Възникна грешка при получаване на информация за актуализация от сървъра."
-
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:519
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
 msgid ""
 "An error occurred during screen recording. For details, please check the "
 "error log."
@@ -490,43 +465,42 @@ msgstr ""
 "Възникна грешка по време на запис на екрана. За подробности, моля, проверете "
 "дневника на грешките."
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:426
+msgid "An error occurred while extracting video frames."
+msgstr "Възникна грешка при извличане на видеокадри."
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:104
+msgid "An error occurred while loading the script."
+msgstr "Възникна грешка при зареждане на скрипта."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:165
+msgid "An error occurred while retrieving update information from the server."
+msgstr ""
+"Възникна грешка при получаване на информация за актуализация от сървъра."
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:35
 msgid "Anonymous user"
-msgstr ""
+msgstr "Анонимен потребител"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1551
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2110
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1554
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2113
 msgid "Any file"
 msgstr "Всеки файл"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:46
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:49
 msgid "Appearance options"
 msgstr "Опции за външен вид"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "Приложи"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
-#, fuzzy
-#| msgid "Apply"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:410
 msgid "Apply crop"
-msgstr "Приложи"
+msgstr "Прилагане на изрязването"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
-msgid "Are you sure to place text and logo in the same position on image?"
-msgstr ""
-"Сигурни ли сте, че сте поставили текста и логото на едно и също място върху "
-"изображението?"
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1984
-msgid "Are you sure to quit?"
-msgstr "Сигурен/а ли си, че ще се откажеш?"
-
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:420
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:424
 #, c-format
 msgid "Are you sure you want to delete profile '%s'?"
 msgstr "Сигурни ли сте, че искате да изтриете профила „%s“?"
@@ -542,59 +516,71 @@ msgid "Are you sure you want to delete this account from %s's internal list?"
 msgstr ""
 "Сигурни ли сте, че искате да изтриете този акаунт от вътрешния списък на %s?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1139
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
+msgid ""
+"Are you sure you want to place the text and logo in the same position on the "
+"image?"
+msgstr ""
+"Сигурни ли сте, че сте поставили текста и логото на едно и също място върху "
+"изображението?"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1987
+msgid "Are you sure you want to quit?"
+msgstr "Сигурен/а ли си, че ще се откажеш?"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1094
 msgid "Arrow"
 msgstr "Стрелка"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:41
-msgid "Ask confirmation on exit"
+msgid "Ask for confirmation on exit"
 msgstr "Искайте потвърждение при излизане"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:105
-msgid "At least one mouse command should not be empty"
+msgid "Assign at least one mouse command"
 msgstr "Поне една команда на мишката не трябва да е празна"
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:34
-msgid "Attention! Global hotkeys are active only when tray icon is shown."
+msgid ""
+"Attention! Global hotkeys are active only when the tray icon is visible."
 msgstr ""
 "Внимание! Глобалните бързи клавиши са активни само когато е показана иконата "
 "в системния трей."
 
-#: ../Source/Func/MediaInfoHelper.cpp:222
-#: ../Source/Func/MediaInfoHelper.cpp:227
-msgid "Audio"
-msgstr "Аудио"
+#: ../Source/Func/MediaInfoHelper.cpp:248
+msgid "Audio #%1%: %2%"
+msgstr "Аудио #%1%: %2%"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:21
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:26
 msgid "Audio codec:"
 msgstr "Аудио кодек:"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2081
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2084
 msgid "Audio files"
 msgstr "Аудио файлове"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:23
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:28
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:98
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:97
 msgid "Audio source:"
 msgstr "Аудио източник:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:250
+msgid "Audio: %1%"
+msgstr "Аудио: %1%"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:448
 msgid "Authenticated successfully."
 msgstr "Успешно удостоверяване."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
-msgid "Authenticaton:"
+msgid "Authentication:"
 msgstr "Удостоверяване:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:272
 msgid "Author:"
 msgstr "Автор:"
-
-#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:20
-msgid "Authorization on proxy"
-msgstr "Авторизация на прокси"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:247
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:57
@@ -602,7 +588,7 @@ msgid "Authorize"
 msgstr "Авторизация"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:78
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:237
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:239
 msgid "Auto"
 msgstr "Автоматично"
 
@@ -610,9 +596,21 @@ msgstr "Автоматично"
 msgid "Automatically check for updates"
 msgstr "Автоматична проверка за актуализации"
 
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:13
+msgid "Automatically copy results to the clipboard"
+msgstr "Автоматично копиране на резултатите в клипборда"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
+msgid "Automatically show the log window when an error occurs"
+msgstr "Автоматично показване на лога при грешка"
+
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:19
 msgid "Backend:"
 msgstr "Бекенд:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:32
+msgid "Background color"
+msgstr "Цвят на фона"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:50
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:64
@@ -628,7 +626,7 @@ msgid "Best (slowest)"
 msgstr "Най-добър (най-бавен)"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:108
-msgid "Beta-testers:"
+msgid "Beta testers:"
 msgstr "Бета тестери:"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:19
@@ -637,20 +635,19 @@ msgstr "Бета тестери:"
 msgid "Bitrate:"
 msgstr "Битрейт:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:223
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:38
 msgid "Blur radius"
 msgstr "Радиус на размазване"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:896
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:128
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:852
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
 msgid "Blurring rectangle"
 msgstr "Размазващ се правоъгълник"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:301
 msgid "Bold"
-msgstr ""
+msgstr "Получер"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:87
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:94
@@ -668,7 +665,7 @@ msgid "Bottom right corner"
 msgstr "Долен десен ъгъл"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:45
-msgid "Bring window to foreground when selected by mouse"
+msgid "Bring the window to the foreground when selected with the mouse"
 msgstr "Извеждане на прозореца на преден план, когато е избран с мишката"
 
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:18
@@ -678,7 +675,7 @@ msgstr "Извеждане на прозореца на преден план, �
 msgid "Browse..."
 msgstr "Разгледайте..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1130
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1085
 msgid "Brush"
 msgstr "Четка"
 
@@ -690,12 +687,12 @@ msgstr "Четка"
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:24
 #: ../Source/Gui/Dialogs/HotkeyEditor.cpp:59
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:90
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:251
-#: ../Source/Gui/Dialogs/InputDialog.cpp:54
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:252
+#: ../Source/Gui/Dialogs/InputDialog.cpp:45
 #: ../Source/Gui/Dialogs/NewFolderDlg.cpp:37
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:72
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:481
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:94
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:482
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:51
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:80
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:150
@@ -706,38 +703,46 @@ msgstr "Четка"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:411
 msgid "Cancel"
 msgstr "Отказ"
 
-#: ../Source/Video/DirectshowFrameGrabber.cpp:249
-#: ../Source/Video/DirectshowFrameGrabber2.cpp:232
+#: ../Source/Video/DirectshowFrameGrabber.cpp:248
+#: ../Source/Video/DirectshowFrameGrabber2.cpp:231
 msgid ""
-"Cannot connect filters (format probably is not supported).\n"
+"Cannot connect filters (the format may be unsupported).\n"
 "Make sure you have the required codecs installed on your system."
 msgstr ""
 "Не мога да свържа филтри (форматът вероятно не се поддържа).\n"
 "Уверете се, че имате инсталирани необходимите кодеци на вашата система."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:745
-msgid "Cannot copy file "
-msgstr "Не може да се копира файл"
+#: ../Source/Gui/Dialogs/MainDlg.cpp:784
+msgid ""
+"Cannot copy file %1%\n"
+"%2%"
+msgstr ""
+"Не може да се копира файл %1%\n"
+"%2%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:734
-msgid "Cannot copy file: "
-msgstr "Не може да се копира файл:"
+#: ../Source/Gui/Dialogs/MainDlg.cpp:771
+msgid "Cannot copy file: %1%"
+msgstr "Не може да се копира файл: %1%"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:193
-msgid "Cannot create registry key for extension: "
-msgstr "Не може да се създаде ключ в системния регистър за разширение:"
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:196
+msgid ""
+"Cannot create a registry key for extension %1%\n"
+"%2%"
+msgstr ""
+"Не може да се създаде реестър ключ за разширение %1%\n"
+"%2%"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
-msgid "Cannot load thumbnail for image."
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
+msgid "Cannot load the thumbnail for this image."
 msgstr "Не може да се зареди миниатюра на изображението."
 
-#: ../Source/Func/Common.cpp:316
-msgid "Cannot open documentation: "
-msgstr "Не мога да отворя документацията:"
+#: ../Source/Func/Common.cpp:319
+msgid "Cannot open documentation: %1%"
+msgstr "Не мога да отворя документацията: %1%"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:745
 msgid ""
@@ -747,25 +752,25 @@ msgstr ""
 "Не може да се отвори папка „%1%“.\n"
 "%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:757
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:758
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:578
 #, c-format
 msgid ""
 "Cannot register global hotkey:\n"
 "%s.\n"
-" Maybe it is being used by another process."
+"It may already be in use by another process."
 msgstr ""
 "Не може да се регистрира глобална клавишна комбинация:\n"
 "%s.\n"
 "Може би се използва от друг процес."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
 msgstr "Заснемане на последния регион"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
 msgid "Capture Rectangular Area"
 msgstr "Заснемане на правоъгълна област"
@@ -774,31 +779,31 @@ msgstr "Заснемане на правоъгълна област"
 msgid "Capture Rectangular Region"
 msgstr "Заснемане на правоъгълна област"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "Заснемане на избрания обект"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
 msgid "Capture Selected Window"
 msgstr "Заснемане на избрания прозорец"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:97
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:96
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:54
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:52
 msgid "Capture cursor"
 msgstr "Заснемане на курсора"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "Заснемане на активния прозорец"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -813,6 +818,7 @@ msgid "Cascaded context menu"
 msgstr "Каскадно контекстно меню"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Center"
 msgstr "Център"
 
@@ -820,10 +826,10 @@ msgstr "Център"
 msgid "Change"
 msgstr "Промяна"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:44
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:45
 msgid ""
-"Change image processing settings or choose another server, so your image can "
-"be uploaded."
+"Change the image processing settings or choose another server to upload your "
+"image."
 msgstr ""
 "Променете настройките за обработка на изображения или изберете друг сървър, "
 "за да може изображението ви да бъде качено."
@@ -833,23 +839,26 @@ msgstr ""
 msgid "Change width:"
 msgstr "Промяна на ширината:"
 
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:312
+msgid ""
+"Changes to the current profile have not been saved. Do you want to continue?"
+msgstr "Промените в текущия профил не бяха запазени. Искате ли да продължите?"
+
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
 msgid "Check anonymously"
-msgstr ""
+msgstr "Провери анонимно"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
 msgid "Check file types before upload"
 msgstr "Проверете типовете файлове преди качване"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2893
 msgid "Check for Updates"
 msgstr "Проверка за актуализации"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
-#, fuzzy
-#| msgid "Delete account"
 msgid "Check with accounts"
-msgstr "Изтриване на акаунт"
+msgstr "Провери с акаунти"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:30
 #: ../Source/Core/FileTypeCheckTask.cpp:36
@@ -864,32 +873,32 @@ msgstr "Проверка за актуализации..."
 msgid "Choose executable file"
 msgstr "Изберете изпълним файл"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2112
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2115
 msgid "Choose files"
 msgstr "Изберете файлове"
 
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:183
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1915
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1918
 msgid "Choose folder"
 msgstr "Изберете папка"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:625
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:629
 msgid "Choose folder..."
 msgstr "Изберете папка..."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2088
 msgid "Choose media file"
 msgstr "Изберете медиен файл"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:613
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:614
 msgid "Choose monitor"
 msgstr "Изберете монитор"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:212
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:213
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:218
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:219
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1435
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:214
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:215
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:220
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:221
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1439
 msgid "Choose more servers..."
 msgstr "Изберете още сървъри..."
 
@@ -901,7 +910,7 @@ msgstr "Изберете програма"
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:321
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:50
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:144
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:653
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:657
 msgid "Choose server"
 msgstr "Изберете сървър"
 
@@ -909,7 +918,7 @@ msgstr "Изберете сървър"
 msgid "Choose server for uploading images"
 msgstr "Изберете сървър за качване на изображения"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:619
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:623
 msgid "Choose server..."
 msgstr "Изберете сървър..."
 
@@ -917,8 +926,8 @@ msgstr "Изберете сървър..."
 msgid "Choose servers"
 msgstr "Изберете сървъри"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:335
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1797
 msgid "Choose video file"
 msgstr "Изберете видео файл"
 
@@ -961,7 +970,7 @@ msgid "Clear server settings"
 msgstr "Изчистване на настройките на сървъра"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:47
-msgid "Clear window transparent corners"
+msgid "Clear transparent window corners"
 msgstr "Прозрачни ъгли на прозорците"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:49
@@ -969,10 +978,10 @@ msgid "Clear window's background"
 msgstr "Прозрачен фон на прозореца"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:197
-msgid "Click button \"Upload\" for starting process of uploading."
+msgid "Click \"Upload\" to start uploading."
 msgstr "Кликнете върху бутона „Качване“, за да започнете процеса на качване."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
 msgid "Click on this message to view details..."
 msgstr "Кликнете върху това съобщение, за да видите подробности..."
 
@@ -981,29 +990,25 @@ msgid "Clickable thumbnails"
 msgstr "Миниатюри с възможност за кликване"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:93
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:220
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:221
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:78
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:564
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:566
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:570
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:572
 #: ../Source/Gui/Dialogs/ResultsWindow.cpp:76
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:104
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:188
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:175
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:57
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:229
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:260
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1102
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:261
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1057
 msgid "Close"
 msgstr "Затвори"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:31
-#, fuzzy
-#| msgid "Close window after copying or searching when taking screenshot"
-msgid "Close window after actions when taking screenshot"
-msgstr ""
-"Затваряне на прозореца след копиране или търсене при правене на екранна "
-"снимка"
+msgid "Close the window after completing screenshot actions"
+msgstr "Затвори прозорец след действия при прехвърляне на екран"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:93
 msgid "Code type:"
@@ -1013,7 +1018,7 @@ msgstr "Тип код:"
 msgid "Collecting files..."
 msgstr "Събиране на файлове..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1174
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
 msgid "Color chooser"
 msgstr "Избор на цвят"
 
@@ -1033,7 +1038,7 @@ msgstr "Име на компонента"
 msgid "Components:"
 msgstr "Компоненти:"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:545
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:546
 msgid "Concatenation..."
 msgstr "Свързване..."
 
@@ -1042,27 +1047,23 @@ msgctxt "settings.menu"
 msgid "Connection"
 msgstr "Връзка"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
-msgid "Connection  name:"
-msgstr "Име на връзката:"
-
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
 msgid "Connection name cannot be empty"
 msgstr "Името на връзката не може да бъде празно"
 
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
+msgid "Connection name:"
+msgstr "Име на връзката:"
+
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:13
 msgid "Connection settings"
 msgstr "Настройки за връзка"
 
-#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:56
-msgid "Context menu custom items:"
-msgstr "Персонализирани елементи от контекстното меню:"
-
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:994
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:996
 msgid "Continue"
 msgstr "Продължи"
 
@@ -1074,40 +1075,42 @@ msgstr "Сътрудници:"
 msgid "Convert UNC path \"\\\\\" to \"file://\""
 msgstr "Преобразувайте UNC пътя \"\\\\\" във \"file://\""
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:498
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
 msgid "Converting history"
 msgstr "История на конвертирането"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:543
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:544
 msgid "Converting..."
 msgstr "Конвертиране..."
 
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:43
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
-#: ../Source/Gui/Dialogs/MainDlg.cpp:232
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1073
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
 msgid "Copy"
 msgstr "Копиране"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
-#, fuzzy
-#| msgid "Copy"
 msgctxt "editor.context_menu.copy"
 msgid "Copy"
 msgstr "Копиране"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:244
+#: ../Source/Gui/Dialogs/MainDlg.cpp:245
 msgid "Copy &as"
 msgstr "Копиране и като"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:416
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:417
 msgid "Copy URL of %1%->%2%"
 msgstr "Копиране на URL адреса на %1%->%2%"
 
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:13
-msgid "Copy automatically results to clipboard"
-msgstr "Автоматично копиране на резултатите в клипборда"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:891
+msgid "Copy as a data URI"
+msgstr "Копиране във формат данни:URI"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:892
+msgid "Copy as a data URI (HTML)"
+msgstr "Копиране във формат данни:URI (html)"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:284
 msgid "Copy delete link"
@@ -1118,25 +1121,17 @@ msgid "Copy e-mail"
 msgstr "Копиране на имейл"
 
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:387
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:948
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:952
 msgid "Copy folder's ID"
 msgstr "Копиране на идентификатора на папката"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:235
+#: ../Source/Gui/Dialogs/MainDlg.cpp:236
 msgid "Copy full path"
 msgstr "Копиране на пълния път"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:232
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
 msgid "Copy image"
 msgstr "Копиране на изображение"
-
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:935
-msgid "Copy in data:URI format"
-msgstr "Копиране във формат данни:URI"
-
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:936
-msgid "Copy in data:URI format (html)"
-msgstr "Копиране във формат данни:URI (html)"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:209
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:275
@@ -1153,7 +1148,7 @@ msgstr "Копиране на връзката към миниатюрата"
 msgid "Copy link to view page"
 msgstr "Копиране на връзката за преглед на страницата"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:633
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:634
 msgid "Copy to Clipboard"
 msgstr "Копиране в клипборда"
 
@@ -1163,12 +1158,12 @@ msgstr "Копиране в клипборда"
 msgid "Copy to clipboard"
 msgstr "Копиране в клипборда"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
 #, c-format
 msgid "Copy to clipboard (%s)"
 msgstr "Копиране в клипборда (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr "Копиране в клипборда и затваряне (%s)"
@@ -1177,9 +1172,9 @@ msgstr "Копиране в клипборда и затваряне (%s)"
 msgid "Copy to the clipboard:"
 msgstr "Копиране в клипборда:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:454
 msgid "Correct video aspect ratio"
-msgstr ""
+msgstr "Изравни видео аспектно отношение"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
@@ -1194,37 +1189,22 @@ msgstr "Неуспешно удостоверяване. Моля, опитай�
 msgid "Could not find a video stream."
 msgstr "Не можа да бъде намерен видео поток."
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
-msgid "Could not find ffmpeg executable!"
-msgstr "Не можа да бъде намерен изпълним файл ffmpeg!"
-
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:419
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:424
 msgid "Could not find links in the given text!"
 msgstr "Не можах да намеря линкове в дадения текст!"
 
-#: ../Source/Func/UpdatePackage.cpp:419
-#, c-format
-msgid "Could not read package %s"
-msgstr "Не можа да се прочете пакет %s"
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1041
-msgid "Could not save settings file. See error log for details."
-msgstr ""
-"Файлът с настройки не можа да бъде запазен. Вижте дневника на грешките за "
-"подробности."
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
-msgid "Could not upload screenshot :("
-msgstr "Не можах да кача екранна снимка :("
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
+msgid "Could not find the FFmpeg executable!"
+msgstr "Не можа да бъде намерен изпълним файл ffmpeg!"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:434
 #, c-format
 msgid ""
-"Couldn't load servers list file \"servers.xml\"!\n"
+"Could not load the server list from \"servers.xml\"!\n"
 "\n"
-"The reason is:  %s\n"
+"Reason: %s\n"
 "\n"
-"Do you wish to continue?"
+"Do you want to continue?"
 msgstr ""
 "Не можа да се зареди файлът със списъка със сървъри \"servers.xml\"!\n"
 "\n"
@@ -1232,15 +1212,30 @@ msgstr ""
 "\n"
 "Искате ли да продължите?"
 
+#: ../Source/Func/UpdatePackage.cpp:428
+#, c-format
+msgid "Could not read package %s"
+msgstr "Не можа да се прочете пакет %s"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1043
+msgid "Could not save the settings file. See the error log for details."
+msgstr ""
+"Файлът с настройки не можа да бъде запазен. Вижте дневника на грешките за "
+"подробности."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+msgid "Could not upload screenshot :("
+msgstr "Не можах да кача екранна снимка :("
+
 #: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:38
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:215
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:218
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:187
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:252
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:261
 msgid "Couldn't load thumbnail preset!"
 msgstr "Не можа да се зареди предварително зададена миниатюра!"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:389
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:393
 msgid "Create Profile"
 msgstr "Създаване на профил"
 
@@ -1270,31 +1265,27 @@ msgid "Creating new thumbnail preset"
 msgstr "Създаване на нов готов миниатюрен файл"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
-#, fuzzy
-#| msgid "Clear server settings"
 msgid "Credentials and server settings"
-msgstr "Изчистване на настройките на сървъра"
+msgstr "Потребителски данни и сървърни настройки"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1082
 msgid "Crop"
 msgstr "Култура"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:169
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:595
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:168
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
 msgstr "Текущ монитор"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:309
-msgid "Current profile's changes weren't saved. Do you want to continue?"
-msgstr "Промените в текущия профил не бяха запазени. Искате ли да продължите?"
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:56
+msgid "Custom context menu items:"
+msgstr "Персонализирани елементи от контекстното меню:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
-#, fuzzy
-#| msgid "Cut"
 msgctxt "editor.context_menu.cut"
 msgid "Cut"
-msgstr "Изрязване"
+msgstr "Изрежи"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:165
 msgid "Data file path:"
@@ -1320,7 +1311,7 @@ msgstr "Сървър по подразбиране за качване на из
 msgid "Default settings"
 msgstr "Настройки по подразбиране"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:447
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:449
 msgid "Deinterlace"
 msgstr "Деинтерлейсиране"
 
@@ -1328,18 +1319,16 @@ msgstr "Деинтерлейсиране"
 msgid "Delay when hiding window:"
 msgstr "Забавяне при скриване на прозорец:"
 
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:179
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:180
 msgid "Delete"
 msgstr "Изтриване"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
-#, fuzzy
-#| msgid "Delete"
 msgctxt "editor.context_menu.delete"
 msgid "Delete"
 msgstr "Изтриване"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:391
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:395
 msgid "Delete Profile"
 msgstr "Изтриване на профил"
 
@@ -1367,24 +1356,28 @@ msgstr "Директория за запазване на екранни сни�
 msgid "Disable localization"
 msgstr "Деактивиране на локализацията"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:52
-msgid "Display video file information on resulting picture"
-msgstr "Показване на информация за видеофайла върху получената снимка"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
+msgid "Display video file information on the resulting image"
+msgstr "Данни за видеото върху изображението"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1982
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:335
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1985
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:304
 msgid "Do not ask again"
 msgstr "Не питай отново"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:34
-msgid "Do not launch new program's instance from tray"
+msgid "Do not launch a new instance of the program from the tray"
 msgstr "Не стартирайте нов екземпляр на програмата от системния трей"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:62
 msgid "Do nothing"
 msgstr "Не правете нищо"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2891
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+msgid "Dock options"
+msgstr "Закачане на панела с опции"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2895
 msgid "Documentation"
 msgstr "Документация"
 
@@ -1393,7 +1386,7 @@ msgstr "Документация"
 msgid "Don't have an account? Sign up on %s right now!"
 msgstr "Нямате акаунт? Регистрирайте се в %s още сега!"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1119
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1123
 msgid "Don't resize"
 msgstr "Не преоразмерявайте"
 
@@ -1402,34 +1395,33 @@ msgstr "Не преоразмерявайте"
 msgid "Download URL cannot be empty."
 msgstr "URL адресът за изтегляне не може да бъде празен."
 
-#: ../Source/Func/UpdatePackage.cpp:666
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
+msgid "Download URL:"
+msgstr "URL адрес за изтегляне:"
+
+#: ../Source/Func/UpdatePackage.cpp:678
 #, c-format
 msgid "Downloaded %s of %s (%d %%)"
 msgstr "Изтеглени %s от %s (%d %%)"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:556
-msgid "Downloaded: "
-msgstr "Изтеглено:"
+#: ../Source/Func/UpdatePackage.cpp:386
+msgid "Downloading file %1%"
+msgstr "Изтегляне на файл %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:384
-msgid "Downloading file "
-msgstr "Изтегляне на файл"
-
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:267
-#, fuzzy
-#| msgid "Draw frame"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:42
 msgid "Draw border"
-msgstr "Начертайте рамка"
+msgstr "Показване на рамка"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:42
 msgid "Draw frame"
 msgstr "Начертайте рамка"
 
-#: ../Source/Func/MediaInfoHelper.cpp:156
-msgid "Duration: "
-msgstr "Продължителност:"
+#: ../Source/Func/MediaInfoHelper.cpp:159
+msgid "Duration: %1%"
+msgstr "Продължителност: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:216
+#: ../Source/Gui/Dialogs/MainDlg.cpp:217
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:368
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:54
 msgid "Edit"
@@ -1449,15 +1441,15 @@ msgstr "Редактиране на папка"
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:33
 msgid "Edit hotkey..."
-msgstr "Редактиране на бърза клавишна комбинация..."
+msgstr "Промяна на клавиши..."
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:360
 msgid "Edit login credentials..."
 msgstr "Редактиране на данните за вход..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:825
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:165
 msgid "Ellipse"
 msgstr "Елипса"
 
@@ -1473,7 +1465,7 @@ msgstr "Въведете URL адреси (по един http:// или ftp:// �
 msgid "Enter account information"
 msgstr "Въведете информация за акаунта"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:291
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
 msgid "Enter new profile name:"
 msgstr "Въведете новото име на профила:"
 
@@ -1483,7 +1475,7 @@ msgstr "Въведете име на нов предварително зада�
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:82
 msgid ""
-"Enter the text containing links to images (HTML, BBcode, or just plain text):"
+"Enter the text containing links to images (HTML, BBCode, or plain text):"
 msgstr ""
 "Въведете текста, съдържащ връзки към изображения (HTML, BBcode или просто "
 "обикновен текст):"
@@ -1496,7 +1488,7 @@ msgstr "Въведете информацията за вашия акаунт"
 msgid "Enter your text:"
 msgstr "Въведете текста си:"
 
-#: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:316
+#: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:320
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:122
@@ -1507,31 +1499,31 @@ msgstr "Въведете текста си:"
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:337
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:81
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:82
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:152
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:163
-#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:169
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:170
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:191
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:220
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:519
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:221
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:184
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:202
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:74
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:747
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:246
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:134
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:135
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:174
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:191
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:118
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:136
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:142
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:119
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:146
 #: ../Source/Gui/Dialogs/TextViewDlg.cpp:81
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:323
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:342
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
 msgid "Error"
 msgstr "Грешка"
 
@@ -1549,7 +1541,7 @@ msgstr "Грешка в полето „%s“:\n"
 msgid "Error in the field '%s': value should be between %d and %d."
 msgstr "Грешка в полето '%s': стойността трябва да е между %d и %d."
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:95
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:98
 #, c-format
 msgid "Error in the field '%s': value should be greater than zero"
 msgstr "Грешка в полето '%s': стойността трябва да е по-голяма от нула"
@@ -1558,13 +1550,19 @@ msgstr "Грешка в полето '%s': стойността трябва д�
 msgid "Error log"
 msgstr "Дневник на грешките"
 
-#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:20
-msgid "Error while file format checking"
-msgstr "Грешка при проверка на файловия формат"
+#: ../Source/Func/UpdatePackage.cpp:397
+msgid ""
+"Error updating component %1%\n"
+"HTTP response code: %2%\n"
+"%3%"
+msgstr ""
+"Грешка при актуализиране на компонент %1%\n"
+"Код на отговор на HTTP: %2%\n"
+"%3%"
 
-#: ../Source/Func/UpdatePackage.cpp:394
-msgid "Error while updating component "
-msgstr "Грешка при актуализиране на компонента"
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:20
+msgid "Error while checking the file format"
+msgstr "Грешка при проверка на файловия формат"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:93
 msgid "Error:"
@@ -1585,9 +1583,9 @@ msgid "Execute Squirrel script for each task (file)"
 msgstr "Изпълнете скрипта Squirrel за всяка задача (файл)"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:521
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1928
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:672
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:524
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1931
 #: ../Source/Gui/Models/HotkeyList.cpp:91
 msgid "Exit"
 msgstr "Изход"
@@ -1600,25 +1598,17 @@ msgstr "Експлицитно"
 msgid "Extension"
 msgstr "Разширение"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:222
+#: ../Source/Gui/Dialogs/MainDlg.cpp:223
 msgid "Extract frames"
 msgstr "Извличане на рамки"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:198
-msgid "Extracting frame "
-msgstr "Извличане на рамка"
+msgid "Extracting frame %1%"
+msgstr "Извличане на рамка %1%"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:76
 msgid "Extracting frames from video"
 msgstr "Извличане на кадри от видео"
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
-msgid "Extracting video frames was finished."
-msgstr "Извличането на видеокадрите беше завършено."
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:279
-msgid "Extracting video frames was stopped by user."
-msgstr "Извличането на видеокадри беше спряно от потребителя."
 
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:17
 msgid "FFmpeg executable path:"
@@ -1628,7 +1618,7 @@ msgstr "Път за изпълним файл на FFmpeg:"
 msgid "FTP"
 msgstr "FTP"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:219
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:220
 #, c-format
 msgid "Failed to create the directory '%s'."
 msgstr "Неуспешно създаване на директорията „%s“."
@@ -1638,7 +1628,7 @@ msgid "Failed to load folder list."
 msgstr "Зареждането на списъка с папки не бе успешно."
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
-msgid "Failed to logout."
+msgid "Failed to log out."
 msgstr "Излизането не бе успешно."
 
 #: ../Source/Video/VideoGrabber.cpp:77
@@ -1651,7 +1641,6 @@ msgid "Fetching filesystem..."
 msgstr "Извличане на файлова система..."
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:20
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:94
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:71
 msgid "File"
 msgstr "Файл"
@@ -1667,6 +1656,10 @@ msgstr "Файл"
 msgid "File \"%s\" not found!"
 msgstr "Файлът \"%s\" не е намерен!"
 
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:96
+msgid "File %1%"
+msgstr "Файл %1%"
+
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:99
 #, c-format
 msgid "File %s doesn't exist"
@@ -1681,12 +1674,6 @@ msgstr ""
 "Файлът не съществува:\n"
 "%s"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:100
-#, c-format
-msgid "File exceeds filesize limit of \"%s\" server (%s)."
-msgstr ""
-"Файлът надвишава ограничението за размер на файла на сървъра \"%s\" (%s)."
-
 #: ../Source/Gui/Controls/ServerListView.cpp:37
 msgid "File formats"
 msgstr "Файлови формати"
@@ -1694,42 +1681,33 @@ msgstr "Файлови формати"
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:87
 msgctxt "server_information.server_type"
 msgid "File hosting"
-msgstr ""
+msgstr "Хостинг на файл"
 
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:190
-#, c-format
-msgid ""
-"File is not an image.\n"
-"Url: %s\n"
-"Mime-Type: %s"
-msgstr ""
-"Файлът не е изображение.\n"
-"URL адрес: %s\n"
-"MIME тип: %s"
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:263
+#: ../Source/Gui/Dialogs/MainDlg.cpp:227
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:52
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:86
+msgid "File information"
+msgstr "Информация за файла"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:49
-msgid "File size exceeding"
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:50
+msgid "File size limit exceeded"
 msgstr "Размерът на файла надвишава"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
-msgid "File uploading was cancelled by user."
-msgstr "Качването на файла е отменено от потребителя."
+#: ../Source/Func/MediaInfoHelper.cpp:147
+msgid "File size: %1%"
+msgstr "Размер на файла: %1%"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
-msgid "File:"
-msgstr "Файл:"
-
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:41
-msgid "File: "
-msgstr "Файл:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:43
+#: ../Source/Gui/Controls/ThumbsView.cpp:327
+msgid "File: %1%"
+msgstr "Файл: %1%"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:23
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:41
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:55
-#, fuzzy
-#| msgid "Filename format:"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:59
 msgid "Filename and path template:"
-msgstr "Формат на името на файла:"
+msgstr "Шаблон за име на файл и път:"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:91
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:49
@@ -1738,10 +1716,10 @@ msgid "Filename:"
 msgstr "Име на файл:"
 
 #: ../Source/Func/MediaInfoHelper.cpp:141
-msgid "Filename: "
-msgstr "Име на файл:"
+msgid "Filename: %1%"
+msgstr "Име на файл: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:719
+#: ../Source/Gui/Dialogs/MainDlg.cpp:754
 msgid "Files"
 msgstr "Файлове"
 
@@ -1749,22 +1727,22 @@ msgstr "Файлове"
 msgid "Files total:"
 msgstr "Общо файлове:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:145
-msgid "Filesize: "
-msgstr "Размер на файла:"
-
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:257
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:54
 msgid "Fill background"
 msgstr "Запълване на фона"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
+msgid "Filled arrow"
+msgstr "Запълнена стрелка"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:840
 msgid "Filled ellipse"
 msgstr "Запълнена елипса"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:114
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:838
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1103
 msgid "Filled rectangle"
 msgstr "Запълнен правоъгълник"
 
@@ -1773,8 +1751,8 @@ msgid "Filters"
 msgstr "Филтри"
 
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:67
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:463
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:253
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:464
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:254
 msgid "Finish"
 msgstr "Завършек"
 
@@ -1795,12 +1773,12 @@ msgstr "Завършено"
 msgid "Fit"
 msgstr "Подходящ"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2085
-msgid "Flip horizontal"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1842
+msgid "Flip horizontally"
 msgstr "Обърни хоризонтално"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2086
-msgid "Flip vertical"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1843
+msgid "Flip vertically"
 msgstr "Обърни вертикално"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:167
@@ -1808,7 +1786,7 @@ msgstr "Обърни вертикално"
 msgid "Folder %s"
 msgstr "Папка %s"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:57
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:61
 msgid "Folder for snapshots:"
 msgstr "Папка за снимки:"
 
@@ -1833,15 +1811,23 @@ msgstr "Папка/албум:"
 msgid "Folder:"
 msgstr "Папка:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:232
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:48
+msgid "Font"
+msgstr "Шрифт"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
 msgid "Font size:"
 msgstr "Размер на шрифта:"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:56
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:48
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:57
 msgid "Font..."
 msgstr "Шрифт..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:30
+msgid "Foreground color"
+msgstr "Цвят на преден план"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:41
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:36
@@ -1863,15 +1849,15 @@ msgstr "Открихте грешка? Изпратете сигнал за гр
 msgid "Frame color:"
 msgstr "Цвят на рамката:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:55
+msgid "Frame layout"
+msgstr "Оформление на рамки"
+
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:22
 msgid "Frame rate:"
 msgstr "Честота на кадрите:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:51
-msgid "Frames layout"
-msgstr "Оформление на рамки"
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
@@ -1889,8 +1875,8 @@ msgstr "От мрежата"
 msgid "Full information"
 msgstr "Пълна информация"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:423
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:446
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:421
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:444
 msgid "Full screen"
 msgstr "Цял екран"
 
@@ -1899,19 +1885,20 @@ msgctxt "settings.menu"
 msgid "General"
 msgstr "Общи"
 
-#: ../Source/Func/ImageGenerator.cpp:48 ../Source/Func/ImageGenerator.cpp:98
+#: ../Source/Func/ImageGenerator.cpp:65 ../Source/Func/ImageGenerator.cpp:100
 msgid "Generating image..."
 msgstr "Генериране на изображение..."
 
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:303
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
-msgid "Get color's code..."
+msgid "Get color code..."
 msgstr "Вземете кода на цвета..."
 
-#: ../Source/Func/ImageGenerator.cpp:31
-msgid "Getting info about file..."
+#: ../Source/Func/ImageGenerator.cpp:50
+msgid "Getting file information..."
 msgstr "Получаване на информация за файла..."
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:38
@@ -1923,8 +1910,8 @@ msgid "Global hotkey:"
 msgstr "Глобална гореща клавишна комбинация:"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:814
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1053
-msgid "Go to signup page"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1057
+msgid "Go to the sign-up page"
 msgstr "Отидете на страницата за регистрация"
 
 #: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:40
@@ -1932,7 +1919,7 @@ msgid "Good (default)"
 msgstr "Добро (по подразбиране)"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:388
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:389
 msgid "Grab"
 msgstr "Хванете"
 
@@ -1944,7 +1931,7 @@ msgstr "Градиентен цвят 1:"
 msgid "Gradient color 2:"
 msgstr "Градиентен цвят 2:"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:391
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:392
 msgid "Group by filename"
 msgstr "Групиране по име на файл"
 
@@ -1952,7 +1939,7 @@ msgstr "Групиране по име на файл"
 msgid "HTML code"
 msgstr "HTML код"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:93
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:96
 msgid "HTML files"
 msgstr "HTML файлове"
 
@@ -1962,26 +1949,30 @@ msgstr "Височина:"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:124
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:169
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:413
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:412
 msgid "Help"
 msgstr "Помощ"
 
 #: ../Source/Gui/Dialogs/LogWindow.cpp:205
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:523
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1930
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:526
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1933
 msgid "Hide"
 msgstr "Скриване"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:696
 msgid "Hide blacklisted"
-msgstr ""
+msgstr "Скриване на забранени"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1134
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:238
+msgid "Hide options"
+msgstr "Скрий опции"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
 msgid "Highlight"
 msgstr "Акцент"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2874
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2878
 msgid "History"
 msgstr "История"
 
@@ -1989,7 +1980,7 @@ msgstr "История"
 msgid "History has been cleared successfully."
 msgstr "Историята е изчистена успешно."
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:49
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
 msgid "Horizontal interval:"
 msgstr "Хоризонтален интервал:"
 
@@ -2004,10 +1995,10 @@ msgstr "Имам акаунт на този сървър"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:691
 msgid "Icons"
-msgstr ""
+msgstr "Икони"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:26
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:48
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:49
 msgid "Ignore"
 msgstr "Игнорирай"
 
@@ -2024,8 +2015,8 @@ msgstr "Изображение"
 msgid "Image Downloader"
 msgstr "Изтеглятел на изображения"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:340
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:636
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:309
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:581
 msgid "Image Editor"
 msgstr "Редактор изображения"
 
@@ -2034,32 +2025,26 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "Редактор изображения"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1995
-msgid "Image Editor  (%1%x%2%)"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1758
+msgid "Image Editor (%1%x%2%)"
 msgstr "Редактор на изображения (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2000
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1763
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr "Редактор на изображения - %1% (%2%x%3%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
-msgid ""
-"Image Editor cannot deal with animated images. If you edit this file, "
-"animation will be lost. Do you wish to continue?"
-msgstr ""
-"Редакторът на изображения не може да обработва анимирани изображения. Ако "
-"редактирате този файл, анимацията ще бъде загубена. Искате ли да продължите?"
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1022
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1024
 msgid "Image Settings and Server Selection"
 msgstr "Настройки на изображението и избор на сървър"
 
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:39
+msgid "Image editor:"
+msgstr "Редактор на изображения:"
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:86
-#, fuzzy
-#| msgid "Image settings"
 msgctxt "server_information.server_type"
 msgid "Image hosting"
-msgstr "Настройки на изображението"
+msgstr "Хостинг на изображения"
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:47
 msgid "Image processing"
@@ -2067,10 +2052,10 @@ msgstr "Обработка на изображения"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Image processing settings..."
-msgstr "Настройки за обработка на изображения..."
+msgstr "Обработка на изображения..."
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:421
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:246
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:425
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:49
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:189
 msgid "Image settings"
@@ -2078,8 +2063,8 @@ msgstr "Настройки на изображението"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:131
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:123
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1549
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2108
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1552
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2111
 msgid "Images"
 msgstr "Изображения"
 
@@ -2088,16 +2073,12 @@ msgctxt "settings.menu"
 msgid "Images"
 msgstr "Изображения"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:39
-msgid "Images editor:"
-msgstr "Редактор на изображения:"
-
 #: ../Source/Gui/Models/HotkeyList.cpp:85
-msgid "Images from web"
+msgid "Images from the web"
 msgstr "Изображения от мрежата"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:92
-msgid "Images per string:"
+msgid "Images per row:"
 msgstr "Изображения на ред:"
 
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:52
@@ -2108,11 +2089,11 @@ msgstr "Незабавно започнете качването на сървъ
 msgid "Implicit"
 msgstr "Имплицитно"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:258
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:571
-#: ../Source/Gui/Dialogs/MainDlg.cpp:75
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:536
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:262
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:572
+#: ../Source/Gui/Dialogs/MainDlg.cpp:74
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:539
 #: ../Source/Gui/Models/HotkeyList.cpp:67 ../Source/Gui/Win7JumpList.cpp:291
 msgid "Import Video File"
 msgstr "Импортиране на видео файл"
@@ -2122,33 +2103,24 @@ msgstr "Импортиране на видео файл"
 msgid "In queue"
 msgstr "На опашка"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1916
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1919
 msgid "Including subdirectories"
 msgstr "Включително поддиректории"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:297
-msgid "Info about last video"
-msgstr "Информация за последното видео"
-
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:816
-#, fuzzy
-#| msgid "Full information"
 msgid "Information"
-msgstr "Пълна информация"
-
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:259
-#: ../Source/Gui/Dialogs/MainDlg.cpp:226
-#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:52
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:86
-msgid "Information about file"
-msgstr "Информация за файла"
+msgstr "Информация"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:107
 #, c-format
-msgid "Information about file \"%s\" :"
+msgid "Information about file \"%s\":"
 msgstr "Информация за файла \"%s\":"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:247
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
+msgid "Information about the last video"
+msgstr "Информация за последното видео"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:58
 msgid "Initial value:"
 msgstr "Начална стойност:"
 
@@ -2158,7 +2130,7 @@ msgid "Integration"
 msgstr "Интеграция"
 
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:55
-msgid "Integration in menu \"Send to\""
+msgid "Integration with the \"Send to\" menu"
 msgstr "Интеграция в менюто „Изпрати до“"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:210
@@ -2169,28 +2141,28 @@ msgstr "Прехващане на клавишните комбинации Prin
 msgid "Interface language:"
 msgstr "Език на интерфейса:"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:412
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:416
 #, c-format
 msgid ""
-"Invalid source URL: '%s'. Absolute URL is needed, including schema (http,"
-"https,etc)"
+"Invalid source URL: '%s'. Enter an absolute URL including the scheme (http, "
+"https, etc.)."
 msgstr ""
 "Невалиден URL адрес на източника: „%s“. Необходим е абсолютен URL адрес, "
 "включително схема (http, https и др.)"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:262
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:40
 msgid "Invert selection"
 msgstr "Инвертиране на селекцията"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:303
 msgid "Italic"
-msgstr ""
+msgstr "Курсив"
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
-msgid "JPEG, PNG, GIF, WEBP or any other file"
+msgid "JPEG, PNG, GIF, WebP or any other file"
 msgstr "JPEG, PNG, GIF, WEBP или друг файл"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:95
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:98
 msgid "JSON files"
 msgstr "JSON файлове"
 
@@ -2208,9 +2180,9 @@ msgstr ""
 
 #: ../Source/Func/LangClass.cpp:107
 msgid "LAYOUT_DIRECTION"
-msgstr "LAYOUT_DIRECTION"
+msgstr "LTR"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337
 msgid "Last Region"
 msgstr "Последен регион"
 
@@ -2223,28 +2195,31 @@ msgstr "Последно избран тип код"
 msgid "Launch program on Windows startup"
 msgstr "Стартиране на програмата при стартиране на Windows"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+msgid "Left"
+msgstr "Ляво"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:30
 msgid "Left button double-click:"
 msgstr "Двойно щракване с левия бутон:"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:31
-msgid "Left button single click:"
+msgid "Left button single-click:"
 msgstr "Еднократно щракване с левия бутон:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
 msgid "Left to right"
-msgstr ""
+msgstr "Отляво надясно"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:177
 msgid "Libraries:"
 msgstr "Библиотеки:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "Линия"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:207
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
 msgstr "Дебелина на линията"
 
@@ -2258,20 +2233,27 @@ msgid "Links (%d)"
 msgstr "Връзки (%d)"
 
 #: ../Source/Gui/Dialogs/ResultsWindow.cpp:82
-msgid "Links (URL)"
+msgid "Links (URLs)"
 msgstr "Връзки (URL)"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:124
 msgid "Links to Images/Files"
 msgstr "Връзки към изображения/файлове"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
 msgid "List of Images"
 msgstr "Списък с изображения"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:81
 msgid "List of URLs"
 msgstr "Списък с URL адреси"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:128
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:64
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:81
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:68
+msgid "List of macros"
+msgstr "Списък с макроси"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:58
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:581
@@ -2295,6 +2277,10 @@ msgstr "Дневник"
 msgid "Log Record [%s]"
 msgstr "Запис в дневника [%s]"
 
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
+msgid "Logged out successfully."
+msgstr "Излизането е успешно."
+
 #: ../Source/Core/Upload/MegaNzUploadEngine.cpp:375
 msgid "Logging in..."
 msgstr "Влизане..."
@@ -2315,61 +2301,48 @@ msgstr "Вход:"
 msgid "Logout"
 msgstr "Изход"
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
-msgid "Logout successfully."
-msgstr "Излизането е успешно."
+#: ../Source/Func/UpdatePackage.cpp:516
+msgid "MD5 check failed for file %1%"
+msgstr "MD5 проверката за файла е неуспешна %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:506
-msgid "MD5 check failed for file "
-msgstr "MD5 проверката за файла е неуспешна"
+#: ../Source/Func/UpdatePackage.cpp:409
+msgid "MD5 check failed for update package %1%"
+msgstr "MD5 проверката на пакета за актуализация не беше успешна %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:402
-msgid "MD5 check of the update package failed "
-msgstr "MD5 проверката на пакета за актуализация не беше успешна"
-
-#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:128
-#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:64
-#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:81
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:64
-#, fuzzy
-#| msgid "Clear list"
-msgid "Macros list"
-msgstr "Изчистване на списъка"
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:21
+msgid "MIME type"
+msgstr "MIME тип"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
 msgstr "Максимален размер на файла"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:517
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:520
 msgid ""
-"MediaInfo.dll Not found! \n"
-"Getting technical information of media files will not be accessible."
+"MediaInfo.dll was not found!\n"
+"Technical information about media files will be unavailable."
 msgstr ""
 "MediaInfo.dll не е намерен! \n"
-"Получаването на техническа информация за медийни файлове няма да бъде "
-"достъпно."
+"Получаването на техническа информация за медийни файлове няма да бъде достъпно."
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:32
 msgid "Middle button click:"
 msgstr "Щракване със средния бутон:"
 
-#: ../Source/Gui/Controls/FileFormatErrorView.cpp:21
-msgid "Mime-type"
-msgstr "MIME тип"
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:598
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:599
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
 msgstr "Монитор"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:99
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:98
 msgid "Monitor:"
 msgstr "Монитор:"
 
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:302
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
 msgid "More colors..."
 msgstr "Още цветове..."
@@ -2379,10 +2352,10 @@ msgid "Mosaic"
 msgstr "Мозайка"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
-msgid "Mouse clicks handlers"
+msgid "Mouse click handlers"
 msgstr "Манипулатори за кликвания с мишката"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
 msgid "Move"
 msgstr "Преместване"
 
@@ -2408,24 +2381,24 @@ msgid "Name:"
 msgstr "Име:"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:20
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2884
 msgid "Network Debugger"
 msgstr "Мрежов дебъгер"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:291
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
 msgid "New Profile Name"
 msgstr "Ново име на профила"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:941
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:945
 msgid "New folder"
 msgstr "Нова папка"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:402
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:406
 msgid "New profile"
 msgstr "Нов профил"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:171
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:813
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:815
 msgid "Next >"
 msgstr "Следващ >"
 
@@ -2433,7 +2406,7 @@ msgstr "Следващ >"
 msgid "No"
 msgstr "Не"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:717
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:721
 msgid "No Folder Selected"
 msgstr "Няма избрана папка"
 
@@ -2449,7 +2422,7 @@ msgstr "Не бяха намерени снимки."
 msgid "No proxy (direct connection)"
 msgstr "Без прокси (директна връзка)"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:231
 #, c-format
 msgid "No updates for %s components are available"
 msgstr "Няма налични актуализации за %s компоненти"
@@ -2461,21 +2434,17 @@ msgstr "Няма налични актуализации за %s компоне�
 msgid "None"
 msgstr "Няма"
 
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:16
-msgid "Num of retries per action:"
-msgstr "Брой повторни опити за действие:"
-
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:15
-msgid "Num of retries per file:"
-msgstr "Брой повторни опити на файл:"
-
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:47
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:51
 msgid "Number of columns:"
 msgstr "Брой колони:"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:81
 msgid "Number of frames:"
 msgstr "Брой рамки:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:17
+msgid "Number of threads:"
+msgstr "Номер на нишките:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:271
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
@@ -2484,7 +2453,7 @@ msgstr "Брой рамки:"
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:42
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:57
 #: ../Source/Gui/Dialogs/HotkeyEditor.cpp:58
-#: ../Source/Gui/Dialogs/InputDialog.cpp:55
+#: ../Source/Gui/Dialogs/InputDialog.cpp:46
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:51
 #: ../Source/Gui/Dialogs/NewFolderDlg.cpp:38
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:81
@@ -2492,7 +2461,7 @@ msgstr "Брой рамки:"
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:56
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:83
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:68
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:46
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:47
 #: ../Source/Gui/Dialogs/TextViewDlg.h:37
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:36
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:59
@@ -2503,34 +2472,38 @@ msgstr "Добре"
 msgid "Older than 30 days"
 msgstr "По-старо от 30 дни"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
+msgid "Open arrow"
+msgstr "Отворена стрелка"
+
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
 msgstr "Отваряне на страницата за изтегляне"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
 msgid "Open folder with frames"
 msgstr "Отвори папката с кадрите"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:207
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:375
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:952
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:956
 msgid "Open in Web Browser"
 msgstr "Отваряне в уеб браузър"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:637
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:638
 msgid "Open in Wizard"
 msgstr "Отваряне в съветника"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:217
+#: ../Source/Gui/Dialogs/MainDlg.cpp:218
 msgid "Open in external editor"
 msgstr "Отваряне във външен редактор"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:222
-#: ../Source/Gui/Dialogs/MainDlg.cpp:229
+#: ../Source/Gui/Dialogs/MainDlg.cpp:230
 msgid "Open in folder"
 msgstr "Отвори в папка"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:625
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:626
 msgid "Open in the editor"
 msgstr "Отвори в редактора"
 
@@ -2538,8 +2511,8 @@ msgstr "Отвори в редактора"
 msgid "Open screenshot in the editor"
 msgstr "Отворете екранна снимка в редактора"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2876
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
 msgstr "Отваряне на папката със снимки на екрана"
@@ -2554,29 +2527,25 @@ msgstr "Отворете настройките за системна връзк
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:812
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:87
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1060
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1064
 msgid "Open the website"
 msgstr "Отворете уебсайта"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:213
+#: ../Source/Gui/Dialogs/MainDlg.cpp:214
 msgid "Open with..."
 msgstr "Отвори с..."
 
-#: ../Source/Core/Upload/DefaultUploadEngine.cpp:76
-#: ../Source/Core/Upload/ScriptUploadEngine.cpp:395
-#: ../Source/Core/Upload/ScriptUploadEngine.cpp:420
-msgid "Operation was cancelled by user."
-msgstr "Операцията е отменена от потребителя."
-
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:609
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:611
 msgid "Options"
 msgstr "Опции"
 
-#: ../Source/Func/MediaInfoHelper.cpp:160
-msgid "Overall bitrate: "
-msgstr "Общ битрейт:"
+#: ../Source/Func/MediaInfoHelper.cpp:165
+msgid "Overall bitrate: %1%"
+msgstr "Общ битрейт: %1%"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:60
 msgid "Parameters:"
@@ -2591,13 +2560,11 @@ msgid "Password:"
 msgstr "Парола:"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:565
-#: ../Source/Gui/Dialogs/MainDlg.cpp:177 ../Source/Gui/Models/HotkeyList.cpp:84
+#: ../Source/Gui/Dialogs/MainDlg.cpp:178 ../Source/Gui/Models/HotkeyList.cpp:84
 msgid "Paste"
 msgstr "Паста"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
-#, fuzzy
-#| msgid "Paste"
 msgctxt "editor.context_menu.paste"
 msgid "Paste"
 msgstr "Паста"
@@ -2615,22 +2582,22 @@ msgid "Paste a link to shorten it:"
 msgstr "Поставете линк, за да го съкратите:"
 
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:70
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:468
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:529
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:469
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
 msgid "Pause"
 msgstr "Пауза"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:138
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:897
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
 msgid "Pixelation"
 msgstr "Пикселизация"
 
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:36
-msgid "Please choose period:"
+msgid "Please choose a period:"
 msgstr "Моля, изберете период:"
 
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
-msgid "Please enter an URL"
+msgid "Please enter a URL"
 msgstr "Моля, въведете URL адрес"
 
 #: ../Source/Func/WtlScriptDialogProvider.cpp:16
@@ -2639,18 +2606,17 @@ msgstr "Моля, въведете текста, който виждате на 
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:35
 msgid ""
-"Please note that program needs to be restarted for new language settings to "
-"take affect."
+"Please restart the program for the new language settings to take effect."
 msgstr ""
 "Моля, обърнете внимание, че програмата трябва да бъде рестартирана, за да "
 "влязат в сила новите езикови настройки."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:351
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:355
 #, c-format
-msgid "Please specify authentication settings for '%s' server!"
+msgid "Please specify the authentication settings for the '%s' server!"
 msgstr "Моля, задайте настройки за удостоверяване за сървъра '%s'!"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:498
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
 msgid "Please wait while your history is being converted..."
 msgstr "Моля, изчакайте, докато историята ви се конвертира..."
 
@@ -2664,14 +2630,14 @@ msgstr "Отложено"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:41
 msgid "Premium"
-msgstr ""
+msgstr "Премиум"
 
 #: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:41
 msgid "Preparing image..."
 msgstr "Подготовка на изображението..."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:58
-msgid "Preserve metadata (for ex. EXIF)"
+msgid "Preserve metadata (e.g. EXIF)"
 msgstr "Запазване на метаданни (например EXIF)"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:20
@@ -2679,25 +2645,25 @@ msgstr "Запазване на метаданни (например EXIF)"
 msgid "Preset:"
 msgstr "Предварително зададено:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1009
 msgid "Pressing this button while holding Shift will close the window."
 msgstr "Натискането на този бутон, докато държите Shift, ще затвори прозореца."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1053
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1008
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr ""
 "Натискането на този бутон, докато държите Shift, няма да затвори прозореца."
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:300
 msgid "Preview"
 msgstr "Преглед"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:563
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:564
 msgid "Preview Window"
 msgstr "Прозорец за предварителен преглед"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:218
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
+#: ../Source/Gui/Dialogs/MainDlg.cpp:219
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
 msgid "Print..."
 msgstr "Печат..."
 
@@ -2722,20 +2688,14 @@ msgstr "Обработка на изображения преди качване
 msgid "Processing folder:"
 msgstr "Папка за обработка:"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:641
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:643
 #, c-format
 msgid ""
 "Profile \"%s\" not found.\n"
-"It may be caused by a configuration error or usage of multiple versions of "
-"the application on the same computer."
+"It may be caused by a configuration error or usage of multiple versions of the application on the same computer."
 msgstr ""
 "Профилът „%s“ не е намерен.\n"
-"Това може да е причинено от грешка в конфигурацията или използване на "
-"множество версии на приложението на един и същ компютър."
-
-#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:329
-msgid "Profile with such name already exists!"
-msgstr "Профил с такова име вече съществува!"
+"Това може да е причинено от грешка в конфигурацията или използване на множество версии на приложението на един и същ компютър."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:40
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:51
@@ -2747,9 +2707,13 @@ msgstr "Профил:"
 msgid "Progress:"
 msgstr "Напредък:"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:77 ../Source/Gui/Dialogs/MainDlg.cpp:276
+#: ../Source/Gui/Dialogs/MainDlg.cpp:76 ../Source/Gui/Dialogs/MainDlg.cpp:276
 msgid "Properties"
 msgstr "Имоти"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:20
+msgid "Proxy authentication"
+msgstr "Авторизация на прокси"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:19
 msgid "Proxy type:"
@@ -2767,13 +2731,13 @@ msgstr "Тип прокси:"
 msgid "Quality:"
 msgstr "Качество:"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:244
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:245
 msgid "Queued"
 msgstr "На опашка"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:568
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:569
 #: ../Source/Gui/Models/HotkeyList.cpp:87
-msgid "Quick upload image from clipboard"
+msgid "Quickly upload an image from the clipboard"
 msgstr "Бързо качване на изображение от клипборда"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:76
@@ -2789,14 +2753,14 @@ msgstr "В реално време (най-бързо)"
 msgid "Reason:"
 msgstr "Причина:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1078
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1079
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
 msgid "Record"
 msgstr "Запис"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:867
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:94
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:823
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
 msgid "Rectangle"
 msgstr "Правоъгълник"
 
@@ -2806,11 +2770,11 @@ msgstr "Преработи"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:38
 msgid "Registered user"
-msgstr ""
+msgstr "Регистриран потребител"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:102
 msgid "Registration URL"
-msgstr ""
+msgstr "URL за регистрация"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:46
 msgid "Remember file server's settings in wizard"
@@ -2832,23 +2796,19 @@ msgstr "Премахване"
 msgid "Remove Item"
 msgstr "Премахване на елемент"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:184
+#: ../Source/Gui/Dialogs/MainDlg.cpp:185
 msgid "Remove all"
 msgstr "Премахни всички"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:806
-#, fuzzy
-#| msgid "Remove from list"
 msgid "Remove from blacklist"
-msgstr "Премахване от списъка"
+msgstr "Премахни от черния списък"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:800
-#, fuzzy
-#| msgid "Remove from list"
 msgid "Remove from favorites"
-msgstr "Премахване от списъка"
+msgstr "Премахни от предпочитанията"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:78
+#: ../Source/Gui/Dialogs/MainDlg.cpp:77
 msgid "Remove from list"
 msgstr "Премахване от списъка"
 
@@ -2860,10 +2820,18 @@ msgstr "Премахване на този акаунт от списъка (н�
 msgid "Resize mode:"
 msgstr "Режим на преоразмеряване:"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:473
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:529
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:474
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
 msgid "Resume"
 msgstr "Автобиография"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:16
+msgid "Retries per action:"
+msgstr "Брой повторни опити за действие:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:15
+msgid "Retries per file:"
+msgstr "Брой повторни опити на файл:"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:98
 msgid "Retrieve thumbnails from the Internet"
@@ -2883,43 +2851,44 @@ msgid "Reupload images"
 msgstr "Презареждане на изображения"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:86
-msgid "Reuploading images in the text with preserving it's original markup"
+msgid "Reupload images in the text while preserving the original markup"
 msgstr ""
 "Повторно качване на изображения в текста със запазване на оригиналната му "
 "маркировка"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+msgid "Right"
+msgstr "Дясно"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:33
 msgid "Right button click:"
 msgstr "Щракване с десен бутон:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
-#, fuzzy
-#| msgid "Right button click:"
 msgid "Right to left"
-msgstr "Щракване с десен бутон:"
+msgstr "Отдясно наляво"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2082
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1839
 msgid "Rotate clockwise (90°)"
 msgstr "Завъртане по часовниковата стрелка (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2083
-msgid "Rotate counter clockwise (-90°)"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1840
+msgid "Rotate counterclockwise (-90°)"
 msgstr "Завъртете обратно на часовниковата стрелка (-90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1096
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 msgid "Rotate or flip"
 msgstr "Завъртане или обръщане"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:115
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:824
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:839
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:166
 msgid "Rounded rectangle"
 msgstr "Заоблен правоъгълник"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:215
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:219
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
 msgid "Rounding radius"
 msgstr "Радиус на закръгляване"
 
@@ -2932,29 +2901,27 @@ msgstr "SFTP"
 msgid "Same format as image"
 msgstr "Същият формат като изображението"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:738
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
+#: ../Source/Gui/Dialogs/MainDlg.cpp:776
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
 msgid "Save"
 msgstr "Запазване"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
-#, fuzzy, c-format
-#| msgid "Save as:"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#, c-format
 msgid "Save (%s)"
-msgstr "Запази като:"
+msgstr "Запазване (%s)"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:390
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:394
 msgid "Save Profile"
 msgstr "Запазване на профил"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
-#, fuzzy, c-format
-#| msgid "Search on %1% and close (%2%)"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#, c-format
 msgid "Save and close (%s)"
-msgstr "Търсене в %1% и затваряне (%2%)"
+msgstr "Запази и затвори (%s)"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:230
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:923
+#: ../Source/Gui/Dialogs/MainDlg.cpp:231
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:879
 msgid "Save as..."
 msgstr "Запази като..."
 
@@ -2962,7 +2929,7 @@ msgstr "Запази като..."
 msgid "Save as:"
 msgstr "Запази като:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1520
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1428
 msgid "Save changes?"
 msgstr "Запазване на промените?"
 
@@ -2974,7 +2941,7 @@ msgstr "Запазване на лог файл"
 msgid "Save to file"
 msgstr "Запазване във файл"
 
-#: ../Source/Func/ImageGenerator.cpp:117
+#: ../Source/Func/ImageGenerator.cpp:116
 msgid "Saving image..."
 msgstr "Запазване на изображението..."
 
@@ -2996,8 +2963,8 @@ msgctxt "settings.menu"
 msgid "Screen Capture"
 msgstr "Заснемане на екрана"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:116
-msgid "Screen Recoding"
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:115
+msgid "Screen Recording"
 msgstr "Прекодиране на екрана"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:212
@@ -3025,45 +2992,39 @@ msgstr "Запис на екрана (спиране)"
 msgid "Screen Recording Window"
 msgstr "Прозорец за запис на екрана"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:267
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
 msgstr "Запис на екрана..."
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:117
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:116
 #, c-format
 msgid "Screen recording backend: %s"
 msgstr "Бекенд за запис на екрана: %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:573
-#: ../Source/Gui/Dialogs/MainDlg.cpp:76 ../Source/Gui/Models/HotkeyList.cpp:68
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
+#: ../Source/Gui/Dialogs/MainDlg.cpp:75 ../Source/Gui/Models/HotkeyList.cpp:68
 msgid "Screenshot"
 msgstr "Скрийншот"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:649
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:650
 msgid "Screenshot Action"
 msgstr "Действие на екрана"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2534
-#, fuzzy
-#| msgid "Screenshot has been copied to clipboard."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2537
 msgid "Screenshot has been copied to the clipboard."
-msgstr "Снимката на екрана е копирана в клипборда."
+msgstr "Скриншотът е копиран в клипборда."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2532
-#, fuzzy
-#| msgid "Screenshot has been copied to clipboard."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2535
 msgid "Screenshot has been saved and copied to the clipboard."
-msgstr "Снимката на екрана е копирана в клипборда."
+msgstr "Скриншотът е запазен и копиран в клипборда."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2536
-#, fuzzy
-#| msgid "Settings have been saved."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2539
 msgid "Screenshot has been saved."
-msgstr "Настройките са запазени."
+msgstr "Скриншотът е запазен."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1030
 msgid "Screenshot was uploaded"
 msgstr "Качена е екранна снимка"
 
@@ -3071,9 +3032,9 @@ msgstr "Качена е екранна снимка"
 msgid "Screenshot..."
 msgstr "Скрийншот..."
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:52
-msgid "Script: "
-msgstr "Сценарий:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:55
+msgid "Script: %1%"
+msgstr "Сценарий: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:272
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:53
@@ -3081,27 +3042,25 @@ msgid "Search by image"
 msgstr "Търсене по изображение"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:93
-#, fuzzy
-#| msgid "Search by image"
 msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr "Търсене по изображение"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:955
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:911
 #, c-format
 msgid "Search by image (%s)"
 msgstr "Търсене по изображение (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Search on %1% (%2%)"
 msgstr "Търсене в %1% (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Search on %1% and close (%2%)"
 msgstr "Търсене в %1% и затваряне (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1083
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1434
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1342
 #, c-format
 msgid "Search on %s"
 msgstr "Търсене в %s"
@@ -3111,20 +3070,18 @@ msgid "Searching for picture files..."
 msgstr "Търсене на файлове с изображения..."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
-msgid "Secured connection:"
+msgid "Secure connection:"
 msgstr "Сигурна връзка:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:450
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
 msgid "Seek to keyframes only"
-msgstr ""
+msgstr "Преминаване към ключови кадри"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
-#, fuzzy
-#| msgid "Select all"
 msgid "Select All"
-msgstr "Избери всички"
+msgstr "Избери всичко"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
 msgid "Select Region..."
 msgstr "Изберете регион..."
 
@@ -3139,24 +3096,24 @@ msgstr "Избери всички"
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:379
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:233
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:155
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:145
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:180
 msgid "Select folder"
 msgstr "Изберете папка"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1685
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1584
 msgid "Select region"
 msgstr "Изберете регион"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:424
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:422
 msgid "Select region..."
 msgstr "Изберете регион..."
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:425
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:423
 msgid "Select window..."
 msgstr "Изберете прозорец..."
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:59
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:58
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:62
 msgid "Select..."
 msgstr "Изберете..."
 
@@ -3171,8 +3128,7 @@ msgstr "Отделни кадри"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:117
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:172
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:173
 msgid "Server"
 msgstr "Сървър"
 
@@ -3184,12 +3140,12 @@ msgstr "Сървър [:порт]:"
 msgid "Server and authentication settings"
 msgstr "Настройки на сървъра и удостоверяването"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:68
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
 msgid "Server for other file types"
 msgstr "Сървър за други типове файлове"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:987
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
 msgid "Server for quick screenshot uploading"
 msgstr "Сървър за бързо качване на екранни снимки"
 
@@ -3202,15 +3158,17 @@ msgid "Server for uploading from Explorer's context menu"
 msgstr "Сървър за качване от контекстното меню на Explorer"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:99
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:68
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
 msgid "Server for uploading images"
 msgstr "Сървър за качване на изображения"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:187
-#, fuzzy
-#| msgid "Full information"
 msgid "Server information"
-msgstr "Пълна информация"
+msgstr "Информация за сървъра"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+msgid "Server name cannot be empty"
+msgstr "Името на сървъра не може да бъде празно"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
 msgid "Server name:"
@@ -3221,13 +3179,11 @@ msgid "Server not chosen"
 msgstr "Сървърът не е избран"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
-#, fuzzy
-#| msgid "Server settings..."
 msgid "Server settings"
-msgstr "Настройки на сървъра..."
+msgstr "Настройки на сървъра"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:802
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1040
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:806
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1044
 msgid "Server settings..."
 msgstr "Настройки на сървъра..."
 
@@ -3240,23 +3196,18 @@ msgid "Server to host your images"
 msgstr "Сървър за хостване на вашите изображения"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:95
-#, fuzzy
-#| msgid "Server type:"
 msgctxt "server_information.server_type"
 msgid "Server type"
-msgstr "Тип сървър:"
+msgstr "Тип на сървъра"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
 msgid "Server type:"
 msgstr "Тип сървър:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
-msgid "Server's name cannot be empty"
-msgstr "Името на сървъра не може да бъде празно"
-
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:47
-msgid "Server: "
-msgstr "Сървър:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:50
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:119
+msgid "Server: %1%"
+msgstr "Сървър: %1%"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:207
 msgctxt "settings.menu"
@@ -3267,10 +3218,10 @@ msgstr "Сървъри"
 msgid "Session total:"
 msgstr "Общо за сесията:"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:192
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:195
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2873
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2877
 #: ../Source/Gui/Models/HotkeyList.cpp:83
 msgid "Settings"
 msgstr "Настройки"
@@ -3287,11 +3238,15 @@ msgstr "Настройките са запазени."
 msgid "Settings..."
 msgstr "Настройки..."
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
+msgid "Shape"
+msgstr "Форма"
+
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:50
 msgid "Shell context menu integration"
 msgstr "Интеграция на контекстното меню на Shell"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:948
 msgid "Short URL"
 msgstr "Кратък URL адрес"
 
@@ -3299,12 +3254,12 @@ msgstr "Кратък URL адрес"
 msgid "Shorten"
 msgstr "Съкрати"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:376
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:377
 msgid "Shorten URL"
 msgstr "Съкратете URL адреса"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:374
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1230
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:375
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1234
 #, c-format
 msgid "Shorten URL using %s"
 msgstr "Съкратете URL адреса, използвайки %s"
@@ -3313,8 +3268,8 @@ msgstr "Съкратете URL адреса, използвайки %s"
 msgid "Shorten URLs"
 msgstr "Съкратете URL адресите"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:660
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 #: ../Source/Gui/Models/HotkeyList.cpp:88
 msgid "Shorten a Link"
 msgstr "Съкратете връзка"
@@ -3338,21 +3293,15 @@ msgstr "Кадър на избран регион..."
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:37
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:87
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2885
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
 msgid "Show Error Log"
 msgstr "Показване на дневника на грешките"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
-msgid "Show automatically log window in case of error"
-msgstr "Автоматично показване на прозореца за логване в случай на грешка"
-
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:694
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Show favorites only"
-msgstr "Добави към списъка"
+msgstr "Показване само на предпочитанията"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:209
+#: ../Source/Gui/Dialogs/MainDlg.cpp:210
 msgid "Show in default viewer"
 msgstr "Показване в стандартния визуализатор"
 
@@ -3360,23 +3309,26 @@ msgstr "Показване в стандартния визуализатор"
 msgid "Show log for this file"
 msgstr "Показване на лог за този файл"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:46
-msgid "Show preview for video files in file list"
-msgstr ""
-"Показване на предварителен преглед на видео файлове в списъка с файлове"
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:235
+msgid "Show options"
+msgstr "Покажи опции"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
 #: ../Source/Gui/Models/HotkeyList.cpp:81
 msgid "Show program window"
 msgstr "Покажи прозореца на програмата"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:666
 msgid "Show results of last upload"
 msgstr "Показване на резултатите от последното качване"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:28
 msgid "Show tray icon"
 msgstr "Показване на икона в  трея"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:46
+msgid "Show video previews in the file list"
+msgstr "Преглед на видеата в списъка"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:61
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:350
@@ -3398,10 +3350,8 @@ msgid "Skip animated"
 msgstr "Пропускане на анимацията"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:45
-msgid "Skip image processing step if the image has right parameters"
-msgstr ""
-"Пропускане на стъпката за обработка на изображението, ако изображението има "
-"правилните параметри"
+msgid "Skip image processing if the image already meets the requirements"
+msgstr "Без обработка, ако изображението отговаря на изискванията"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:22
 msgid "Skip selected"
@@ -3415,20 +3365,20 @@ msgstr "URL адрес на източника (по избор):"
 msgid "Source code"
 msgstr "Изходен код"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:703
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:707
 msgid "Specify account..."
 msgstr "Посочете акаунт..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1110
 msgid "Speech balloon"
-msgstr ""
+msgstr "Балонче за текст"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:92
 msgid "Start"
 msgstr "Старт"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:275
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
 msgstr "Стартиране на запис"
 
@@ -3441,11 +3391,11 @@ msgstr "Стартиране на качването"
 msgid "Status"
 msgstr "Статус"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
 msgid "Step"
 msgstr "Стъпка"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:474
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:479
 #: ../Source/Gui/Dialogs/StatusDlg.cpp:81
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:722
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
@@ -3463,10 +3413,8 @@ msgstr "Спряно"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:35
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:151
-#, fuzzy
-#| msgid "Storage time (days)"
 msgid "Storage time"
-msgstr "Време за съхранение (дни)"
+msgstr "Време за съхранение"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
 msgid "Stretch"
@@ -3478,9 +3426,9 @@ msgstr "Разтягане"
 msgid "Stroke color:"
 msgstr "Цвят на щриха:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:267
-msgid "Subtitles: "
-msgstr "Субтитри:"
+#: ../Source/Func/MediaInfoHelper.cpp:268
+msgid "Subtitles: %1%"
+msgstr "Субтитри: %1%"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
 msgid "Success"
@@ -3495,10 +3443,8 @@ msgid "Summary:"
 msgstr "Резюме:"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:153
-#, fuzzy
-#| msgid "File formats"
 msgid "Supported file formats"
-msgstr "Файлови формати"
+msgstr "Поддържани формати на файлове"
 
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:85
 msgid "Swap colors"
@@ -3506,7 +3452,7 @@ msgstr "Размяна на цветове"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:689
 msgid "Table"
-msgstr ""
+msgstr "Таблица"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:121
 msgid "Table of clickable thumbnails"
@@ -3521,7 +3467,7 @@ msgid "Test failed"
 msgstr "Тестът не беше успешен"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1151
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
 msgid "Text"
 msgstr "Текст"
 
@@ -3533,40 +3479,31 @@ msgstr "Опции за текст"
 msgid "Text Settings:"
 msgstr "Настройки на текста:"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:50
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
-#, fuzzy
-#| msgid "Text color:"
 msgid "Text color"
-msgstr "Цвят на текста:"
+msgstr "Цвят на текста"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:54
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:45
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:58
 msgid "Text color:"
 msgstr "Цвят на текста:"
 
-#: ../Source/Gui/Dialogs/InputDialog.cpp:91
-msgid "Text contains forbidden characters!"
-msgstr "Текстът съдържа забранени символи!"
-
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
-#, fuzzy
-#| msgid "Text position:"
 msgid "Text direction"
-msgstr "Позиция на текста:"
+msgstr "Посока на текста"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:94
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:97
 #: ../Source/Gui/Dialogs/LogWindow.cpp:180
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:177
 msgid "Text files"
 msgstr "Текстови файлове"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:89
-#, fuzzy
-#| msgid "Text position:"
 msgctxt "server_information.server_type"
 msgid "Text hosting"
-msgstr "Позиция на текста:"
+msgstr "Хостинг на текст"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:52
 msgid "Text on image"
@@ -3588,59 +3525,117 @@ msgstr "Благодарности на авторите на следните �
 msgid "Thanks to:"
 msgstr "Благодарение на:"
 
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
+msgid "The download URL will look like this:"
+msgstr "URL адресът за изтегляне ще изглежда така:"
+
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:245
 #, c-format
 msgid "The field '%s' cannot be empty."
 msgstr "Полето „%s“ не може да бъде празно."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:855
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:102
+#, c-format
+msgid "The file exceeds the size limit for the \"%s\" server (%s)."
+msgstr "Файлът надвишава ограничението за размер на файла на сървъра \"%s\" (%s)."
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:191
+#, c-format
+msgid ""
+"The file is not an image.\n"
+"URL: %s\n"
+"MIME type: %s"
+msgstr ""
+"Файлът не е изображение.\n"
+"URL адрес: %s\n"
+"MIME тип: %s"
+
+#: ../Source/Core/Utils/StringUtils.cpp:283
 msgid "The file name cannot be empty."
 msgstr "Името на файла не може да бъде празно."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:859
+#: ../Source/Core/Utils/StringUtils.cpp:298
+msgid "The file name cannot begin or end with a space, or end with a period."
+msgstr ""
+"Името на файла не може да започне или да приключи с пропуска, или да приключи"
+" с точка."
+
+#: ../Source/Core/Utils/StringUtils.cpp:288
+#: ../Source/Core/Utils/StringUtils.cpp:293
+#: ../Source/Gui/Dialogs/InputDialog.cpp:86
+#: ../Source/Gui/Dialogs/MainDlg.cpp:896
 msgid "The file name contains forbidden characters."
 msgstr "Името на файла съдържа забранени символи."
 
+#: ../Source/Core/Utils/StringUtils.cpp:314
+msgid "The file name is reserved by the operating system."
+msgstr "Името на файла е зарезервирано от операционната система."
+
+#: ../Source/Core/Utils/StringUtils.cpp:319
+msgid "The file name is too long. Maximum length is 255 bytes in UTF-8."
+msgstr ""
+"Името на файлът е твърде дълго. Максималната дължина е 255 байта в UTF-8."
+
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:161
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:118
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:103
-#, fuzzy
-#| msgid "The file name cannot be empty."
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:106
 msgid "The filename template cannot be empty!"
-msgstr "Името на файла не може да бъде празно."
+msgstr "Шаблонът за името на файла не може да бъде празен!"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:165
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:122
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:107
-#, fuzzy
-#| msgid "The file name contains forbidden characters."
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:110
 msgid "The filename template contains forbidden characters!"
-msgstr "Името на файла съдържа забранени символи."
+msgstr "Шаблонът за името на файла съдържа забранени символи!"
 
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:202
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:306
+msgid ""
+"The image editor does not support animated images. Editing this file will "
+"remove the animation. Do you want to continue?"
+msgstr ""
+"Редакторът на изображения не може да обработва анимирани изображения. Ако "
+"редактирате този файл, анимацията ще бъде загубена. Искате ли да продължите?"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:450
+msgid ""
+"The limit of monitored external editors has been reached. Changes made in "
+"this editor will not be tracked."
+msgstr ""
+"Достигнат е максималният брой наблюдавани външни редактори. Промените в този "
+"редактор няма да се проследяват."
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:203
 msgid "The short link has been copied to the clipboard!"
 msgstr "Краткият линк е копиран в клипборда!"
 
+#: ../Source/Core/Upload/DefaultUploadEngine.cpp:76
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:395
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:420
+msgid "The user cancelled the operation."
+msgstr "Операцията е отменена от потребителя."
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
+msgid "The user cancelled the upload."
+msgstr "Качването на файла е отменено от потребителя."
+
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:21
-msgid "These files cannot be uploaded to chosen servers:"
+msgid "These files cannot be uploaded to the selected servers:"
 msgstr "Тези файлове не могат да бъдат качени на избрани сървъри:"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:200
-msgid "This means that the thumbnail will be created by site, not the program."
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:202
+msgid ""
+"This means that the website will create the thumbnail instead of the program."
 msgstr ""
 "Това означава, че миниатюрата ще бъде създадена от сайта, а не от програмата."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1075
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1079
 msgid "This server doesn't have any settings."
 msgstr "Този сървър няма никакви настройки."
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:23
 msgid "Thread"
 msgstr "Нишка"
-
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:17
-msgid "Threads number:"
-msgstr "Номер на нишките:"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:73
 msgid "Thumbnail"
@@ -3659,18 +3654,18 @@ msgstr "Предварително зададени миниатюри:"
 msgid "Thumbnail settings"
 msgstr "Настройки на миниатюрите"
 
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:195
+msgid "Thumbnail size:"
+msgstr "Размер на миниатюрата:"
+
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:49
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:63
 msgid "Thumbnail text:"
 msgstr "Текст на миниатюрата:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:48
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:52
 msgid "Thumbnail width:"
 msgstr "Ширина на миниатюрата:"
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:195
-msgid "Thumbnail's size:"
-msgstr "Размер на миниатюрата:"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:191
 msgid "Thumbnails"
@@ -3685,13 +3680,13 @@ msgstr "Миниатюри"
 msgid "Time"
 msgstr "Време"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:95
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:94
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:51
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:35
 msgid "Timeout:"
 msgstr "Време за изчакване:"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:47
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:48
 msgid "To all"
 msgstr "До всички"
 
@@ -3714,6 +3709,10 @@ msgstr "Горен десен ъгъл"
 msgid "Total size:"
 msgstr "Общ размер:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+msgid "Total width:"
+msgstr "Обща ширина:"
+
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:99
 msgid "Translators:"
 msgstr "Преводачи:"
@@ -3731,30 +3730,22 @@ msgstr "Контекстно меню на иконата в системния 
 msgid "Type"
 msgstr "Тип"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:275
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:44
 msgid "Type of arrow"
 msgstr "Вид стрелка"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
-msgid "URL for downloading will look like:"
-msgstr "URL адресът за изтегляне ще изглежда така:"
-
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
-msgid "URL for downloading:"
-msgstr "URL адрес за изтегляне:"
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:55
+msgid "URL Shortener"
+msgstr "Съкращаване на URL адреси"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:91
-#, fuzzy
-#| msgid "URL shortening server"
 msgctxt "server_information.server_type"
 msgid "URL shortening"
-msgstr "Сървър за съкращаване на URL адреси"
+msgstr "Съкратяване на URL"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:111
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:86
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1145
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1149
 msgid "URL shortening server"
 msgstr "Сървър за съкращаване на URL адреси"
 
@@ -3763,52 +3754,50 @@ msgid "URL:"
 msgstr "URL адрес:"
 
 #: ../Source/Gui/Controls/MyImage.cpp:171
-#: ../Source/Gui/Controls/ThumbsView.cpp:344
+#: ../Source/Gui/Controls/ThumbsView.cpp:328
 msgid "Unable to load picture"
 msgstr "Не може да се зареди снимката"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2501
-msgid "Unable to make screenshot!"
-msgstr "Не е възможно да се направи екранна снимка!"
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
 msgid "Unable to shorten the link..."
 msgstr "Невъзможно е да се съкрати линкът..."
 
-#: ../Source/Func/UpdatePackage.cpp:410
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2504
+msgid "Unable to take a screenshot!"
+msgstr "Не е възможно да се направи екранна снимка!"
+
+#: ../Source/Func/UpdatePackage.cpp:419
 #, c-format
 msgid "Unable to unpack archive %s"
 msgstr "Неуспешно разопаковане на архива %s"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:305
 msgid "Underline"
-msgstr ""
+msgstr "Подчертаване"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1178
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
 msgid "Undo"
 msgstr "Отмяна"
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:231
+msgid "Undock options"
+msgstr "Откачане на панела с опции"
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:154
-#, fuzzy
-#| msgid "Unknown status"
 msgctxt "server_information.file_formats"
 msgid "Unknown"
-msgstr "Неизвестен статус"
+msgstr "Непознато"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:139
-#, fuzzy
-#| msgid "Unknown status"
 msgctxt "server_information.max_file_size"
 msgid "Unknown"
-msgstr "Неизвестен статус"
+msgstr "Непознато"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:17
-#, fuzzy
-#| msgid "Unknown status"
 msgctxt "server_information.storage_time"
 msgid "Unknown"
-msgstr "Неизвестен статус"
+msgstr "Непознато"
 
 #: ../Source/Core/Upload/UploadTask.cpp:390
 msgid "Unknown status"
@@ -3817,21 +3806,21 @@ msgstr "Неизвестен статус"
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:141
 msgctxt "server_information.max_file_size"
 msgid "Unlimited"
-msgstr ""
+msgstr "Без ограничение"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:20
 msgctxt "server_information.storage_time"
 msgid "Unlimited"
-msgstr ""
+msgstr "Без ограничение"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:212
+#: ../Source/Func/UpdatePackage.cpp:436
+#, c-format
+msgid "Update complete. Updated %d of %d files."
+msgstr "Актуализацията е завършена. Актуализирани са %d от %d файла."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:213
 msgid "Update components"
 msgstr "Актуализиране на компоненти"
-
-#: ../Source/Func/UpdatePackage.cpp:427
-#, c-format
-msgid "Update finished. Updated %d of %d files "
-msgstr "Актуализацията е завършена. Актуализирани са %d от %d файла."
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:23
 msgid "Upload Buffer Size:"
@@ -3845,16 +3834,20 @@ msgstr "История на качванията"
 msgid "Upload Images"
 msgstr "Качване на изображения"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:73
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
+msgid "Upload complete."
+msgstr "Качването е завършено."
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:76
 msgid "Upload failed! (retry limit reached)"
 msgstr "Качването не бе успешно! (достигнат е лимитът за повторни опити)"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:71
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:74
 #, c-format
 msgid "Upload failed. Another retry (%d)..."
 msgstr "Качването не бе успешно. Още един опит (%d)..."
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:256
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:260
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:547
 #: ../Source/Gui/Models/HotkeyList.cpp:65
 msgid "Upload files"
@@ -3865,12 +3858,12 @@ msgstr "Качване на файлове"
 msgid "Upload folder"
 msgstr "Качване на папка"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:255
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:259
 #: ../Source/Gui/Models/HotkeyList.cpp:64
 msgid "Upload images"
 msgstr "Качване на изображения"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:257
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:261
 msgid "Upload images only"
 msgstr "Качване само на изображения"
 
@@ -3884,40 +3877,29 @@ msgstr "Качване на резултати"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:24
 msgid "Upload speed limit per thread:"
-msgstr "Ограничение на скоростта на качване на нишка:"
+msgstr "Лимит за качване на нишка:"
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:126
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2147
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1904
 #, c-format
 msgid "Upload to %s"
 msgstr "Качване в %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2144
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:630
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1901
 msgid "Upload to Web"
 msgstr "Качване в мрежата"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:333
-#, c-format
-msgid ""
-"Upload to server '%s' is impossible without account.\n"
-"You should sign Up on this server and specify your account details in "
-"program settings."
-msgstr ""
-"Качването на сървър „%s“ е невъзможно без акаунт.\n"
-"Трябва да се регистрирате на този сървър и да посочите данните за акаунта си "
-"в настройките на програмата."
-
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:554
-msgid "Uploaded images: "
-msgstr "Качени изображения:"
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:562
+msgid "Uploaded images: %1%, downloaded: %2%/%3%"
+msgstr "Изпратени изображения: %1%, изтеглени: %2%/%3%"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:215
 msgctxt "settings.menu"
 msgid "Uploading"
 msgstr "Качване"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1024
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1026
 msgid "Uploading Files to Server"
 msgstr "Качване на файлове на сървъра"
 
@@ -3925,15 +3907,9 @@ msgstr "Качване на файлове на сървъра"
 msgid "Uploading errors"
 msgstr "Грешки при качване"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:880
-#, fuzzy
-#| msgid "Uploading Files to Server"
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:881
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
-msgstr "Качване на файлове на сървъра"
-
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
-msgid "Uploading has been finished."
-msgstr "Качването е завършено."
+msgstr "Изпращане на файл \"%1%\" към сървъра \"%2%\"..."
 
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:78
 msgid "Uploading image..."
@@ -3943,29 +3919,30 @@ msgstr "Качване на изображение..."
 msgid "Uploading initiated from tray"
 msgstr "Качването е започнато от системната лента"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:77
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:80
 msgid "Uploading module"
 msgstr "Модул за качване"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:884
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:885
 msgid "Uploading screenshot"
 msgstr "Качване на екранна снимка"
 
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:55
-msgid "Url Shortener"
-msgstr "Съкращаване на URL адреси"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:335
+#, c-format
+msgid ""
+"Uploading to the server '%s' requires an account.\n"
+"Sign up on the server and enter your account details in the program settings."
+msgstr ""
+"Качването на сървър „%s“ е невъзможно без акаунт.\n"
+"Трябва да се регистрирате на този сървър и да посочите данните за акаунта си в настройките на програмата."
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:57
 msgid "Use default thumbnail settings"
 msgstr "Използване на настройките за миниатюри по подразбиране"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:384
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:385
 msgid "Use direct links"
 msgstr "Използвайте директни връзки"
-
-#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:51
-msgid "Use old method of rectangular area selection"
-msgstr "Използвайте стария метод за избор на правоъгълна област"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:14
 msgid "Use provided proxy:"
@@ -3980,20 +3957,24 @@ msgstr "Използвайте миниатюри от страна на сър�
 msgid "Use system proxy settings"
 msgstr "Използване на настройките на системния прокси сървър"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:397
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:398
 msgid "Use template"
 msgstr "Използвайте шаблон"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:51
+msgid "Use the old method for selecting a rectangular area"
+msgstr "Използвайте стария метод за избор на правоъгълна област"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:89
 msgid "User name"
 msgstr "Потребителско име"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:407
+#: ../Source/Gui/Controls/ThumbsView.cpp:386
 #, c-format
 msgid "VIDEO %s"
 msgstr "ВИДЕО %s"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
 msgid "Vertical interval:"
 msgstr "Вертикален интервал:"
 
@@ -4007,7 +3988,7 @@ msgctxt "settings.menu"
 msgid "Video"
 msgstr "Видео"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:446
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:448
 msgid "Video backend"
 msgstr "Видео бекенд"
 
@@ -4016,19 +3997,25 @@ msgstr "Видео бекенд"
 msgid "Video codec:"
 msgstr "Видео кодек:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:331
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1790
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2080
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2109
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1793
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2083
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2112
 msgid "Video files"
 msgstr "Видео файлове"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:425
+msgid "Video frame extraction is complete."
+msgstr "Извличането на видеокадрите беше завършено."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:279
+msgid "Video frame extraction was stopped by the user."
+msgstr "Извличането на видеокадри беше спряно от потребителя."
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:88
-#, fuzzy
-#| msgid "image height"
 msgctxt "server_information.server_type"
 msgid "Video hosting"
-msgstr "височина на изображението"
+msgstr "Хостинг на видео"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:20
 msgid "Video recordings folder:"
@@ -4038,11 +4025,11 @@ msgstr "Папка с видеозаписи:"
 msgid "Video source:"
 msgstr "Източник на видеото:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:167
-msgid "Video: "
-msgstr "Видео:"
+#: ../Source/Func/MediaInfoHelper.cpp:220
+msgid "Video: %1%"
+msgstr "Видео: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:206
+#: ../Source/Gui/Dialogs/MainDlg.cpp:207
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:266
 msgid "View"
 msgstr "Преглед"
@@ -4051,19 +4038,17 @@ msgstr "Преглед"
 msgid "View BBCode/HTML codes"
 msgstr "Преглед на BBCode/HTML кодове"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:344
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
 #: ../Source/Gui/Models/HotkeyList.cpp:86
 msgid "View Media File Information"
 msgstr "Преглед на информацията за медийния файл"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:692
-#, fuzzy
-#| msgid "View"
 msgid "View Mode"
-msgstr "Преглед"
+msgstr "Режим на преглед"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:952
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:972
 msgid "View log for details."
 msgstr "Вижте дневника за подробности."
 
@@ -4071,7 +4056,7 @@ msgstr "Вижте дневника за подробности."
 msgid "Waiting for child tasks"
 msgstr "Чакане на задачите на децата"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:187
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:188
 msgid "Waiting..."
 msgstr "Чакане..."
 
@@ -4092,10 +4077,8 @@ msgid "WebDAV"
 msgstr "WebDAV"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:99
-#, fuzzy
-#| msgid "Website:"
 msgid "Website"
-msgstr "Уебсайт:"
+msgstr "Сайт"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:273
 msgid "Website:"
@@ -4106,15 +4089,15 @@ msgid ""
 "Welcome to the pictures publishing wizard, which will help you upload your "
 "images, photos, and video frames to the Internet!"
 msgstr ""
-"Добре дошли в помощника за публикуване на изображения, който ще ви помогне "
-"да качвате вашите изображения, снимки и видеокадри в интернет!"
+"Добре дошли в помощника за публикуване на изображения, който ще ви помогне да"
+" качвате вашите изображения, снимки и видеокадри в интернет!"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:43
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:51
 msgid "Width:"
 msgstr "Ширина:"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:426
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:424
 msgid "Window"
 msgstr "Прозорец"
 
@@ -4122,7 +4105,7 @@ msgstr "Прозорец"
 msgid "Windows Explorer integration"
 msgstr "Интеграция с Windows Explorer"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2728
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2731
 msgid "Work in progress"
 msgstr "Работа в процес"
 
@@ -4130,9 +4113,9 @@ msgstr "Работа в процес"
 msgid "Yes"
 msgstr "Да"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:186
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:187
 #, c-format
-msgid "You are using the latest %s version."
+msgid "You are using the latest version of %s."
 msgstr "Използвате най-новата версия на %s."
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:151
@@ -4141,38 +4124,38 @@ msgstr "Използвате най-новата версия на %s."
 msgid "You have not selected \"%s\""
 msgstr "Не сте избрали „%s“"
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:80
-#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:168
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:133
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:117
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:141
-#, c-format
-msgid "You have not selected account for server \"%s\""
-msgstr "Не сте избрали акаунт за сървъра \"%s\""
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:342
-msgid "You have not selected an file server"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
+msgid "You have not selected a file server"
 msgstr "Не сте избрали файлов сървър"
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:323
-msgid "You have not selected an image server"
-msgstr "Не сте избрали сървър за изображения"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
-msgid "You have not selected server"
+msgid "You have not selected a server"
 msgstr "Не сте избрали сървър"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:136
-msgid "You have not selected server!"
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+msgid "You have not selected a server!"
 msgstr "Не сте избрали сървър!"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1170
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:81
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:168
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:133
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:117
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:144
+#, c-format
+msgid "You have not selected an account for the server \"%s\""
+msgstr "Не сте избрали акаунт за сървъра \"%s\""
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+msgid "You have not selected an image server"
+msgstr "Не сте избрали сървър за изображения"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1125
 msgid "Zoom"
-msgstr ""
+msgstr "Зум"
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
-msgid "a pic of the whole screen or selected region"
+msgid "a screenshot of the entire screen or a selected region"
 msgstr "снимка на целия екран или на избрана област"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:47
@@ -4183,15 +4166,15 @@ msgstr "и/или височина:"
 #: ../Source/Gui/Models/ServerListModel.cpp:358
 msgctxt "storage_time.days_suffix"
 msgid "d"
-msgstr ""
+msgstr "д"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:250
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:173
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:164
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:198
 msgid "day"
-msgstr ""
+msgstr "ден"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
 msgid "extracting frames from video"
 msgstr "извличане на кадри от видео"
 
@@ -4199,19 +4182,19 @@ msgstr "извличане на кадри от видео"
 msgid "file size"
 msgstr "размер на файла"
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:137
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:138
 #, c-format
 msgid "folder \"%s\""
 msgstr "папка „%s“"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 msgid "for easier link sharing"
-msgstr ""
+msgstr "за лесно споделяне на връзка"
 
 #: ../Source/Gui/Models/ServerListModel.cpp:360
 msgctxt "storage_time.hours_suffix"
 msgid "h"
-msgstr ""
+msgstr "ч"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:18
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:23
@@ -4220,9 +4203,9 @@ msgstr "високо качество (100)"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:251
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:174
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:165
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:199
 msgid "hour"
-msgstr ""
+msgstr "час"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:179
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:450
@@ -4236,9 +4219,9 @@ msgstr "ширина на изображението"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:254
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:177
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:168
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:202
 msgid "index"
-msgstr ""
+msgstr "индекс"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:17
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:22
@@ -4247,15 +4230,15 @@ msgstr "ниско качество (0)"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:252
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:175
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:166
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:200
 msgid "minute"
-msgstr ""
+msgstr "минута"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:249
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:172
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:163
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:197
 msgid "month"
-msgstr ""
+msgstr "месец"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:38
 msgid "msec"
@@ -4270,7 +4253,7 @@ msgctxt "serverlist.account"
 msgid "required"
 msgstr "изисква се"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:96
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:95
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:52
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:37
 msgid "sec"
@@ -4278,9 +4261,9 @@ msgstr "сек"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:253
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:176
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:201
 msgid "second"
-msgstr ""
+msgstr "секунда"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"
@@ -4288,47 +4271,39 @@ msgstr "до:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:94
 msgid "translator_name"
-msgstr "име_на_преводач"
+msgstr "translator_name"
 
 #: ../Source/Gui/Controls/HistoryTreeControl.cpp:213
 msgid "unknown server"
 msgstr "неизвестен сървър"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:161
-#, fuzzy
-#| msgid "Extension"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:195
 msgid "video file extension"
-msgstr "Разширение"
+msgstr "разширение на видеото файл"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:160
-#, fuzzy
-#| msgid "Video files"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:194
 msgid "video file name"
-msgstr "Видео файлове"
+msgstr "име на видеофайла"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:159
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:193
 msgid "video file name without extension"
-msgstr ""
+msgstr "име на видеофайла без разширение"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:256
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:170
-#, fuzzy
-#| msgid "image height"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:204
 msgid "video height"
-msgstr "височина на изображението"
+msgstr "височина на видеото"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:255
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:169
-#, fuzzy
-#| msgid "image width"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:203
 msgid "video width"
-msgstr "ширина на изображението"
+msgstr "ширина на видеото"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:248
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:171
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:162
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:196
 msgid "year"
-msgstr ""
+msgstr "година"
 
 #~ msgid "Open containing folder"
 #~ msgstr "Отвори съдържащата папка"
@@ -4337,12 +4312,10 @@ msgstr ""
 #~ msgstr "Параметри за оторизация"
 
 #, fuzzy
-#~| msgid "Height:"
 #~ msgid "height"
 #~ msgstr "Височина:"
 
 #, fuzzy
-#~| msgid "Width:"
 #~ msgid "width"
 #~ msgstr "Ширина:"
 
@@ -4375,7 +4348,6 @@ msgstr ""
 #~ "%width% - ширина на изображението, %height% - височина на изображението"
 
 #, fuzzy
-#~| msgid "Account"
 #~ msgid "counter"
 #~ msgstr "Профил"
 
@@ -4390,7 +4362,6 @@ msgstr ""
 #~ msgstr "Формат на името на файла:"
 
 #, fuzzy
-#~| msgid "Filename format:"
 #~ msgid "Filename (or path) template:"
 #~ msgstr "Формат на името на файла:"
 

@@ -300,7 +300,7 @@ public:
         control_ = button.Create(page, CWindow::rcDefault, nullptr, CONTROL | BS_PUSHBUTTON, 0, controlId);
         color_.SubclassWindow(control_);
         color_.SetCustomText(TR("More colors..."));
-        color_.SetColorCodeText(TR("Get color's code..."));
+        color_.SetColorCodeText(TR("Get color code..."));
         color_.setOnSelChangeCallback([this](COLORREF color, BOOL valid) {
             if (valid)
                 canvas_.changeOption(id_, Gdiplus::Color(GetRValue(color), GetGValue(color), GetBValue(color)));

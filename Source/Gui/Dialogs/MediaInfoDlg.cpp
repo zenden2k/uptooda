@@ -49,7 +49,7 @@ LRESULT CMediaInfoDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOO
 
     // Translating controls' text
     TRC(IDOK, "OK");
-    SetWindowText(TR("Information about file"));
+    SetWindowText(TR("File information"));
     TRC(IDC_COPYALL, "Copy to clipboard");
     TRC(IDC_SUMMARYRADIOBUTTON, "Summary");
     TRC(IDC_FULLINFORADIOBUTTON, "Full information");
@@ -104,7 +104,7 @@ DWORD CMediaInfoDlg::Run()
 
     std::wstring fileInfoLabel;
     try {
-        fileInfoLabel = str(boost::wformat(TR("Information about file \"%s\" :")) % ShortFileName.GetString());
+        fileInfoLabel = str(boost::wformat(TR("Information about file \"%s\":")) % ShortFileName.GetString());
     } catch (std::exception& ex) {
         LOG(ERROR) << ex.what();
     }

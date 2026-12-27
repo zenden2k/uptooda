@@ -42,7 +42,7 @@ void CLogoSettings::TranslateUI()
     TRC(IDC_QUALITYLABEL, "Quality:");
     TRC(IDC_RESIZEBYWIDTH, "Change width:");
     TRC(IDC_YOURLOGO, "Add watermark");
-    TRC(IDC_SMARTCONVERTING, "Skip image processing step if the image has right parameters");
+    TRC(IDC_SMARTCONVERTING, "Skip image processing if the image already meets the requirements");
     TRC(IDC_YOURTEXT, "Add text to image");
     TRC(IDC_XLABEL, "and/or height:");
     TRC(IDC_RESIZEMODELABEL, "Resize mode:");
@@ -55,9 +55,9 @@ void CLogoSettings::TranslateUI()
     TRC(IDC_TEXTSTROKECOLOR, "Stroke color:");
     TRC(IDC_SELECTFONT, "Font...");
     TRC(IDC_TEXTPOSITIONLABEL, "Text position:");
-    TRC(IDC_PRESERVE_EXIF, "Preserve metadata (for ex. EXIF)");
+    TRC(IDC_PRESERVE_EXIF, "Preserve metadata (e.g. EXIF)");
     TRC(IDC_SKIPANIMATEDCHECKBOX, "Skip animated");
-    SetWindowText(TR("Additional params"));
+    SetWindowText(TR("Additional parameters"));
 }
 
 LRESULT CLogoSettings::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
@@ -242,7 +242,9 @@ bool CLogoSettings::SaveParams(ImageConvertingParams& params)
     int TextPos = SendDlgItemMessage(IDC_TEXTPOSITION, CB_GETCURSEL);
 
     if(LogoPos == TextPos && addLogo && addText) {
-        if(MessageBox(TR("Are you sure to place text and logo in the same position on image?"),TR("Image settings"),MB_ICONQUESTION|MB_YESNO)!=IDYES)
+        if (MessageBox(TR("Are you sure you want to place the text and logo in the same position on the image?"),
+                       TR("Image settings"), MB_ICONQUESTION | MB_YESNO)
+            != IDYES)
             return false;
     }
 
@@ -306,8 +308,10 @@ LRESULT CLogoSettings::OnProfileComboSelChange(WORD wNotifyCode, WORD wID, HWND 
 {
     if(m_ProfileChanged)
     {
-        if (GuiTools::LocalizedMessageBox(m_hWnd, TR("Current profile's changes weren't saved. Do you want to continue?"), APP_NAME, MB_YESNO | MB_ICONWARNING) != IDYES)
-        {
+        if (GuiTools::LocalizedMessageBox(
+                m_hWnd, TR("Changes to the current profile have not been saved. Do you want to continue?"), APP_NAME,
+                MB_YESNO | MB_ICONWARNING)
+            != IDYES) {
             SendDlgItemMessage(IDC_PROFILECOMBO, CB_SELECTSTRING, static_cast<WPARAM>(-1), reinterpret_cast<LPARAM>(CurrentProfileName.GetString()));
             return 0;
         }

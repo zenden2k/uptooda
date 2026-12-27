@@ -26,12 +26,12 @@ LRESULT CTraySettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam,
     DoDataExchange(FALSE);
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     TRC(IDC_SHOWTRAYICON, "Show tray icon");
-    TRC(IDC_MOUSEREACTIONGROUP, "Mouse clicks handlers");
+    TRC(IDC_MOUSEREACTIONGROUP, "Mouse click handlers");
     TRC(IDC_LEFTBUTTONDOUBLECLICKLABEL, "Left button double-click:");
-    TRC(IDC_LEFTBUTTONCLICKLABEL, "Left button single click:");
+    TRC(IDC_LEFTBUTTONCLICKLABEL, "Left button single-click:");
     TRC(IDC_MIDDLEBUTTONCLICKLABEL, "Middle button click:");
     TRC(IDC_RIGHTBUTTONCLICKLABEL, "Right button click:");
-    TRC(IDC_ONEINSTANCE, "Do not launch new program's instance from tray");
+    TRC(IDC_ONEINSTANCE, "Do not launch a new instance of the program from the tray");
     TRC(IDC_AUTOSTARTUP, "Launch program on Windows startup");
 
     int leftDoubleClickIndex = 0, leftClickIndex = 0,
@@ -102,7 +102,7 @@ bool CTraySettingsPage::validate() {
     CString rightClickCommandStr = getCommandByIndex(rightButtoClickCombo_.GetCurSel());
     if (leftDoubleClickCommandStr.IsEmpty() && leftClickCommandStr.IsEmpty()
         && middleClickCommandStr.IsEmpty() && rightClickCommandStr.IsEmpty()) {
-        addError(TR("At least one mouse command should not be empty"));
+        addError(TR("Assign at least one mouse command"));
     }
     return CSettingsPage::validate();
 }

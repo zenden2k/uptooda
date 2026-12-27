@@ -678,7 +678,7 @@ void CServerListPopup::showAddServerButtonMenu(HWND control) {
     popupMenu.CreatePopupMenu();
     std::wstring itemTitle = str(IuStringUtils::FormatWide(TR("Add server...")));
     popupMenu.AppendMenu(MF_STRING, IDM_ADD_FTP_SERVER, itemTitle.c_str());
-    popupMenu.AppendMenu(MF_STRING, IDM_ADD_DIRECTORY_AS_SERVER, TR("Add folder as new server..."));
+    popupMenu.AppendMenu(MF_STRING, IDM_ADD_DIRECTORY_AS_SERVER, TR("Add folder as a new server..."));
     popupMenu.AppendMenu(MF_STRING, IDM_OPEN_SERVERS_FOLDER, TR("Open servers folder"));
 
     popupMenu.AppendMenu(MF_SEPARATOR);
@@ -811,7 +811,7 @@ LRESULT CServerListPopup::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lPa
         contextMenu.AppendMenu(MF_STRING | (data->ued->WebsiteUrl.empty() ? MF_DISABLED : MF_ENABLED), ID_OPENWEBSITE,
                                TR("Open the website"));
         contextMenu.AppendMenu(MF_STRING | (data->ued->RegistrationUrl.empty() ? MF_DISABLED : MF_ENABLED),
-                               ID_OPENREGISTERURL, TR("Go to signup page"));
+                               ID_OPENREGISTERURL, TR("Go to the sign-up page"));
         contextMenu.AppendMenu(MF_SEPARATOR);
         contextMenu.AppendMenu(MF_STRING, ID_INFORMATION, TR("Information"));
 

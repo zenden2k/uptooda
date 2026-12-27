@@ -32,18 +32,18 @@ LRESULT CGeneralSettings::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, 
 {
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     // Translating controls
-    TRC(IDC_CHANGESWILLBE, "Please note that program needs to be restarted for new language settings to take affect.");
+    TRC(IDC_CHANGESWILLBE, "Please restart the program for the new language settings to take effect.");
     TRC(IDC_LANGUAGELABEL, "Interface language:");
     TRC(IDC_VIEWLOG, "Show Error Log");
     TRC(IDC_LOGGROUP, "Error control");
-    TRC(IDC_IMAGEEDITLABEL, "Images editor:");
-    TRC(IDC_AUTOSHOWLOG, "Show automatically log window in case of error");
-    TRC(IDC_CONFIRMONEXIT, "Ask confirmation on exit");
-    TRC(IDC_DROPVIDEOFILESTOTHELIST, "Add video files to the list after Drag'n'Drop");
+    TRC(IDC_IMAGEEDITLABEL, "Image editor:");
+    TRC(IDC_AUTOSHOWLOG, "Automatically show the log window when an error occurs");
+    TRC(IDC_CONFIRMONEXIT, "Ask for confirmation on exit");
+    TRC(IDC_DROPVIDEOFILESTOTHELIST, "Add video files to the list after drag and drop");
     TRC(IDC_DEVELOPERMODE, "Developer mode");
     TRC(IDC_CHECKUPDATES, "Automatically check for updates");
     TRC(IDC_ENABLETOASTS, "Enable Toast notifications (Windows 8+)");
-    TRC(IDC_THUMBNAILSFORVIDEOCHECKBOX, "Show preview for video files in file list");
+    TRC(IDC_THUMBNAILSFORVIDEOCHECKBOX, "Show video previews in the file list");
     TRC(IDC_CLEARSERVERSETTINGS, "Clear server settings");
     SetDlgItemText(IDC_IMAGEEDITORPATH, settings->ImageEditorPath);
 

@@ -40,15 +40,15 @@ LRESULT CScreenshotSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM l
     TRC(IDC_SCREENSHOTFOLDERLABEL, "Directory to save screenshots:");
     TRC(IDC_SCREENSHOTFILENAMELABEL, "Filename and path template:");
     TRC(IDC_DELAYLABEL2, "Delay when hiding window:");
-    TRC(IDC_ALWAYSCOPYTOCLIPBOARD, "Always copy captured image to clipboard");
+    TRC(IDC_ALWAYSCOPYTOCLIPBOARD, "Always copy the captured image to the clipboard");
     TRC(IDC_SCREENSHOTSAVINGPARAMS, "Saving parameters");
-    TRC(IDC_FOREGROUNDWHENSHOOTING, "Bring window to foreground when selected by mouse");
+    TRC(IDC_FOREGROUNDWHENSHOOTING, "Bring the window to the foreground when selected with the mouse");
     TRC(IDC_ADDSHADOW, "Capture with shadow");
-    CString removeCornersText = TR("Clear window transparent corners")+CString(_T(" (Windows Vista/7)"));
+    CString removeCornersText = TR("Clear transparent window corners") + CString(_T(" (Windows Vista/7)"));
     SetDlgItemText(IDC_REMOVECORNERS, removeCornersText);
     TRC(IDC_REMOVEBACKGROUND, "Clear window's background");
     TRC(IDC_AEROONLY, "Aero only (Windows Vista or later)");
-    TRC(IDC_USEOLDREGIONSCREENSHOTMETHOD, "Use old method of rectangular area selection");
+    TRC(IDC_USEOLDREGIONSCREENSHOTMETHOD, "Use the old method for selecting a rectangular area");
     TRC(IDC_CAPTURECURSORCHECKBOX2, "Capture cursor");
     tooltipControl_.Create(m_hWnd);
 
@@ -61,7 +61,7 @@ LRESULT CScreenshotSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM l
 
     filepathTemplateEdit_.Attach(GetDlgItem(IDC_SCREENSHOTFILENAMEEDIT));
     filepathMacrosButton_.Attach(GetDlgItem(IDC_SCREENSHOTMACROSBUTTON));
-    CString tooltipText = TR("Macros list");
+    CString tooltipText = TR("List of macros");
     CToolInfo tip(TTF_SUBCLASS, filepathMacrosButton_, 0, nullptr, const_cast<LPTSTR>(tooltipText.GetString()));
     tooltipControl_.AddTool(tip);
 

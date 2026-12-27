@@ -1,156 +1,167 @@
-# 
+#
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-12 17:37+0300\n"
+"POT-Creation-Date: 2026-12-27 07:04+0300\n"
 "PO-Revision-Date: 2025-03-20 05:43+0000\n"
 "Last-Translator: Sergey Svistunov <zenden2k@gmail.com>\n"
-"Language-Team: Arabic <https://hosted.weblate.org/projects/image-uploader/"
-"image-uploader/ar/>\n"
+"Language-Team: Arabic <https://hosted.weblate.org/projects/image-uploader/image-uploader/ar/>\n"
 "Language: ar\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
-"&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
 "X-Generator: Weblate 5.11-dev\n"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/Mp3AudioCodec.h:35
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:30
 msgid " (highest)"
-msgstr ""
+msgstr " (أعلى)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/Mp3AudioCodec.h:33
 msgid " (lowest)"
-msgstr ""
+msgstr " (أدنى)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:28
 msgid " (music, high)"
-msgstr ""
+msgstr " (موسيقى، عالي)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:26
 msgid " (music, low)"
-msgstr ""
+msgstr " (موسيقى، منخفض)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:27
 msgid " (music, standard)"
-msgstr ""
+msgstr " (موسيقى، متوسط)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:29
 msgid " (music, very high)"
-msgstr ""
+msgstr " (موسيقى، عالٍ جدًا)"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:25
 msgid " (speech)"
-msgstr ""
+msgstr " (كلام)"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:80
 msgid ""
 "\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' "
 "extension)\n"
-msgstr ""
+msgstr "\"%1%\": لا يدعم الخادم %2% هذا النوع من الملف (%3% %4% بامتداد '.%5%')\n"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:79
 msgid "\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n"
-msgstr ""
+msgstr "\"%1%\": لا يدعم الخادم %2% هذا النوع من الملف (%3% %4%)\n"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:659
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:663
 msgctxt "upload_settings_wizard_page.server_button"
 msgid "%1% + %2%"
-msgstr ""
+msgstr "%1% + %2%"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:25
 #, c-format
 msgid "%d day"
 msgid_plural "%d days"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d يوم"
+msgstr[1] "%d يوم"
+msgstr[2] "%d يومان"
+msgstr[3] "%d أيام"
+msgstr[4] "%d يومًا"
+msgstr[5] "%d يوم"
 
 #: ../Source/Gui/Controls/HistoryTreeControl.cpp:217
-#: ../Source/Gui/Dialogs/MainDlg.cpp:898
-#, fuzzy, c-format
-#| msgid "Any file"
+#: ../Source/Gui/Dialogs/MainDlg.cpp:938
+#, c-format
 msgid "%d file"
 msgid_plural "%d files"
-msgstr[0] "اي ملف"
-msgstr[1] "اي ملف"
+msgstr[0] "%d ملف"
+msgstr[1] "%d ملف"
+msgstr[2] "%d ملفان"
+msgstr[3] "%d ملفات"
+msgstr[4] "%d ملفًا"
+msgstr[5] "%d ملف"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:892
-#, fuzzy, c-format
-#| msgid "No Folder Selected"
+#: ../Source/Gui/Dialogs/MainDlg.cpp:932
+#, c-format
 msgid "%d file selected"
 msgid_plural "%d files selected"
-msgstr[0] "لا يوجد مجلد محدد"
-msgstr[1] "لا يوجد مجلد محدد"
+msgstr[0] "الملفات المحددة: %d"
+msgstr[1] "الملفات المحددة: %d"
+msgstr[2] "الملفات المحددة: %d"
+msgstr[3] "الملفات المحددة: %d"
+msgstr[4] "الملفات المحددة: %d"
+msgstr[5] "الملفات المحددة: %d"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:893
-#, fuzzy, c-format
-#| msgid "Files total:"
+#: ../Source/Gui/Dialogs/MainDlg.cpp:933
+#, c-format
 msgid "%d file total"
 msgid_plural "%d files total"
-msgstr[0] "اجمالي الملفات:"
-msgstr[1] "اجمالي الملفات:"
+msgstr[0] "إجمالي الملفات: %d"
+msgstr[1] "إجمالي الملفات: %d"
+msgstr[2] "إجمالي الملفات: %d"
+msgstr[3] "إجمالي الملفات: %d"
+msgstr[4] "إجمالي الملفات: %d"
+msgstr[5] "إجمالي الملفات: %d"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:25
 #, c-format
 msgid "%d hour"
 msgid_plural "%d hours"
-msgstr[0] ""
-msgstr[1] ""
-msgstr[2] ""
-msgstr[3] ""
-msgstr[4] ""
-msgstr[5] ""
+msgstr[0] "%d ساعة"
+msgstr[1] "%d ساعة"
+msgstr[2] "%d ساعتان"
+msgstr[3] "%d ساعات"
+msgstr[4] "%d ساعة"
+msgstr[5] "%d ساعة"
 
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:102
-#, fuzzy, c-format
-#| msgid "No Folder Selected"
+#, c-format
 msgid "%d server selected"
 msgid_plural "%d servers selected"
-msgstr[0] "لا يوجد مجلد محدد"
-msgstr[1] "لا يوجد مجلد محدد"
+msgstr[0] "الخوادم المحددة: %d"
+msgstr[1] "الخوادم المحددة: %d"
+msgstr[2] "الخوادم المحددة: %d"
+msgstr[3] "الخوادم المحددة: %d"
+msgstr[4] "الخوادم المحددة: %d"
+msgstr[5] "الخوادم المحددة: %d"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1438
-#, fuzzy, c-format
-#| msgid "No Folder Selected"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1442
+#, c-format
 msgctxt "upload_settings_wizard_page.more_servers_link"
 msgid "%d server selected in total..."
 msgid_plural "%d servers selected in total..."
-msgstr[0] "لا يوجد مجلد محدد"
-msgstr[1] "لا يوجد مجلد محدد"
+msgstr[0] "إجمالي الخوادم المحددة: %d..."
+msgstr[1] "إجمالي الخوادم المحددة: %d..."
+msgstr[2] "إجمالي الخوادم المحددة: %d..."
+msgstr[3] "إجمالي الخوادم المحددة: %d..."
+msgstr[4] "إجمالي الخوادم المحددة: %d..."
+msgstr[5] "إجمالي الخوادم المحددة: %d..."
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:29
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:33
 #, c-format
 msgid "%d%%"
-msgstr ""
+msgstr "%d%%"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:617
-#, fuzzy, c-format
-#| msgid "Screenshot Action"
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:618
+#, c-format
 msgid "%s (screen recording)"
-msgstr "عمل لقطة للشاشة"
+msgstr "%s (تسجيل الشاشة)"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:39
 #, c-format
 msgid "%s - Quick Setup"
 msgstr "%s-الاعداد السريع"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:978
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:980
 #, c-format
 msgid "%s - Updates available"
 msgstr "%s-التحديثات المتوفرة"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:56
-#, fuzzy, c-format
-#| msgid "%s - Updates available"
+#, c-format
 msgid "%s Updates"
-msgstr "%s-التحديثات المتوفرة"
+msgstr "%s تحديثات"
 
 #: ../Source/Gui/Models/UploadListModel.cpp:104
 #, c-format
@@ -165,57 +176,62 @@ msgstr "اعدادات خادم %s"
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:28
 #, c-format
 msgid "%s since the last download"
-msgstr ""
+msgstr "%s منذ آخر تحميل"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:115
 #, c-format
 msgid "%u error has not been fixed."
 msgid_plural "%u errors have not been fixed."
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "عدد الأخطاء التي لم تُصحح: %u."
+msgstr[1] "عدد الأخطاء التي لم تُصحح: %u."
+msgstr[2] "عدد الأخطاء التي لم تُصحح: %u."
+msgstr[3] "عدد الأخطاء التي لم تُصحح: %u."
+msgstr[4] "عدد الأخطاء التي لم تُصحح: %u."
+msgstr[5] "عدد الأخطاء التي لم تُصحح: %u."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:440
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:444
 msgid "&Upload"
 msgstr "&رفع"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:346
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:347
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1302
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1303
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:350
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:351
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1306
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1307
 msgid "(edited)"
 msgstr "(تحرير)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1021
-#, fuzzy
-#| msgid "(the link has been copied to the clipboard)"
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1022
 msgid "(the code has been copied to the clipboard)"
-msgstr "(تم نسخ الارتباط الى الحافظة)"
+msgstr "(تم نسخ الكود إلى الحافظة)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:946
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:998
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:999
 msgid "(the link has been copied to the clipboard)"
 msgstr "(تم نسخ الارتباط الى الحافظة)"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:526
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:529
 msgid "< Back"
 msgstr "< السابق"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:411
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:852
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:856
 msgid "<no authentication>"
 msgstr "<لا توثيق>"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:182
 msgid "A new version is available:"
-msgstr ""
+msgstr "متوفر تحديث جديد:"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:329
+msgid "A profile with this name already exists!"
+msgstr "السيرة بهذا الاسم موجود مسبقا!"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:275
-#, fuzzy, c-format
-#| msgid "About..."
+#, c-format
 msgid "About %s"
-msgstr "حول..."
+msgstr "حول %s"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2892
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2896
 msgid "About..."
 msgstr "حول..."
 
@@ -225,25 +241,17 @@ msgstr "امكانية الوصول:"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:36
 #: ../Source/ServerListTool/ServerCheckerListView.cpp:25
-#, fuzzy
-#| msgid "Account..."
 msgid "Account"
-msgstr "الحساب..."
+msgstr "الحساب"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:789
-#, fuzzy
-#| msgid "Server settings..."
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:793
 msgid "Account and server settings..."
-msgstr "اعدادات الخادم..."
+msgstr "الحساب وإعدادات الخادم..."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:705
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:709
 #: ../Source/ServerListTool/ServersChecker.cpp:81
 msgid "Account is not enabled"
 msgstr "لم يتم تمكين الحساب"
-
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
-msgid "Account with such name already exists."
-msgstr "حساب بهذا الاسم موجود مسبقا."
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:253
 msgid "Account..."
@@ -253,20 +261,20 @@ msgstr "الحساب..."
 msgid "Action"
 msgstr "عمل"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:63
-msgid "Action:"
-msgstr ""
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:66
+msgid "Action: #%1%"
+msgstr "الإجراء: #%1%"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
 msgid "Active connection"
-msgstr ""
+msgstr "الاتصال النشط"
 
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:88
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:81
 msgid "Add"
 msgstr "اضافة"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:74
+#: ../Source/Gui/Dialogs/MainDlg.cpp:73
 msgid "Add Files"
 msgstr "اضافة ملفات"
 
@@ -291,98 +299,78 @@ msgid "Add Menu Item"
 msgstr "اضافة مادة القائمة"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:870
-#, fuzzy
-#| msgid "Account..."
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:874
 msgid "Add account..."
-msgstr "الحساب..."
+msgstr "إضافة حساب..."
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
-#, fuzzy
-#| msgid "Account..."
 msgid "Add an account"
-msgstr "الحساب..."
+msgstr "أضف حسابًا"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:53
+msgid "Add an item to the context menu for video files"
+msgstr "اضافة مادة الى قائمة السياق لملفات الفيديو"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:211
 msgid "Add an item to the context menu of Windows Explorer"
 msgstr "اضافة مادة الى قائمة السياق في مستكشف الوندوز"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:174
-#, fuzzy
-#| msgid "Add Files..."
+#: ../Source/Gui/Dialogs/MainDlg.cpp:175
 msgid "Add files..."
-msgstr "اضافة الملفات..."
+msgstr "أضف ملفات..."
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:681
-#, fuzzy
-#| msgid "Add local folder as new server..."
-msgid "Add folder as new server..."
-msgstr "اضافة مجلد محلي كخادم جديد..."
+msgid "Add folder as a new server..."
+msgstr "أضف مجلدًا كخادم جديد..."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:175
-#, fuzzy
-#| msgid "Add Folder..."
+#: ../Source/Gui/Dialogs/MainDlg.cpp:176
 msgid "Add folder..."
-msgstr "اضافة مجلد..."
+msgstr "أضف مجلدًا..."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:173
-#, fuzzy
-#| msgid "Add Files..."
+#: ../Source/Gui/Dialogs/MainDlg.cpp:174
 msgid "Add images..."
-msgstr "اضافة الملفات..."
-
-#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:53
-msgid "Add item to video files' context menu"
-msgstr "اضافة مادة الى قائمة السياق لملفات الفيديو"
+msgstr "أضف صورًا..."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:28
-#, fuzzy
-#| msgid "Add FTP server..."
 msgid "Add server"
-msgstr "اضافة خادم ناقل اللملفات"
+msgstr "أضف خادم"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:679
-#, fuzzy
-#| msgid "Add FTP server..."
 msgid "Add server..."
-msgstr "اضافة خادم ناقل اللملفات"
+msgstr "أضف خادم..."
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:49
 msgid "Add text"
 msgstr "اضافة نص"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:196
-msgid "Add text on thumbnail"
-msgstr "اضافة نص على الصورة المصغرة"
-
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:46
 msgid "Add text to image"
 msgstr "اضافة نص الى الصور"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:641
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:196
+msgid "Add text to thumbnail"
+msgstr "اضافة نص على الصورة المصغرة"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:642
 msgid "Add to Wizard"
 msgstr "اضافة الى المعالج"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:808
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Add to blacklist"
-msgstr "اضافة الى قائمة"
+msgstr "أضف إلى القائمة السوداء"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:802
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Add to favorites"
-msgstr "اضافة الى قائمة"
+msgstr "أضف إلى المفضلة"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:535
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1035
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:538
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:988
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:990
 msgid "Add to the list"
 msgstr "اضافة الى قائمة"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:42
-msgid "Add video files to the list after Drag'n'Drop"
+msgid "Add video files to the list after drag and drop"
 msgstr "اضافة ملفات الفيديو الى القائمة بعد سحب'n ' اسقاط"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:44
@@ -390,17 +378,15 @@ msgid "Add watermark"
 msgstr "اضافة علامة مائية"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:45
-msgid "Adding directory as server"
+msgid "Adding a directory as a server"
 msgstr "اضافة الدليل باسم خادم"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:453
-#, fuzzy
-#| msgid "Additional settings"
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
 msgid "Additional options..."
-msgstr "اعدادات اضافية"
+msgstr "خيارات إضافية..."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:60
-msgid "Additional params"
+msgid "Additional parameters"
 msgstr "عربات اضافية"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:33
@@ -420,27 +406,25 @@ msgid "Aero only (Windows Vista or later)"
 msgstr "'طيراني فقط  (وندوز فستا او اللاحق)"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
-#, fuzzy
-#| msgid "Top center"
 msgid "Align center"
-msgstr "اعلى المركز"
+msgstr "محاذاة وسط"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
-#, fuzzy
-#| msgid "Right button click:"
 msgid "Align left"
-msgstr "انقر فوق الزر الايمن:"
+msgstr "محاذاة يسار"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
-#, fuzzy
-#| msgid "By height"
 msgid "Align right"
-msgstr "حسب الارتفاع"
+msgstr "محاذاة يمين"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:52
+msgid "Alignment"
+msgstr "المحاذاة"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:145
 msgctxt "serverlist.servertype"
 msgid "All"
-msgstr ""
+msgstr "جميعها"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:157
 #, c-format
@@ -448,21 +432,23 @@ msgid ""
 "All account data will be deleted, including logins, passwords and other "
 "settings. The following server types' settings will also be deleted: %s."
 msgstr ""
+"سيتم حذف جميع بيانات الحساب، بما في ذلك تسجيل الدخول، الأسرار، والإعدادات "
+"الأخرى. سيتم أيضًا حذف إعدادات أنواع الخوادم التالية: %s."
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:96
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:99
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:172
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:207
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:282
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:89
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:132
 #: ../Source/Gui/Dialogs/LogWindow.cpp:181
-#: ../Source/Gui/Dialogs/MainDlg.cpp:720
+#: ../Source/Gui/Dialogs/MainDlg.cpp:755
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1791
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2082
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1709
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:333
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1601
 msgid "All files"
 msgstr "كافة الملفات"
 
@@ -470,161 +456,153 @@ msgstr "كافة الملفات"
 msgid "All files have been successfully uploaded."
 msgstr "تم رفع كافة الملفات بنجاح."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:592
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:178
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:177
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
-msgstr ""
+msgstr "جميع الشاشات"
 
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:34
 msgid "All the time"
 msgstr "دوما"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:29
-msgid "Allow Alt+Tab in fullscreen editor"
+msgid "Allow Alt+Tab in the full-screen editor"
 msgstr "تسمح Alt + Tab في ملء الشاشة محرر"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:30
-msgid "Allow opening existing images in fullscreen mode"
-msgstr ""
+msgid "Allow opening existing images in full-screen mode"
+msgstr "إذن فتح الصور الموجودة في وضع الشاشة الكامل"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:43
-msgid "Always copy captured image to clipboard"
+msgid "Always copy the captured image to the clipboard"
 msgstr "دائما نسخ الصورة التي تم التقاطها للحافظة"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:105
-#, fuzzy
-#| msgid "Account is not enabled"
 msgid "An account is required."
-msgstr "لم يتم تمكين الحساب"
+msgstr "يجب أن يكون هناك حساب."
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
-#, fuzzy
-#| msgid "An error occured while receiving update information from server."
-msgid "An error occured while extracting video frames."
-msgstr "حدث خطا اثناء الحصول على معلومات التحديث من الالخادم."
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
+msgid "An account with this name already exists."
+msgstr "حساب بهذا الاسم موجود مسبقا."
 
-#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:104
-msgid "An error occured while loading script."
-msgstr ""
-
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:165
-msgid "An error occured while receiving update information from server."
-msgstr "حدث خطا اثناء الحصول على معلومات التحديث من الالخادم."
-
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:519
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
 msgid ""
 "An error occurred during screen recording. For details, please check the "
 "error log."
-msgstr ""
+msgstr "حدث خطأ أثناء تسجيل الشاشة. لتفاصيل أكثر، يُرجى مراجعة سجل الأخطاء."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:426
+msgid "An error occurred while extracting video frames."
+msgstr "حدث خطأ أثناء استخراج أطر الفيديو."
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:104
+msgid "An error occurred while loading the script."
+msgstr "حدث خطأ أثناء تحميل السكريبت."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:165
+msgid "An error occurred while retrieving update information from the server."
+msgstr "حدث خطا اثناء الحصول على معلومات التحديث من الالخادم."
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:35
 msgid "Anonymous user"
-msgstr ""
+msgstr "مستخدم مجهول"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1551
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2110
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1554
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2113
 msgid "Any file"
 msgstr "اي ملف"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:46
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:49
 msgid "Appearance options"
 msgstr "خيارات المظهر"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2026
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:290
 msgid "Apply"
 msgstr "تطبيق"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1322
-#, fuzzy
-#| msgid "Apply"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:410
 msgid "Apply crop"
-msgstr "تطبيق"
+msgstr "تطبيق التقطيع"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
-msgid "Are you sure to place text and logo in the same position on image?"
-msgstr "هل انت متاكد من وضع النص والشعار في نفس الموقع في الصورة"
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1984
-msgid "Are you sure to quit?"
-msgstr "هل انت متاكد من الهروب؟"
-
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:420
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:424
 #, c-format
 msgid "Are you sure you want to delete profile '%s'?"
 msgstr "هل تريد حذف الصورة '%s'؟"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:426
-#, fuzzy, c-format
-#| msgid "Are you sure you want to delete profile '%s'?"
+#, c-format
 msgid "Are you sure you want to delete the file '%s' from the server?"
-msgstr "هل تريد حذف الصورة '%s'؟"
+msgstr "هل أنت متأكد من أنك تريد حذف الملف '%s' من الخادم؟"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:393
-#, fuzzy, c-format
-#| msgid "Are you sure you want to delete profile '%s'?"
+#, c-format
 msgid "Are you sure you want to delete this account from %s's internal list?"
-msgstr "هل تريد حذف الصورة '%s'؟"
+msgstr "هل أنت متأكد من أنك تريد حذف هذا الحساب من قائمة %s الداخلية؟"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1139
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
+msgid ""
+"Are you sure you want to place the text and logo in the same position on the "
+"image?"
+msgstr "هل انت متاكد من وضع النص والشعار في نفس الموقع في الصورة"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1987
+msgid "Are you sure you want to quit?"
+msgstr "هل انت متاكد من الهروب؟"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1094
 msgid "Arrow"
 msgstr "سهم"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:41
-msgid "Ask confirmation on exit"
+msgid "Ask for confirmation on exit"
 msgstr "طلب تاكيد عند الخروج"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:105
-msgid "At least one mouse command should not be empty"
-msgstr ""
+msgid "Assign at least one mouse command"
+msgstr "يجب أن لا يكون أمر ماوس واحد فارغًا"
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:34
-msgid "Attention! Global hotkeys are active only when tray icon is shown."
+msgid ""
+"Attention! Global hotkeys are active only when the tray icon is visible."
 msgstr ""
 "هام! مفاتيح الاختصار العالمية النشطة فقط عندما اظهار ايقونة علبة الورق."
 
-#: ../Source/Func/MediaInfoHelper.cpp:222
-#: ../Source/Func/MediaInfoHelper.cpp:227
-msgid "Audio"
-msgstr "صوت"
+#: ../Source/Func/MediaInfoHelper.cpp:248
+msgid "Audio #%1%: %2%"
+msgstr "صوت #%1%: %2%"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:21
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:26
-#, fuzzy
-#| msgid "Audio files"
 msgid "Audio codec:"
-msgstr "ملفات صوتية"
+msgstr "مُعدّل صوتي:"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2081
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2084
 msgid "Audio files"
 msgstr "ملفات صوتية"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:23
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:28
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:98
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:97
 msgid "Audio source:"
-msgstr ""
+msgstr "مصدر الصوت:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:250
+msgid "Audio: %1%"
+msgstr "صوت: %1%"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:448
-#, fuzzy
-#| msgid "Authenticated succesfully."
 msgid "Authenticated successfully."
-msgstr "المصادقة بنجاح."
+msgstr "تم التحقق من الهوية بنجاح."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
-msgid "Authenticaton:"
+msgid "Authentication:"
 msgstr "التحقق:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:272
 msgid "Author:"
 msgstr "المؤلف:"
-
-#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:20
-msgid "Authorization on proxy"
-msgstr "اذن على الوكيل"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:247
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:57
@@ -632,17 +610,29 @@ msgid "Authorize"
 msgstr "الاذن"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:78
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:237
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:239
 msgid "Auto"
 msgstr "تلقائي"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:44
 msgid "Automatically check for updates"
-msgstr ""
+msgstr "التحقق تلقائيًا من التحديثات"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:13
+msgid "Automatically copy results to the clipboard"
+msgstr "نسخ النتائج تلقائيا الى الحافظة"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
+msgid "Automatically show the log window when an error occurs"
+msgstr "اظهار نافذة سجل الاخطا تلقائيا في حالة حدوث خطا"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:19
 msgid "Backend:"
-msgstr ""
+msgstr "الخلفية:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:32
+msgid "Background color"
+msgstr "اللون الخلفي"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:50
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:64
@@ -651,38 +641,35 @@ msgstr "لون الخلفية:"
 
 #: ../Source/Core/Upload/UploadTask.cpp:368
 msgid "Begin upload"
-msgstr ""
+msgstr "بدء رفع الملف"
 
 #: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:41
 msgid "Best (slowest)"
-msgstr ""
+msgstr "أفضل (أبطأ)"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:108
-msgid "Beta-testers:"
+msgid "Beta testers:"
 msgstr "اختبار بيتا:"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:19
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:24
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:24
 msgid "Bitrate:"
-msgstr ""
+msgstr "معدل التدفق:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:223
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
-#, fuzzy
-#| msgid "Rounding radius"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:38
 msgid "Blur radius"
-msgstr "نصف القطر المدور"
+msgstr "مُعدّل التباعد"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:896
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1164
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:128
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:852
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
 msgid "Blurring rectangle"
 msgstr "عدم وضوح المستطيل"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:301
 msgid "Bold"
-msgstr ""
+msgstr "مُضاعف"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:87
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:94
@@ -700,7 +687,7 @@ msgid "Bottom right corner"
 msgstr "اسفل الزاوية اليمنى"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:45
-msgid "Bring window to foreground when selected by mouse"
+msgid "Bring the window to the foreground when selected with the mouse"
 msgstr "احضار الاطار الى الصدارة عند تحديده بالماوس"
 
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:18
@@ -710,7 +697,7 @@ msgstr "احضار الاطار الى الصدارة عند تحديده بال
 msgid "Browse..."
 msgstr "استعراض..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1130
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1085
 msgid "Brush"
 msgstr "فرشاة"
 
@@ -722,12 +709,12 @@ msgstr "فرشاة"
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:24
 #: ../Source/Gui/Dialogs/HotkeyEditor.cpp:59
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:90
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:251
-#: ../Source/Gui/Dialogs/InputDialog.cpp:54
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:252
+#: ../Source/Gui/Dialogs/InputDialog.cpp:45
 #: ../Source/Gui/Dialogs/NewFolderDlg.cpp:37
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:72
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:481
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:94
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:482
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:51
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:80
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:150
@@ -738,63 +725,74 @@ msgstr "فرشاة"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:294
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:411
 msgid "Cancel"
 msgstr "الغاء الامر"
 
-#: ../Source/Video/DirectshowFrameGrabber.cpp:249
-#: ../Source/Video/DirectshowFrameGrabber2.cpp:232
+#: ../Source/Video/DirectshowFrameGrabber.cpp:248
+#: ../Source/Video/DirectshowFrameGrabber2.cpp:231
 msgid ""
-"Cannot connect filters (format probably is not supported).\n"
+"Cannot connect filters (the format may be unsupported).\n"
 "Make sure you have the required codecs installed on your system."
 msgstr ""
+"لا يمكن الاتصال بالفلاتر (قد لا يدعم التنسيق).\n"
+"تأكد من تثبيت الكودز المطلوبة على نظامك."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:745
-msgid "Cannot copy file "
-msgstr "لا يمكن نسخ الملف"
-
-#: ../Source/Gui/Dialogs/MainDlg.cpp:734
-msgid "Cannot copy file: "
-msgstr "لا يمكن نسخ الملف:"
-
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:193
-msgid "Cannot create registry key for extension: "
+#: ../Source/Gui/Dialogs/MainDlg.cpp:784
+msgid ""
+"Cannot copy file %1%\n"
+"%2%"
 msgstr ""
+"لا يمكن نسخ الملف %1%\n"
+"%2%"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
-msgid "Cannot load thumbnail for image."
+#: ../Source/Gui/Dialogs/MainDlg.cpp:771
+msgid "Cannot copy file: %1%"
+msgstr "لا يمكن نسخ الملف: %1%"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:196
+msgid ""
+"Cannot create a registry key for extension %1%\n"
+"%2%"
+msgstr ""
+"لا يمكن إنشاء مفتاح سجل لامتداد %1%\n"
+"%2%"
+
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
+msgid "Cannot load the thumbnail for this image."
 msgstr "تعذر  رفع صورة مصغرة."
 
-#: ../Source/Func/Common.cpp:316
-#, fuzzy
-#| msgid "Documentation"
-msgid "Cannot open documentation: "
-msgstr "الوثائق"
+#: ../Source/Func/Common.cpp:319
+msgid "Cannot open documentation: %1%"
+msgstr "لا يمكن فتح الوثيقة: %1%"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:745
-#, fuzzy
-#| msgid "Cannot copy file "
 msgid ""
 "Cannot open folder '%1%'.\n"
 "%2%"
-msgstr "لا يمكن نسخ الملف"
+msgstr ""
+"لا يمكن فتح المجلد '%1%'.\n"
+"%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:757
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:758
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:578
 #, c-format
 msgid ""
 "Cannot register global hotkey:\n"
 "%s.\n"
-" Maybe it is being used by another process."
+"It may already be in use by another process."
 msgstr ""
+"لا يمكن تسجيل المفتاح العالمي:\n"
+"%s.\n"
+"ربما يُستخدم من قبل عملية أخرى."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
-msgstr ""
+msgstr "التقاط المنطقة الأخيرة"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
 msgid "Capture Rectangular Area"
 msgstr "التقاط منطقة مستطيلة"
@@ -803,35 +801,31 @@ msgstr "التقاط منطقة مستطيلة"
 msgid "Capture Rectangular Region"
 msgstr "التقاط منطقة مستطيلة"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "التقاط الكائن المحدد"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
-#, fuzzy
-#| msgid "Capture the Active Window"
 msgid "Capture Selected Window"
-msgstr "التقاط الاطار النشط"
+msgstr "التقاط النافذة المختارة"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:97
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:96
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:54
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:52
-#, fuzzy
-#| msgid "Capture with shadow"
 msgid "Capture cursor"
-msgstr "التقاط مع الظل"
+msgstr "التقاط المؤشر"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "التقاط الاطار النشط"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -846,17 +840,18 @@ msgid "Cascaded context menu"
 msgstr "قائمة سياق متعاقب"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Center"
 msgstr "مركز"
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:162
 msgid "Change"
-msgstr ""
+msgstr "تغيير"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:44
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:45
 msgid ""
-"Change image processing settings or choose another server, so your image can "
-"be uploaded."
+"Change the image processing settings or choose another server to upload your "
+"image."
 msgstr "تغيير اعدادات تجهيز الصورة او اختر خادما اخر، حيث يمكن رفع صورك."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:43
@@ -864,32 +859,31 @@ msgstr "تغيير اعدادات تجهيز الصورة او اختر خادم
 msgid "Change width:"
 msgstr "تغيير العرض:"
 
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:312
+msgid ""
+"Changes to the current profile have not been saved. Do you want to continue?"
+msgstr "لا يتم حفظ التغييرات في الصورة الحالية. هل تريد الاستمرار؟"
+
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
 msgid "Check anonymously"
-msgstr ""
+msgstr "التحقق بشكل سري"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
-#, fuzzy
-#| msgid "Process images before upload"
 msgid "Check file types before upload"
-msgstr "عملية الصور قبل الرفع"
+msgstr "التحقق من أنواع الملفات قبل التحميل"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2893
 msgid "Check for Updates"
 msgstr "التحقق من وجود تحديثات"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
-#, fuzzy
-#| msgid "Delete account"
 msgid "Check with accounts"
-msgstr "حذف الحساب"
+msgstr "التحقق مع الحسابات"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:30
 #: ../Source/Core/FileTypeCheckTask.cpp:36
-#, fuzzy
-#| msgid "Checking for updates..."
 msgid "Checking file formats..."
-msgstr "التحقق من وجود تحديثات..."
+msgstr "التحقق من تنسيقات الملفات..."
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:155
 msgid "Checking for updates..."
@@ -897,46 +891,46 @@ msgstr "التحقق من وجود تحديثات..."
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:58
 msgid "Choose executable file"
-msgstr ""
+msgstr "اختيار ملف تنفيذي"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2112
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2115
 msgid "Choose files"
-msgstr ""
+msgstr "اختيار ملفات"
 
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:183
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1915
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1918
 msgid "Choose folder"
-msgstr ""
+msgstr "اختيار مجلد"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:625
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:629
 msgid "Choose folder..."
 msgstr "اختر المجلد..."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2088
 msgid "Choose media file"
-msgstr ""
+msgstr "اختيار ملف وسائط"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:613
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:614
 msgid "Choose monitor"
-msgstr ""
+msgstr "اختيار الشاشة"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:212
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:213
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:218
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:219
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1435
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:214
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:215
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:220
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:221
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1439
 msgid "Choose more servers..."
-msgstr ""
+msgstr "اختيار خوادم إضافية..."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:210
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:92
 msgid "Choose program"
-msgstr ""
+msgstr "اختيار البرنامج"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:321
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:50
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:144
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:653
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:657
 msgid "Choose server"
 msgstr "اختر الخادم"
 
@@ -944,24 +938,22 @@ msgstr "اختر الخادم"
 msgid "Choose server for uploading images"
 msgstr "اختر الخادم لرفع الصور"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:619
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:623
 msgid "Choose server..."
 msgstr "اختر الخادم..."
 
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:80
 msgid "Choose servers"
-msgstr ""
+msgstr "اختيار الخوادم"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:335
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1797
 msgid "Choose video file"
-msgstr ""
+msgstr "اختيار ملف فيديو"
 
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:41
-#, fuzzy
-#| msgid "Choose folder..."
 msgid "Choose..."
-msgstr "اختر المجلد..."
+msgstr "اختيار..."
 
 #: ../Source/3rdpart/WinHotkeyCtrl.cpp:265
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:164
@@ -983,26 +975,22 @@ msgstr "مسح الكل"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:87
 msgid "Clear filters"
-msgstr ""
+msgstr "مسح المرشحات"
 
 #: ../Source/Gui/Dialogs/LogWindow.cpp:134
 msgid "Clear list"
 msgstr "مسح القائمة"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:25
-#, fuzzy
-#| msgid "Clear all"
 msgid "Clear log"
-msgstr "مسح الكل"
+msgstr "مسح السجل"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:47
-#, fuzzy
-#| msgid "%s server settings"
 msgid "Clear server settings"
-msgstr "اعدادات خادم %s"
+msgstr "مسح إعدادات الخادم"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:47
-msgid "Clear window transparent corners"
+msgid "Clear transparent window corners"
 msgstr "مسح زوايا النافذة الشفافة"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:49
@@ -1010,10 +998,10 @@ msgid "Clear window's background"
 msgstr "مسح خلفية النافذة"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:197
-msgid "Click button \"Upload\" for starting process of uploading."
+msgid "Click \"Upload\" to start uploading."
 msgstr "انقر فوق زر \"رفع\" لبدء عملية الرفع"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1027
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
 msgid "Click on this message to view details..."
 msgstr "انقر على هذه الرسالة لعرض التفاصيل..."
 
@@ -1022,25 +1010,25 @@ msgid "Clickable thumbnails"
 msgstr "الصور المصغرة قابلة للنقر"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:93
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:220
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:221
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:78
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:564
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:566
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:570
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:572
 #: ../Source/Gui/Dialogs/ResultsWindow.cpp:76
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:104
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:188
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:175
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:57
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:229
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:260
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1102
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:261
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1057
 msgid "Close"
 msgstr "اغلاق"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:31
-msgid "Close window after actions when taking screenshot"
-msgstr ""
+msgid "Close the window after completing screenshot actions"
+msgstr "إغلاق النافذة بعد إجراءات التقاط الشاشة"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:93
 msgid "Code type:"
@@ -1050,13 +1038,13 @@ msgstr "نوع الكود:"
 msgid "Collecting files..."
 msgstr "جمع الملفات..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1174
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
 msgid "Color chooser"
 msgstr "منتقي الالوان"
 
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:40
 msgid "Color codes"
-msgstr ""
+msgstr "كود الألوان"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:38
 msgid "Colors"
@@ -1068,42 +1056,34 @@ msgstr "اسم المكون"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:71
 msgid "Components:"
-msgstr ""
+msgstr "العناصر:"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:545
-#, fuzzy
-#| msgid "Documentation"
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:546
 msgid "Concatenation..."
-msgstr "الوثائق"
+msgstr "الدمج..."
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:214
-#, fuzzy
-#| msgid "Connection  name:"
 msgctxt "settings.menu"
 msgid "Connection"
-msgstr "اسم الاتصال:"
-
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
-msgid "Connection  name:"
-msgstr "اسم الاتصال:"
+msgstr "الاتصال"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
 msgid "Connection name cannot be empty"
 msgstr "لا يمكن ان يكون اسم الاتصال فارغ"
 
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
+msgid "Connection name:"
+msgstr "اسم الاتصال:"
+
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:13
 msgid "Connection settings"
 msgstr "اعدادات الاتصال"
 
-#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:56
-msgid "Context menu custom items:"
-msgstr "سياق عناصر القائمة المخصصة:"
-
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:994
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:996
 msgid "Continue"
 msgstr "استمر"
 
@@ -1112,101 +1092,83 @@ msgid "Contributors:"
 msgstr "المساهمين:"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
-#, fuzzy
-#| msgid "Convert UNC path \"\\\\ to \"\"file://///\"\"\""
 msgid "Convert UNC path \"\\\\\" to \"file://\""
-msgstr "مسار UNC تحويل\"\\\\ الى \"\"‎file:‎/‎/‎/‎/‎/‎\"\"\""
+msgstr "تحويل مسار UNC \"\\\\\" إلى \"file://\""
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:498
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
 msgid "Converting history"
-msgstr ""
+msgstr "تحويل التاريخ"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:543
-#, fuzzy
-#| msgid "Settings..."
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:544
 msgid "Converting..."
-msgstr "الاعدادات..."
+msgstr "التحويل..."
 
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:43
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
-#: ../Source/Gui/Dialogs/MainDlg.cpp:232
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1073
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
 msgid "Copy"
 msgstr "نسخ"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
-#, fuzzy
-#| msgid "Copy"
 msgctxt "editor.context_menu.copy"
 msgid "Copy"
 msgstr "نسخ"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:244
-#, fuzzy
-#| msgid "Copy &as..."
+#: ../Source/Gui/Dialogs/MainDlg.cpp:245
 msgid "Copy &as"
-msgstr "نسخ &باسم..."
+msgstr "&نسخ وحفظ"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:416
-#, fuzzy
-#| msgid "Copy URL  "
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:417
 msgid "Copy URL of %1%->%2%"
-msgstr "نسخ الرابط"
+msgstr "نسخ رابط %1% إلى %2%"
 
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:13
-msgid "Copy automatically results to clipboard"
-msgstr "نسخ النتائج تلقائيا الى الحافظة"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:891
+msgid "Copy as a data URI"
+msgstr "نسخ في البيانات:صيغة رابط"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:892
+msgid "Copy as a data URI (HTML)"
+msgstr "نسخ في البيانات:صيغة رابط (html)"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:284
 msgid "Copy delete link"
-msgstr ""
+msgstr "نسخ رابط الحذف"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:318
 msgid "Copy e-mail"
-msgstr ""
+msgstr "نسخ بريد إلكتروني"
 
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:387
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:948
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:952
 msgid "Copy folder's ID"
-msgstr ""
+msgstr "نسخ رقم المجلد"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:235
+#: ../Source/Gui/Dialogs/MainDlg.cpp:236
 msgid "Copy full path"
 msgstr "نسخ المسار الكامل"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:232
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
 msgid "Copy image"
 msgstr "نسخ الصورة"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:935
-msgid "Copy in data:URI format"
-msgstr "نسخ في البيانات:صيغة رابط"
-
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:936
-msgid "Copy in data:URI format (html)"
-msgstr "نسخ في البيانات:صيغة رابط (html)"
-
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:209
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:275
-#, fuzzy
-#| msgid "Copy image"
 msgid "Copy link"
-msgstr "نسخ الصورة"
+msgstr "نسخ رابط"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:213
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:281
-#, fuzzy
-#| msgid "Clickable thumbnails"
 msgid "Copy link to thumbnail"
-msgstr "الصور المصغرة قابلة للنقر"
+msgstr "نسخ رابط الصورة المصغرة"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:210
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:278
 msgid "Copy link to view page"
-msgstr ""
+msgstr "نسخ رابط عرض الصفحة"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:633
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:634
 msgid "Copy to Clipboard"
 msgstr "نسخ الى الحافظة"
 
@@ -1216,26 +1178,23 @@ msgstr "نسخ الى الحافظة"
 msgid "Copy to clipboard"
 msgstr "نسخ الى الحافظة"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
-#, fuzzy, c-format
-#| msgid "Copy to clipboard"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#, c-format
 msgid "Copy to clipboard (%s)"
-msgstr "نسخ الى الحافظة"
+msgstr "نسخ إلى الحافظة (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1066
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
 #, c-format
 msgid "Copy to clipboard and close (%s)"
-msgstr ""
+msgstr "نسخ إلى الحافظة ثم الإغلاق (%s)"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:20
-#, fuzzy
-#| msgid "Copy to clipboard"
 msgid "Copy to the clipboard:"
-msgstr "نسخ الى الحافظة"
+msgstr "نسخ إلى الحافظة:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:454
 msgid "Correct video aspect ratio"
-msgstr ""
+msgstr "تصحيح نسبة عرض الفيديو"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
@@ -1247,42 +1206,25 @@ msgid "Could not authenticate. Please try again."
 msgstr "تعذر مصادقة. الرجاء المحاولة مرة اخرى."
 
 #: ../Source/Video/AvcodecFrameGrabber.cpp:196
-#, fuzzy
-#| msgid "Could not add server."
 msgid "Could not find a video stream."
-msgstr "تعذر اضافة الخادم"
+msgstr "لم يتم العثور على تدفق فيديو."
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
-#, fuzzy
-#| msgid "Could not find links in the given text!"
-msgid "Could not find ffmpeg executable!"
-msgstr "تعذر العثور على الارتباطات في نص معين!"
-
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:419
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:424
 msgid "Could not find links in the given text!"
 msgstr "تعذر العثور على الارتباطات في نص معين!"
 
-#: ../Source/Func/UpdatePackage.cpp:419
-#, c-format
-msgid "Could not read package %s"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1041
-msgid "Could not save settings file. See error log for details."
-msgstr "تعذر حفظ ملف الاعدادات. راجع سجل الاخطاء للحصول على التفاصيل."
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:970
-msgid "Could not upload screenshot :("
-msgstr "لا يمكن رفع الصورة:("
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
+msgid "Could not find the FFmpeg executable!"
+msgstr "لم يتم العثور على تنفيذ ffmpeg!"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:434
 #, c-format
 msgid ""
-"Couldn't load servers list file \"servers.xml\"!\n"
+"Could not load the server list from \"servers.xml\"!\n"
 "\n"
-"The reason is:  %s\n"
+"Reason: %s\n"
 "\n"
-"Do you wish to continue?"
+"Do you want to continue?"
 msgstr ""
 "تعذر رفع ملف قائمة الخادمات \"servers.xml\"!\n"
 "\n"
@@ -1290,17 +1232,30 @@ msgstr ""
 "\n"
 "هل تريد الاستمرار?"
 
+#: ../Source/Func/UpdatePackage.cpp:428
+#, c-format
+msgid "Could not read package %s"
+msgstr "لم يتم قراءة الحزمة %s"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1043
+msgid "Could not save the settings file. See the error log for details."
+msgstr "تعذر حفظ ملف الاعدادات. راجع سجل الاخطاء للحصول على التفاصيل."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+msgid "Could not upload screenshot :("
+msgstr "لا يمكن رفع الصورة:("
+
 #: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:38
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:215
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:218
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:187
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:252
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:261
 msgid "Couldn't load thumbnail preset!"
 msgstr "تعذر رفع الصور المصغرة مسبقا!"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:389
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:393
 msgid "Create Profile"
-msgstr ""
+msgstr "إنشاء ملف بروفيل"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:55
 msgid "Create a Copy"
@@ -1328,45 +1283,39 @@ msgid "Creating new thumbnail preset"
 msgstr "انشاء اعداد مسبق جديد مصغر"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
-#, fuzzy
-#| msgid "%s server settings"
 msgid "Credentials and server settings"
-msgstr "اعدادات خادم %s"
+msgstr "البيانات والإعدادات الخاصة بالخادم"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1082
 msgid "Crop"
 msgstr "جمع"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:169
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:595
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:168
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
-msgstr ""
+msgstr "المراقب الحالي"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:309
-msgid "Current profile's changes weren't saved. Do you want to continue?"
-msgstr "لا يتم حفظ التغييرات في الصورة الحالية. هل تريد الاستمرار؟"
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:56
+msgid "Custom context menu items:"
+msgstr "سياق عناصر القائمة المخصصة:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
-#, fuzzy
-#| msgid "Cut"
 msgctxt "editor.context_menu.cut"
 msgid "Cut"
 msgstr "قص"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:165
-#, fuzzy
-#| msgid "Settings file path:"
 msgid "Data file path:"
-msgstr "اعدادات مسار الملف:"
+msgstr "مسار الملف المخزن:"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:89
 msgid "Date from:"
-msgstr ""
+msgstr "التاريخ من:"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:27
 msgid "Decode response"
-msgstr ""
+msgstr "فك تشفير الاستجابة"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:66
 msgid "Default server for other file types"
@@ -1380,7 +1329,7 @@ msgstr "الخادم الافتراضي لرفع الصور"
 msgid "Default settings"
 msgstr "الاعدادات الافتراضية"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:447
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:449
 msgid "Deinterlace"
 msgstr "تشابك"
 
@@ -1388,18 +1337,16 @@ msgstr "تشابك"
 msgid "Delay when hiding window:"
 msgstr "تاخير عند اخفاء النافذة:"
 
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:179
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:180
 msgid "Delete"
-msgstr ""
+msgstr "حذف"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
-#, fuzzy
-#| msgid "Delete Profile"
 msgctxt "editor.context_menu.delete"
 msgid "Delete"
-msgstr "حذف السيرة"
+msgstr "حذف"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:391
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:395
 msgid "Delete Profile"
 msgstr "حذف السيرة"
 
@@ -1412,8 +1359,6 @@ msgid "Delete file from server"
 msgstr "حذف الملف من الخادم"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:429
-#, fuzzy
-#| msgid "Delete file from server"
 msgid "Deleting the file from the server"
 msgstr "حذف الملف من الخادم"
 
@@ -1427,36 +1372,39 @@ msgstr "دليل لحفظ الصور:"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:56
 msgid "Disable localization"
-msgstr ""
+msgstr "إيقاف الترجمة المحلية"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:52
-msgid "Display video file information on resulting picture"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
+msgid "Display video file information on the resulting image"
 msgstr "عرض معلومات ملف الفيديو على الصورة الناتجة"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1982
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:335
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1985
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:304
 msgid "Do not ask again"
-msgstr ""
+msgstr "لا تطلب هذا مرة أخرى"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:34
-msgid "Do not launch new program's instance from tray"
+msgid "Do not launch a new instance of the program from the tray"
 msgstr "لا اطلاق مثيل برنامج جديد من علبة الورق"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:62
 msgid "Do nothing"
 msgstr "لا تفعل شيئا"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2891
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+msgid "Dock options"
+msgstr "تثبيت لوحة الخيارات"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2895
 msgid "Documentation"
 msgstr "الوثائق"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:95
-#, fuzzy, c-format
-#| msgid "Don't have an account? Sign up on %s right now"
+#, c-format
 msgid "Don't have an account? Sign up on %s right now!"
-msgstr "ليس لديك حساب؟ سجيل في %s الان"
+msgstr "لا تملك حسابًا؟ اسجِل الآن على %s!"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1119
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1123
 msgid "Don't resize"
 msgstr "لا تغيير حجم"
 
@@ -1465,34 +1413,33 @@ msgstr "لا تغيير حجم"
 msgid "Download URL cannot be empty."
 msgstr "لا يمكن تنزيل رابط فارغ"
 
-#: ../Source/Func/UpdatePackage.cpp:666
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
+msgid "Download URL:"
+msgstr "الرابط لتنزيلة:"
+
+#: ../Source/Func/UpdatePackage.cpp:678
 #, c-format
 msgid "Downloaded %s of %s (%d %%)"
 msgstr "تنزيل %s من %s (%d %%)"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:556
-msgid "Downloaded: "
-msgstr "التنزيل:"
+#: ../Source/Func/UpdatePackage.cpp:386
+msgid "Downloading file %1%"
+msgstr "تنزيل الملف %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:384
-msgid "Downloading file "
-msgstr "تنزيل الملف"
-
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:267
-#, fuzzy
-#| msgid "Draw frame"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:42
 msgid "Draw border"
-msgstr "رسم الاطار"
+msgstr "رسم حدود"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:42
 msgid "Draw frame"
 msgstr "رسم الاطار"
 
-#: ../Source/Func/MediaInfoHelper.cpp:156
-msgid "Duration: "
-msgstr "المدة:"
+#: ../Source/Func/MediaInfoHelper.cpp:159
+msgid "Duration: %1%"
+msgstr "المدة: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:216
+#: ../Source/Gui/Dialogs/MainDlg.cpp:217
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:368
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:54
 msgid "Edit"
@@ -1515,30 +1462,28 @@ msgid "Edit hotkey..."
 msgstr "تحرير مفتاح نشط..."
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:360
-#, fuzzy
-#| msgid "View log for details."
 msgid "Edit login credentials..."
-msgstr "عرض السجل للتفاصيل."
+msgstr "تعديل بيانات تسجيل الدخول..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:286
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:825
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:165
 msgid "Ellipse"
 msgstr "بيضوي"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:45
 msgid "Enable Toast notifications (Windows 8+)"
-msgstr ""
+msgstr "تفعيل إشعارات Toast (Windows 8+)"
 
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:92
 msgid "Enter URLs (one http:// or ftp:// link per line)"
-msgstr ""
+msgstr "أدخل روابط (رابط واحد http:// أو ftp:// في كل سطر)"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:254
 msgid "Enter account information"
 msgstr "ادخل معلومات الحساب"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:291
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
 msgid "Enter new profile name:"
 msgstr "ادخل اسم السيرة الجديد:"
 
@@ -1548,7 +1493,7 @@ msgstr "ادخال اسم الاعداد المسبق المصغرة الجدي�
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:82
 msgid ""
-"Enter the text containing links to images (HTML, BBcode, or just plain text):"
+"Enter the text containing links to images (HTML, BBCode, or plain text):"
 msgstr "ادخل النص الذي يحتوي على روابط للصور (BBcode، HTML او نص عادي فقط):"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:149
@@ -1559,7 +1504,7 @@ msgstr "ادخال معلومات حسابك"
 msgid "Enter your text:"
 msgstr "ادخل نصك:"
 
-#: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:316
+#: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:320
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:122
@@ -1570,31 +1515,31 @@ msgstr "ادخل نصك:"
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:337
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:81
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:82
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:152
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:163
-#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:169
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:170
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:191
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:220
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:519
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:221
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:184
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:202
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:74
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:747
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:246
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:134
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:135
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:174
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:191
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:118
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:136
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:142
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:119
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:146
 #: ../Source/Gui/Dialogs/TextViewDlg.cpp:81
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:323
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:342
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
 msgid "Error"
 msgstr "خطا"
 
@@ -1605,29 +1550,35 @@ msgstr "التحكم بالاخطاء"
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:98
 #, c-format
 msgid "Error in the field '%s':\n"
-msgstr ""
+msgstr "خطأ في الحقل '%s':\n"
 
 #: ../Source/Gui/Dialogs/SettingsPage.h:102
 #, c-format
 msgid "Error in the field '%s': value should be between %d and %d."
-msgstr ""
+msgstr "خطأ في الحقل '%s': يجب أن يكون القيمة بين %d و%d."
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:95
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:98
 #, c-format
 msgid "Error in the field '%s': value should be greater than zero"
-msgstr ""
+msgstr "خطأ في الحقل '%s': يجب أن تكون القيمة أكبر من الصفر."
 
 #: ../Source/Gui/Dialogs/LogWindow.cpp:207
 msgid "Error log"
 msgstr "سجل الاخطاء"
 
-#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:20
-msgid "Error while file format checking"
+#: ../Source/Func/UpdatePackage.cpp:397
+msgid ""
+"Error updating component %1%\n"
+"HTTP response code: %2%\n"
+"%3%"
 msgstr ""
+"حدث خطأ أثناء تحديث المكون %1%\n"
+"كود استجابة HTTP: %2%\n"
+"%3%"
 
-#: ../Source/Func/UpdatePackage.cpp:394
-msgid "Error while updating component "
-msgstr "حدث خطا اثناء تحديث المكون"
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:20
+msgid "Error while checking the file format"
+msgstr "خطأ أثناء تحقق تنسيق الملف."
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:93
 msgid "Error:"
@@ -1648,82 +1599,69 @@ msgid "Execute Squirrel script for each task (file)"
 msgstr "تنفيذ المخطوطة السنجابية لكل مهمة (ملف)"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:521
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1928
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:672
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:524
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1931
 #: ../Source/Gui/Models/HotkeyList.cpp:91
 msgid "Exit"
 msgstr "خروج"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:352
 msgid "Explicit"
-msgstr ""
+msgstr "صريح"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:23
 msgid "Extension"
-msgstr ""
+msgstr "الامتداد."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:222
+#: ../Source/Gui/Dialogs/MainDlg.cpp:223
 msgid "Extract frames"
 msgstr "استخراج اطارات"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:198
-msgid "Extracting frame "
-msgstr "استخراج الاطار"
+msgid "Extracting frame %1%"
+msgstr "استخراج الاطار %1%"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:76
 msgid "Extracting frames from video"
 msgstr "استخراج اطارات من الفيديو"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:424
-msgid "Extracting video frames was finished."
-msgstr "تم الانتهاء من استخراج اطارات الفيديو."
-
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:279
-msgid "Extracting video frames was stopped by user."
-msgstr "تم ايقاف استخراج اطارات الفيديو من قبل المستخدم."
-
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:17
 msgid "FFmpeg executable path:"
-msgstr ""
+msgstr "مسار تنفيذ FFmpeg:"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:46
 msgid "FTP"
-msgstr ""
+msgstr "FTP"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:219
-#, fuzzy, c-format
-#| msgid "Failed to load folder list."
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:220
+#, c-format
 msgid "Failed to create the directory '%s'."
-msgstr "فشل في رفع قائمة المجلدات."
+msgstr "فشل في إنشاء المجلد '%s'."
 
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:238
 msgid "Failed to load folder list."
 msgstr "فشل في رفع قائمة المجلدات."
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
-msgid "Failed to logout."
-msgstr ""
+msgid "Failed to log out."
+msgstr "فشل في تسجيل الخروج."
 
 #: ../Source/Video/VideoGrabber.cpp:77
-#, fuzzy, c-format
-#| msgid "Failed to load folder list."
+#, c-format
 msgid "Failed to open video file '%s'."
-msgstr "فشل في رفع قائمة المجلدات."
+msgstr "فشل في فتح ملف الفيديو '%s'."
 
 #: ../Source/Core/Upload/MegaNzUploadEngine.cpp:492
 msgid "Fetching filesystem..."
-msgstr ""
+msgstr "الاسترجاع من نظام الملفات..."
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:20
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:94
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:71
 msgid "File"
 msgstr "ملف"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:147
-#, fuzzy
-#| msgid "File"
 msgctxt "serverlist.servertype"
 msgid "File"
 msgstr "ملف"
@@ -1732,7 +1670,11 @@ msgstr "ملف"
 #: ../Source/Video/VideoGrabber.cpp:61
 #, c-format
 msgid "File \"%s\" not found!"
-msgstr ""
+msgstr "لم يتم العثور على الملف \"%s\"!"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:96
+msgid "File %1%"
+msgstr "ملف %1%"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:99
 #, c-format
@@ -1745,54 +1687,43 @@ msgid ""
 "File doesn't exist:\n"
 "%s"
 msgstr ""
-
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:100
-#, c-format
-msgid "File exceeds filesize limit of \"%s\" server (%s)."
-msgstr "الملف تجاوز حد حجم الملف \"%s\" الالخادم (%s)."
+"الملف غير موجود:\n"
+"%s"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:37
-#, fuzzy
-#| msgid "Filename format:"
 msgid "File formats"
-msgstr "تنسيق اسم الملف:"
+msgstr "تنسيقات الملف"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:87
 msgctxt "server_information.server_type"
 msgid "File hosting"
-msgstr ""
+msgstr "مواقع تحميل الملفات"
 
-#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:190
-#, c-format
-msgid ""
-"File is not an image.\n"
-"Url: %s\n"
-"Mime-Type: %s"
-msgstr ""
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:263
+#: ../Source/Gui/Dialogs/MainDlg.cpp:227
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:52
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:86
+msgid "File information"
+msgstr "معلومات حول الملف"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:49
-msgid "File size exceeding"
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:50
+msgid "File size limit exceeded"
 msgstr "تجاوز حجم الملف"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
-msgid "File uploading was cancelled by user."
-msgstr "تم الغاء رفع الملف من قبل المستخدم."
+#: ../Source/Func/MediaInfoHelper.cpp:147
+msgid "File size: %1%"
+msgstr "حجم الملف: %1%"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
-msgid "File:"
-msgstr "ملف:"
-
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:41
-msgid "File: "
-msgstr "ملف:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:43
+#: ../Source/Gui/Controls/ThumbsView.cpp:327
+msgid "File: %1%"
+msgstr "ملف: %1%"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:23
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:41
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:55
-#, fuzzy
-#| msgid "Filename format:"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:59
 msgid "Filename and path template:"
-msgstr "تنسيق اسم الملف:"
+msgstr "نموذج اسم الملف ومساره:"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:91
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:49
@@ -1801,10 +1732,10 @@ msgid "Filename:"
 msgstr "اسم الملف:"
 
 #: ../Source/Func/MediaInfoHelper.cpp:141
-msgid "Filename: "
-msgstr "اسم الملف:"
+msgid "Filename: %1%"
+msgstr "اسم الملف: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:719
+#: ../Source/Gui/Dialogs/MainDlg.cpp:754
 msgid "Files"
 msgstr "الملفات"
 
@@ -1812,32 +1743,32 @@ msgstr "الملفات"
 msgid "Files total:"
 msgstr "اجمالي الملفات:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:145
-msgid "Filesize: "
-msgstr "حجم الملف:"
-
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:257
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:54
 msgid "Fill background"
-msgstr ""
+msgstr "ملء الخلفية"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:125
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:884
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
+msgid "Filled arrow"
+msgstr "سهم ممتلئ"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:840
 msgid "Filled ellipse"
 msgstr "بيضوي معبا"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:114
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1148
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:838
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1103
 msgid "Filled rectangle"
 msgstr "مستطيل معبا"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:88
 msgid "Filters"
-msgstr ""
+msgstr "المرشحات"
 
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:67
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:463
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:253
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:464
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:254
 msgid "Finish"
 msgstr "انهاء"
 
@@ -1846,35 +1777,32 @@ msgid "Finish >"
 msgstr "انهاء >"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:543
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Finish Screen Recording"
-msgstr "عمل لقطة للشاشة"
+msgstr "إنهاء تسجيل الشاشة"
 
 #: ../Source/Core/Upload/UploadTask.cpp:374
 #: ../Source/Gui/Models/UploadListModel.cpp:160
 msgid "Finished"
-msgstr ""
+msgstr "تم الانتهاء"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
 msgid "Fit"
 msgstr "ملائم"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2085
-msgid "Flip horizontal"
-msgstr ""
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1842
+msgid "Flip horizontally"
+msgstr "الانعكاس الأفقي"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2086
-msgid "Flip vertical"
-msgstr ""
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1843
+msgid "Flip vertically"
+msgstr "الانعكاس العمودي"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:167
-#, fuzzy, c-format
-#| msgid "Folder "
+#, c-format
 msgid "Folder %s"
-msgstr "مجلد:"
+msgstr "الدليل %s"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:57
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:61
 msgid "Folder for snapshots:"
 msgstr "مجلد للقطات:"
 
@@ -1899,15 +1827,23 @@ msgstr "مجلد/البوم"
 msgid "Folder:"
 msgstr "مجلد:"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:232
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:48
+msgid "Font"
+msgstr "الخط"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
 msgid "Font size:"
-msgstr ""
+msgstr "حجم الخط:"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:56
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:48
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:57
 msgid "Font..."
 msgstr "الخط..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:30
+msgid "Foreground color"
+msgstr "لون المقدمة"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:41
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:36
@@ -1922,26 +1858,22 @@ msgid "Forum code (BBCode)"
 msgstr "كود منتدى (BBCode)"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:67
-#, fuzzy
-#| msgid "Found a bug? Send it to the author"
 msgid "Found a bug? Send a bug report to the author."
-msgstr "وجدت علة ؟ ارسال بلاغ"
+msgstr "إذا وجدت خطأً، أرسل تقريرًا عن الخطأ إلى المُطوّر."
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:39
 msgid "Frame color:"
 msgstr "لون الاطار:"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:22
-#, fuzzy
-#| msgid "Frame color:"
-msgid "Frame rate:"
-msgstr "لون الاطار:"
-
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:51
-msgid "Frames layout"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:55
+msgid "Frame layout"
 msgstr "تخطيط الاطارات"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:22
+msgid "Frame rate:"
+msgstr "معدل الإطارات:"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
@@ -1957,32 +1889,33 @@ msgstr "من ويب"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:55
 msgid "Full information"
-msgstr ""
+msgstr "المعلومات الكاملة"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:423
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:446
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:421
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:444
 msgid "Full screen"
-msgstr ""
+msgstr "الوضع الكامل"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:206
 msgctxt "settings.menu"
 msgid "General"
 msgstr "عام"
 
-#: ../Source/Func/ImageGenerator.cpp:48 ../Source/Func/ImageGenerator.cpp:98
+#: ../Source/Func/ImageGenerator.cpp:65 ../Source/Func/ImageGenerator.cpp:100
 msgid "Generating image..."
-msgstr ""
+msgstr "يتم إنشاء الصورة..."
 
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:303
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
-msgid "Get color's code..."
-msgstr ""
+msgid "Get color code..."
+msgstr "إيجاد رمز اللون..."
 
-#: ../Source/Func/ImageGenerator.cpp:31
-msgid "Getting info about file..."
-msgstr ""
+#: ../Source/Func/ImageGenerator.cpp:50
+msgid "Getting file information..."
+msgstr "الحصول على معلومات الملف..."
 
 #: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:38
 msgid "Global"
@@ -1993,18 +1926,16 @@ msgid "Global hotkey:"
 msgstr "مفتاح نشط عالمي:"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:814
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1053
-msgid "Go to signup page"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1057
+msgid "Go to the sign-up page"
 msgstr "انتقل الى صفحة تسجيل الدخول"
 
 #: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:40
-#, fuzzy
-#| msgid "By default"
 msgid "Good (default)"
-msgstr "حسب الافتراضي"
+msgstr "جيد (الافتراضي)"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:388
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:389
 msgid "Grab"
 msgstr "انتزع"
 
@@ -2016,19 +1947,17 @@ msgstr "التدرج اللوني 1:"
 msgid "Gradient color 2:"
 msgstr "التدرج اللوني 2:"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:391
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:392
 msgid "Group by filename"
-msgstr ""
+msgstr "التصنيف حسب اسم الملف"
 
 #: ../Source/Gui/Dialogs/ResultsWindow.cpp:80
 msgid "HTML code"
 msgstr "كود ل HTML"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:93
-#, fuzzy
-#| msgid "Video files"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:96
 msgid "HTML files"
-msgstr "ملفات الفيديو"
+msgstr "ملفات HTML"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:52
 msgid "Height:"
@@ -2036,34 +1965,38 @@ msgstr "الارتفاع:"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:124
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:169
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:413
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:412
 msgid "Help"
 msgstr "التعليمات"
 
 #: ../Source/Gui/Dialogs/LogWindow.cpp:205
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:523
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1930
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:526
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1933
 msgid "Hide"
 msgstr "اخفاء"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:696
 msgid "Hide blacklisted"
-msgstr ""
+msgstr "إخفاء المُحذوف"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1134
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:238
+msgid "Hide options"
+msgstr "إخفاء الخيارات"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
 msgid "Highlight"
 msgstr "ابراز"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2874
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2878
 msgid "History"
 msgstr "التاريخ"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:547
 msgid "History has been cleared successfully."
-msgstr ""
+msgstr "تم حذف التاريخ بنجاح."
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:49
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
 msgid "Horizontal interval:"
 msgstr "فاصل افقي:"
 
@@ -2078,32 +2011,28 @@ msgstr "لدي حساب على هذا الخادم"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:691
 msgid "Icons"
-msgstr ""
+msgstr "الرموز"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:26
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:48
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:49
 msgid "Ignore"
 msgstr "تجاهل"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:27
-#, fuzzy
-#| msgid "Ignore"
 msgid "Ignore all"
-msgstr "تجاهل"
+msgstr "تجاهل الكل"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:146
-#, fuzzy
-#| msgid "Images"
 msgctxt "serverlist.servertype"
 msgid "Image"
-msgstr "الصور"
+msgstr "الصورة"
 
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:87
 msgid "Image Downloader"
 msgstr "تنزيل الصورة"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:340
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:636
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:309
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:581
 msgid "Image Editor"
 msgstr "محرر الصور"
 
@@ -2112,30 +2041,26 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "محرر الصور"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1995
-msgid "Image Editor  (%1%x%2%)"
-msgstr ""
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1758
+msgid "Image Editor (%1%x%2%)"
+msgstr "محرر الصور (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2000
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1763
 msgid "Image Editor - %1% (%2%x%3%)"
-msgstr ""
+msgstr "محرر الصور - %1% (%2%x%3%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:337
-msgid ""
-"Image Editor cannot deal with animated images. If you edit this file, "
-"animation will be lost. Do you wish to continue?"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1022
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1024
 msgid "Image Settings and Server Selection"
 msgstr "اعدادات الصور واختيار الخادم"
 
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:39
+msgid "Image editor:"
+msgstr "محرر الصور:"
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:86
-#, fuzzy
-#| msgid "Image settings"
 msgctxt "server_information.server_type"
 msgid "Image hosting"
-msgstr "اعدادات الصورة"
+msgstr "مُخزن الصور"
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:47
 msgid "Image processing"
@@ -2145,8 +2070,8 @@ msgstr "معالجة الصور"
 msgid "Image processing settings..."
 msgstr "اعدادات معالجة الصورة..."
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:421
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:246
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:425
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:49
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:189
 msgid "Image settings"
@@ -2154,8 +2079,8 @@ msgstr "اعدادات الصورة"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:131
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:123
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1549
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2108
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1552
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2111
 msgid "Images"
 msgstr "الصور"
 
@@ -2164,16 +2089,12 @@ msgctxt "settings.menu"
 msgid "Images"
 msgstr "الصور"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:39
-msgid "Images editor:"
-msgstr "محرر الصور:"
-
 #: ../Source/Gui/Models/HotkeyList.cpp:85
-msgid "Images from web"
+msgid "Images from the web"
 msgstr "الصور من ويب"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:92
-msgid "Images per string:"
+msgid "Images per row:"
 msgstr "مزيد من الصور في السلسلة:"
 
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:52
@@ -2182,13 +2103,13 @@ msgstr "البدء فورا في رفعها على الخادم"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
 msgid "Implicit"
-msgstr ""
+msgstr "ضمني"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:258
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:571
-#: ../Source/Gui/Dialogs/MainDlg.cpp:75
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:536
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:262
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:572
+#: ../Source/Gui/Dialogs/MainDlg.cpp:74
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:539
 #: ../Source/Gui/Models/HotkeyList.cpp:67 ../Source/Gui/Win7JumpList.cpp:291
 msgid "Import Video File"
 msgstr "استيراد ملف الفيديو"
@@ -2196,38 +2117,28 @@ msgstr "استيراد ملف الفيديو"
 #: ../Source/Core/Upload/UploadTask.cpp:380
 #: ../Source/Gui/Models/UploadListModel.cpp:21
 msgid "In queue"
-msgstr ""
+msgstr "في قائمة الانتظار"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1916
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1919
 msgid "Including subdirectories"
 msgstr "بما في ذلك الدلائل الفرعية"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:297
-msgid "Info about last video"
-msgstr "معلومات حول شريط الفيديو الاخير"
-
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:816
-#, fuzzy
-#| msgctxt "settings.menu"
-#| msgid "Integration"
 msgid "Information"
-msgstr "التكامل"
-
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:259
-#: ../Source/Gui/Dialogs/MainDlg.cpp:226
-#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:52
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:86
-msgid "Information about file"
-msgstr "معلومات حول الملف"
+msgstr "معلومات"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:107
 #, c-format
-msgid "Information about file \"%s\" :"
-msgstr ""
+msgid "Information about file \"%s\":"
+msgstr "معلومات حول الملف \"%s\" :"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:247
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
+msgid "Information about the last video"
+msgstr "معلومات حول شريط الفيديو الاخير"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:58
 msgid "Initial value:"
-msgstr ""
+msgstr "القيمة الابتدائية:"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:216
 msgctxt "settings.menu"
@@ -2235,7 +2146,7 @@ msgid "Integration"
 msgstr "التكامل"
 
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:55
-msgid "Integration in menu \"Send to\""
+msgid "Integration with the \"Send to\" menu"
 msgstr "التكامل في القائمة \"ارسال الى\""
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:210
@@ -2246,40 +2157,34 @@ msgstr "اعتراض مفاتيح الاختصار طباعة الشاشة و Al
 msgid "Interface language:"
 msgstr "لغة الواجهة:"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:412
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:416
 #, c-format
 msgid ""
-"Invalid source URL: '%s'. Absolute URL is needed, including schema (http,"
-"https,etc)"
+"Invalid source URL: '%s'. Enter an absolute URL including the scheme (http, "
+"https, etc.)."
 msgstr ""
 "مصدر الرابط غير صحيح: '%s'. مطلوب الرابط المطلق، بما في ذلك المخطط (http، "
 "https، الخ)"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:262
-#, fuzzy
-#| msgid "not selected"
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:40
 msgid "Invert selection"
-msgstr "غير محدد"
+msgstr "إلغاء الاختيار"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:303
 msgid "Italic"
-msgstr ""
+msgstr "مائل"
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
-msgid "JPEG, PNG, GIF, WEBP or any other file"
+msgid "JPEG, PNG, GIF, WebP or any other file"
 msgstr "JPEG، PNG، GIF، WEBP او اي ملف اخر"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:95
-#, fuzzy
-#| msgid "All files"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:98
 msgid "JSON files"
-msgstr "كافة الملفات"
+msgstr "ملفات JSON"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:21
-#, fuzzy
-#| msgid "List of URLs"
 msgid "Just URL"
-msgstr "روابط من القائمة"
+msgstr "مجرد رابط"
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:60
 msgid ""
@@ -2291,45 +2196,44 @@ msgstr "مجرد سحب و اسقاط ملفاتك على نافذة رافع،�
 msgid "LAYOUT_DIRECTION"
 msgstr "RTL"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337
 msgid "Last Region"
-msgstr ""
+msgstr "المنطقة السابقة"
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:22
-#, fuzzy
-#| msgid "not selected"
 msgid "Last code type selected"
-msgstr "غير محدد"
+msgstr "نوع الكود المختار سابقًا"
 
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:209
 #: ../Source/Gui/Dialogs/TraySettings.cpp:35
 msgid "Launch program on Windows startup"
 msgstr "اطلاق البرنامج عند بدء تشغيل الويندوز"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+msgid "Left"
+msgstr "يسار"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:30
-#, fuzzy
-#| msgid "Left button double-click"
 msgid "Left button double-click:"
-msgstr "انقر نقرا مزدوجا فوق الزر الايسر"
+msgstr "النقر المزدوج على الزر الأيسر:"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:31
-msgid "Left button single click:"
+msgid "Left button single-click:"
 msgstr "نقرة واحدة على الزر الايسر:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
 msgid "Left to right"
-msgstr ""
+msgstr "من اليسار إلى اليمين"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:177
 msgid "Libraries:"
-msgstr ""
+msgstr "المكتبات:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "خط"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:207
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:211
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
 msgstr "سمك الخط"
 
@@ -2343,20 +2247,27 @@ msgid "Links (%d)"
 msgstr "وصلات (%d)"
 
 #: ../Source/Gui/Dialogs/ResultsWindow.cpp:82
-msgid "Links (URL)"
+msgid "Links (URLs)"
 msgstr "وصلات (رابط)"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:124
 msgid "Links to Images/Files"
 msgstr "ارتباطات الى ملفات الصور/"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:343
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
 msgid "List of Images"
 msgstr "قائمة الصور"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:81
 msgid "List of URLs"
 msgstr "روابط من القائمة"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:128
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:64
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:81
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:68
+msgid "List of macros"
+msgstr "قائمة المُعادلات"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:58
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:581
@@ -2378,17 +2289,19 @@ msgstr "سجل"
 #: ../Source/Gui/Dialogs/LogWindow.cpp:176
 #, c-format
 msgid "Log Record [%s]"
-msgstr ""
+msgstr "سجل السجل [%s]"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
+msgid "Logged out successfully."
+msgstr "تم تسجيل الخروج بنجاح."
 
 #: ../Source/Core/Upload/MegaNzUploadEngine.cpp:375
 msgid "Logging in..."
-msgstr ""
+msgstr "الدخول في عملية التسجيل..."
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:244
-#, fuzzy
-#| msgid "Login:"
 msgid "Login"
-msgstr "تسجيل الدخول:"
+msgstr "تسجيل الدخول"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:21
@@ -2400,42 +2313,29 @@ msgstr "تسجيل الدخول:"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:62
 msgid "Logout"
-msgstr ""
+msgstr "تسجيل الخروج"
 
-#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
-#, fuzzy
-#| msgid "Authenticated succesfully."
-msgid "Logout successfully."
-msgstr "المصادقة بنجاح."
+#: ../Source/Func/UpdatePackage.cpp:516
+msgid "MD5 check failed for file %1%"
+msgstr "فشل التحقق من ملف MD5 %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:506
-msgid "MD5 check failed for file "
-msgstr "فشل التحقق من ملف MD5"
+#: ../Source/Func/UpdatePackage.cpp:409
+msgid "MD5 check failed for update package %1%"
+msgstr "MD5 التحقق من حزمة التحديث فشل %1%"
 
-#: ../Source/Func/UpdatePackage.cpp:402
-msgid "MD5 check of the update package failed "
-msgstr "MD5 التحقق من حزمة التحديث فشل"
-
-#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:128
-#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:64
-#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:81
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:64
-#, fuzzy
-#| msgid "Clear list"
-msgid "Macros list"
-msgstr "مسح القائمة"
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:21
+msgid "MIME type"
+msgstr "نوع الملف"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
-#, fuzzy
-#| msgid "Filesize: "
 msgid "Max. file size"
-msgstr "حجم الملف:"
+msgstr "الحجم الأقصى للملف"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:517
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:520
 msgid ""
-"MediaInfo.dll Not found! \n"
-"Getting technical information of media files will not be accessible."
+"MediaInfo.dll was not found!\n"
+"Technical information about media files will be unavailable."
 msgstr ""
 "لم يتم العثور على MediaInfo.dll!\n"
 "للحصول على المعلومات التقنية من الملفات الاعلامية لن تكون سهلة الوصول."
@@ -2444,22 +2344,19 @@ msgstr ""
 msgid "Middle button click:"
 msgstr "انقر فوق الزر الاوسط:"
 
-#: ../Source/Gui/Controls/FileFormatErrorView.cpp:21
-msgid "Mime-type"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:598
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:599
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
-msgstr ""
+msgstr "الشاشة"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:99
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:98
 msgid "Monitor:"
-msgstr ""
+msgstr "الشاشة:"
 
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:302
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
 msgid "More colors..."
 msgstr "مزيد من الالوان..."
@@ -2469,10 +2366,10 @@ msgid "Mosaic"
 msgstr "فسيفساء"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:29
-msgid "Mouse clicks handlers"
+msgid "Mouse click handlers"
 msgstr "نقرات الماوس معالجات"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
 msgid "Move"
 msgstr "نقل"
 
@@ -2487,7 +2384,7 @@ msgstr "تحريك لاعلى"
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:19
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:22
 msgid "N"
-msgstr ""
+msgstr "ن"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
 msgid "Name cannot be empty"
@@ -2498,32 +2395,32 @@ msgid "Name:"
 msgstr "الاسم:"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:20
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2884
 msgid "Network Debugger"
-msgstr ""
+msgstr "مُدقق الشبكة"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:291
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
 msgid "New Profile Name"
 msgstr "اسم السيرة الجديد"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:941
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:945
 msgid "New folder"
 msgstr "مجلد جديد"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:402
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:406
 msgid "New profile"
-msgstr ""
+msgstr "ملف جديد"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:171
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:813
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:815
 msgid "Next >"
 msgstr "التالي >"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:350
 msgid "No"
-msgstr ""
+msgstr "لا"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:717
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:721
 msgid "No Folder Selected"
 msgstr "لا يوجد مجلد محدد"
 
@@ -2537,38 +2434,31 @@ msgstr "لم يعثر على اي صور."
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:16
 msgid "No proxy (direct connection)"
-msgstr ""
+msgstr "بدون مُحَوِّل (اتصال مباشر)"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
-#, fuzzy, c-format
-#| msgid "Updates are available"
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:231
+#, c-format
 msgid "No updates for %s components are available"
-msgstr "تتوفر تحديثات"
+msgstr "لا توجد تحديثات متوفرة لعناصر %s"
 
 #: ../Source/3rdpart/WinHotkeyCtrl.cpp:99
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:156
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:146
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:185
 msgid "None"
-msgstr ""
+msgstr "لا شيء"
 
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:16
-msgid "Num of retries per action:"
-msgstr "عدد مرات اعادة المحاولة لكل عمل:"
-
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:15
-#, fuzzy
-#| msgid " Num of retries per file:"
-msgid "Num of retries per file:"
-msgstr "عدد مرات اعادة المحاولة لكل ملف:"
-
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:47
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:51
 msgid "Number of columns:"
 msgstr "عدد الاعمدة:"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:81
 msgid "Number of frames:"
 msgstr "عدد الاطارات:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:17
+msgid "Number of threads:"
+msgstr "عدد مؤشرات الترابط:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:271
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
@@ -2577,7 +2467,7 @@ msgstr "عدد الاطارات:"
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:42
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:57
 #: ../Source/Gui/Dialogs/HotkeyEditor.cpp:58
-#: ../Source/Gui/Dialogs/InputDialog.cpp:55
+#: ../Source/Gui/Dialogs/InputDialog.cpp:46
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:51
 #: ../Source/Gui/Dialogs/NewFolderDlg.cpp:38
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:81
@@ -2585,7 +2475,7 @@ msgstr "عدد الاطارات:"
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:56
 #: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:83
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:68
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:46
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:47
 #: ../Source/Gui/Dialogs/TextViewDlg.h:37
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:36
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:59
@@ -2594,36 +2484,40 @@ msgstr "موافق"
 
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:35
 msgid "Older than 30 days"
-msgstr ""
+msgstr "أقدم من 30 يومًا"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
+msgid "Open arrow"
+msgstr "سهم مفتوح"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
 msgid "Open download page"
-msgstr ""
+msgstr "فتح صفحة التحميل"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:456
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
 msgid "Open folder with frames"
 msgstr "فتح المجلد الذي يحتوي على الإطارات"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:207
 #: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:375
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:952
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:956
 msgid "Open in Web Browser"
 msgstr "فتح في مستعرض ويب"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:637
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:638
 msgid "Open in Wizard"
 msgstr "فتح في المعالج"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:217
+#: ../Source/Gui/Dialogs/MainDlg.cpp:218
 msgid "Open in external editor"
 msgstr "فتح في محرر خارجي"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:222
-#: ../Source/Gui/Dialogs/MainDlg.cpp:229
+#: ../Source/Gui/Dialogs/MainDlg.cpp:230
 msgid "Open in folder"
 msgstr "فتح في مجلد"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:625
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:626
 msgid "Open in the editor"
 msgstr "فتح في المحرر"
 
@@ -2631,53 +2525,41 @@ msgstr "فتح في المحرر"
 msgid "Open screenshot in the editor"
 msgstr "فتح الصورة في محرر"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2876
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
 msgstr "فتح مجلد الصور"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:682
-#, fuzzy
-#| msgid "Open screenshots folder"
 msgid "Open servers folder"
-msgstr "فتح مجلد الصور"
+msgstr "فتح مجلد الخوادم"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:79
-#, fuzzy
-#| msgid "Connection settings"
 msgid "Open system connection settings"
-msgstr "اعدادات الاتصال"
+msgstr "فتح إعدادات الاتصال النظامي"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:812
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:87
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1060
-#, fuzzy
-#| msgid "Open in the editor"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1064
 msgid "Open the website"
-msgstr "فتح في المحرر"
+msgstr "فتح الموقع"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:213
+#: ../Source/Gui/Dialogs/MainDlg.cpp:214
 msgid "Open with..."
-msgstr ""
+msgstr "فتح بـ..."
 
-#: ../Source/Core/Upload/DefaultUploadEngine.cpp:76
-#: ../Source/Core/Upload/ScriptUploadEngine.cpp:395
-#: ../Source/Core/Upload/ScriptUploadEngine.cpp:420
-#, fuzzy
-#| msgid "File uploading was cancelled by user."
-msgid "Operation was cancelled by user."
-msgstr "تم الغاء رفع الملف من قبل المستخدم."
-
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:609
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:611
 msgid "Options"
 msgstr "الخيارات"
 
-#: ../Source/Func/MediaInfoHelper.cpp:160
-msgid "Overall bitrate: "
-msgstr "معدل البت الاجمالي:"
+#: ../Source/Func/MediaInfoHelper.cpp:165
+msgid "Overall bitrate: %1%"
+msgstr "معدل البت الاجمالي: %1%"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:60
 msgid "Parameters:"
@@ -2692,13 +2574,11 @@ msgid "Password:"
 msgstr "كلمة السر:"
 
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:565
-#: ../Source/Gui/Dialogs/MainDlg.cpp:177 ../Source/Gui/Models/HotkeyList.cpp:84
+#: ../Source/Gui/Dialogs/MainDlg.cpp:178 ../Source/Gui/Models/HotkeyList.cpp:84
 msgid "Paste"
 msgstr "لصق"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
-#, fuzzy
-#| msgid "Paste"
 msgctxt "editor.context_menu.paste"
 msgid "Paste"
 msgstr "لصق"
@@ -2716,23 +2596,23 @@ msgid "Paste a link to shorten it:"
 msgstr "لصق ارتباط مقصر:"
 
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:70
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:468
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:529
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:469
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
 msgid "Pause"
-msgstr ""
+msgstr "الإيقاف"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:138
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:897
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
 msgid "Pixelation"
-msgstr ""
+msgstr "الإخفاء"
 
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:36
-msgid "Please choose period:"
+msgid "Please choose a period:"
 msgstr "الرجاء اختيار الفترة:"
 
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
-msgid "Please enter an URL"
-msgstr ""
+msgid "Please enter a URL"
+msgstr "أدخل رابطًا"
 
 #: ../Source/Func/WtlScriptDialogProvider.cpp:16
 msgid "Please enter the text you see in the image:"
@@ -2740,20 +2620,19 @@ msgstr "الرجاء ادخال النص الذي تراه في الصورة:"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:35
 msgid ""
-"Please note that program needs to be restarted for new language settings to "
-"take affect."
+"Please restart the program for the new language settings to take effect."
 msgstr ""
 "يرجى الملاحظة ان البرنامج يحتاج الى اعادة التشغيل لاعدادات اللغة الجديدة "
 "لتكون نافذة المفعول."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:351
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:355
 #, c-format
-msgid "Please specify authentication settings for '%s' server!"
+msgid "Please specify the authentication settings for the '%s' server!"
 msgstr "الرجاء تحديد اعدادات المصادقة للخادم '%s'!"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:498
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
 msgid "Please wait while your history is being converted..."
-msgstr ""
+msgstr "يرجى الانتظار حتى يتم تحويل تاريخك..."
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:18
 msgid "Port:"
@@ -2761,59 +2640,57 @@ msgstr "المنفذ:"
 
 #: ../Source/Core/Upload/UploadTask.cpp:383
 msgid "Postponed"
-msgstr ""
+msgstr "تم التأجيل"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:41
 msgid "Premium"
-msgstr ""
+msgstr "مميز"
 
 #: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:41
 msgid "Preparing image..."
-msgstr ""
+msgstr "إعداد الصورة..."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:58
-msgid "Preserve metadata (for ex. EXIF)"
-msgstr ""
+msgid "Preserve metadata (e.g. EXIF)"
+msgstr "الاحتفاظ ببيانات الميتا (مثلاً EXIF)"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:20
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:25
 msgid "Preset:"
-msgstr ""
+msgstr "الإعداد المسبق:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1009
 msgid "Pressing this button while holding Shift will close the window."
-msgstr ""
+msgstr "إذا أردت إغلاق النافذة، اضغط على هذا الزر مع الضغط على \"Shift\"."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1053
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1008
 msgid "Pressing this button while holding Shift will not close the window."
-msgstr ""
+msgstr "إذا لم تضغط على هذا الزر مع الضغط على \"Shift\"، فلن تُغلق النافذة."
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:300
 msgid "Preview"
 msgstr "معاينة"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:563
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:564
 msgid "Preview Window"
 msgstr "نافذة المعاينة"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:218
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
+#: ../Source/Gui/Dialogs/MainDlg.cpp:219
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
 msgid "Print..."
 msgstr "طباعة..."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
 msgid "Private key file doesn't exist."
-msgstr ""
+msgstr "لا يوجد ملف المفتاح الخاص."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
 msgid "Private key file:"
-msgstr ""
+msgstr "ملف المفتاح الخاص:"
 
 #: ../Source/Gui/Dialogs/StatusDlg.cpp:76
-#, fuzzy
-#| msgid "Status"
 msgid "Process Status"
-msgstr "مركز"
+msgstr "حالة المعالجة"
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:50
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:190
@@ -2824,17 +2701,14 @@ msgstr "عملية الصور قبل الرفع"
 msgid "Processing folder:"
 msgstr "تجهيز مجلد:"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:641
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:643
 #, c-format
 msgid ""
 "Profile \"%s\" not found.\n"
-"It may be caused by a configuration error or usage of multiple versions of "
-"the application on the same computer."
+"It may be caused by a configuration error or usage of multiple versions of the application on the same computer."
 msgstr ""
-
-#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:329
-msgid "Profile with such name already exists!"
-msgstr "السيرة بهذا الاسم موجود مسبقا!"
+"لم يتم إيجاد الملف \"%s\".\n"
+"قد يكون السبب خطأ في التكوين أو استخدام نسخ متعددة من التطبيق على نفس الجهاز."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:40
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:51
@@ -2846,9 +2720,13 @@ msgstr "الصورة:"
 msgid "Progress:"
 msgstr "التقدم:"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:77 ../Source/Gui/Dialogs/MainDlg.cpp:276
+#: ../Source/Gui/Dialogs/MainDlg.cpp:76 ../Source/Gui/Dialogs/MainDlg.cpp:276
 msgid "Properties"
 msgstr "خصائص"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:20
+msgid "Proxy authentication"
+msgstr "اذن على الوكيل"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:19
 msgid "Proxy type:"
@@ -2866,14 +2744,14 @@ msgstr "نوع الوكيل:"
 msgid "Quality:"
 msgstr "الجودة:"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:244
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:245
 msgid "Queued"
 msgstr "في قائمة الانتظار"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:568
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:569
 #: ../Source/Gui/Models/HotkeyList.cpp:87
-msgid "Quick upload image from clipboard"
-msgstr ""
+msgid "Quickly upload an image from the clipboard"
+msgstr "رفع صورة سريعة من مساحة الذاكرة"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:76
 msgid "Re-upload images"
@@ -2881,21 +2759,21 @@ msgstr "اعادة رفع الصور"
 
 #: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:39
 msgid "Real-time (fastest)"
-msgstr ""
+msgstr "مباشر (أسرع)"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:120
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:335
 msgid "Reason:"
 msgstr "السبب:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1078
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1079
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
 msgid "Record"
-msgstr ""
+msgstr "التسجيل"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:867
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:94
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:823
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
 msgid "Rectangle"
 msgstr "مستطيل"
 
@@ -2905,11 +2783,11 @@ msgstr "الاعادة"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:38
 msgid "Registered user"
-msgstr ""
+msgstr "مستخدم مسجل"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:102
 msgid "Registration URL"
-msgstr ""
+msgstr "رابط التسجيل"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:46
 msgid "Remember file server's settings in wizard"
@@ -2931,23 +2809,19 @@ msgstr "ازالة"
 msgid "Remove Item"
 msgstr "ازالة مادة"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:184
+#: ../Source/Gui/Dialogs/MainDlg.cpp:185
 msgid "Remove all"
 msgstr "ازالة الكل"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:806
-#, fuzzy
-#| msgid "Remove from list"
 msgid "Remove from blacklist"
-msgstr "ازالة من قائمة"
+msgstr "إزالة من القائمة السوداء"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:800
-#, fuzzy
-#| msgid "Remove from list"
 msgid "Remove from favorites"
-msgstr "ازالة من قائمة"
+msgstr "إزالة من المفضلة"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:78
+#: ../Source/Gui/Dialogs/MainDlg.cpp:77
 msgid "Remove from list"
 msgstr "ازالة من قائمة"
 
@@ -2959,10 +2833,18 @@ msgstr "ازالة هذا الحساب من القائمة (وليس من الخ
 msgid "Resize mode:"
 msgstr "نمط التحجيم:"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:473
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:529
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:474
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
 msgid "Resume"
-msgstr ""
+msgstr "استئناف"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:16
+msgid "Retries per action:"
+msgstr "عدد مرات اعادة المحاولة لكل عمل:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:15
+msgid "Retries per file:"
+msgstr "عدد محاولات التكرار لكل ملف:"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:98
 msgid "Retrieve thumbnails from the Internet"
@@ -2970,7 +2852,7 @@ msgstr "استرداد الصور المصغرة من الانترنت"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:268
 msgid "Retry"
-msgstr ""
+msgstr "إعادة المحاولة"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:77
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333 ../Source/Gui/Win7JumpList.cpp:211
@@ -2982,75 +2864,75 @@ msgid "Reupload images"
 msgstr "اعادة رفع الصور"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:86
-msgid "Reuploading images in the text with preserving it's original markup"
+msgid "Reupload images in the text while preserving the original markup"
 msgstr "اعادة رفع الصور في النص مع الحفاظ على انها علامات الاصلي"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+msgid "Right"
+msgstr "يمين"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:33
 msgid "Right button click:"
 msgstr "انقر فوق الزر الايمن:"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
-#, fuzzy
-#| msgid "Right button click:"
 msgid "Right to left"
-msgstr "انقر فوق الزر الايمن:"
+msgstr "من اليمين إلى اليسار"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2082
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1839
 msgid "Rotate clockwise (90°)"
-msgstr ""
+msgstr "الدوران إلى اليمين (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2083
-msgid "Rotate counter clockwise (-90°)"
-msgstr ""
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1840
+msgid "Rotate counterclockwise (-90°)"
+msgstr "الدوران إلى اليسار (-90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1096
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 msgid "Rotate or flip"
-msgstr ""
+msgstr "الدوران أو التحويل"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:287
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:115
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:824
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:839
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:166
 msgid "Rounded rectangle"
 msgstr "مستطيل مستدير الزوايا"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:215
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:219
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
 msgid "Rounding radius"
 msgstr "نصف القطر المدور"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
 msgid "SFTP"
-msgstr ""
+msgstr "SFTP"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:70
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:92
 msgid "Same format as image"
 msgstr "نفس شكل الصورة"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:738
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
+#: ../Source/Gui/Dialogs/MainDlg.cpp:776
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
 msgid "Save"
 msgstr "حفظ"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
-#, fuzzy, c-format
-#| msgid "Save as"
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#, c-format
 msgid "Save (%s)"
-msgstr "حفظ باسم"
+msgstr "حفظ (%s)"
 
-#: ../Source/Gui/Dialogs/LogoSettings.cpp:390
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:394
 msgid "Save Profile"
 msgstr "حفظ السيرة"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1056
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
 #, c-format
 msgid "Save and close (%s)"
-msgstr ""
+msgstr "حفظ ثم إغلاق (%s)"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:230
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:923
+#: ../Source/Gui/Dialogs/MainDlg.cpp:231
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:879
 msgid "Save as..."
 msgstr "حفظ باسم..."
 
@@ -3058,25 +2940,21 @@ msgstr "حفظ باسم..."
 msgid "Save as:"
 msgstr "حفظ باسم:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1520
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1428
 msgid "Save changes?"
 msgstr "هل تريد حفظ التغييرات؟"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:181
-#, fuzzy
-#| msgid "Save Profile"
 msgid "Save log file"
-msgstr "حفظ السيرة"
+msgstr "حفظ ملف السجل"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:26
-#, fuzzy
-#| msgid "Save Profile"
 msgid "Save to file"
-msgstr "حفظ السيرة"
+msgstr "حفظ إلى ملف"
 
-#: ../Source/Func/ImageGenerator.cpp:117
+#: ../Source/Func/ImageGenerator.cpp:116
 msgid "Saving image..."
-msgstr ""
+msgstr "يتم حفظ الصورة..."
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:44
 msgid "Saving parameters"
@@ -3096,91 +2974,68 @@ msgctxt "settings.menu"
 msgid "Screen Capture"
 msgstr "التقاط الشاشة"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:116
-#, fuzzy
-#| msgid "Screenshot Action"
-msgid "Screen Recoding"
-msgstr "عمل لقطة للشاشة"
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:115
+msgid "Screen Recording"
+msgstr "تسجيل الشاشة"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:212
-#, fuzzy
-#| msgid "Screenshot Action"
 msgctxt "settings.menu"
 msgid "Screen Recording"
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:80
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Screen Recording (cancel)"
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة (إلغاء)"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:79
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Screen Recording (pause)"
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة (إيقاف)"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:77
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Screen Recording (start)"
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة (بدء)"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:78
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Screen Recording (stop)"
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة (إيقاف)"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:76
-#, fuzzy
-#| msgid "Screenshot Action"
 msgid "Screen Recording Window"
-msgstr "عمل لقطة للشاشة"
+msgstr "نافذة تسجيل الشاشة"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:656
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337 ../Source/Gui/Win7JumpList.cpp:267
-#, fuzzy
-#| msgid "Screenshot Action"
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
-msgstr "عمل لقطة للشاشة"
+msgstr "تسجيل الشاشة..."
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:117
-#, fuzzy, c-format
-#| msgid "Screenshot Action"
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:116
+#, c-format
 msgid "Screen recording backend: %s"
-msgstr "عمل لقطة للشاشة"
+msgstr "الخلفية لتسجيل الشاشة: %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:573
-#: ../Source/Gui/Dialogs/MainDlg.cpp:76 ../Source/Gui/Models/HotkeyList.cpp:68
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
+#: ../Source/Gui/Dialogs/MainDlg.cpp:75 ../Source/Gui/Models/HotkeyList.cpp:68
 msgid "Screenshot"
 msgstr "لقطة للشاشة"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:649
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:650
 msgid "Screenshot Action"
 msgstr "عمل لقطة للشاشة"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2534
-#, fuzzy
-#| msgid "Screenshot was saved to clipboard."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2537
 msgid "Screenshot has been copied to the clipboard."
-msgstr "تم حفظ لقطة للشاشة الى الحافظة."
+msgstr "تم نسخ الصورة إلى الحافظة."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2532
-#, fuzzy
-#| msgid "Screenshot was saved to clipboard."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2535
 msgid "Screenshot has been saved and copied to the clipboard."
-msgstr "تم حفظ لقطة للشاشة الى الحافظة."
+msgstr "تم حفظ الصورة ونسخها إلى الحافظة."
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2536
-#, fuzzy
-#| msgid "Settings have been saved."
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2539
 msgid "Screenshot has been saved."
-msgstr "تم حفظ الاعدادات."
+msgstr "تم حفظ الصورة."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1030
 msgid "Screenshot was uploaded"
 msgstr "تم رفع لقطة للشاشة"
 
@@ -3188,105 +3043,95 @@ msgstr "تم رفع لقطة للشاشة"
 msgid "Screenshot..."
 msgstr "لقطة..."
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:52
-msgid "Script: "
-msgstr ""
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:55
+msgid "Script: %1%"
+msgstr "السكريبت: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:272
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:53
 msgid "Search by image"
-msgstr ""
+msgstr "البحث بالصورة"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:93
 msgctxt "server_information.server_type"
 msgid "Search by image"
-msgstr ""
+msgstr "البحث بالصورة"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:955
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:911
 #, c-format
 msgid "Search by image (%s)"
-msgstr ""
+msgstr "البحث بالصورة (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Search on %1% (%2%)"
-msgstr ""
+msgstr "البحث في %1% (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Search on %1% and close (%2%)"
-msgstr ""
+msgstr "البحث في %1% ثم الإغلاق (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1083
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1434
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1342
 #, c-format
 msgid "Search on %s"
-msgstr ""
+msgstr "البحث في %s"
 
 #: ../Source/Gui/Dialogs/FolderAddDlg.cpp:31
 msgid "Searching for picture files..."
 msgstr "البحث عن ملفات الصورة..."
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
-#, fuzzy
-#| msgid "Select action:"
-msgid "Secured connection:"
-msgstr "حدد الاجراء:"
+msgid "Secure connection:"
+msgstr "الاتصال المُحمي:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:450
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
 msgid "Seek to keyframes only"
-msgstr ""
+msgstr "الانتقال إلى أطر مفتاحية فقط"
 
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
-#, fuzzy
-#| msgid "Select folder"
 msgid "Select All"
-msgstr "حدد المجلد"
+msgstr "اختيار كل شيء"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:335
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
 msgid "Select Region..."
-msgstr ""
+msgstr "اختيار المنطقة..."
 
 #: ../Source/Gui/Controls/HyperLinkControlAccessible.cpp:87
-#, fuzzy
-#| msgid "Select action:"
 msgid "Select action:"
-msgstr "حدد الاجراء:"
+msgstr "اختيار الإجراء:"
 
 #: ../Source/Gui/Dialogs/LogWindow.cpp:133
 msgid "Select all"
-msgstr ""
+msgstr "اختيار كل شيء"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:379
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:233
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:155
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:145
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:180
 msgid "Select folder"
 msgstr "حدد المجلد"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1685
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1584
 msgid "Select region"
 msgstr "حدد المنطقة"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:424
-#, fuzzy
-#| msgid "Select region"
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:422
 msgid "Select region..."
-msgstr "حدد المنطقة"
+msgstr "اختيار المنطقة..."
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:425
-#, fuzzy
-#| msgid "Select..."
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:423
 msgid "Select window..."
-msgstr "تحديد..."
+msgstr "اختيار النافذة..."
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:59
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:58
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:62
 msgid "Select..."
 msgstr "تحديد..."
 
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:99
 #, c-format
 msgid "Selected server: %s"
-msgstr ""
+msgstr "الخادم المُختار: %s"
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
 msgid "Separate frames"
@@ -3294,8 +3139,7 @@ msgstr "إطارات منفصلة"
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
 #: ../Source/Gui/Controls/ServerListView.cpp:33
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:117
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:172
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:173
 msgid "Server"
 msgstr "خادم"
 
@@ -3307,33 +3151,35 @@ msgstr "خادم [: المنفذ]:"
 msgid "Server and authentication settings"
 msgstr "الخادم و اعدادات التوثيق"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:68
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
 msgid "Server for other file types"
 msgstr "خادم لانواع الملفات الاخرى"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:987
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
 msgid "Server for quick screenshot uploading"
 msgstr "الخادم لرفع لقطة سريعة"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:99
 msgid "Server for temporary images"
-msgstr ""
+msgstr "الخادم لصور المؤقتة"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:87
 msgid "Server for uploading from Explorer's context menu"
 msgstr "الخادم للرفع من قائمة السياق في مستكشف"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:99
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:68
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
 msgid "Server for uploading images"
 msgstr "الخادم لرفع الصور"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:187
-#, fuzzy
-#| msgid "Enter account information"
 msgid "Server information"
-msgstr "ادخل معلومات الحساب"
+msgstr "معلومات الخادم"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+msgid "Server name cannot be empty"
+msgstr "لا يمكن ان يكون اسم الخادم فارغ"
 
 #: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
 msgid "Server name:"
@@ -3341,14 +3187,14 @@ msgstr "اسم الخادم:"
 
 #: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:97
 msgid "Server not chosen"
-msgstr ""
+msgstr "لم يُختار خادم"
 
 #: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
 msgid "Server settings"
 msgstr "اعدادات الالخادم"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:802
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1040
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:806
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1044
 msgid "Server settings..."
 msgstr "اعدادات الخادم..."
 
@@ -3361,23 +3207,18 @@ msgid "Server to host your images"
 msgstr "خادم لاستضافة صورك"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:95
-#, fuzzy
-#| msgid "Server: "
 msgctxt "server_information.server_type"
 msgid "Server type"
-msgstr "خادم:"
+msgstr "نوع الخادم"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
 msgid "Server type:"
-msgstr ""
+msgstr "نوع الخادم:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
-msgid "Server's name cannot be empty"
-msgstr "لا يمكن ان يكون اسم الخادم فارغ"
-
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:47
-msgid "Server: "
-msgstr "خادم:"
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:50
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:119
+msgid "Server: %1%"
+msgstr "خادم: %1%"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:207
 msgctxt "settings.menu"
@@ -3388,10 +3229,10 @@ msgstr "خوادم"
 msgid "Session total:"
 msgstr "مجموع الجلسات:"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:192
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:668
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:195
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2873
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2877
 #: ../Source/Gui/Models/HotkeyList.cpp:83
 msgid "Settings"
 msgstr "الاعدادات"
@@ -3408,11 +3249,15 @@ msgstr "تم حفظ الاعدادات."
 msgid "Settings..."
 msgstr "الاعدادات..."
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
+msgid "Shape"
+msgstr "الشكل"
+
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:50
 msgid "Shell context menu integration"
 msgstr "تكامل قائمة سياق شل"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:948
 msgid "Short URL"
 msgstr "رابط قصير"
 
@@ -3420,12 +3265,12 @@ msgstr "رابط قصير"
 msgid "Shorten"
 msgstr "تقصير"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:376
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:377
 msgid "Shorten URL"
 msgstr "تقصير الرابط"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:374
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1230
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:375
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1234
 #, c-format
 msgid "Shorten URL using %s"
 msgstr "تقصير الرابط باستخدام %s"
@@ -3434,13 +3279,11 @@ msgstr "تقصير الرابط باستخدام %s"
 msgid "Shorten URLs"
 msgstr "اختصار عناوين المواقع"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:660
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 #: ../Source/Gui/Models/HotkeyList.cpp:88
-#, fuzzy
-#| msgid "Shorten a link"
 msgid "Shorten a Link"
-msgstr "اختصار الرابط"
+msgstr "تقصير رابط"
 
 #: ../Source/Gui/Models/HotkeyList.cpp:89
 msgid "Shorten a link from the clipboard"
@@ -3453,7 +3296,7 @@ msgstr "تقصير الرابط \"%s\" باستخدام %s"
 
 #: ../Source/Gui/Models/UploadListModel.cpp:176
 msgid "Shortening link..."
-msgstr ""
+msgstr "تقصير الرابط..."
 
 #: ../Source/Gui/Win7JumpList.cpp:235
 msgid "Shot of Selected Region..."
@@ -3461,46 +3304,42 @@ msgstr "لقطة لمنطقة محددة..."
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:37
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:87
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2885
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
 msgid "Show Error Log"
 msgstr "اظهار سجل اغلاخطا"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
-msgid "Show automatically log window in case of error"
-msgstr "اظهار نافذة سجل الاخطا تلقائيا في حالة حدوث خطا"
-
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:694
-#, fuzzy
-#| msgid "Add to the list"
 msgid "Show favorites only"
-msgstr "اضافة الى قائمة"
+msgstr "إظهار المفضلات فقط"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:209
+#: ../Source/Gui/Dialogs/MainDlg.cpp:210
 msgid "Show in default viewer"
 msgstr "اظهار الافتراضي في العارض"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
-msgstr ""
+msgstr "عرض السجل لهذا الملف"
 
-#: ../Source/Gui/Dialogs/GeneralSettings.cpp:46
-msgid "Show preview for video files in file list"
-msgstr ""
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:235
+msgid "Show options"
+msgstr "عرض الخيارات"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
 #: ../Source/Gui/Models/HotkeyList.cpp:81
-#, fuzzy
-#| msgid "Show program's window"
 msgid "Show program window"
-msgstr "اظهار نافذة البرنامج"
+msgstr "إظهار نافذة البرنامج"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:666
 msgid "Show results of last upload"
 msgstr "اظهار النتائج من اخر رفع"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:28
 msgid "Show tray icon"
 msgstr "اظهار ابقونة العلبة"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:46
+msgid "Show video previews in the file list"
+msgstr "إظهار ملخص الملفات الفيديو في قائمة الملفات"
 
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:61
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:350
@@ -3510,26 +3349,24 @@ msgstr "تسجيل الدخول..."
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:22
 msgid "Size"
-msgstr ""
+msgstr "الحجم"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:23
 msgid "Skip all"
-msgstr ""
+msgstr "الإهمال الكل"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:59
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:199
 msgid "Skip animated"
-msgstr ""
+msgstr "الإهمال المتحرك"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:45
-msgid "Skip image processing step if the image has right parameters"
+msgid "Skip image processing if the image already meets the requirements"
 msgstr "تخطي خطوة معالجة الصورة اذا كان المعلمات صحيحة للصورة"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:22
-#, fuzzy
-#| msgid "not selected"
 msgid "Skip selected"
-msgstr "غير محدد"
+msgstr "الإهمال المختار"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:84
 msgid "Source URL (optional):"
@@ -3539,39 +3376,37 @@ msgstr "رابط المصدر (اختياري):"
 msgid "Source code"
 msgstr "كود المصدر"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:703
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:707
 msgid "Specify account..."
 msgstr "تحديد حساب..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1110
 msgid "Speech balloon"
-msgstr ""
+msgstr "فقاعة كلام"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:92
 msgid "Start"
-msgstr ""
+msgstr "البدء"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:275
-#, fuzzy
-#| msgid "Screenshot Action"
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
-msgstr "عمل لقطة للشاشة"
+msgstr "بدء التسجيل"
 
 #: ../Source/Core/Upload/FileQueueUploaderPrivate.cpp:396
 msgid "Starting upload"
-msgstr ""
+msgstr "بدء الرفع"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:61
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:72
 msgid "Status"
 msgstr "مركز"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
 msgid "Step"
-msgstr ""
+msgstr "الخطوة"
 
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:474
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:479
 #: ../Source/Gui/Dialogs/StatusDlg.cpp:81
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:722
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
@@ -3585,12 +3420,12 @@ msgstr "ايقاف الرفع"
 
 #: ../Source/Core/Upload/UploadTask.cpp:371
 msgid "Stopped"
-msgstr ""
+msgstr "تم التوقف"
 
 #: ../Source/Gui/Controls/ServerListView.cpp:35
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:151
 msgid "Storage time"
-msgstr ""
+msgstr "مدة التخزين"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
 msgid "Stretch"
@@ -3602,37 +3437,33 @@ msgstr "تمدد"
 msgid "Stroke color:"
 msgstr "لون الحد:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:267
-msgid "Subtitles: "
-msgstr "العناوين الثانوية:"
+#: ../Source/Func/MediaInfoHelper.cpp:268
+msgid "Subtitles: %1%"
+msgstr "العناوين الثانوية: %1%"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
 msgid "Success"
-msgstr ""
+msgstr "النجاح"
 
 #: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:54
 msgid "Summary"
-msgstr ""
+msgstr "الملخص"
 
 #: ../Source/Gui/Dialogs/NewFolderDlg.cpp:35
 msgid "Summary:"
 msgstr "موجز:"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:153
-#, fuzzy
-#| msgid "Filename format:"
 msgid "Supported file formats"
-msgstr "تنسيق اسم الملف:"
+msgstr "التنسيقات المدعومة"
 
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:85
-#, fuzzy
-#| msgid "Frame color:"
 msgid "Swap colors"
-msgstr "لون الاطار:"
+msgstr "تبديل الألوان"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:689
 msgid "Table"
-msgstr ""
+msgstr "الجدول"
 
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:121
 msgid "Table of clickable thumbnails"
@@ -3640,14 +3471,14 @@ msgstr "جدول المصغرات قابلة للنقر"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
 msgid "Test connection"
-msgstr ""
+msgstr "اختبار الاتصال"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
 msgid "Test failed"
-msgstr ""
+msgstr "فشل الاختبار"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1151
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
 msgid "Text"
 msgstr "نص"
 
@@ -3659,42 +3490,31 @@ msgstr "خيارات النص"
 msgid "Text Settings:"
 msgstr "اعدادات النص:"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:50
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
-#, fuzzy
-#| msgid "Text color:"
 msgid "Text color"
-msgstr "لون النص:"
+msgstr "لون النص"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:54
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:45
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:58
 msgid "Text color:"
 msgstr "لون النص:"
 
-#: ../Source/Gui/Dialogs/InputDialog.cpp:91
-msgid "Text contains forbidden characters!"
-msgstr ""
-
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
-#, fuzzy
-#| msgid "Text position:"
 msgid "Text direction"
-msgstr "موقع النص:"
+msgstr "اتجاه النص"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:94
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:97
 #: ../Source/Gui/Dialogs/LogWindow.cpp:180
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:177
-#, fuzzy
-#| msgid "Video files"
 msgid "Text files"
-msgstr "ملفات الفيديو"
+msgstr "الملفات النصية"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:89
-#, fuzzy
-#| msgid "Text position:"
 msgctxt "server_information.server_type"
 msgid "Text hosting"
-msgstr "موقع النص:"
+msgstr "مواقع النص"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:52
 msgid "Text on image"
@@ -3716,65 +3536,113 @@ msgstr "شكرا لاصحاب المكتبات مفتوحة المصدر الت�
 msgid "Thanks to:"
 msgstr "شكرا لــ:"
 
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
+msgid "The download URL will look like this:"
+msgstr "الرابط للتنزيل سوف تبدو مثل:"
+
 #: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:245
-#, fuzzy, c-format
-#| msgid "Download URL cannot be empty."
+#, c-format
 msgid "The field '%s' cannot be empty."
-msgstr "لا يمكن تنزيل رابط فارغ"
+msgstr "الحقل '%s' لا يمكن أن يكون فارغًا."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:855
-#, fuzzy
-#| msgid "Server's name cannot be empty"
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:102
+#, c-format
+msgid "The file exceeds the size limit for the \"%s\" server (%s)."
+msgstr "الملف تجاوز حد حجم الملف \"%s\" الالخادم (%s)."
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:191
+#, c-format
+msgid ""
+"The file is not an image.\n"
+"URL: %s\n"
+"MIME type: %s"
+msgstr ""
+"الملف ليس صورة.\n"
+"الرابط: %s\n"
+"نوع MIME: %s"
+
+#: ../Source/Core/Utils/StringUtils.cpp:283
 msgid "The file name cannot be empty."
-msgstr "لا يمكن ان يكون اسم الخادم فارغ"
+msgstr "اسم الملف لا يمكن أن يكون فارغًا."
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:859
-#, fuzzy
-#| msgid "File name cannot contains forbidden characters!"
+#: ../Source/Core/Utils/StringUtils.cpp:298
+msgid "The file name cannot begin or end with a space, or end with a period."
+msgstr "لا يمكن أن يبدأ أو ينتهي اسم الملف بمسافة، أو ينتهي بفواصل."
+
+#: ../Source/Core/Utils/StringUtils.cpp:288
+#: ../Source/Core/Utils/StringUtils.cpp:293
+#: ../Source/Gui/Dialogs/InputDialog.cpp:86
+#: ../Source/Gui/Dialogs/MainDlg.cpp:896
 msgid "The file name contains forbidden characters."
-msgstr "لا يمكن ان يحتوي اسم الملف على احرف محرمة!"
+msgstr "اسم الملف يحتوي على أحرف ممنوعة."
+
+#: ../Source/Core/Utils/StringUtils.cpp:314
+msgid "The file name is reserved by the operating system."
+msgstr "اسم الملف مُحتفظ به من قبل نظام التشغيل."
+
+#: ../Source/Core/Utils/StringUtils.cpp:319
+msgid "The file name is too long. Maximum length is 255 bytes in UTF-8."
+msgstr "اسم الملف طويل جدًا. الحد الأقصى هو 255 بايت في UTF-8"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:161
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:118
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:103
-#, fuzzy
-#| msgid "Server's name cannot be empty"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:106
 msgid "The filename template cannot be empty!"
-msgstr "لا يمكن ان يكون اسم الخادم فارغ"
+msgstr "نموذج اسم الملف لا يمكن أن يكون فارغًا!"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:165
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:122
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:107
-#, fuzzy
-#| msgid "File name cannot contains forbidden characters!"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:110
 msgid "The filename template contains forbidden characters!"
-msgstr "لا يمكن ان يحتوي اسم الملف على احرف محرمة!"
+msgstr "نموذج اسم الملف يحتوي على أحرف ممنوعة!"
 
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:202
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:306
+msgid ""
+"The image editor does not support animated images. Editing this file will "
+"remove the animation. Do you want to continue?"
+msgstr ""
+"لا يمكن لمحر الصورة التعامل مع الصور المتحركة. إذا قمت بتحرير هذا الملف، "
+"سينتهي الحركة. هل ترغب في المتابعة؟"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:450
+msgid ""
+"The limit of monitored external editors has been reached. Changes made in "
+"this editor will not be tracked."
+msgstr ""
+"بلغ عدد المحررات الخارجية المراقبة الحد الأقصى. لن تُراقَب التغييرات التي "
+"تُجريها في هذا المحرر."
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:203
 msgid "The short link has been copied to the clipboard!"
 msgstr "الارتباط القصير نسخ الى الحافظة!"
 
-#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:21
-#, fuzzy
-#| msgid "File \"%s\" is beeing uploaded to server %s.."
-msgid "These files cannot be uploaded to chosen servers:"
-msgstr "الملف \"%s\" بيينغ رفعها الى الخادم %s..."
+#: ../Source/Core/Upload/DefaultUploadEngine.cpp:76
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:395
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:420
+msgid "The user cancelled the operation."
+msgstr "تم إلغاء العملية من قبل المستخدم."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:200
-msgid "This means that the thumbnail will be created by site, not the program."
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
+msgid "The user cancelled the upload."
+msgstr "تم الغاء رفع الملف من قبل المستخدم."
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:21
+msgid "These files cannot be uploaded to the selected servers:"
+msgstr "لا يمكن رفع هذه الملفات إلى الخوادم المختارة:"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:202
+msgid ""
+"This means that the website will create the thumbnail instead of the program."
 msgstr "وهذا يعني انه سيتم انشاء صورة مصغرة من الموقع، وليس برنامج."
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1075
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1079
 msgid "This server doesn't have any settings."
-msgstr ""
+msgstr "لا توجد إعدادات على هذا الخادم."
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:23
 msgid "Thread"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:17
-msgid "Threads number:"
-msgstr "عدد مؤشرات الترابط:"
+msgstr "المحادثة"
 
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:73
 msgid "Thumbnail"
@@ -3793,18 +3661,18 @@ msgstr "الاعداد المسبق للصورة المصغرة:"
 msgid "Thumbnail settings"
 msgstr "اعدادات الصورة المصغرة"
 
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:195
+msgid "Thumbnail size:"
+msgstr "أبعاد الصورة المصغرة:"
+
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:49
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:63
 msgid "Thumbnail text:"
 msgstr "نص الصورة المصغرة:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:48
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:52
 msgid "Thumbnail width:"
 msgstr "عرض الصور المصغرة:"
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:195
-msgid "Thumbnail's size:"
-msgstr ""
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:191
 msgid "Thumbnails"
@@ -3816,18 +3684,16 @@ msgid "Thumbnails"
 msgstr "صور مصغرة"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:24
-#, fuzzy
-#| msgid "Timeout:"
 msgid "Time"
-msgstr "المهلة:"
+msgstr "الوقت"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:95
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:94
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:51
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:35
 msgid "Timeout:"
 msgstr "المهلة:"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:47
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:48
 msgid "To all"
 msgstr "للكل"
 
@@ -3850,6 +3716,10 @@ msgstr "الزاوية اليمنى العليا"
 msgid "Total size:"
 msgstr "الحجم الاجمالي:"
 
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+msgid "Total width:"
+msgstr "العرض الكلي:"
+
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:99
 msgid "Translators:"
 msgstr "المترجمين:"
@@ -3865,103 +3735,99 @@ msgstr "ايقونة علبة قائمة السياق"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:25
 msgid "Type"
-msgstr ""
+msgstr "النوع"
 
-#: ../Source/ImageEditor/Gui/Toolbar.cpp:275
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:44
 msgid "Type of arrow"
-msgstr ""
+msgstr "نوع المُشير"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
-msgid "URL for downloading will look like:"
-msgstr "الرابط للتنزيل سوف تبدو مثل:"
-
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
-msgid "URL for downloading:"
-msgstr "الرابط لتنزيلة:"
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:55
+msgid "URL Shortener"
+msgstr "رابط مختصر"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:91
-#, fuzzy
-#| msgid "URL shortening server"
 msgctxt "server_information.server_type"
 msgid "URL shortening"
-msgstr "رابط خادم قصير"
+msgstr "اختصار رابط الموقع"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:111
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:86
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:1145
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1149
 msgid "URL shortening server"
 msgstr "رابط خادم قصير"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:92
 msgid "URL:"
-msgstr ""
+msgstr "الرابط:"
 
 #: ../Source/Gui/Controls/MyImage.cpp:171
-#: ../Source/Gui/Controls/ThumbsView.cpp:344
+#: ../Source/Gui/Controls/ThumbsView.cpp:328
 msgid "Unable to load picture"
 msgstr "غير قادر على  رفع الصورة"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2501
-msgid "Unable to make screenshot!"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
 msgid "Unable to shorten the link..."
 msgstr "غير قادر على تقصير الارتباط..."
 
-#: ../Source/Func/UpdatePackage.cpp:410
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2504
+msgid "Unable to take a screenshot!"
+msgstr "لا يمكن إنشاء صورة الشاشة!"
+
+#: ../Source/Func/UpdatePackage.cpp:419
 #, c-format
 msgid "Unable to unpack archive %s"
-msgstr ""
+msgstr "لا يمكن فك الملف المضغوط %s"
 
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:305
 msgid "Underline"
-msgstr ""
+msgstr "الخط المُسَطَّر"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1178
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
 #: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
 msgid "Undo"
 msgstr "تراجع"
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:231
+msgid "Undock options"
+msgstr "فصل لوحة الخيارات"
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:154
 msgctxt "server_information.file_formats"
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:139
 msgctxt "server_information.max_file_size"
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:17
 msgctxt "server_information.storage_time"
 msgid "Unknown"
-msgstr ""
+msgstr "غير معروف"
 
 #: ../Source/Core/Upload/UploadTask.cpp:390
 msgid "Unknown status"
-msgstr ""
+msgstr "حالة غير معروفة"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:141
 msgctxt "server_information.max_file_size"
 msgid "Unlimited"
-msgstr ""
+msgstr "غير محدود"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:20
 msgctxt "server_information.storage_time"
 msgid "Unlimited"
-msgstr ""
+msgstr "غير محدود"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:212
-msgid "Update components"
-msgstr ""
-
-#: ../Source/Func/UpdatePackage.cpp:427
+#: ../Source/Func/UpdatePackage.cpp:436
 #, c-format
-msgid "Update finished. Updated %d of %d files "
+msgid "Update complete. Updated %d of %d files."
 msgstr "تم الانتهاء من التحديث. تحديث %d من %d ملفات"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:213
+msgid "Update components"
+msgstr "تحديث المكونات"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:23
 msgid "Upload Buffer Size:"
@@ -3975,16 +3841,20 @@ msgstr "تاريخ الرفع"
 msgid "Upload Images"
 msgstr "رفع الصور"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:73
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
+msgid "Upload complete."
+msgstr "وقد تم الانتهاء من الرفع"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:76
 msgid "Upload failed! (retry limit reached)"
 msgstr "فشلت عملية النقل! (تم الوصول الى حد اعادة المحاولة)"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:71
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:74
 #, c-format
 msgid "Upload failed. Another retry (%d)..."
 msgstr "فشلت عملية الرفع اعادة المحاولة مرة اخرى(%d)..."
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:256
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:260
 #: ../Source/Gui/Dialogs/FloatingWindow.cpp:547
 #: ../Source/Gui/Models/HotkeyList.cpp:65
 msgid "Upload files"
@@ -3995,12 +3865,12 @@ msgstr "رفع ملفات"
 msgid "Upload folder"
 msgstr "رفع مجلد"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:255
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:259
 #: ../Source/Gui/Models/HotkeyList.cpp:64
 msgid "Upload images"
 msgstr "رفع الصور"
 
-#: ../Source/Core/Settings/WtlGuiSettings.cpp:257
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:261
 msgid "Upload images only"
 msgstr "رفع الصور فقط"
 
@@ -4014,39 +3884,29 @@ msgstr "نتائج الرفع"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:24
 msgid "Upload speed limit per thread:"
-msgstr ""
+msgstr "الحد الأقصى لسرعة التحميل لكل خيط:"
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:126
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2147
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1904
 #, c-format
 msgid "Upload to %s"
 msgstr "رفع الى %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:629
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:2144
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:630
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1901
 msgid "Upload to Web"
 msgstr "رفع الى شبكة الانترنت"
 
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:333
-#, c-format
-msgid ""
-"Upload to server '%s' is impossible without account.\n"
-"You should sign Up on this server and specify your account details in "
-"program settings."
-msgstr ""
-"رفع الى الخادم '%s' من المستحيل بدون حساب.\n"
-"  يجب ان توقع على هذا الخادم وتحدد تفاصيل حسابك  في اعدادات البرنامج."
-
-#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:554
-msgid "Uploaded images: "
-msgstr "الصور المرفوعة:"
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:562
+msgid "Uploaded images: %1%, downloaded: %2%/%3%"
+msgstr "الصور المُرفعَة: %1%, المُتَحَمَّلة: %2%/%3%"
 
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:215
 msgctxt "settings.menu"
 msgid "Uploading"
 msgstr "الرفع"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1024
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1026
 msgid "Uploading Files to Server"
 msgstr "رافع الملف على الخادم"
 
@@ -4054,53 +3914,46 @@ msgstr "رافع الملف على الخادم"
 msgid "Uploading errors"
 msgstr "اخطاء الرفع"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:880
-#, fuzzy
-#| msgid "Sending file to server..."
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:881
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
-msgstr "ارسال ملف الى الخادم ..."
-
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
-msgid "Uploading has been finished."
-msgstr "وقد تم الانتهاء من الرفع"
+msgstr "يتم تحميل الملف \"%1%\" إلى الخادم \"%2%\"..."
 
 #: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:78
 msgid "Uploading image..."
-msgstr ""
+msgstr "يتم تحميل الصورة..."
 
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:19
-#, fuzzy
-#| msgid "Uploading errors"
 msgid "Uploading initiated from tray"
-msgstr "اخطاء الرفع"
+msgstr "تم بدء التحميل من الشريط"
 
-#: ../Source/Func/DefaultUploadErrorHandler.cpp:77
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:80
 msgid "Uploading module"
 msgstr "نقل الوحدة النمطية"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:884
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:885
 msgid "Uploading screenshot"
 msgstr "رفع الصورة"
 
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:55
-msgid "Url Shortener"
-msgstr "رابط مختصر"
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:335
+#, c-format
+msgid ""
+"Uploading to the server '%s' requires an account.\n"
+"Sign up on the server and enter your account details in the program settings."
+msgstr ""
+"رفع الى الخادم '%s' من المستحيل بدون حساب.\n"
+"  يجب ان توقع على هذا الخادم وتحدد تفاصيل حسابك  في اعدادات البرنامج."
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:57
 msgid "Use default thumbnail settings"
 msgstr "استخدام اعدادات المصغرة الافتراضية"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:384
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:385
 msgid "Use direct links"
 msgstr "استخدم الروابط المباشرة"
 
-#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:51
-msgid "Use old method of rectangular area selection"
-msgstr "استخدام الطريقة القديمة لتحديد منطقة مستطيلة"
-
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:14
 msgid "Use provided proxy:"
-msgstr ""
+msgstr "استخدام البروكسي المُقدَّم:"
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:54
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:194
@@ -4109,29 +3962,30 @@ msgstr "استخدام خادم المصغرات"
 
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:15
 msgid "Use system proxy settings"
-msgstr ""
+msgstr "استخدام إعدادات البروكسي النظامي"
 
-#: ../Source/Gui/Dialogs/ResultsPanel.cpp:397
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:398
 msgid "Use template"
 msgstr "استخدام قالب"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:51
+msgid "Use the old method for selecting a rectangular area"
+msgstr "استخدام الطريقة القديمة لتحديد منطقة مستطيلة"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:89
 msgid "User name"
 msgstr "اسم المستخدم"
 
-#: ../Source/Gui/Controls/ThumbsView.cpp:407
+#: ../Source/Gui/Controls/ThumbsView.cpp:386
 #, c-format
 msgid "VIDEO %s"
-msgstr ""
+msgstr "فيديو %s"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
 msgid "Vertical interval:"
 msgstr "فاصل عمودي:"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:148
-#, fuzzy
-#| msgctxt "settings.menu"
-#| msgid "Video"
 msgctxt "serverlist.servertype"
 msgid "Video"
 msgstr "فيديو"
@@ -4141,50 +3995,48 @@ msgctxt "settings.menu"
 msgid "Video"
 msgstr "فيديو"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:446
-#, fuzzy
-#| msgid "Video: "
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:448
 msgid "Video backend"
-msgstr "فديو:"
+msgstr "مُعالج الفيديو"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:15
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:20
-#, fuzzy
-#| msgid "Video: "
 msgid "Video codec:"
-msgstr "فديو:"
+msgstr "مُعالج الفيديو:"
 
-#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:331
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:1790
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2080
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2109
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1793
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2083
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2112
 msgid "Video files"
 msgstr "ملفات الفيديو"
 
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:425
+msgid "Video frame extraction is complete."
+msgstr "تم الانتهاء من استخراج اطارات الفيديو."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:279
+msgid "Video frame extraction was stopped by the user."
+msgstr "تم ايقاف استخراج اطارات الفيديو من قبل المستخدم."
+
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:88
-#, fuzzy
-#| msgid "By height"
 msgctxt "server_information.server_type"
 msgid "Video hosting"
-msgstr "حسب الارتفاع"
+msgstr "مُضيف الفيديو"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:20
-#, fuzzy
-#| msgid "Processing folder:"
 msgid "Video recordings folder:"
-msgstr "تجهيز مجلد:"
+msgstr "مجلد تسجيل الفيديو:"
 
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:19
-#, fuzzy
-#| msgid "Video: "
 msgid "Video source:"
-msgstr "فديو:"
+msgstr "مصدر الفيديو:"
 
-#: ../Source/Func/MediaInfoHelper.cpp:167
-msgid "Video: "
-msgstr "فديو:"
+#: ../Source/Func/MediaInfoHelper.cpp:220
+msgid "Video: %1%"
+msgstr "فديو: %1%"
 
-#: ../Source/Gui/Dialogs/MainDlg.cpp:206
+#: ../Source/Gui/Dialogs/MainDlg.cpp:207
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:266
 msgid "View"
 msgstr "عرض"
@@ -4193,31 +4045,27 @@ msgstr "عرض"
 msgid "View BBCode/HTML codes"
 msgstr "عرض BBCode/HTML codes"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:344
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
 #: ../Source/Gui/Models/HotkeyList.cpp:86
 msgid "View Media File Information"
 msgstr "عرض معلومات ملف الوسائط"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:692
-#, fuzzy
-#| msgid "View"
 msgid "View Mode"
-msgstr "عرض"
+msgstr "نمط العرض"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:952
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:972
 msgid "View log for details."
 msgstr "عرض السجل للتفاصيل."
 
 #: ../Source/Core/Upload/UploadTask.cpp:386
 msgid "Waiting for child tasks"
-msgstr ""
+msgstr "انتظار المهام الفرعية"
 
-#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:187
-#, fuzzy
-#| msgid "Loading..."
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:188
 msgid "Waiting..."
-msgstr "تحميل..."
+msgstr "انتظار..."
 
 #: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:91
 msgid "Watch Clipboard for URLs"
@@ -4233,13 +4081,11 @@ msgstr "موقع العلامة المائية:"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
 msgid "WebDAV"
-msgstr ""
+msgstr "WebDAV"
 
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:99
-#, fuzzy
-#| msgid "Website:"
 msgid "Website"
-msgstr "الموقع:"
+msgstr "الموقع الإلكتروني"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:273
 msgid "Website:"
@@ -4258,69 +4104,65 @@ msgstr ""
 msgid "Width:"
 msgstr "العرض:"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:426
-#, fuzzy
-#| msgid "Preview Window"
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:424
 msgid "Window"
-msgstr "نافذة المعاينة"
+msgstr "النافذة"
 
 #: ../Source/Gui/Dialogs/IntegrationSettings.cpp:49
 msgid "Windows Explorer integration"
 msgstr "ويندوز اكسبلورر متكامل"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2728
-#, fuzzy
-#| msgid "Upload progress"
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2731
 msgid "Work in progress"
-msgstr "تقدم الرفع"
+msgstr "في مرحلة التطوير"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
 msgid "Yes"
-msgstr ""
+msgstr "نعم"
 
-#: ../Source/Gui/Dialogs/UpdateDlg.cpp:186
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:187
 #, c-format
-msgid "You are using the latest %s version."
-msgstr ""
+msgid "You are using the latest version of %s."
+msgstr "أنت تستخدم الإصدار الأحدث من %s."
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:151
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:162
 #, c-format
 msgid "You have not selected \"%s\""
-msgstr ""
+msgstr "لم تُختار \"%s\""
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:80
-#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:168
-#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:133
-#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:117
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:141
-#, c-format
-msgid "You have not selected account for server \"%s\""
-msgstr "لم تحدد الحساب لخادم \"%s\""
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:342
-msgid "You have not selected an file server"
-msgstr ""
-
-#: ../Source/Gui/Dialogs/UploadSettings.cpp:323
-msgid "You have not selected an image server"
-msgstr ""
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
+msgid "You have not selected a file server"
+msgstr "لم تُختار خادم ملفات"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
-msgid "You have not selected server"
+msgid "You have not selected a server"
 msgstr "لم تحدد الخادم"
 
-#: ../Source/Gui/Dialogs/SizeExceed.cpp:136
-msgid "You have not selected server!"
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+msgid "You have not selected a server!"
 msgstr "لم تقم بتحديد الخادم"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1170
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:81
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:168
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:133
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:117
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:144
+#, c-format
+msgid "You have not selected an account for the server \"%s\""
+msgstr "لم تحدد الحساب لخادم \"%s\""
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+msgid "You have not selected an image server"
+msgstr "لم تُختار خادم صور"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1125
 msgid "Zoom"
-msgstr ""
+msgstr "التكبير"
 
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
-msgid "a pic of the whole screen or selected region"
+msgid "a screenshot of the entire screen or a selected region"
 msgstr "صور للشاشة باكملها او منطقة مختارة"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:47
@@ -4331,87 +4173,79 @@ msgstr "و/او الطول:"
 #: ../Source/Gui/Models/ServerListModel.cpp:358
 msgctxt "storage_time.days_suffix"
 msgid "d"
-msgstr ""
+msgstr "ي"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:250
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:173
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:164
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:198
 msgid "day"
-msgstr ""
+msgstr "اليوم"
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:340
-#, fuzzy
-#| msgid "Extracting frames from video"
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
 msgid "extracting frames from video"
-msgstr "استخراج اطارات من الفيديو"
+msgstr "استخراج الإطارات من الفيديو"
 
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:451
-#, fuzzy
-#| msgid "Filesize: "
 msgid "file size"
-msgstr "حجم الملف:"
+msgstr "حجم الملف"
 
-#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:137
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:138
 #, c-format
 msgid "folder \"%s\""
 msgstr "المجلد \"%s\""
 
-#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:346
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 msgid "for easier link sharing"
-msgstr ""
+msgstr "لتسهيل مشاركة الروابط"
 
 #: ../Source/Gui/Models/ServerListModel.cpp:360
 msgctxt "storage_time.hours_suffix"
 msgid "h"
-msgstr ""
+msgstr "س"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:18
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:23
 msgid "high quality (100)"
-msgstr ""
+msgstr "جودة عالية (100)"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:251
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:174
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:165
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:199
 msgid "hour"
-msgstr ""
+msgstr "ساعة"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:179
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:450
-#, fuzzy
-#| msgid "By height"
 msgid "image height"
-msgstr "حسب الارتفاع"
+msgstr "الارتفاع الصورة"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:178
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:449
-#, fuzzy
-#| msgid "Change width:"
 msgid "image width"
-msgstr "تغيير العرض:"
+msgstr "العرض الصورة"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:254
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:177
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:168
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:202
 msgid "index"
-msgstr ""
+msgstr "المؤشر"
 
 #: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:17
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:22
 msgid "low quality (0)"
-msgstr ""
+msgstr "جودة منخفضة (0)"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:252
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:175
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:166
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:200
 msgid "minute"
-msgstr ""
+msgstr "دقيقة"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:249
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:172
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:163
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:197
 msgid "month"
-msgstr ""
+msgstr "شهر"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:38
 msgid "msec"
@@ -4424,9 +4258,9 @@ msgstr "غير محدد"
 #: ../Source/Gui/Models/ServerListModel.cpp:292
 msgctxt "serverlist.account"
 msgid "required"
-msgstr ""
+msgstr "مطلوب"
 
-#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:96
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:95
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:52
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:37
 msgid "sec"
@@ -4434,59 +4268,49 @@ msgstr "ثانية"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:253
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:176
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:167
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:201
 msgid "second"
-msgstr ""
+msgstr "ثانية"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
 msgid "to:"
-msgstr ""
+msgstr "إلى:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:94
 msgid "translator_name"
 msgstr "translator_name"
 
 #: ../Source/Gui/Controls/HistoryTreeControl.cpp:213
-#, fuzzy
-#| msgid "Random server"
 msgid "unknown server"
-msgstr "خادم عشوائي"
+msgstr "مُقدّم غير معروف"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:161
-#, fuzzy
-#| msgid "Filesize: "
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:195
 msgid "video file extension"
-msgstr "حجم الملف:"
+msgstr "امتداد ملف الفيديو"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:160
-#, fuzzy
-#| msgid "Video files"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:194
 msgid "video file name"
-msgstr "ملفات الفيديو"
+msgstr "اسم ملف الفيديو"
 
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:159
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:193
 msgid "video file name without extension"
-msgstr ""
+msgstr "اسم ملف الفيديو بدون امتداد"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:256
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:170
-#, fuzzy
-#| msgid "By height"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:204
 msgid "video height"
-msgstr "حسب الارتفاع"
+msgstr "الارتفاع الفيديو"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:255
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:169
-#, fuzzy
-#| msgid "Change width:"
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:203
 msgid "video width"
-msgstr "تغيير العرض:"
+msgstr "العرض الفيديو"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:248
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:171
-#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:162
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:196
 msgid "year"
-msgstr ""
+msgstr "السنة"
 
 #~ msgid "Open containing folder"
 #~ msgstr "فتح المجلد المتضمن"
@@ -4495,12 +4319,10 @@ msgstr ""
 #~ msgstr "معلمات التفويض"
 
 #, fuzzy
-#~| msgid "Height:"
 #~ msgid "height"
 #~ msgstr "الارتفاع:"
 
 #, fuzzy
-#~| msgid "By width"
 #~ msgid "width"
 #~ msgstr "حسب العرض"
 
@@ -4533,7 +4355,6 @@ msgstr ""
 #~ "‎%‎width%‎ - width of image,  %‎height%‎ - height of image"
 
 #, fuzzy
-#~| msgid "Account..."
 #~ msgid "counter"
 #~ msgstr "الحساب..."
 
@@ -4545,7 +4366,6 @@ msgstr ""
 #~ msgstr "تنسيق اسم الملف:"
 
 #, fuzzy
-#~| msgid "Filename format:"
 #~ msgid "Filename (or path) template:"
 #~ msgstr "تنسيق اسم الملف:"
 
@@ -4556,7 +4376,6 @@ msgstr ""
 #~ msgstr "اداة للمستخدمين المتقدمين"
 
 #, fuzzy
-#~| msgid "Undo"
 #~ msgid "no"
 #~ msgstr "تراجع"
 

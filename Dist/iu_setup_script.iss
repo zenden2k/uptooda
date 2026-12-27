@@ -62,14 +62,103 @@ Name: "uk"; MessagesFile: "compiler:Languages\Ukrainian.isl"
 Name: "ar"; MessagesFile: "compiler:Languages\Arabic.isl"
 Name: "fr"; MessagesFile: "compiler:Languages\French.isl"
 Name: "bg"; MessagesFile: "compiler:Languages\Bulgarian.isl"
+Name: "cs"; MessagesFile: "compiler:Languages\Czech.isl"
+Name: "de"; MessagesFile: "compiler:Languages\German.isl"
+Name: "es"; MessagesFile: "compiler:Languages\Spanish.isl"
+Name: "hi"; MessagesFile: "Languages\Hindi.isl"
+Name: "id"; MessagesFile: "Languages\Indonesian.isl"
+Name: "it"; MessagesFile: "compiler:Languages\Italian.isl"
+Name: "ja"; MessagesFile: "compiler:Languages\Japanese.isl"
+Name: "nl"; MessagesFile: "compiler:Languages\Dutch.isl"
+Name: "pl"; MessagesFile: "compiler:Languages\Polish.isl"
+Name: "pt"; MessagesFile: "compiler:Languages\Portuguese.isl"
+Name: "pt_BR"; MessagesFile: "compiler:Languages\BrazilianPortuguese.isl"
+Name: "zh_CN"; MessagesFile: "Languages\ChineseSimplified.isl"
+Name: "zh_TW"; MessagesFile: "Languages\ChineseTraditional.isl"
 
 [CustomMessages]
-InstallFFmpeg=Install FFmpeg library (for better video formats support)
+InstallFFmpeg=Install the FFmpeg library for better video format support
 Additional=Additional
 ImportIUSettings=Import settings from Image Uploader
 ru.InstallFFmpeg=Установить библиотеку FFmpeg для лучшей поддержки форматов видео
 ru.Additional=Дополнительно
 ru.ImportIUSettings=Импортировать настройки из Image Uploader
+ar.InstallFFmpeg=تثبيت مكتبة FFmpeg لتحسين دعم تنسيقات الفيديو
+ar.Additional=خيارات إضافية
+ar.ImportIUSettings=استيراد الإعدادات من Image Uploader
+bg.InstallFFmpeg=Инсталиране на библиотеката FFmpeg за по-добра поддръжка на видеоформати
+bg.Additional=Допълнителни задачи
+bg.ImportIUSettings=Импортиране на настройки от Image Uploader
+fa.InstallFFmpeg=نصب کتابخانهٔ FFmpeg برای پشتیبانی بهتر از قالب‌های ویدیویی
+fa.Additional=گزینه‌های بیشتر
+fa.ImportIUSettings=وارد کردن تنظیمات از Image Uploader
+fr.InstallFFmpeg=Installer la bibliothèque FFmpeg pour une meilleure prise en charge des formats vidéo
+fr.Additional=Options supplémentaires
+fr.ImportIUSettings=Importer les paramètres d’Image Uploader
+hr.InstallFFmpeg=Instaliraj biblioteku FFmpeg za bolju podršku videoformatima
+hr.Additional=Dodatne mogućnosti
+hr.ImportIUSettings=Uvezi postavke iz programa Image Uploader
+hu.InstallFFmpeg=Az FFmpeg könyvtár telepítése a videóformátumok jobb támogatásához
+hu.Additional=További lehetőségek
+hu.ImportIUSettings=Beállítások importálása az Image Uploader programból
+ko.InstallFFmpeg=더 많은 동영상 형식을 지원하도록 FFmpeg 라이브러리 설치
+ko.Additional=추가 옵션
+ko.ImportIUSettings=Image Uploader에서 설정 가져오기
+ro.InstallFFmpeg=Instalați biblioteca FFmpeg pentru o mai bună compatibilitate cu formatele video
+ro.Additional=Opțiuni suplimentare
+ro.ImportIUSettings=Importați setările din Image Uploader
+sr.InstallFFmpeg=Инсталирај библиотеку FFmpeg за бољу подршку за видео формате
+sr.Additional=Додатне опције
+sr.ImportIUSettings=Увези поставке из програма Image Uploader
+sv.InstallFFmpeg=Installera FFmpeg-biblioteket för bättre stöd för videoformat
+sv.Additional=Ytterligare alternativ
+sv.ImportIUSettings=Importera inställningar från Image Uploader
+tr.InstallFFmpeg=Video biçimlerini daha iyi desteklemek için FFmpeg kitaplığını yükle
+tr.Additional=Ek seçenekler
+tr.ImportIUSettings=Image Uploader ayarlarını içe aktar
+uk.InstallFFmpeg=Установити бібліотеку FFmpeg для кращої підтримки відеоформатів
+uk.Additional=Додаткові параметри
+uk.ImportIUSettings=Імпортувати налаштування з Image Uploader
+cs.InstallFFmpeg=Nainstalovat knihovnu FFmpeg pro lepší podporu formátů videa
+cs.Additional=Další možnosti
+cs.ImportIUSettings=Importovat nastavení z programu Image Uploader
+de.InstallFFmpeg=FFmpeg-Bibliothek zur besseren Unterstützung von Videoformaten installieren
+de.Additional=Weitere Optionen
+de.ImportIUSettings=Einstellungen aus Image Uploader importieren
+es.InstallFFmpeg=Instalar la biblioteca FFmpeg para mejorar la compatibilidad con los formatos de vídeo
+es.Additional=Opciones adicionales
+es.ImportIUSettings=Importar la configuración de Image Uploader
+hi.InstallFFmpeg=वीडियो फ़ॉर्मैट के बेहतर समर्थन के लिए FFmpeg लाइब्रेरी स्थापित करें
+hi.Additional=अतिरिक्त विकल्प
+hi.ImportIUSettings=Image Uploader से सेटिंग आयात करें
+id.InstallFFmpeg=Instal pustaka FFmpeg untuk meningkatkan dukungan format video
+id.Additional=Opsi tambahan
+id.ImportIUSettings=Impor pengaturan dari Image Uploader
+it.InstallFFmpeg=Installa la libreria FFmpeg per un migliore supporto dei formati video
+it.Additional=Opzioni aggiuntive
+it.ImportIUSettings=Importa le impostazioni da Image Uploader
+ja.InstallFFmpeg=動画形式のサポートを強化するために FFmpeg ライブラリをインストールする
+ja.Additional=追加オプション
+ja.ImportIUSettings=Image Uploader から設定をインポートする
+nl.InstallFFmpeg=De FFmpeg-bibliotheek installeren voor betere ondersteuning van video-indelingen
+nl.Additional=Extra opties
+nl.ImportIUSettings=Instellingen uit Image Uploader importeren
+pl.InstallFFmpeg=Zainstaluj bibliotekę FFmpeg, aby poprawić obsługę formatów wideo
+pl.Additional=Dodatkowe opcje
+pl.ImportIUSettings=Importuj ustawienia z programu Image Uploader
+pt.InstallFFmpeg=Instalar a biblioteca FFmpeg para melhorar o suporte a formatos de vídeo
+pt.Additional=Opções adicionais
+pt.ImportIUSettings=Importar definições do Image Uploader
+pt_BR.InstallFFmpeg=Instalar a biblioteca FFmpeg para melhorar o suporte a formatos de vídeo
+pt_BR.Additional=Opções adicionais
+pt_BR.ImportIUSettings=Importar configurações do Image Uploader
+zh_CN.InstallFFmpeg=安装 FFmpeg 库以更好地支持各种视频格式
+zh_CN.Additional=附加选项
+zh_CN.ImportIUSettings=从 Image Uploader 导入设置
+zh_TW.InstallFFmpeg=安裝 FFmpeg 函式庫以改善對影片格式的支援
+zh_TW.Additional=其他選項
+zh_TW.ImportIUSettings=從 Image Uploader 匯入設定
+
 [Registry]
 Root: HKLM; Subkey: "Software\Uptooda"; ValueType: string; ValueName: "DataPath"; ValueData: "{code:GetDataFolder}\Uptooda\"; 
 ;Tasks: common;  ;

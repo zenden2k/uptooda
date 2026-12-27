@@ -78,7 +78,7 @@ LRESULT CThumbSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam
     }
 
     thumbTextMacrosButton_.Attach(GetDlgItem(IDC_THUMBMACROSES));
-    CString tooltipText = TR("Macros list");
+    CString tooltipText = TR("List of macros");
     CToolInfo tip(TTF_SUBCLASS, thumbTextMacrosButton_, 0, nullptr, const_cast<LPTSTR>(tooltipText.GetString()));
     tooltipControl_.AddTool(tip);
 
@@ -326,7 +326,7 @@ bool CThumbSettingsPage::CreateNewThumbnail() {
     std::string srcFolder = IuCoreUtils::ExtractFilePath(fileName) + "/";
     std::string destination = srcFolder + newName + ".xml";
     if (IuCoreUtils::FileExists(destination)) {
-        GuiTools::LocalizedMessageBox(m_hWnd, TR("Profile with such name already exists!"), APP_NAME, MB_ICONERROR);
+        GuiTools::LocalizedMessageBox(m_hWnd, TR("A profile with this name already exists!"), APP_NAME, MB_ICONERROR);
         return false;
     }
     Thumbnail* thumb = nullptr;

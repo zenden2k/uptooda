@@ -430,7 +430,9 @@ LRESULT CWizardDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& 
     if(!LoadUploadEngines(IuCommonFunctions::GetDataFolder()+_T("servers.xml"), ErrorStr))
     {
         CString ErrBuf;
-        ErrBuf.Format(TR("Couldn't load servers list file \"servers.xml\"!\n\nThe reason is:  %s\n\nDo you wish to continue?"),(LPCTSTR)ErrorStr);
+        ErrBuf.Format(
+            TR("Could not load the server list from \"servers.xml\"!\n\nReason: %s\n\nDo you want to continue?"),
+            (LPCTSTR)ErrorStr);
 
         if (LocalizedMessageBox(ErrBuf, APP_NAME, MB_ICONERROR | MB_YESNO) == IDNO)
         {
@@ -513,8 +515,10 @@ LRESULT CWizardDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& 
     sessionFileServer_ = Settings.fileServer;
 #ifdef IU_ENABLE_MEDIAINFO
 	if (!MediaInfoHelper::IsMediaInfoAvailable()) {
-        ServiceLocator::instance()->logger()->write(ILogger::logWarning, APP_NAME, TR("MediaInfo.dll Not found! \nGetting technical information of media files will not be accessible."));
-	}
+        ServiceLocator::instance()->logger()->write(
+            ILogger::logWarning, APP_NAME,
+            TR("MediaInfo.dll was not found!\nTechnical information about media files will be unavailable."));
+    }
 #endif
     if (!CmdLine.IsOption(_T("tray"))) {
         TRC(IDCANCEL, "Exit");
@@ -1036,7 +1040,8 @@ LRESULT CWizardDlg::OnBnClickedAbout(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*
 void CWizardDlg::Exit()
 {
     if (!Settings.SaveSettings()) {
-        LocalizedMessageBox(TR("Could not save settings file. See error log for details."), APP_NAME, MB_ICONERROR);
+        LocalizedMessageBox(TR("Could not save the settings file. See the error log for details."), APP_NAME,
+                            MB_ICONERROR);
     }
 }
 
@@ -1979,7 +1984,7 @@ void CWizardDlg::CloseWizard(bool force)
         CTaskDialog dlg;
         CString verText = TR("Do not ask again");
         dlg.SetVerificationText(verText);
-        CString contentText = TR("Are you sure to quit?");
+        CString contentText = TR("Are you sure you want to quit?");
         dlg.SetContentText(contentText);
         CString windowTitle = APP_NAME;
         dlg.SetWindowTitle(windowTitle);
@@ -2496,7 +2501,7 @@ bool CWizardDlg::CommonScreenshot(ScreenCapture::CaptureMode mode)
                 floatWnd_->UploadScreenshot(outFileName, displayFileName);
             }
         } else {
-            LocalizedMessageBox(TR("Unable to make screenshot!"));
+            LocalizedMessageBox(TR("Unable to take a screenshot!"));
         }
     }
 

@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "Faceți clic pe „Permiteți” în browser pentru a conecta Image Uploader la contul dvs. Dropbox, apoi pe „OK”.",
+        "browser": {
+            "title": "Autorizare Dropbox"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "Conectați-vă la contul Yandex.Disk în browserul care tocmai s-a deschis, apoi copiați codul de confirmare în câmpul de mai jos.\n\nIntroduceți codul de confirmare:\n"
+        },
+        "privacy": {
+            "public": "Public",
+            "private": "Privat"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "Autorizarea a fost reușită! Poți închide acum această pagină.",
+            "failed": "Eșuat obținerea codului de confirmare",
+            "title": "Autorizare"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Toți utilizatorii",
+            "friends_only": "Doar prietenii",
+            "friends_and_friends_of_friends": "Prietenii și prietenii prietenilor",
+            "just_me": "Doar eu"
+        },
+        "browser": {
+            "title": "Autorizare VK"
+        },
+        "errors": {
+            "no_albums": "Nu există albume în profilul tău."
+        },
+        "default_album_desc": "Imaginele încărcate folosind aplicația Image Uploader"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "Faceți clic pe „Permiteți” în browser pentru a conecta Image Uploader la contul dvs. Flickr, apoi pe „OK”."
+        },
+        "verification": "Introduceți codul de confirmare:"
+    },
+    "imgbb": {
+        "expiration": "Expirare (încărcări anonime)",
+        "expiration_authorized": "Expirare în minute (cu cont)",
+        "never": "Nici o dată"
+    },
+    "ftp": {
+        "server": "Adresă IP sau nume de domeniu [:port]",
+        "download_path": "Calea de descărcare (HTTP)",
+        "secure_connection": "Conexiune sigură (SSL/TLS)",
+        "active_connection_port": "Portul modului activ",
+        "remote_dir": "Directorul remote",
+        "secure_connection_no": "Nu",
+        "secure_connection_explicit": "Explicit",
+        "secure_connection_implicit": "Implicit"
+    },
+    "chevereto": {
+        "expiration": "Expirare",
+        "never": "Nici o dată",
+        "api_key_not_set": "Cheia API este lipsă. Introduce-o în dialogul de autorizare."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "Conectați-vă la contul Imgur în browserul care tocmai s-a deschis, apoi copiați codul de confirmare în câmpul de mai jos. Introduceți codul de confirmare:"
+        }
+    },
+    "oauth": {
+        "success": "Autorizarea a fost reușită! Poți închide acum această pagină.",
+        "failed": "Eșuat obținerea codului de confirmare",
+        "title": "Autorizare"
+    },
+    "telebox": {
+        "api_token": "Token API"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "Autorizare OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minute",
+        "15_minutes": "15 minute",
+        "30_minutes": "30 de minute",
+        "1_hour": "1 oră",
+        "3_hours": "3 ore",
+        "6_hours": "6 ore",
+        "12_hours": "12 ore",
+        "24_hours": "24 de ore",
+        "1_day": "1 zi",
+        "2_days": "2 zile",
+        "3_days": "3 zile",
+        "4_days": "4 zile",
+        "5_days": "5 zile",
+        "6_days": "6 zile",
+        "7_days": "7 zile",
+        "30_days": "30 de zile",
+        "1_week": "1 săptămână",
+        "2_weeks": "2 săptămâni",
+        "3_weeks": "3 săptămâni",
+        "1_month": "1 lună",
+        "2_months": "2 luni",
+        "3_months": "3 luni",
+        "4_months": "4 luni",
+        "5_months": "5 luni",
+        "6_months": "6 luni"
+    }
+}

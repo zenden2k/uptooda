@@ -19,6 +19,7 @@
 */
 
 #include "FloatingWindow.h"
+#include "Core/Utils/StringUtils.h"
 
 #include "ResultsWindow.h"
 #include "Core/Settings/WtlGuiSettings.h"
@@ -565,7 +566,8 @@ LRESULT CFloatingWindow::OnContextMenu(WORD wNotifyCode, WORD wID, HWND hWndCtl)
             MyInsertMenu(TrayMenu, i++, IDM_PASTEFROMCLIPBOARD, HotkeyToString("paste", TR("Paste")));
         }
         if (isBitmapInClipboard || urlInClipboard) {
-            MyInsertMenu(TrayMenu, i++, IDM_QUICKUPLOADFROMCLIPBOARD, HotkeyToString("uploadfromclipboard", TR("Quick upload image from clipboard")));
+            MyInsertMenu(TrayMenu, i++, IDM_QUICKUPLOADFROMCLIPBOARD,
+                         HotkeyToString("uploadfromclipboard", TR("Quickly upload an image from the clipboard")));
             MyInsertMenu(TrayMenu, i++, 0, 0);
         }
         MyInsertMenu(TrayMenu, i++, IDM_IMPORTVIDEO, HotkeyToString("importvideo", TR("Import Video File")));
@@ -754,8 +756,8 @@ void CFloatingWindow::RegisterHotkeys()
             if (!RegisterHotKey(m_hWnd, i, hotkey.globalKey.keyModifier, hotkey.globalKey.keyCode))
             {
                 CString msg;
-                msg.Format(TR("Cannot register global hotkey:\n%s.\n Maybe it is being used by another process."),
-                    static_cast<LPCTSTR>(hotkey.globalKey.toString()));
+                msg.Format(TR("Cannot register global hotkey:\n%s.\nIt may already be in use by another process."),
+                           static_cast<LPCTSTR>(hotkey.globalKey.toString()));
                 ServiceLocator::instance()->logger()->write(ILogger::logWarning, _T("Hotkeys"), msg);
             }
         }
@@ -942,8 +944,9 @@ void CFloatingWindow::OnFileFinished(UploadTask* task, bool ok)
         if ( ok ) {
             CString url = Utf8ToWCstring(task->uploadResult()->directUrl);
             WinUtils::CopyTextToClipboard(url);
-            CString text = WinUtils::TrimString(url, 70) + CString("\r\n")
-                + TR("(the link has been copied to the clipboard)");
+            const CString text = str(IuStringUtils::FormatWide(TR("%1%\n(the link has been copied to the clipboard)"))
+                                     % WinUtils::TrimString(url, 70).GetString())
+                                     .c_str();
             ShowBaloonTip(text, TR("Short URL"), 17000);
             setStatusText(text, kStatusHideTimeout);
         } else {
@@ -1023,10 +1026,11 @@ void CFloatingWindow::ShowImageUploadedMessage(UploadTask* task, const CString& 
     WinUtils::CopyTextToClipboard(code);
     CString trimmedCode = WinUtils::TrimString(code, 70);
 
-    ShowBaloonTip(trimmedCode + CString("\r\n")
-            + message + CString("\r\n") + TR("Click on this message to view details..."),
-        TR("Screenshot was uploaded"), 17000, [this] {showLastUploadedCode(); });
-    CString statusText = TR("Screenshot was uploaded") + CString(_T("\r\n")) + trimmedCode;
+    const auto notification = str(IuStringUtils::FormatWide(TR("%1%\n%2%\nClick on this message to view details..."))
+                                  % trimmedCode.GetString() % message.GetString());
+    ShowBaloonTip(notification.c_str(), TR("Screenshot was uploaded"), 17000, [this] { showLastUploadedCode(); });
+    const CString statusText
+        = str(IuStringUtils::FormatWide(TR("Screenshot was uploaded\n%1%")) % trimmedCode.GetString()).c_str();
     setStatusText(statusText, kStatusHideTimeout);
     lastUploadedItem_ = std::move(obj);
 }

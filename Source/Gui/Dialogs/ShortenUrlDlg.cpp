@@ -52,7 +52,7 @@ LRESULT CShortenUrlDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BO
     DlgResize_Init(false, true, 0); // resizable dialog without "griper"
 
     ::SetFocus(GetDlgItem(IDOK));
-    SetWindowText(TR("Url Shortener"));
+    SetWindowText(TR("URL Shortener"));
     TRC(IDOK, "Shorten");
     TRC(IDCANCEL, "Close");
     TRC(IDC_SHORTENURLTIP, "Paste a link to shorten it:");
@@ -105,16 +105,17 @@ LRESULT CShortenUrlDlg::OnClickedOK(WORD wNotifyCode, WORD wID, HWND hWndCtl, BO
 {
     CString url = GuiTools::GetDlgItemText(m_hWnd, IDC_INPUTEDIT);
     if ( url.IsEmpty() ) {
-        LocalizedMessageBox(TR("Please enter an URL"), TR("Error"), MB_ICONERROR);
+        LocalizedMessageBox(TR("Please enter a URL"), TR("Error"), MB_ICONERROR);
         return 0;
     }
 
     if (urlShortenerServerSelector_->serverProfile().serverName().empty()) {
-        LocalizedMessageBox(TR("You have not selected server"), TR("Error"), MB_ICONERROR);
+        LocalizedMessageBox(TR("You have not selected a server"), TR("Error"), MB_ICONERROR);
         return 0;
     } else if (!urlShortenerServerSelector_->isAccountChosen()) {
         CString message;
-        message.Format(TR("You have not selected account for server \"%s\""), IuCoreUtils::Utf8ToWstring(urlShortenerServerSelector_->serverProfile().serverName()).c_str());
+        message.Format(TR("You have not selected an account for the server \"%s\""),
+                       IuCoreUtils::Utf8ToWstring(urlShortenerServerSelector_->serverProfile().serverName()).c_str());
         LocalizedMessageBox(message, TR("Error"), MB_ICONERROR);
         return 0;
     }

@@ -191,9 +191,11 @@ int AddToExplorerContextMenu(LPCTSTR Extension, LPCTSTR Title, LPCTSTR Command, 
     DWORD res = RegCreateKeyEx(HKEY_CLASSES_ROOT, Buffer, 0, 0, REG_OPTION_NON_VOLATILE, KEY_WRITE, 0, &ExtKey, NULL);
 
     if (res != ERROR_SUCCESS) {
-        ServiceLocator::instance()->logger()->write(ILogger::logWarning, TR("Settings"),
-                                                    CString(TR("Cannot create registry key for extension: "))
-                                                        + Extension + _T("\r\n") + WinUtils::ErrorCodeToString(res));
+        ServiceLocator::instance()->logger()->write(
+            ILogger::logWarning, TR("Settings"),
+            str(IuStringUtils::FormatWide(TR("Cannot create a registry key for extension %1%\n%2%")) % Extension
+                % WinUtils::ErrorCodeToString(res).GetString())
+                .c_str());
         return 0;
     }
 
@@ -258,7 +260,7 @@ void WtlGuiSettings::RegisterShellExtension(bool Register) {
         Reg2.WriteString(_T("UploadFiles"), TR("Upload files"));
         Reg2.WriteString(_T("UploadImagesOnly"), TR("Upload images only"));
         Reg2.WriteString(_T("ImportVideoFile"), TR("Import Video File"));
-        Reg2.WriteString(_T("InformationAboutFile"), TR("Information about file"));
+        Reg2.WriteString(_T("InformationAboutFile"), TR("File information"));
     }
 
     SHELLEXECUTEINFO TempInfo = { 0 };

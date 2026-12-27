@@ -19,6 +19,7 @@
 */
 
 #include "SizeExceed.h"
+#include "Core/Utils/StringUtils.h"
 
 #include "Core/Images/ImageLoader.h"
 #include "Func/Common.h"
@@ -41,12 +42,12 @@ CSizeExceed::CSizeExceed(FileUploadTask * fileTask, CUploadEngineList * EngineLi
 
 void CSizeExceed::Translate()
 {
-    TRC(IDC_WHATTODO, "Change image processing settings or choose another server, so your image can be uploaded.");
+    TRC(IDC_WHATTODO, "Change the image processing settings or choose another server to upload your image.");
 
     TRC(IDOK, "OK");
     TRC(IDC_FORALL, "To all");
     TRC(IDCANCEL, "Ignore");
-    SetWindowText(TR("File size exceeding"));
+    SetWindowText(TR("File size limit exceeded"));
 }
 
 LRESULT CSizeExceed::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
@@ -86,18 +87,20 @@ LRESULT CSizeExceed::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL&
     CString params;
     CString onlyFileName = WinUtils::TrimString(WinUtils::DoExtractFileName(m_szFileName), 40);
     if (isImage) {
-        params.Format(_T(" %s (%dx%d, %s)"), static_cast<LPCTSTR>(onlyFileName), img.imageWidth(), img.imageHeight(), static_cast<LPCTSTR>(buf2));
+        params.Format(_T("%s (%dx%d, %s)"), static_cast<LPCTSTR>(onlyFileName), img.imageWidth(), img.imageHeight(),
+                      static_cast<LPCTSTR>(buf2));
     } else {
-        params.Format(_T(" %s (%s)"), static_cast<LPCTSTR>(onlyFileName), static_cast<LPCTSTR>(buf2));
+        params.Format(_T("%s (%s)"), static_cast<LPCTSTR>(onlyFileName), static_cast<LPCTSTR>(buf2));
     }
 
-    CString name = TR("File") + params;
+    const auto name = str(IuStringUtils::FormatWide(TR("File %1%")) % params.GetString());
 
-    SetDlgItemText(IDC_FILEEXCEEDNAME, name);
+    SetDlgItemText(IDC_FILEEXCEEDNAME, name.c_str());
     WinUtils::NewBytesToString(m_EngineList->byName(fileTask_->serverProfile().serverName())->MaxFileSize, buf2, 25);
 
     CString message;
-    message.Format(TR("File exceeds filesize limit of \"%s\" server (%s)."), static_cast<LPCTSTR>(U2W(fileTask_->serverProfile().serverName())), buf2);
+    message.Format(TR("The file exceeds the size limit for the \"%s\" server (%s)."),
+                   static_cast<LPCTSTR>(U2W(fileTask_->serverProfile().serverName())), buf2);
     SetDlgItemText(IDC_FILEEXCEEDSIZE2, message);
     Translate();
 
@@ -133,12 +136,13 @@ LRESULT CSizeExceed::OnBnClickedForall(WORD /*wNotifyCode*/, WORD /*wID*/, HWND 
 bool CSizeExceed::checkAccount() {
     std::string serverName = imageServerSelector_->serverProfile().serverName();
     if (serverName.empty()) {
-        LocalizedMessageBox(TR("You have not selected server!"), TR("Error"), MB_ICONERROR);
+        LocalizedMessageBox(TR("You have not selected a server!"), TR("Error"), MB_ICONERROR);
         return false;
     }
     if (!imageServerSelector_->isAccountChosen()) {
         CString message;
-        message.Format(TR("You have not selected account for server \"%s\""), IuCoreUtils::Utf8ToWstring(imageServerSelector_->serverProfile().serverName()).c_str());
+        message.Format(TR("You have not selected an account for the server \"%s\""),
+                       IuCoreUtils::Utf8ToWstring(imageServerSelector_->serverProfile().serverName()).c_str());
         LocalizedMessageBox(message, TR("Error"), MB_ICONERROR);
         return false;
     }

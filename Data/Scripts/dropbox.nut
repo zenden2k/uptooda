@@ -117,7 +117,7 @@ function Authenticate() {
             authCode = d.queryParams.code;
             responseBody = htmlHead + "<h1>" + tr("oauth.title", "Authorization") + "</h1><p>" + tr("oauth.success", "Success! Now you can close this page.")+"</p>" + htmlFooter;
         } else {
-            responseBody = htmlHead + "<h1>" + tr("oauth.title", "Authorization") + "</h1><p>" + tr("oauth.success", "Failed to obtain confirmation code") + "</p>" +  htmlFooter;
+            responseBody = htmlHead + "<h1>" + tr("oauth.title", "Authorization") + "</h1><p>" + tr("oauth.failed", "Failed to obtain a confirmation code") + "</p>" +  htmlFooter;
         }
 
         return {

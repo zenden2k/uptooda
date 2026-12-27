@@ -24,7 +24,7 @@ ColorsDelegate::ColorsDelegate(Toolbar* toolbar, int itemIndex, Canvas* canvas) 
         OnForegroundButtonSelChanged(std::forward<decltype(color)>(color), std::forward<decltype(valid)>(valid));
     });
     foregroundColorButton_.SetCustomText(TR("More colors..."));
-    foregroundColorButton_.SetColorCodeText(TR("Get color's code..."));
+    foregroundColorButton_.SetColorCodeText(TR("Get color code..."));
     foregroundColorButton_.SetListener(this);
     backgroundButton_.Create(toolbar->m_hWnd, rc, 0,WS_CHILD|WS_VISIBLE|BS_PUSHBUTTON);
     backgroundButton_.SetFont(font_);
@@ -33,7 +33,7 @@ ColorsDelegate::ColorsDelegate(Toolbar* toolbar, int itemIndex, Canvas* canvas) 
         OnBackgroundButtonSelChanged(std::forward<decltype(color)>(color), std::forward<decltype(valid)>(valid));
     });
     backgroundColorButton_.SetCustomText(TR("More colors..."));
-    backgroundColorButton_.SetColorCodeText(TR("Get color's code..."));
+    backgroundColorButton_.SetColorCodeText(TR("Get color code..."));
     backgroundColorButton_.SetListener(this);
     swapColorsIcon_ = ImageUtils::BitmapFromResource(GetModuleHandle(nullptr), MAKEINTRESOURCE(IDB_SWAPCOLORS), _T("PNG"));
     assert(swapColorsIcon_);

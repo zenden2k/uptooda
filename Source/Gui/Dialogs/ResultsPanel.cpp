@@ -89,7 +89,7 @@ CResultsPanel::~CResultsPanel()
 LRESULT CResultsPanel::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
 {
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
-    TRC(IDC_IMAGEUPLOADERLABEL, "Images per string:");
+    TRC(IDC_IMAGEUPLOADERLABEL, "Images per row:");
     TRC(IDC_CODETYPELABEL, "Code type:");
     if(rectNeeded.left != -1)
     {
@@ -294,7 +294,8 @@ void CResultsPanel::createToolbar() {
     }
     Toolbar.SetImageList(toolbarImageList_);
     Toolbar.AddButton(IDC_COPYALL, TBSTYLE_BUTTON | BTNS_AUTOSIZE, TBSTATE_ENABLED, loadToolbarIcon(IDI_CLIPBOARD), TR("Copy to clipboard"), 0);
-    Toolbar.AddButton(IDC_MEDIAFILEINFO, TBSTYLE_BUTTON | BTNS_AUTOSIZE, TBSTATE_ENABLED, loadToolbarIcon(IDI_ICONINFO), TR("Info about last video"), 0);
+    Toolbar.AddButton(IDC_MEDIAFILEINFO, TBSTYLE_BUTTON | BTNS_AUTOSIZE, TBSTATE_ENABLED, loadToolbarIcon(IDI_ICONINFO),
+                      TR("Information about the last video"), 0);
     Toolbar.AddButton(IDC_OPTIONSMENU, TBSTYLE_DROPDOWN | BTNS_AUTOSIZE, TBSTATE_ENABLED, loadToolbarIcon(IDI_ICONSETTINGSGEAR), TR("Options"), 0);
     Toolbar.AddButton(IDC_PREVIEWBUTTON, TBSTYLE_BUTTON | BTNS_AUTOSIZE, TBSTATE_ENABLED, loadToolbarIcon(IDI_ICONPREVIEW), TR("Preview"), 0);
     //Toolbar.HideButton(IDC_MEDIAFILEINFO);

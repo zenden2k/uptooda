@@ -245,9 +245,10 @@ bool DirectshowFrameGrabber::open(const std::string& fileName) {
     hr = d_ptr->pGraph->Connect(d_ptr->pSourcePin, d_ptr->pGrabPin);
 
     if (FAILED(hr)) {
-        LOG(ERROR) << _(
-                "Cannot connect filters (format probably is not supported).\nMake sure you have the required codecs installed on your system.")
-            << std::endl << DirectShowUtil::GetMessageForHresult(hr);
+        LOG(ERROR) << _("Cannot connect filters (the format may be unsupported).\nMake sure you have the required "
+                        "codecs installed on your system.")
+                   << std::endl
+                   << DirectShowUtil::GetMessageForHresult(hr);
         return false;
     }
 

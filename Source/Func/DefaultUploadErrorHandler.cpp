@@ -1,4 +1,5 @@
 #include "DefaultUploadErrorHandler.h"
+#include "Core/Utils/StringUtils.h"
 
 #include <strsafe.h>
 
@@ -38,18 +39,20 @@ void DefaultUploadErrorHandler::ErrorMessage(const ErrorInfo& errorInfo)
 
     CString errorMsg, infoText;
     if (!errorInfo.FileName.empty())
-        infoText += TR("File: ") + Utf8ToWCstring(errorInfo.FileName) + _T("\n");
+        infoText
+            += str(IuStringUtils::FormatWide(TR("File: %1%")) % IuCoreUtils::Utf8ToWstring(errorInfo.FileName)).c_str()
+            + CString(L"\n");
 
     if (!errorInfo.ServerName.empty()) {
         CString serverName = Utf8ToWCstring(errorInfo.uploadEngineData ? engineList_->getServerDisplayName(errorInfo.uploadEngineData) : errorInfo.ServerName);
         if (!errorInfo.sender.empty())
             serverName += _T(" (") + Utf8ToWCstring(errorInfo.sender) + _T(")");
-        infoText += TR("Server: ") + serverName + _T("\n");
+        infoText += str(IuStringUtils::FormatWide(TR("Server: %1%")) % serverName.GetString()).c_str() + CString(L"\n");
     }
 
     if (!errorInfo.Script.empty()) {
         CString script = Utf8ToWCstring(errorInfo.Script);
-        infoText += TR("Script: ") + script;
+        infoText += str(IuStringUtils::FormatWide(TR("Script: %1%")) % script.GetString()).c_str();
         if (errorInfo.ThreadId != std::thread::id()) {
             infoText += CString(_T(" [TID=")) + IuCoreUtils::ThreadIdToString(errorInfo.ThreadId).c_str() + _T("]");
         }
@@ -60,7 +63,7 @@ void DefaultUploadErrorHandler::ErrorMessage(const ErrorInfo& errorInfo)
         infoText += _T("URL: ") + Utf8ToWCstring(errorInfo.Url) + _T("\n");
 
     if (errorInfo.ActionIndex != -1)
-        infoText += TR("Action:") + CString(_T(" #")) + WinUtils::IntToStr(errorInfo.ActionIndex);
+        infoText += str(IuStringUtils::FormatWide(TR("Action: #%1%")) % errorInfo.ActionIndex).c_str();
 
     if (infoText.Right(1) == _T("\n"))
         infoText.Delete(infoText.GetLength() - 1);

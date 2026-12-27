@@ -153,26 +153,26 @@ function CreateFolder(parentFolder, folder) {
 
 function GetServerParamList() {
     return {
-        apiToken = { title = "API token", required = true },
+        apiToken = { title = tr("telebox.api_token", "API token"), required = true },
         expiration = {
-            title = tr("chevereto.expiration"),
+            title = tr("chevereto.expiration", "Expiration"),
             type = "choice",
             items = [
                 {
                     id = "4",
-                    label = tr("chevereto.never")
+                    label = tr("chevereto.never", "Never")
                 },
                 {
                     id = "1",
-                    label = "24 hours"
+                    label = tr("duration.24_hours", "24 hours")
                 },
                 {
                     id = "2",
-                    label = "7 days"
+                    label = tr("duration.7_days", "7 days")
                 },
                 {
                     id = "3",
-                    label = "30 days"
+                    label = tr("duration.30_days", "30 days")
                 },
             ]
         }

@@ -252,7 +252,7 @@ bool CServerParamsDlg::validateLogin(const LoginInfo& login) {
         auto profile = serverProfile_;
         profile.setProfileName(login.Login);
         if (ServiceLocator::instance()->basicSettings()->getServerSettings(profile)) {
-            LocalizedMessageBox(TR("Account with such name already exists."), TR("Error"), MB_ICONERROR);
+            LocalizedMessageBox(TR("An account with this name already exists."), TR("Error"), MB_ICONERROR);
             return false;
         }
     }
@@ -459,7 +459,7 @@ void CServerParamsDlg::authenticationFinished(AuthActionType action, bool ok) {
             uploadEngineManager_->resetAuthorization(task->serverProfile());
             TRC(IDC_AUTHORIZEBUTTON, "Sign in...");
         }
-        LocalizedMessageBox(ok ? TR("Logout successfully.") : TR("Failed to logout."));
+        LocalizedMessageBox(ok ? TR("Logged out successfully.") : TR("Failed to log out."));
     }
     updateControls();
 }

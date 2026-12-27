@@ -101,7 +101,7 @@ LRESULT CServerFolderSelect::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
 
     if (!uploadScript)
     {
-        SetDlgItemText(IDC_FOLDERLISTLABEL, TR("An error occured while loading script."));
+        SetDlgItemText(IDC_FOLDERLISTLABEL, TR("An error occurred while loading the script."));
         return 0;
     }
     CString title;

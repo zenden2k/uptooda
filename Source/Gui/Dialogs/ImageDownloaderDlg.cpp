@@ -187,7 +187,8 @@ bool CImageDownloaderDlg::OnFileFinished(bool ok, int statusCode, const Download
 
             std::wstring url = IuCoreUtils::Utf8ToWstring(it.url);
             std::wstring mimeTypeW = IuCoreUtils::Utf8ToWstring(mimeType);
-            std::wstring errorStr = str(boost::wformat(TR("File is not an image.\nUrl: %s\nMime-Type: %s")) % url % mimeTypeW);
+            std::wstring errorStr
+                = str(boost::wformat(TR("The file is not an image.\nURL: %s\nMIME type: %s")) % url % mimeTypeW);
             ServiceLocator::instance()->logger()->write(ILogger::logError, _T("Image Downloader"), errorStr.c_str());
         }
 

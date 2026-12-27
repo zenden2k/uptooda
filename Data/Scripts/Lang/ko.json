@@ -1,6 +1,9 @@
 {
     "dropbox": {
-        "please_allow": "브라우저에서 허용 버튼을 클릭한 다음 확인을 클릭하여 이미지 업로더가 드롭박스 계정에 연결되도록 허용해 주세요."
+        "please_allow": "브라우저에서 허용 버튼을 클릭한 다음 확인을 클릭하여 이미지 업로더가 드롭박스 계정에 연결되도록 허용해 주세요.",
+        "browser": {
+            "title": "Dropbox 인증"
+        }
     },
     "yandexdisk": {
         "confirmation": {
@@ -63,5 +66,45 @@
         "confirmation": {
             "text": "방금 열린 웹 브라우저에서 Imgur 계정에 로그인한 다음 아래 텍스트 필드에 확인 코드를 복사해야 합니다. 확인 코드를 입력하세요:"
         }
+    },
+    "oauth": {
+        "success": "승인이 완료되었습니다! 이제 이 페이지를 닫아도 됩니다.",
+        "failed": "확인 코드를 받지 못했습니다",
+        "title": "승인(권한 부여)"
+    },
+    "telebox": {
+        "api_token": "API 토큰"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive 인증"
+        }
+    },
+    "duration": {
+        "5_minutes": "5분",
+        "15_minutes": "15분",
+        "30_minutes": "30분",
+        "1_hour": "1시간",
+        "3_hours": "3시간",
+        "6_hours": "6시간",
+        "12_hours": "12시간",
+        "24_hours": "24시간",
+        "1_day": "1일",
+        "2_days": "2일",
+        "3_days": "3일",
+        "4_days": "4일",
+        "5_days": "5일",
+        "6_days": "6일",
+        "7_days": "7일",
+        "30_days": "30일",
+        "1_week": "1주",
+        "2_weeks": "2주",
+        "3_weeks": "3주",
+        "1_month": "1개월",
+        "2_months": "2개월",
+        "3_months": "3개월",
+        "4_months": "4개월",
+        "5_months": "5개월",
+        "6_months": "6개월"
     }
 }

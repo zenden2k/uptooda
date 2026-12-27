@@ -1,6 +1,9 @@
 {
     "dropbox": {
-        "please_allow": "Please allow Image Uploader to connect to your Dropbox account by clicking the Allow button in your browser, then click OK."
+        "please_allow": "Please allow Image Uploader to connect to your Dropbox account by clicking the Allow button in your browser, then click OK.",
+        "browser": {
+            "title": "Dropbox authorization"
+        }
     },
     "yandexdisk": {
         "confirmation": {
@@ -26,10 +29,10 @@
             "just_me": "Only me"
         },
         "browser": {
-            "title": "Authorization on vk.com"
+            "title": "VK authorization"
         },
         "errors": {
-            "no_albums": "There is not a single album in your profile."
+            "no_albums": "There are no albums in your profile."
         },
         "default_album_desc": "Images uploaded using the Image Uploader application"
     },
@@ -40,15 +43,15 @@
         "verification": "Please enter the confirmation code:"
     },
     "imgbb": {
-        "expiration": "Expiration (anonymously)",
+        "expiration": "Expiration (anonymous uploads)",
         "expiration_authorized": "Expiration in minutes (with an account)",
         "never": "Never"
     },
     "ftp": {
-        "server": "Server IP or host name [:port]",
-        "download_path": "Download path (http)",
+        "server": "Server IP address or hostname [:port]",
+        "download_path": "Download path (HTTP)",
         "secure_connection": "Secure connection (SSL/TLS)",
-        "active_connection_port": "Port of active connection",
+        "active_connection_port": "Active mode port",
         "remote_dir": "Remote directory",
         "secure_connection_no": "No",
         "secure_connection_explicit": "Explicit",
@@ -57,16 +60,51 @@
     "chevereto": {
         "expiration": "Expiration",
         "never": "Never",
-        "api_key_not_set": "API key not set! You must specify it in the authorization dialog."
+        "api_key_not_set": "The API key is missing. Enter it in the authorization dialog."
     },
     "imgur": {
-        "confirmation" : {
+        "confirmation": {
             "text": "You need to sign in to your Imgur account in the web browser that has just opened, then copy the confirmation code into the text field below. Please enter the confirmation code:"
-        } 
+        }
     },
     "oauth": {
         "success": "Authorization was successful! You can now close this page.",
         "failed": "Failed to get a confirmation code",
         "title": "Authorization"
+    },
+    "telebox": {
+        "api_token": "API token"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive authorization"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minutes",
+        "15_minutes": "15 minutes",
+        "30_minutes": "30 minutes",
+        "1_hour": "1 hour",
+        "3_hours": "3 hours",
+        "6_hours": "6 hours",
+        "12_hours": "12 hours",
+        "24_hours": "24 hours",
+        "1_day": "1 day",
+        "2_days": "2 days",
+        "3_days": "3 days",
+        "4_days": "4 days",
+        "5_days": "5 days",
+        "6_days": "6 days",
+        "7_days": "7 days",
+        "30_days": "30 days",
+        "1_week": "1 week",
+        "2_weeks": "2 weeks",
+        "3_weeks": "3 weeks",
+        "1_month": "1 month",
+        "2_months": "2 months",
+        "3_months": "3 months",
+        "4_months": "4 months",
+        "5_months": "5 months",
+        "6_months": "6 months"
     }
 }

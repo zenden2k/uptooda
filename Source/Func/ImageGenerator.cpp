@@ -47,7 +47,7 @@ BackgroundTaskResult ImageGeneratorTask::doJob() {
     mediaInfoFormat.SetTrimming(StringTrimmingNone);
     if (Settings.VideoSettings.ShowMediaInfo && infoWidth > 0) {
         CString fullInfo;
-        onProgress(this, -1, -1, _("Getting info about file..."));
+        onProgress(this, -1, -1, _("Getting file information..."));
         MediaInfoHelper::GetMediaFileInfo(mediaFile_, report, fullInfo, Settings.MediaInfoSettings.EnableLocalization);
         Bitmap bm(100, 100, PixelFormat32bppARGB);
         Graphics g1(&bm);

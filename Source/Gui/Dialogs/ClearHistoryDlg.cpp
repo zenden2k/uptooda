@@ -33,7 +33,7 @@ LRESULT CClearHistoryDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, 
     TRC(IDOK, "OK");
     TRC(IDC_ALLTIMERADIO, "All the time");
     TRC(IDC_CURRENTMONTHRADIO, "Older than 30 days");
-    TRC(IDC_DESCRIPTIONLABEL, "Please choose period:");
+    TRC(IDC_DESCRIPTIONLABEL, "Please choose a period:");
     GuiTools::SetCheck(m_hWnd, IDC_ALLTIMERADIO, true);
     CenterWindow(GetParent());
     return 0;  // Let the system set the focus

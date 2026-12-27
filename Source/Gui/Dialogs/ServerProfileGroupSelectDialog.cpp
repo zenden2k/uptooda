@@ -130,7 +130,8 @@ LRESULT CServerProfileGroupSelectDialog::OnClickedOK(WORD wNotifyCode, WORD wID,
         }
         if (!item->isAccountChosen()) {
             CString message;
-            message.Format(TR("You have not selected account for server \"%s\""), IuCoreUtils::Utf8ToWstring(item->serverProfile().serverName()).c_str());
+            message.Format(TR("You have not selected an account for the server \"%s\""),
+                           IuCoreUtils::Utf8ToWstring(item->serverProfile().serverName()).c_str());
             GuiTools::LocalizedMessageBox(m_hWnd, message, TR("Error"), MB_ICONERROR);
             return false;
         }

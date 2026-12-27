@@ -202,7 +202,7 @@ CColorButton::CColorButton () : m_wndPicker (this, 1)
     m_clrDefault = ::GetSysColor (COLOR_APPWORKSPACE);
     m_pszDefaultText = _tcsdup(_T(""));//_tcsdup (_T ("Automatic"));
     m_pszCustomText = _tcsdup (TR("More colors..."));
-    m_GetColorCodeText = TR("Get color's code...");
+    m_GetColorCodeText = TR("Get color code...");
     m_fPopupActive = FALSE;
     m_fTrackSelection = FALSE;
     m_fMouseOver = FALSE;

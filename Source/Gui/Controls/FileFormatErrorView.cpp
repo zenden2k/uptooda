@@ -18,7 +18,7 @@ void CFileFormatErrorView::Init() {
 
     AddColumn(TR("N"), 0);
     AddColumn(TR("File"), 1);
-    AddColumn(TR("Mime-type"), 2);
+    AddColumn(TR("MIME type"), 2);
     AddColumn(TR("Size"), 3);
     AddColumn(TR("Extension"), 4);
     AddColumn(TR("Server"), 5);

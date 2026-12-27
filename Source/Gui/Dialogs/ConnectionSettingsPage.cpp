@@ -17,7 +17,7 @@ void CConnectionSettingsPage::TranslateUI()
     TRC(IDC_ADDRESSLABEL, "Address:");
     TRC(IDC_PORTLABEL, "Port:");
     TRC(IDC_SERVERTYPE, "Proxy type:");
-    TRC(IDC_NEEDSAUTH, "Authorization on proxy");
+    TRC(IDC_NEEDSAUTH, "Proxy authentication");
     TRC(IDC_LOGINLABEL, "Login:");
     TRC(IDC_PASSWORDLABEL, "Password:");
     TRC(IDC_UPLOADBUFFERLABEL, "Upload Buffer Size:");

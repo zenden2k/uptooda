@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "A böngészőben kattintson az Engedélyezés gombra, hogy az Image Uploader csatlakozhasson Dropbox-fiókjához, majd kattintson az OK gombra.",
+        "browser": {
+            "title": "Dropbox-engedélyezés"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "Az imént megnyílt böngészőben jelentkezzen be Yandex.Disk-fiókjába, majd másolja a megerősítő kódot az alábbi mezőbe.\n\nAdja meg a megerősítő kódot:\n"
+        },
+        "privacy": {
+            "public": "Közösségi",
+            "private": "Személyes"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "Hitelesítés sikeres! Most zárható ezt a oldalt.",
+            "failed": "Sikertelen a biztonsági kód lekérésének megvalósítása",
+            "title": "Hitelesítés"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Minden felhasználó",
+            "friends_only": "Mindössze barátok",
+            "friends_and_friends_of_friends": "Barátok és barátok barátai",
+            "just_me": "Mindössze én"
+        },
+        "browser": {
+            "title": "VK hitelesítés"
+        },
+        "errors": {
+            "no_albums": "Nincs albom a profilodban."
+        },
+        "default_album_desc": "Képek, amelyeket az Image Uploader alkalmazás használatával feltöltöttél"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "A böngészőben kattintson az Engedélyezés gombra, hogy az Image Uploader csatlakozhasson Flickr-fiókjához, majd kattintson az OK gombra."
+        },
+        "verification": "Adja meg a megerősítő kódot:"
+    },
+    "imgbb": {
+        "expiration": "Lejárat (anonim feltöltések)",
+        "expiration_authorized": "Lejárat percben (fiókkal)",
+        "never": "Második"
+    },
+    "ftp": {
+        "server": "Szerver IP címe vagy név [:port]",
+        "download_path": "Letöltési útvonal (HTTP)",
+        "secure_connection": "Biztonságos kapcsolat (SSL/TLS)",
+        "active_connection_port": "Aktív mód portja",
+        "remote_dir": "Távoli könyvtár",
+        "secure_connection_no": "Nem",
+        "secure_connection_explicit": "Explicit",
+        "secure_connection_implicit": "Implicit"
+    },
+    "chevereto": {
+        "expiration": "Lejárat",
+        "never": "Második",
+        "api_key_not_set": "Meghagyott API kulcs. Kérem, írja be az hitelesítési ablakban."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "Az imént megnyílt böngészőben jelentkezzen be Imgur-fiókjába, majd másolja a megerősítő kódot az alábbi mezőbe. Adja meg a megerősítő kódot:"
+        }
+    },
+    "oauth": {
+        "success": "Hitelesítés sikeres! Most zárható ezt a oldalt.",
+        "failed": "Sikertelen a biztonsági kód lekérésének megvalósítása",
+        "title": "Hitelesítés"
+    },
+    "telebox": {
+        "api_token": "API-token"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive-engedélyezés"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 perc",
+        "15_minutes": "15 perc",
+        "30_minutes": "30 perc",
+        "1_hour": "1 óra",
+        "3_hours": "3 óra",
+        "6_hours": "6 óra",
+        "12_hours": "12 óra",
+        "24_hours": "24 óra",
+        "1_day": "1 nap",
+        "2_days": "2 nap",
+        "3_days": "3 nap",
+        "4_days": "4 nap",
+        "5_days": "5 nap",
+        "6_days": "6 nap",
+        "7_days": "7 nap",
+        "30_days": "30 nap",
+        "1_week": "1 hét",
+        "2_weeks": "2 hét",
+        "3_weeks": "3 hét",
+        "1_month": "1 hónap",
+        "2_months": "2 hónap",
+        "3_months": "3 hónap",
+        "4_months": "4 hónap",
+        "5_months": "5 hónap",
+        "6_months": "6 hónap"
+    }
+}

@@ -1,0 +1,110 @@
+{
+    "dropbox": {
+        "please_allow": "ブラウザーで「許可」をクリックして Image Uploader を Dropbox アカウントに接続し、「OK」をクリックしてください。",
+        "browser": {
+            "title": "Dropbox の認証"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "開いたブラウザーで Yandex.Disk アカウントにログインし、確認コードを下の欄にコピーしてください。\n\n確認コードを入力してください：\n"
+        },
+        "privacy": {
+            "public": "公開",
+            "private": "プライベート"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "認証が成功しました！このページを閉じてください。",
+            "failed": "確認コードの取得に失敗しました",
+            "title": "認証"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "すべてのユーザー",
+            "friends_only": "友達のみ",
+            "friends_and_friends_of_friends": "友達と友達の友達",
+            "just_me": "自分だけ"
+        },
+        "browser": {
+            "title": "VK認証"
+        },
+        "errors": {
+            "no_albums": "プロフィールにアルバムがありません。"
+        },
+        "default_album_desc": "Image Uploaderアプリでアップロードされた画像"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "ブラウザーで「許可」をクリックして Image Uploader を Flickr アカウントに接続し、「OK」をクリックしてください。"
+        },
+        "verification": "確認コードを入力してください："
+    },
+    "imgbb": {
+        "expiration": "有効期限（匿名アップロード）",
+        "expiration_authorized": "有効期限（アカウント付き、分単位）",
+        "never": "永続"
+    },
+    "ftp": {
+        "server": "サーバーIPアドレスまたはホスト名 [:ポート]",
+        "download_path": "ダウンロードパス（HTTP）",
+        "secure_connection": "安全な接続（SSL/TLS）",
+        "active_connection_port": "アクティブモードポート",
+        "remote_dir": "リモートディレクトリ",
+        "secure_connection_no": "いいえ",
+        "secure_connection_explicit": "明示的",
+        "secure_connection_implicit": "暗黙的"
+    },
+    "chevereto": {
+        "expiration": "有効期限",
+        "never": "永続",
+        "api_key_not_set": "APIキーがありません。認証ダイアログにそれを入力してください。"
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "開いたブラウザーで Imgur アカウントにログインし、確認コードを下の欄にコピーしてください。 確認コードを入力してください："
+        }
+    },
+    "oauth": {
+        "success": "認証が成功しました！このページを閉じてください。",
+        "failed": "確認コードの取得に失敗しました",
+        "title": "認証"
+    },
+    "telebox": {
+        "api_token": "API トークン"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive の認証"
+        }
+    },
+    "duration": {
+        "5_minutes": "5分",
+        "15_minutes": "15分",
+        "30_minutes": "30分",
+        "1_hour": "1時間",
+        "3_hours": "3時間",
+        "6_hours": "6時間",
+        "12_hours": "12時間",
+        "24_hours": "24時間",
+        "1_day": "1日",
+        "2_days": "2日",
+        "3_days": "3日",
+        "4_days": "4日",
+        "5_days": "5日",
+        "6_days": "6日",
+        "7_days": "7日",
+        "30_days": "30日",
+        "1_week": "1週間",
+        "2_weeks": "2週間",
+        "3_weeks": "3週間",
+        "1_month": "1か月",
+        "2_months": "2か月",
+        "3_months": "3か月",
+        "4_months": "4か月",
+        "5_months": "5か月",
+        "6_months": "6か月"
+    }
+}

@@ -71,13 +71,14 @@ LRESULT CContextMenuItemDlg::OnClickedOK(WORD wNotifyCode, WORD wID, HWND hWndCt
     }
     serverProfile_ = imageServerSelector_->serverProfile();
     if ( serverProfile_.isNull() ) {
-        LocalizedMessageBox(TR("You have not selected server"), TR("Error"), MB_ICONERROR);
+        LocalizedMessageBox(TR("You have not selected a server"), TR("Error"), MB_ICONERROR);
         return 0;
     }
 
     if ( !imageServerSelector_->isAccountChosen() ) {
         std::wstring serverNameW = IuCoreUtils::Utf8ToWstring(imageServerSelector_->serverProfile().serverName());
-        std::wstring message = str(boost::wformat(TR("You have not selected account for server \"%s\"")) % serverNameW);
+        std::wstring message
+            = str(boost::wformat(TR("You have not selected an account for the server \"%s\"")) % serverNameW);
         LocalizedMessageBox(message.c_str(), TR("Error"), MB_ICONERROR);
         return 0;
     }

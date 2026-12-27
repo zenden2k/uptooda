@@ -79,11 +79,11 @@ LRESULT CImageReuploaderDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
     TRC(IDC_COPYTOCLIPBOARD, "Copy to clipboard");
     TRC(IDC_SOURCECODERADIO, "Source code");
     TRC(IDC_LINKSLISTRADIO, "List of URLs");
-    TRC(IDC_IMAGEDOWNLOADERTIP, "Enter the text containing links to images (HTML, BBcode, or just plain text):");
+    TRC(IDC_IMAGEDOWNLOADERTIP, "Enter the text containing links to images (HTML, BBCode, or plain text):");
     TRC(IDC_PASTEHTML, "Paste HTML from clipboard");
     TRC(IDC_SOURCEURLLABEL, "Source URL (optional):");
     TRC(IDC_PASTEHTMLONCTRLVCHECKBOX, "Paste HTML on Ctrl+V");
-    TRC(IDC_DESCRIPTION, "Reuploading images in the text with preserving it's original markup");
+    TRC(IDC_DESCRIPTION, "Reupload images in the text while preserving the original markup");
     TRC(IDC_SHOWLOG, "Show Error Log");
 
     if (ServiceLocator::instance()->translator()->isRTL()) {
@@ -114,7 +114,10 @@ LRESULT CImageReuploaderDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
         sourceTextEditControl.SendMessage(WM_PASTE);
     }
 
-    SetDlgItemText(IDC_SERVENAMELABEL, CString(TR("Server")) + _T(": ") + Utf8ToWCstring(serverProfile_.serverName()));
+    SetDlgItemText(
+        IDC_SERVENAMELABEL,
+        str(IuStringUtils::FormatWide(TR("Server: %1%")) % IuCoreUtils::Utf8ToWstring(serverProfile_.serverName()))
+            .c_str());
 
     SetDlgItemText(IDC_RESULTSLABEL, _T(""));
     ::SetFocus(GetDlgItem(IDC_FILEINFOEDIT));
@@ -409,7 +412,9 @@ bool CImageReuploaderDlg::BeginDownloading()
 
         if ( uri.scheme().empty() ) {
             CString message;
-            message.Format(TR("Invalid source URL: '%s'. Absolute URL is needed, including schema (http,https,etc)"), static_cast<LPCTSTR>(sourceUrl) );
+            message.Format(
+                TR("Invalid source URL: '%s'. Enter an absolute URL including the scheme (http, https, etc.)."),
+                static_cast<LPCTSTR>(sourceUrl));
             LocalizedMessageBox(message, APP_NAME, MB_OK | MB_ICONEXCLAMATION);
             return false;
         }
@@ -551,11 +556,12 @@ LRESULT CImageReuploaderDlg::OnClickedOutputRadioButton(WORD wNotifyCode, WORD w
 }
 
 void CImageReuploaderDlg::updateStats() {
-    CString text =  CString(TR("Uploaded images: ")) + WinUtils::IntToStr(uploadedItems_.size())
-        + (m_nFilesDownloaded ? CString(_T("/")) + WinUtils::IntToStr(m_nFilesDownloaded) : CString(_T("")))
-        + CString(_T(", ")) + TR("Downloaded: ")
-        + WinUtils::IntToStr(m_nFilesDownloaded) + CString(_T("/")) + WinUtils::IntToStr(m_nFilesCount);
-    SetDlgItemText( IDC_RESULTSLABEL,text);
+    const auto uploaded = m_nFilesDownloaded
+        ? str(IuStringUtils::FormatWide(L"%1%/%2%") % uploadedItems_.size() % m_nFilesDownloaded)
+        : std::to_wstring(uploadedItems_.size());
+    const auto text = str(IuStringUtils::FormatWide(TR("Uploaded images: %1%, downloaded: %2%/%3%")) % uploaded
+                          % m_nFilesDownloaded % m_nFilesCount);
+    SetDlgItemText(IDC_RESULTSLABEL, text.c_str());
 }
 
 void CImageReuploaderDlg::processFinished() {

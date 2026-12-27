@@ -19,6 +19,7 @@ limitations under the License.
 */
 
 #include "AddDirectoryServerDialog.h"
+#include "Core/Utils/StringUtils.h"
 
 #include "Gui/GuiTools.h"
 #include "Core/ServerListManager.h"
@@ -42,13 +43,13 @@ CAddDirectoryServerDialog::CAddDirectoryServerDialog(CUploadEngineList* uploadEn
 
 LRESULT CAddDirectoryServerDialog::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
 {
-    SetWindowText(TR("Adding directory as server"));
+    SetWindowText(TR("Adding a directory as a server"));
     TRC(IDC_CONNECTIONNAMELABEL, "Server name:");
     TRC(IDC_DIRECTORYLABEL, "Folder:");
-    TRC(IDC_DOWNLOADURLLABEL, "URL for downloading:");
+    TRC(IDC_DOWNLOADURLLABEL, "Download URL:");
     TRC(IDOK, "OK");
     TRC(IDCANCEL, "Cancel");
-    TRC(IDC_THEURLOFUPLOADEDLABEL, "URL for downloading will look like:");
+    TRC(IDC_THEURLOFUPLOADEDLABEL, "The download URL will look like this:");
     const CString addFileProtocolLabelText = TR("Convert UNC path \"\\\\\" to \"file://\"");
 
     SetDlgItemText(IDC_ADDFILEPROTOCOL, addFileProtocolLabelText);
@@ -117,7 +118,9 @@ LRESULT CAddDirectoryServerDialog::OnClickedOK(WORD wNotifyCode, WORD wID, HWND 
         CString errorMessage = TR("Could not add server.");
         const CString reason = U2W(ex.what());
         if ( !reason.IsEmpty() ) {
-            errorMessage += CString(L"\r\n") + TR("Reason:") + L"\r\n" + reason;
+            errorMessage = str(IuStringUtils::FormatWide(TR("%1%\nReason:\n%2%")) % errorMessage.GetString()
+                               % reason.GetString())
+                               .c_str();
         }
         LocalizedMessageBox(errorMessage, TR("Error"), MB_ICONERROR);
     }

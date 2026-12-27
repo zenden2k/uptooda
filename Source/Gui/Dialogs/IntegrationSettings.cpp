@@ -50,10 +50,10 @@ LRESULT CIntegrationSettings::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPar
     TRC(IDC_SHELLINTEGRATION, "Shell context menu integration");
     //TRC(IDC_SHELLIMGCONTEXTMENUITEM, "Add item to pictures' context menu");
     TRC(IDC_STARTUPLOADINGFROMSHELL, "Immediately begin uploading to the server");
-    TRC(IDC_SHELLVIDEOCONTEXTMENUITEM, "Add item to video files' context menu");
+    TRC(IDC_SHELLVIDEOCONTEXTMENUITEM, "Add an item to the context menu for video files");
     TRC(IDC_CASCADEDCONTEXTMENU, "Cascaded context menu");
-    TRC(IDC_SHELLSENDTOITEM, "Integration in menu \"Send to\"");
-    TRC(IDC_CONTEXTMENUITEMSLABEL, "Context menu custom items:");
+    TRC(IDC_SHELLSENDTOITEM, "Integration with the \"Send to\" menu");
+    TRC(IDC_CONTEXTMENUITEMSLABEL, "Custom context menu items:");
 
     menuItemsListBox_.m_hWnd = GetDlgItem(IDC_CONTEXTMENUITEMSLIST);
 

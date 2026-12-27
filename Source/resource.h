@@ -214,7 +214,7 @@
 #define IDI_ICON17                      357
 #define IDB_ICONSEARCHSMALL             358
 #define IDI_ICONSETTINGSBLUE            359
-#define IDB_ICONTOOLSPEECHBALLOON 361
+#define IDB_ICONTOOLSPEECHBALLOON       361
 #define IDI_ICONALIGNLEFT               362
 #define IDI_ICONALIGNCENTER             363
 #define IDI_ICONALIGNRIGHT              364
@@ -766,7 +766,6 @@
 #define IDC_URLSHORTENERPLACEHOLDER     1305
 #define IDC_PARAMETERSLABEL             1305
 #define IDC_DOLOGINLABEL2               1305
-#define IDC_SIGNUPLINK                  1384
 #define IDC_ACCOUNTINFO                 1306
 #define IDC_AUTHORLABEL                 1306
 #define IDC_URLSHORTENERPLACEHOLDER2    1306
@@ -886,6 +885,7 @@
 #define IDC_SCREENSHOTMACROSBUTTON      1380
 #define IDC_CLOSEBUTTON                 1382
 #define IDC_SERVERINFORMATIONTEXT       1383
+#define IDC_SIGNUPLINK                  1384
 #define IDC_MOSAICWIDTH                 1385
 #define IDC_MOSAICWIDTHLABEL            1386
 #define IDR_bottomLeftShadow            15001
@@ -934,7 +934,7 @@
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        369
+#define _APS_NEXT_RESOURCE_VALUE        370
 #define _APS_NEXT_COMMAND_VALUE         32821
 #define _APS_NEXT_CONTROL_VALUE         1387
 #define _APS_NEXT_SYMED_VALUE           128

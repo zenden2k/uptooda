@@ -224,7 +224,7 @@ LRESULT CMainDlg::OnContextMenu(UINT /*uMsg*/, WPARAM wParam, LPARAM lParam, BOO
         }
 #ifdef IU_ENABLE_MEDIAINFO
         if (isVideoFile || isAudioFile) {
-            contextMenu.AppendMenu(MF_STRING, MENUITEM_FILEINFO, TR("Information about file"));
+            contextMenu.AppendMenu(MF_STRING, MENUITEM_FILEINFO, TR("File information"));
         }
 #endif
         contextMenu.AppendMenu(MF_STRING, MENUITEM_OPENINFOLDER, TR("Open in folder"));
@@ -750,10 +750,10 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
     if (selectedFiles.size() == 1 ) {
         const CString& fileName = selectedFiles[0];
         CString fileExt = WinUtils::GetFileExt(fileName);
-        IMyFileDialog::FileFilterArray filters = {
-            { TR("Files") + CString(" *.") + fileExt, CString(_T("*.")) + fileExt },
-            { TR("All files"), _T("*.*") }
-        };
+        IMyFileDialog::FileFilterArray filters
+            = { { str(IuStringUtils::FormatWide(TR("Files *.%1%")) % fileExt.GetString()).c_str(),
+                  CString(_T("*.")) + fileExt },
+                { TR("All files"), _T("*.*") } };
 
         auto dlg = MyFileDialogFactory::createFileDialog(m_hWnd, CString(), CString(), filters, false, false);
         dlg->setFileName(WinUtils::GetOnlyFileName(fileName));
@@ -766,7 +766,10 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
         }
 
         if (!CopyFile(fileName, dlg->getFile(), false)) {
-            GuiTools::LocalizedMessageBox(m_hWnd, TR("Cannot copy file: ") + WinUtils::GetLastErrorAsString(), APP_NAME, MB_ICONERROR);
+            const CString error = WinUtils::GetLastErrorAsString();
+            GuiTools::LocalizedMessageBox(
+                m_hWnd, str(IuStringUtils::FormatWide(TR("Cannot copy file: %1%")) % error.GetString()).c_str(),
+                APP_NAME, MB_ICONERROR);
         }
     } else {
         CNewStyleFolderDialog dlg(m_hWnd, CString(), CString());
@@ -777,7 +780,9 @@ LRESULT CMainDlg::OnSaveAs(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/,
                 size_t fileCount = selectedFiles.size();
                 for (size_t i = 0; i < fileCount; i++) {
                     if (!CopyFile(selectedFiles[i], newPath + _T("\\") + WinUtils::DoExtractFileName(selectedFiles[i]), false)) {
-                        LOG(ERROR) << TR("Cannot copy file ")<< selectedFiles[i] << "\r\n" << WinUtils::GetLastErrorAsString();
+                        const CString error = WinUtils::GetLastErrorAsString();
+                        LOG(ERROR) << str(IuStringUtils::FormatWide(TR("Cannot copy file %1%\n%2%"))
+                                          % selectedFiles[i].GetString() % error.GetString());
                     }
                 }
             }

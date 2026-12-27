@@ -392,7 +392,7 @@ int CScriptUploadEngine::doLogin()
         return res;
     } catch (const INetworkClient::AbortedException& ex) {
         serverSync_->setAuthPerformed(false);
-        Log(ErrorInfo::mtWarning, _("Operation was cancelled by user."));
+        Log(ErrorInfo::mtWarning, _("The user cancelled the operation."));
     }
     catch (const std::exception& e)
     {
@@ -417,7 +417,7 @@ int CScriptUploadEngine::doLogout() {
         return res;
     } catch (const INetworkClient::AbortedException& ex) {
         serverSync_->setAuthPerformed(false);
-        Log(ErrorInfo::mtWarning, _("Operation was cancelled by user."));
+        Log(ErrorInfo::mtWarning, _("The user cancelled the operation."));
     } catch (const std::exception& e)
     {
         Log(ErrorInfo::mtError, "CScriptUploadEngine::doLogout\r\n" + std::string(e.what()));

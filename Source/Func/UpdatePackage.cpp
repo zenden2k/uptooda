@@ -381,7 +381,9 @@ bool CUpdateManager::internal_do_update(CUpdateInfo& ui)
     CString filename = m_TempDirectory + ui.packageName() +_T(".zip");
     std::string filenamea = W2U(filename);
     nm_->setOutputFile( filenamea);
-    m_statusCallback->updateStatus(nCurrentIndex, TR("Downloading file ")+ ui.downloadUrl());
+    m_statusCallback->updateStatus(
+        nCurrentIndex,
+        str(IuStringUtils::FormatWide(TR("Downloading file %1%")) % ui.downloadUrl().GetString()).c_str());
 
     try {
         nm_->doGet(W2U(ui.downloadUrl()));
@@ -391,7 +393,11 @@ bool CUpdateManager::internal_do_update(CUpdateInfo& ui)
 
     if(nm_->responseCode() != 200)
     {
-        ServiceLocator::instance()->logger()->write(ILogger::logError, _T("Update Engine"), TR("Error while updating component ") + ui.packageName() + CString(_T("\r\nHTTP response code: ")) + WinUtils::IntToStr(nm_->responseCode())+ _T("\r\n") + IuCoreUtils::Utf8ToWstring(nm_->errorString()).c_str(), CString("URL=") + ui.downloadUrl());
+        const auto message = str(
+            IuStringUtils::FormatWide(TR("Error updating component %1%\nHTTP response code: %2%\n%3%"))
+            % ui.packageName().GetString() % nm_->responseCode() % IuCoreUtils::Utf8ToWstring(nm_->errorString()));
+        ServiceLocator::instance()->logger()->write(ILogger::logError, _T("Update Engine"), message.c_str(),
+                                                    CString("URL=") + ui.downloadUrl());
         return false;
     }
 
@@ -399,7 +405,10 @@ bool CUpdateManager::internal_do_update(CUpdateInfo& ui)
     hash.MakeLower();
     if( hash != IuCoreUtils::Utf8ToWstring(IuCoreUtils::CryptoUtils::CalcMD5HashFromFile(IuCoreUtils::WstringToUtf8((LPCTSTR)filename))).c_str() || ui.getHash().IsEmpty())
     {
-        updateStatus(nCurrentIndex, CString(TR("MD5 check of the update package failed ")) + IuCoreUtils::ExtractFileName(IuCoreUtils::WstringToUtf8((LPCTSTR)filename)).c_str());
+        updateStatus(nCurrentIndex,
+                     str(IuStringUtils::FormatWide(TR("MD5 check failed for update package %1%"))
+                         % WinUtils::DoExtractFileName(filename).GetString())
+                         .c_str());
         return false;
     }
 
@@ -424,7 +433,8 @@ bool CUpdateManager::internal_do_update(CUpdateInfo& ui)
     if(!updatePackage.doUpdate())
         return false;
     CString finishText;
-    finishText.Format(TR("Update finished. Updated %d of %d files "), updatePackage.updatedFileCount(), updatePackage.totalFileCount());
+    finishText.Format(TR("Update complete. Updated %d of %d files."), updatePackage.updatedFileCount(),
+                      updatePackage.totalFileCount());
     m_statusCallback->updateStatus(nCurrentIndex, finishText );
 
     ui.SaveToFile(ui.fileName());
@@ -503,7 +513,9 @@ bool CUpdatePackage::doUpdate()
         copyTo = ue.saveTo;
         if (ue.action != _T("delete") && (ue.hash != IuCoreUtils::Utf8ToWstring(IuCoreUtils::CryptoUtils::CalcMD5HashFromFile(IuCoreUtils::WstringToUtf8((LPCTSTR)copyFrom))).c_str() || ue.hash.IsEmpty()))
         {
-            setStatusText( CString(TR("MD5 check failed for file "))+IuCoreUtils::Utf8ToWstring(IuCoreUtils::ExtractFileName(IuCoreUtils::WstringToUtf8((LPCTSTR)copyTo))).c_str());
+            setStatusText(str(IuStringUtils::FormatWide(TR("MD5 check failed for file %1%"))
+                              % WinUtils::DoExtractFileName(copyTo).GetString())
+                              .c_str());
             return false;
         }
     }

@@ -79,7 +79,7 @@ LRESULT CResultsWindow::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BO
     resultsTabCtrl_.InsertItem(0, TR("Forum code (BBCode)"));
     resultsTabCtrl_.InsertItem(1, TR("HTML code"));
     resultsTabCtrl_.InsertItem(2, _T("Markdown"));
-    resultsTabCtrl_.InsertItem(3, TR("Links (URL)"));
+    resultsTabCtrl_.InsertItem(3, TR("Links (URLs)"));
     resultsTabCtrl_.SetCurSel(settings->CodeLang);
 
     // Creating panel with results

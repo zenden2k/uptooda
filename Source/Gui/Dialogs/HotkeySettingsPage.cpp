@@ -31,7 +31,7 @@ LRESULT CHotkeySettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     m_HotkeyList.m_hWnd = GetDlgItem(IDC_HOTKEYLIST);
     TRC(IDC_EDITHOTKEY, "Edit hotkey...");
-    TRC(IDC_ATTENTION, "Attention! Global hotkeys are active only when tray icon is shown.");
+    TRC(IDC_ATTENTION, "Attention! Global hotkeys are active only when the tray icon is visible.");
     attentionLabelFont_ = GuiTools::MakeLabelBold(GetDlgItem(IDC_ATTENTION));
     m_HotkeyList.AddColumn(TR("Action"),0);
     m_HotkeyList.AddColumn(TR("Local"),1);

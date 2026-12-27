@@ -76,6 +76,8 @@ LangHelper::LangHelper() {
         {"chr", "Cherokee"},
         {"cgg_UG", "Chiga (Uganda)"},
         {"cgg", "Chiga"},
+        {"zh_CN", "Chinese (Simplified)"},
+        {"zh_TW", "Chinese (Traditional)"},
         {"zh_Hans", "Chinese (Simplified Han)"},
         {"zh_Hans_CN", "Chinese (Simplified Han, China)"},
         {"zh_Hans_HK", "Chinese (Simplified Han, Hong Kong SAR China)"},

@@ -17,8 +17,8 @@ CFileFormatCheckErrorDlg::CFileFormatCheckErrorDlg(IFileList* items, const std::
 
 LRESULT CFileFormatCheckErrorDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/)
 {
-    SetWindowText(TR("Error while file format checking"));
-    TRC(IDC_FILESCANNOTBEUPLOADED, "These files cannot be uploaded to chosen servers:");
+    SetWindowText(TR("Error while checking the file format"));
+    TRC(IDC_FILESCANNOTBEUPLOADED, "These files cannot be uploaded to the selected servers:");
     TRC(IDC_BUTTONSKIP, "Skip selected");
     TRC(IDC_BUTTONSKIPALL, "Skip all");
     TRC(IDCANCEL, "Cancel");

@@ -165,7 +165,8 @@ bool CDefaultServersSettings::apply()
         }
         if (!control->isAccountChosen()) {
             CString message;
-            message.Format(TR("You have not selected account for server \"%s\""), U2WC(control->serverProfile().serverName()));
+            message.Format(TR("You have not selected an account for the server \"%s\""),
+                           U2WC(control->serverProfile().serverName()));
             GuiTools::LocalizedMessageBox(m_hWnd, message, TR("Error"), MB_ICONERROR);
             return false;
         }

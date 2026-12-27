@@ -138,9 +138,9 @@ function Authenticate() {
 
     ShellOpenUrl("https://www.flickr.com/services/oauth/authorize?oauth_token=" + temp_oauth_token);
 
-    MessageBox(tr("flickr.confirmation.text", "Please allow Image Uploader to connect with your Flickr account (in web browser) and then press OK.\r\n\r\n"), "Flickr Uploader", "", "");
+    MessageBox(tr("flickr.confirmation.text", "Allow Image Uploader to connect to your Flickr account in the browser, then click OK.\r\n\r\n"), "Flickr Uploader", "", "");
 
-    local verificationCode = InputDialog(tr("flickr.verification", "Please enter verification code:"), "");
+    local verificationCode = InputDialog(tr("flickr.verification", "Please enter the verification code:"), "");
     local params2 = [
         {a="oauth_consumer_key", b=appKey},
         {a="oauth_signature_method", b="HMAC-SHA1"},

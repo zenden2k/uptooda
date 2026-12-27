@@ -1,0 +1,4296 @@
+# Brazilian Portuguese translation of Uptooda.
+msgid ""
+msgstr ""
+"Project-Id-Version: imageuploader\n"
+"POT-Creation-Date: 2026-12-27 07:04+0300\n"
+"PO-Revision-Date: 2026-12-27 07:04+0300\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/Mp3AudioCodec.h:35
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:30
+msgid " (highest)"
+msgstr " (mais alto)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/Mp3AudioCodec.h:33
+msgid " (lowest)"
+msgstr " (menor)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:28
+msgid " (music, high)"
+msgstr " (música, alto)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:26
+msgid " (music, low)"
+msgstr " (música, baixo)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:27
+msgid " (music, standard)"
+msgstr " (música, padrão)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:29
+msgid " (music, very high)"
+msgstr " (música, muito alto)"
+
+#: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/OpusAudioCodec.h:25
+msgid " (speech)"
+msgstr " (fala)"
+
+#: ../Source/Core/FileTypeCheckTask.cpp:80
+msgid ""
+"\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' "
+"extension)\n"
+msgstr ""
+"\"%1%\": o servidor %2% não suporta este tipo de arquivo (%3% %4% com "
+"extensão '.%5%')\n"
+
+#: ../Source/Core/FileTypeCheckTask.cpp:79
+msgid "\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n"
+msgstr "\"%1%\": o servidor %2% não suporta este tipo de arquivo (%3% %4%)\n"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:663
+msgctxt "upload_settings_wizard_page.server_button"
+msgid "%1% + %2%"
+msgstr "%1% + %2%"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:25
+#, c-format
+msgid "%d day"
+msgid_plural "%d days"
+msgstr[0] "%d dia"
+msgstr[1] "%d dias"
+
+#: ../Source/Gui/Controls/HistoryTreeControl.cpp:217
+#: ../Source/Gui/Dialogs/MainDlg.cpp:938
+#, c-format
+msgid "%d file"
+msgid_plural "%d files"
+msgstr[0] "%d arquivo"
+msgstr[1] "%d arquivos"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:932
+#, c-format
+msgid "%d file selected"
+msgid_plural "%d files selected"
+msgstr[0] "%d arquivo selecionado"
+msgstr[1] "%d arquivos selecionados"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:933
+#, c-format
+msgid "%d file total"
+msgid_plural "%d files total"
+msgstr[0] "%d arquivo no total"
+msgstr[1] "%d arquivos no total"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:25
+#, c-format
+msgid "%d hour"
+msgid_plural "%d hours"
+msgstr[0] "%d hora"
+msgstr[1] "%d horas"
+
+#: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:102
+#, c-format
+msgid "%d server selected"
+msgid_plural "%d servers selected"
+msgstr[0] "%d servidor selecionado"
+msgstr[1] "%d servidores selecionados"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1442
+#, c-format
+msgctxt "upload_settings_wizard_page.more_servers_link"
+msgid "%d server selected in total..."
+msgid_plural "%d servers selected in total..."
+msgstr[0] "%d servidor selecionado no total..."
+msgstr[1] "%d servidores selecionados no total..."
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:29
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:33
+#, c-format
+msgid "%d%%"
+msgstr "%d%%"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:618
+#, c-format
+msgid "%s (screen recording)"
+msgstr "%s (gravação de tela)"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:39
+#, c-format
+msgid "%s - Quick Setup"
+msgstr "%s - Configuração Rápida"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:980
+#, c-format
+msgid "%s - Updates available"
+msgstr "%s - Atualizações disponíveis"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:56
+#, c-format
+msgid "%s Updates"
+msgstr "%s Atualizações"
+
+#: ../Source/Gui/Models/UploadListModel.cpp:104
+#, c-format
+msgid "%s of %s (%d%%) %s"
+msgstr "%s de %s (%d%%) %s"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:73
+#, c-format
+msgid "%s server settings"
+msgstr "%s configurações do servidor"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:28
+#, c-format
+msgid "%s since the last download"
+msgstr "%s desde a última download"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:115
+#, c-format
+msgid "%u error has not been fixed."
+msgid_plural "%u errors have not been fixed."
+msgstr[0] "%u erro não corrigido."
+msgstr[1] "%u erros não corrigidos."
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:444
+msgid "&Upload"
+msgstr "&Enviar"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:350
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:351
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1306
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1307
+msgid "(edited)"
+msgstr "(editado)"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1022
+msgid "(the code has been copied to the clipboard)"
+msgstr "(o código foi copiado para a área de transferência)"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:999
+msgid "(the link has been copied to the clipboard)"
+msgstr "(o link foi copiado para a área de transferência)"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:529
+msgid "< Back"
+msgstr "< Voltar"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:411
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:856
+msgid "<no authentication>"
+msgstr "<sem autenticação>"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:182
+msgid "A new version is available:"
+msgstr "Uma nova versão está disponível:"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:329
+msgid "A profile with this name already exists!"
+msgstr "Já existe um perfil com esse nome!"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:275
+#, c-format
+msgid "About %s"
+msgstr "Sobre %s"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2896
+msgid "About..."
+msgstr "Sobre..."
+
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:36
+msgid "Access:"
+msgstr "Acesso:"
+
+#: ../Source/Gui/Controls/ServerListView.cpp:36
+#: ../Source/ServerListTool/ServerCheckerListView.cpp:25
+msgid "Account"
+msgstr "Conta"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:793
+msgid "Account and server settings..."
+msgstr "Conta e configurações do servidor..."
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:709
+#: ../Source/ServerListTool/ServersChecker.cpp:81
+msgid "Account is not enabled"
+msgstr "A conta não está ativada"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:253
+msgid "Account..."
+msgstr "Conta..."
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:36
+msgid "Action"
+msgstr "Ação"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:66
+msgid "Action: #%1%"
+msgstr "Ação: #%1%"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
+msgid "Active connection"
+msgstr "Conexão ativa"
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:88
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:81
+msgid "Add"
+msgstr "Adicionar"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:73
+msgid "Add Files"
+msgstr "Adicionar Arquivos"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:325
+msgid "Add Files..."
+msgstr "Adicionar Arquivos..."
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:329
+msgid "Add Folder..."
+msgstr "Adicionar Pasta..."
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
+msgid "Add Images"
+msgstr "Adicionar Imagens"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:70
+msgid "Add Item"
+msgstr "Adicionar Item"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:55
+msgid "Add Menu Item"
+msgstr "Adicionar Item no Menu"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:432
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:874
+msgid "Add account..."
+msgstr "Adicionar conta..."
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:105
+msgid "Add an account"
+msgstr "Adicionar uma conta"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:53
+msgid "Add an item to the context menu for video files"
+msgstr "Adicionar um item ao menu de contexto para arquivos de vídeo"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:211
+msgid "Add an item to the context menu of Windows Explorer"
+msgstr "Adicionar um item ao menu de contexto do Windows Explorer"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:175
+msgid "Add files..."
+msgstr "Adicionar arquivos..."
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:681
+msgid "Add folder as a new server..."
+msgstr "Adicionar pasta como novo servidor..."
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:176
+msgid "Add folder..."
+msgstr "Adicionar pasta..."
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:174
+msgid "Add images..."
+msgstr "Adicionar imagens..."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:28
+msgid "Add server"
+msgstr "Adicionar servidor"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:679
+msgid "Add server..."
+msgstr "Adicionar servidor..."
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:49
+msgid "Add text"
+msgstr "Adicionar texto"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:46
+msgid "Add text to image"
+msgstr "Adicionar texto à imagem"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:196
+msgid "Add text to thumbnail"
+msgstr "Adicionar texto ao miniatura"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:642
+msgid "Add to Wizard"
+msgstr "Adicionar ao Assistente"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:808
+msgid "Add to blacklist"
+msgstr "Adicionar à lista negra"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:802
+msgid "Add to favorites"
+msgstr "Adicionar aos favoritos"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:538
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:988
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:990
+msgid "Add to the list"
+msgstr "Adicionar à lista"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:42
+msgid "Add video files to the list after drag and drop"
+msgstr "Adicionar arquivos de vídeo à lista após arrastar e soltar"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:44
+msgid "Add watermark"
+msgstr "Adicionar marca d'água"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:45
+msgid "Adding a directory as a server"
+msgstr "Adicionar um diretório como servidor"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:455
+msgid "Additional options..."
+msgstr "Opções adicionais..."
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:60
+msgid "Additional parameters"
+msgstr "Parâmetros adicionais"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:33
+msgid "Additional settings"
+msgstr "Configurações adicionais"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:17
+msgid "Address:"
+msgstr "Endereço:"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:59
+msgid "Advice:"
+msgstr "Dica:"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:50
+msgid "Aero only (Windows Vista or later)"
+msgstr "Apenas Aero (Windows Vista ou posterior)"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
+msgid "Align center"
+msgstr "Alinhar ao centro"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
+msgid "Align left"
+msgstr "Alinhar à esquerda"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
+msgid "Align right"
+msgstr "Alinhar à direita"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:52
+msgid "Alignment"
+msgstr "Alinhamento"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:145
+msgctxt "serverlist.servertype"
+msgid "All"
+msgstr "Todos"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:157
+#, c-format
+msgid ""
+"All account data will be deleted, including logins, passwords and other "
+"settings. The following server types' settings will also be deleted: %s."
+msgstr ""
+"Todos os dados da conta serão excluídos, incluindo logins, senhas e outras "
+"configurações. As configurações dos seguintes tipos de servidor também serão "
+"excluídas: %s."
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:99
+#: ../Source/Gui/Components/ParameterListAdapter.cpp:172
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:207
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:282
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:89
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:132
+#: ../Source/Gui/Dialogs/LogWindow.cpp:181
+#: ../Source/Gui/Dialogs/MainDlg.cpp:755
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:333
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1601
+msgid "All files"
+msgstr "Todos os arquivos"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:624
+msgid "All files have been successfully uploaded."
+msgstr "Todos os arquivos foram enviados com sucesso."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:177
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
+msgid "All monitors"
+msgstr "Todos os monitores"
+
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:34
+msgid "All the time"
+msgstr "Sempre"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:29
+msgid "Allow Alt+Tab in the full-screen editor"
+msgstr "Permitir Alt+Tab no editor em tela cheia"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:30
+msgid "Allow opening existing images in full-screen mode"
+msgstr "Permitir abrir imagens existentes em modo de tela cheia"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:43
+msgid "Always copy the captured image to the clipboard"
+msgstr "Sempre copiar a imagem capturada para a área de transferência"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:105
+msgid "An account is required."
+msgstr "É necessário um usuário."
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
+msgid "An account with this name already exists."
+msgstr "Já existe uma conta com esse nome."
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
+msgid ""
+"An error occurred during screen recording. For details, please check the "
+"error log."
+msgstr ""
+"Ocorreu um erro durante a gravação da tela. Para detalhes, verifique o log de"
+" erros."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:426
+msgid "An error occurred while extracting video frames."
+msgstr "Ocorreu um erro ao extrair os quadros do vídeo."
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:104
+msgid "An error occurred while loading the script."
+msgstr "Ocorreu um erro ao carregar o script."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:165
+msgid "An error occurred while retrieving update information from the server."
+msgstr "Ocorreu um erro ao obter informações de atualização do servidor."
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:35
+msgid "Anonymous user"
+msgstr "Usuário anônimo"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1554
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2113
+msgid "Any file"
+msgstr "Qualquer arquivo"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:49
+msgid "Appearance options"
+msgstr "Opções de aparência"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:86
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:70
+msgid "Apply"
+msgstr "Aplicar"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:410
+msgid "Apply crop"
+msgstr "Aplicar corte"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:424
+#, c-format
+msgid "Are you sure you want to delete profile '%s'?"
+msgstr "Tem certeza de que deseja excluir o perfil '%s'?"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:426
+#, c-format
+msgid "Are you sure you want to delete the file '%s' from the server?"
+msgstr "Tem certeza de que deseja excluir o arquivo '%s' do servidor?"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:393
+#, c-format
+msgid "Are you sure you want to delete this account from %s's internal list?"
+msgstr "Tem certeza de que deseja remover esta conta da lista interna de %s?"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:245
+msgid ""
+"Are you sure you want to place the text and logo in the same position on the "
+"image?"
+msgstr ""
+"Tem certeza de que deseja colocar o texto e o logotipo na mesma posição na "
+"imagem?"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1987
+msgid "Are you sure you want to quit?"
+msgstr "Tem certeza de que deseja sair?"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1094
+msgid "Arrow"
+msgstr "Seta"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:41
+msgid "Ask for confirmation on exit"
+msgstr "Solicitar confirmação ao sair"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:105
+msgid "Assign at least one mouse command"
+msgstr "Atribuir pelo menos um comando de mouse"
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:34
+msgid ""
+"Attention! Global hotkeys are active only when the tray icon is visible."
+msgstr ""
+"Atenção! Os atalhos globais estão ativos apenas quando o ícone da bandeja "
+"estiver visível."
+
+#: ../Source/Func/MediaInfoHelper.cpp:248
+msgid "Audio #%1%: %2%"
+msgstr "Áudio #%1%: %2%"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:21
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:26
+msgid "Audio codec:"
+msgstr "Código de áudio:"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2084
+msgid "Audio files"
+msgstr "Arquivos de áudio"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:23
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:28
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:97
+msgid "Audio source:"
+msgstr "Fonte de áudio:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:250
+msgid "Audio: %1%"
+msgstr "Áudio: %1%"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:448
+msgid "Authenticated successfully."
+msgstr "Autenticação realizada com sucesso."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
+msgid "Authentication:"
+msgstr "Autenticação:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:272
+msgid "Author:"
+msgstr "Autor:"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:247
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:57
+msgid "Authorize"
+msgstr "Autorizar"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:78
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:239
+msgid "Auto"
+msgstr "Automático"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:44
+msgid "Automatically check for updates"
+msgstr "Verificar automaticamente atualizações"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:13
+msgid "Automatically copy results to the clipboard"
+msgstr "Copiar automaticamente os resultados para a área de transferência"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
+msgid "Automatically show the log window when an error occurs"
+msgstr "Mostrar automaticamente a janela de log quando ocorrer um erro"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:19
+msgid "Backend:"
+msgstr "Backend:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:32
+msgid "Background color"
+msgstr "Cor de fundo"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:50
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:64
+msgid "Background color:"
+msgstr "Cor de fundo:"
+
+#: ../Source/Core/Upload/UploadTask.cpp:368
+msgid "Begin upload"
+msgstr "Iniciar upload"
+
+#: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:41
+msgid "Best (slowest)"
+msgstr "Melhor (mais lento)"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:108
+msgid "Beta testers:"
+msgstr "Testadores beta:"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:19
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:24
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:24
+msgid "Bitrate:"
+msgstr "Bitrate:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:38
+msgid "Blur radius"
+msgstr "Raio de desfoque"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:128
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:852
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
+msgid "Blurring rectangle"
+msgstr "Retângulo de desfoque"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:301
+msgid "Bold"
+msgstr "Negrito"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:87
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:94
+msgid "Bottom center"
+msgstr "Centro inferior"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:86
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:93
+msgid "Bottom left corner"
+msgstr "Canto inferior esquerdo"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:88
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:95
+msgid "Bottom right corner"
+msgstr "Canto inferior direito"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:45
+msgid "Bring the window to the foreground when selected with the mouse"
+msgstr "Trazer a janela para o plano frontal quando selecionada com o mouse"
+
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:18
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:21
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:39
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:77
+msgid "Browse..."
+msgstr "Procurar..."
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1085
+msgid "Brush"
+msgstr "Pincel"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:32
+#: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:41
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:58
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:24
+#: ../Source/Gui/Dialogs/HotkeyEditor.cpp:59
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:90
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:252
+#: ../Source/Gui/Dialogs/InputDialog.cpp:45
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:37
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:72
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:482
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:93
+#: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:51
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:80
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:150
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:55
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:82
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:69
+#: ../Source/Gui/Dialogs/TextViewDlg.h:37
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:411
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: ../Source/Video/DirectshowFrameGrabber.cpp:248
+#: ../Source/Video/DirectshowFrameGrabber2.cpp:231
+msgid ""
+"Cannot connect filters (the format may be unsupported).\n"
+"Make sure you have the required codecs installed on your system."
+msgstr ""
+"Não é possível conectar filtros (o formato pode não ser suportado).\n"
+"Certifique-se de que os codecs necessários estão instalados no seu sistema."
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:784
+msgid ""
+"Cannot copy file %1%\n"
+"%2%"
+msgstr ""
+"Não é possível copiar o arquivo %1%\n"
+"%2%"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:771
+msgid "Cannot copy file: %1%"
+msgstr "Não é possível copiar o arquivo: %1%"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:196
+msgid ""
+"Cannot create a registry key for extension %1%\n"
+"%2%"
+msgstr ""
+"Não é possível criar uma chave do registro para a extensão %1%\n"
+"%2%"
+
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
+msgid "Cannot load the thumbnail for this image."
+msgstr "Não é possível carregar o miniatura desta imagem."
+
+#: ../Source/Func/Common.cpp:319
+msgid "Cannot open documentation: %1%"
+msgstr "Não é possível abrir a documentação: %1%"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:745
+msgid ""
+"Cannot open folder '%1%'.\n"
+"%2%"
+msgstr ""
+"Não é possível abrir a pasta '%1%'.\n"
+"%2%"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:758
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:578
+#, c-format
+msgid ""
+"Cannot register global hotkey:\n"
+"%s.\n"
+"It may already be in use by another process."
+msgstr ""
+"Não é possível registrar a tecla de atalho global:\n"
+"%s.\n"
+"Pode estar já em uso por outro processo."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
+#: ../Source/Gui/Models/HotkeyList.cpp:74
+msgid "Capture Last Region"
+msgstr "Capturar a última região"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
+msgid "Capture Rectangular Area"
+msgstr "Capturar área retangular"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:69
+msgid "Capture Rectangular Region"
+msgstr "Capturar região retangular"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
+#: ../Source/Gui/Models/HotkeyList.cpp:72
+msgid "Capture Selected Object"
+msgstr "Capturar objeto selecionado"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
+#: ../Source/Gui/Models/HotkeyList.cpp:73
+msgid "Capture Selected Window"
+msgstr "Capturar janela selecionada"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:96
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:54
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:52
+msgid "Capture cursor"
+msgstr "Capturar cursor"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
+#: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
+msgid "Capture the Active Window"
+msgstr "Capturar a janela ativa"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
+#: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
+msgid "Capture the Entire Screen"
+msgstr "Capturar toda a tela"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:46
+msgid "Capture with shadow"
+msgstr "Capturar com sombra"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:54
+msgid "Cascaded context menu"
+msgstr "Menu de contexto encadeado"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
+msgid "Center"
+msgstr "Centralizar"
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:162
+msgid "Change"
+msgstr "Mudar"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:45
+msgid ""
+"Change the image processing settings or choose another server to upload your "
+"image."
+msgstr ""
+"Mudar as configurações de processamento de imagem ou escolher outro servidor "
+"para enviar sua imagem."
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:43
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:186
+msgid "Change width:"
+msgstr "Mudar largura:"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:312
+msgid ""
+"Changes to the current profile have not been saved. Do you want to continue?"
+msgstr "As alterações no perfil atual não foram salvas. Deseja continuar?"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:48
+msgid "Check anonymously"
+msgstr "Verificar anonimamente"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:23
+msgid "Check file types before upload"
+msgstr "Verificar tipos de arquivo antes do envio"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2893
+msgid "Check for Updates"
+msgstr "Verificar atualizações"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:47
+msgid "Check with accounts"
+msgstr "Verificar com contas"
+
+#: ../Source/Core/FileTypeCheckTask.cpp:30
+#: ../Source/Core/FileTypeCheckTask.cpp:36
+msgid "Checking file formats..."
+msgstr "Verificando formatos de arquivo..."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:155
+msgid "Checking for updates..."
+msgstr "Verificando atualizações..."
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:58
+msgid "Choose executable file"
+msgstr "Escolher arquivo executável"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2115
+msgid "Choose files"
+msgstr "Escolher arquivos"
+
+#: ../Source/Gui/Components/ParameterListAdapter.cpp:183
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1918
+msgid "Choose folder"
+msgstr "Escolher pasta"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:629
+msgid "Choose folder..."
+msgstr "Escolher pasta..."
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2088
+msgid "Choose media file"
+msgstr "Escolher arquivo de mídia"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:614
+msgid "Choose monitor"
+msgstr "Escolher monitor"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:214
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:215
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:220
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:221
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1439
+msgid "Choose more servers..."
+msgstr "Escolher mais servidores..."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:210
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:92
+msgid "Choose program"
+msgstr "Escolha o programa"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:321
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:50
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:144
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:657
+msgid "Choose server"
+msgstr "Escolha o servidor"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:208
+msgid "Choose server for uploading images"
+msgstr "Escolha o servidor para enviar imagens"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:623
+msgid "Choose server..."
+msgstr "Escolha o servidor..."
+
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:80
+msgid "Choose servers"
+msgstr "Escolha os servidores"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:336
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1797
+msgid "Choose video file"
+msgstr "Escolha o arquivo de vídeo"
+
+#: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:41
+msgid "Choose..."
+msgstr "Escolha..."
+
+#: ../Source/3rdpart/WinHotkeyCtrl.cpp:265
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:164
+#: ../Source/Gui/Dialogs/LogWindow.cpp:206
+msgid "Clear"
+msgstr "Limpar"
+
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:31
+msgid "Clear History"
+msgstr "Limpar Histórico"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:99
+msgid "Clear History..."
+msgstr "Limpar Histórico..."
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:165
+msgid "Clear all"
+msgstr "Limpar tudo"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:87
+msgid "Clear filters"
+msgstr "Limpar filtros"
+
+#: ../Source/Gui/Dialogs/LogWindow.cpp:134
+msgid "Clear list"
+msgstr "Limpar lista"
+
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:25
+msgid "Clear log"
+msgstr "Limpar log"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:47
+msgid "Clear server settings"
+msgstr "Limpar configurações do servidor"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:47
+msgid "Clear transparent window corners"
+msgstr "Limpar cantos transparentes da janela"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:49
+msgid "Clear window's background"
+msgstr "Limpar fundo da janela"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:197
+msgid "Click \"Upload\" to start uploading."
+msgstr "Clique em \"Enviar\" para iniciar o envio."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
+msgid "Click on this message to view details..."
+msgstr "Clique nesta mensagem para ver detalhes..."
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:122
+msgid "Clickable thumbnails"
+msgstr "Thumbnails clicáveis"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:93
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:221
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:78
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:570
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:572
+#: ../Source/Gui/Dialogs/ResultsWindow.cpp:76
+#: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:104
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:188
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:175
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:57
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:261
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1057
+msgid "Close"
+msgstr "Fechar"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:31
+msgid "Close the window after completing screenshot actions"
+msgstr "Fechar a janela após concluir as ações de captura de tela"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:93
+msgid "Code type:"
+msgstr "Tipo de código:"
+
+#: ../Source/Gui/Dialogs/FolderAddDlg.cpp:31
+msgid "Collecting files..."
+msgstr "Coletando arquivos..."
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+msgid "Color chooser"
+msgstr "Selecionador de cor"
+
+#: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:40
+msgid "Color codes"
+msgstr "Códigos de cor"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:38
+msgid "Colors"
+msgstr "Cor"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:60
+msgid "Component name"
+msgstr "Nome do componente"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:71
+msgid "Components:"
+msgstr "Componentes:"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:546
+msgid "Concatenation..."
+msgstr "Concatenação..."
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:214
+msgctxt "settings.menu"
+msgid "Connection"
+msgstr "Conexão"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
+msgid "Connection name cannot be empty"
+msgstr "O nome da conexão não pode estar vazio"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
+msgid "Connection name:"
+msgstr "Nome da conexão:"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:13
+msgid "Connection settings"
+msgstr "Configurações da conexão"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:994
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:996
+msgid "Continue"
+msgstr "Continuar"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:89
+msgid "Contributors:"
+msgstr "Contribuidores:"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
+msgid "Convert UNC path \"\\\\\" to \"file://\""
+msgstr "Converter o caminho UNC \"\\\\\" para \"file://\""
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
+msgid "Converting history"
+msgstr "Histórico de conversão"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:544
+msgid "Converting..."
+msgstr "Convertendo..."
+
+#: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:43
+#: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
+#: ../Source/Gui/Dialogs/LogWindow.cpp:131
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+msgid "Copy"
+msgstr "Copiar"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
+msgctxt "editor.context_menu.copy"
+msgid "Copy"
+msgstr "Copiar"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:245
+msgid "Copy &as"
+msgstr "&Copiar e como"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:417
+msgid "Copy URL of %1%->%2%"
+msgstr "Copiar URL de %1%->%2%"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:891
+msgid "Copy as a data URI"
+msgstr "Copiar como URI de dados"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:892
+msgid "Copy as a data URI (HTML)"
+msgstr "Copiar como URI de dados (HTML)"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:284
+msgid "Copy delete link"
+msgstr "Copiar link de exclusão"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:318
+msgid "Copy e-mail"
+msgstr "Copiar e-mail"
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:387
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:952
+msgid "Copy folder's ID"
+msgstr "Copiar o ID da pasta"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:236
+msgid "Copy full path"
+msgstr "Copiar caminho completo"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:233
+msgid "Copy image"
+msgstr "Copiar imagem"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:209
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:275
+msgid "Copy link"
+msgstr "Copiar link"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:213
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:281
+msgid "Copy link to thumbnail"
+msgstr "Copiar link para miniatura"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:210
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:278
+msgid "Copy link to view page"
+msgstr "Copiar link para visualizar página"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:634
+msgid "Copy to Clipboard"
+msgstr "Copiar para o clipboard"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:79
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:53
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:296
+msgid "Copy to clipboard"
+msgstr "Copiar para o clipboard"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#, c-format
+msgid "Copy to clipboard (%s)"
+msgstr "Copiar para o clipboard (%s)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#, c-format
+msgid "Copy to clipboard and close (%s)"
+msgstr "Copiar para a área de transferência e fechar (%s)"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:20
+msgid "Copy to the clipboard:"
+msgstr "Copiar para a área de transferência:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:454
+msgid "Correct video aspect ratio"
+msgstr "Corrigir proporção de aspecto do vídeo"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
+msgid "Could not add server."
+msgstr "Não foi possível adicionar o servidor."
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:454
+msgid "Could not authenticate. Please try again."
+msgstr "Não foi possível autenticar. Tente novamente."
+
+#: ../Source/Video/AvcodecFrameGrabber.cpp:196
+msgid "Could not find a video stream."
+msgstr "Não foi possível encontrar uma stream de vídeo."
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:424
+msgid "Could not find links in the given text!"
+msgstr "Não foi possível encontrar links no texto fornecido!"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
+msgid "Could not find the FFmpeg executable!"
+msgstr "Não foi possível encontrar o executável do FFmpeg!"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:434
+#, c-format
+msgid ""
+"Could not load the server list from \"servers.xml\"!\n"
+"\n"
+"Reason: %s\n"
+"\n"
+"Do you want to continue?"
+msgstr ""
+"Não foi possível carregar a lista de servidores do \"servers.xml\"!\n"
+"\n"
+"Motivo: %s\n"
+"\n"
+"Deseja continuar?"
+
+#: ../Source/Func/UpdatePackage.cpp:428
+#, c-format
+msgid "Could not read package %s"
+msgstr "Não foi possível ler o pacote %s"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1043
+msgid "Could not save the settings file. See the error log for details."
+msgstr ""
+"Não foi possível salvar o arquivo de configurações. Consulte o log de erros "
+"para detalhes."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+msgid "Could not upload screenshot :("
+msgstr "Não foi possível enviar a captura de tela :("
+
+#: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:38
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:218
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:187
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:252
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:261
+msgid "Couldn't load thumbnail preset!"
+msgstr "Não foi possível carregar o pré-definido de miniatura!"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:393
+msgid "Create Profile"
+msgstr "Criar perfil"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:55
+msgid "Create a Copy"
+msgstr "Criar cópia"
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:82
+msgid "Create folder"
+msgstr "Criar pasta"
+
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:43
+msgid "Create folder (album)"
+msgstr "Criar pasta (álbum)"
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:382
+msgid "Create nested folder"
+msgstr "Criar pasta aninhada"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:53
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:192
+msgid "Create thumbnails"
+msgstr "Criar miniaturas"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:318
+msgid "Creating new thumbnail preset"
+msgstr "Criando novo pré-definido de miniatura"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Credentials and server settings"
+msgstr "Credenciais e configurações do servidor"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1082
+msgid "Crop"
+msgstr "Recortar"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:595
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:168
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
+msgid "Current monitor"
+msgstr "Monitor atual"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:56
+msgid "Custom context menu items:"
+msgstr "Itens personalizados no menu de contexto:"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
+msgctxt "editor.context_menu.cut"
+msgid "Cut"
+msgstr "Cortar"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:165
+msgid "Data file path:"
+msgstr "Caminho do arquivo de dados:"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:89
+msgid "Date from:"
+msgstr "Data de:"
+
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:27
+msgid "Decode response"
+msgstr "Decodificar resposta"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:66
+msgid "Default server for other file types"
+msgstr "Servidor padrão para outros tipos de arquivo"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:52
+msgid "Default server for uploading images"
+msgstr "Servidor padrão para upload de imagens"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:48
+msgid "Default settings"
+msgstr "Configurações padrão"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:449
+msgid "Deinterlace"
+msgstr "Desinterlacing"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:42
+msgid "Delay when hiding window:"
+msgstr "Atraso ao esconder a janela:"
+
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:180
+msgid "Delete"
+msgstr "Excluir"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
+msgctxt "editor.context_menu.delete"
+msgid "Delete"
+msgstr "Excluir"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:395
+msgid "Delete Profile"
+msgstr "Excluir perfil"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:63
+msgid "Delete account"
+msgstr "Excluir conta"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:228
+msgid "Delete file from server"
+msgstr "Excluir arquivo do servidor"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:429
+msgid "Deleting the file from the server"
+msgstr "Excluindo o arquivo do servidor"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:43
+msgid "Developer mode"
+msgstr "Modo desenvolvedor"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:40
+msgid "Directory to save screenshots:"
+msgstr "Diretório para salvar capturas de tela:"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:56
+msgid "Disable localization"
+msgstr "Desabilitar localização"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
+msgid "Display video file information on the resulting image"
+msgstr "Exibir informações do arquivo de vídeo na imagem resultante"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1985
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:304
+msgid "Do not ask again"
+msgstr "Não perguntar novamente"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:34
+msgid "Do not launch a new instance of the program from the tray"
+msgstr "Não iniciar uma nova instância do programa a partir da bandeja"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:62
+msgid "Do nothing"
+msgstr "Fazer nada"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:228
+msgid "Dock options"
+msgstr "Acoplar painel de opções"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2895
+msgid "Documentation"
+msgstr "Documentação"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:95
+#, c-format
+msgid "Don't have an account? Sign up on %s right now!"
+msgstr "Não tem conta? Cadastre-se em %s agora!"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1123
+msgid "Don't resize"
+msgstr "Não redimensionar"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
+msgid "Download URL cannot be empty."
+msgstr "O URL de download não pode estar vazio."
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
+msgid "Download URL:"
+msgstr "URL de download:"
+
+#: ../Source/Func/UpdatePackage.cpp:678
+#, c-format
+msgid "Downloaded %s of %s (%d %%)"
+msgstr "Baixado %s de %s (%d %%)"
+
+#: ../Source/Func/UpdatePackage.cpp:386
+msgid "Downloading file %1%"
+msgstr "Baixando o arquivo %1%"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:42
+msgid "Draw border"
+msgstr "Desenhar borda"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:42
+msgid "Draw frame"
+msgstr "Desenhar quadro"
+
+#: ../Source/Func/MediaInfoHelper.cpp:159
+msgid "Duration: %1%"
+msgstr "Duração: %1%"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:217
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:368
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:54
+msgid "Edit"
+msgstr "Editar"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:179
+msgid "Edit Profile"
+msgstr "Editar Perfil"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:225
+msgid "Edit file on server"
+msgstr "Editar arquivo no servidor"
+
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:45
+msgid "Edit folder"
+msgstr "Editar pasta"
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:33
+msgid "Edit hotkey..."
+msgstr "Editar atalho..."
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:360
+msgid "Edit login credentials..."
+msgstr "Editar credenciais de login..."
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:825
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:165
+msgid "Ellipse"
+msgstr "Elipse"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:45
+msgid "Enable Toast notifications (Windows 8+)"
+msgstr "Habilitar notificações Toast (Windows 8+)"
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:92
+msgid "Enter URLs (one http:// or ftp:// link per line)"
+msgstr "Insira URLs (um link http:// ou ftp:// por linha)"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:254
+msgid "Enter account information"
+msgstr "Insira informações da conta"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
+msgid "Enter new profile name:"
+msgstr "Insira o nome do novo perfil:"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:318
+msgid "Enter new thumbnail preset name:"
+msgstr "Insira o nome do novo pré-definido de miniatura:"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:82
+msgid ""
+"Enter the text containing links to images (HTML, BBCode, or plain text):"
+msgstr ""
+"Insira o texto contendo links para imagens (HTML, BBCode ou texto simples):"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:149
+msgid "Enter your account information"
+msgstr "Insira suas informações da conta"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:53
+msgid "Enter your text:"
+msgstr "Insira seu texto:"
+
+#: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:320
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:122
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:337
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:82
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:152
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:163
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:170
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:191
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:157
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:221
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:520
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:184
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:202
+#: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:74
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:747
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:246
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:255
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:135
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:174
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:191
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:119
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:146
+#: ../Source/Gui/Dialogs/TextViewDlg.cpp:81
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
+msgid "Error"
+msgstr "Erro"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:38
+msgid "Error control"
+msgstr "Controle de erro"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:98
+#, c-format
+msgid "Error in the field '%s':\n"
+msgstr "Erro no campo '%s':\n"
+
+#: ../Source/Gui/Dialogs/SettingsPage.h:102
+#, c-format
+msgid "Error in the field '%s': value should be between %d and %d."
+msgstr "Erro no campo '%s': o valor deve estar entre %d e %d."
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:98
+#, c-format
+msgid "Error in the field '%s': value should be greater than zero"
+msgstr "Erro no campo '%s': o valor deve ser maior que zero"
+
+#: ../Source/Gui/Dialogs/LogWindow.cpp:207
+msgid "Error log"
+msgstr "Log de erros"
+
+#: ../Source/Func/UpdatePackage.cpp:397
+msgid ""
+"Error updating component %1%\n"
+"HTTP response code: %2%\n"
+"%3%"
+msgstr ""
+"Erro ao atualizar componente %1%\n"
+"Código de resposta HTTP: %2%\n"
+"%3%"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:20
+msgid "Error while checking the file format"
+msgstr "Erro ao verificar o formato do arquivo"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:93
+msgid "Error:"
+msgstr "Erro:"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:629
+#, c-format
+msgid "Errors: %d"
+msgstr "Erros: %d"
+
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:279
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:88
+msgid "Executables"
+msgstr "Executáveis"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:18
+msgid "Execute Squirrel script for each task (file)"
+msgstr "Executar script Squirrel para cada tarefa (arquivo)"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:672
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:524
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1931
+#: ../Source/Gui/Models/HotkeyList.cpp:91
+msgid "Exit"
+msgstr "Sair"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:352
+msgid "Explicit"
+msgstr "Explícita"
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:23
+msgid "Extension"
+msgstr "Extensão"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:223
+msgid "Extract frames"
+msgstr "Extraia quadros"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:198
+msgid "Extracting frame %1%"
+msgstr "Extraíndo o quadro %1%"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:76
+msgid "Extracting frames from video"
+msgstr "Extraíndo quadros de vídeo"
+
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:17
+msgid "FFmpeg executable path:"
+msgstr "Caminho do executável do FFmpeg:"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:46
+msgid "FTP"
+msgstr "FTP"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:220
+#, c-format
+msgid "Failed to create the directory '%s'."
+msgstr "Falha ao criar o diretório '%s'."
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:238
+msgid "Failed to load folder list."
+msgstr "Falha ao carregar a lista de pastas."
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
+msgid "Failed to log out."
+msgstr "Falha ao fazer logout."
+
+#: ../Source/Video/VideoGrabber.cpp:77
+#, c-format
+msgid "Failed to open video file '%s'."
+msgstr "Falha ao abrir o arquivo de vídeo '%s'."
+
+#: ../Source/Core/Upload/MegaNzUploadEngine.cpp:492
+msgid "Fetching filesystem..."
+msgstr "Buscando sistema de arquivos..."
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:20
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:71
+msgid "File"
+msgstr "Arquivo"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:147
+msgctxt "serverlist.servertype"
+msgid "File"
+msgstr "Arquivo"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:96
+#: ../Source/Video/VideoGrabber.cpp:61
+#, c-format
+msgid "File \"%s\" not found!"
+msgstr "Arquivo \"%s\" não encontrado!"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:96
+msgid "File %1%"
+msgstr "Arquivo %1%"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:99
+#, c-format
+msgid "File %s doesn't exist"
+msgstr "O arquivo %s não existe"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:151
+#, c-format
+msgid ""
+"File doesn't exist:\n"
+"%s"
+msgstr ""
+"Arquivo não existe:\n"
+"%s"
+
+#: ../Source/Gui/Controls/ServerListView.cpp:37
+msgid "File formats"
+msgstr "Formatos de arquivo"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:87
+msgctxt "server_information.server_type"
+msgid "File hosting"
+msgstr "Host de arquivos"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:263
+#: ../Source/Gui/Dialogs/MainDlg.cpp:227
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:52
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:86
+msgid "File information"
+msgstr "Informações do arquivo"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:50
+msgid "File size limit exceeded"
+msgstr "Limite de tamanho de arquivo ultrapassado"
+
+#: ../Source/Func/MediaInfoHelper.cpp:147
+msgid "File size: %1%"
+msgstr "Tamanho do arquivo: %1%"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:43
+#: ../Source/Gui/Controls/ThumbsView.cpp:327
+msgid "File: %1%"
+msgstr "Arquivo: %1%"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:23
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:41
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:59
+msgid "Filename and path template:"
+msgstr "Modelo de nome de arquivo e caminho:"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:91
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:49
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:79
+msgid "Filename:"
+msgstr "Nome do arquivo:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:141
+msgid "Filename: %1%"
+msgstr "Nome do arquivo: %1%"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:754
+msgid "Files"
+msgstr "Arquivos"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:95
+msgid "Files total:"
+msgstr "Arquivos totais:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:54
+msgid "Fill background"
+msgstr "Preencher fundo"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
+msgid "Filled arrow"
+msgstr "Seta preenchida"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:840
+msgid "Filled ellipse"
+msgstr "Elipse preenchida"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:838
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1103
+msgid "Filled rectangle"
+msgstr "Retângulo preenchido"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:88
+msgid "Filters"
+msgstr "Filtros"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:67
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:464
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:254
+msgid "Finish"
+msgstr "Concluir"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:311
+msgid "Finish >"
+msgstr "Concluir >"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:543
+msgid "Finish Screen Recording"
+msgstr "Concluir gravação de tela"
+
+#: ../Source/Core/Upload/UploadTask.cpp:374
+#: ../Source/Gui/Models/UploadListModel.cpp:160
+msgid "Finished"
+msgstr "Concluído"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+msgid "Fit"
+msgstr "Ajustar"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1842
+msgid "Flip horizontally"
+msgstr "Inverter horizontalmente"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1843
+msgid "Flip vertically"
+msgstr "Inverter verticalmente"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:167
+#, c-format
+msgid "Folder %s"
+msgstr "Pasta %s"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:61
+msgid "Folder for snapshots:"
+msgstr "Pasta para instantâneos:"
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:83
+msgid "Folder list"
+msgstr "Lista de pastas"
+
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:108
+#, c-format
+msgid "Folder list on server %s for account '%s':"
+msgstr "Lista de pastas no servidor %s para a conta '%s':"
+
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:34
+msgid "Folder name:"
+msgstr "Nome da pasta:"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:58
+msgid "Folder/album:"
+msgstr "Pasta/álbum:"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:47
+msgid "Folder:"
+msgstr "Pasta:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:48
+msgid "Font"
+msgstr "Fonte"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Font size:"
+msgstr "Tamanho da fonte:"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:56
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:48
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:57
+msgid "Font..."
+msgstr "Fonte..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:30
+msgid "Foreground color"
+msgstr "Cor de primeiro plano"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:41
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:36
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:56
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:61
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:184
+msgid "Format:"
+msgstr "Formato:"
+
+#: ../Source/Gui/Dialogs/ResultsWindow.cpp:79
+msgid "Forum code (BBCode)"
+msgstr "Código de fórum (BBCode)"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:67
+msgid "Found a bug? Send a bug report to the author."
+msgstr "Encontrou um erro? Envie um relatório de erro para o autor."
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:39
+msgid "Frame color:"
+msgstr "Cor do quadro:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:55
+msgid "Frame layout"
+msgstr "Layout do quadro"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:22
+msgid "Frame rate:"
+msgstr "Taxa de quadros:"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
+#: ../Source/Gui/Models/HotkeyList.cpp:75
+msgid "Freehand Capture"
+msgstr "Captura livre"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:331 ../Source/Gui/Win7JumpList.cpp:203
+msgid "From Clipboard"
+msgstr "Do clipboard"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:327
+msgid "From Web"
+msgstr "Do web"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:55
+msgid "Full information"
+msgstr "Informações completas"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:421
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:444
+msgid "Full screen"
+msgstr "Tela inteira"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:206
+msgctxt "settings.menu"
+msgid "General"
+msgstr "Geral"
+
+#: ../Source/Func/ImageGenerator.cpp:65 ../Source/Func/ImageGenerator.cpp:100
+msgid "Generating image..."
+msgstr "Gerando imagem..."
+
+#: ../Source/3rdpart/ColorButton.cpp:205
+#: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
+#: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:303
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
+msgid "Get color code..."
+msgstr "Obtendo código de cor..."
+
+#: ../Source/Func/ImageGenerator.cpp:50
+msgid "Getting file information..."
+msgstr "Obtendo informações do arquivo..."
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:38
+msgid "Global"
+msgstr "Global"
+
+#: ../Source/Gui/Dialogs/HotkeyEditor.cpp:61
+msgid "Global hotkey:"
+msgstr "Tecla de atalho global:"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:814
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1057
+msgid "Go to the sign-up page"
+msgstr "Acesse a página de cadastro"
+
+#: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:40
+msgid "Good (default)"
+msgstr "Boa (padrão)"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:85
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:389
+msgid "Grab"
+msgstr "Capturar"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:40
+msgid "Gradient color 1:"
+msgstr "Cor gradiente 1:"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:41
+msgid "Gradient color 2:"
+msgstr "Cor gradiente 2:"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:392
+msgid "Group by filename"
+msgstr "Agrupar por nome de arquivo"
+
+#: ../Source/Gui/Dialogs/ResultsWindow.cpp:80
+msgid "HTML code"
+msgstr "Código HTML"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:96
+msgid "HTML files"
+msgstr "Arquivos HTML"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:52
+msgid "Height:"
+msgstr "Altura:"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:124
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:169
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:412
+msgid "Help"
+msgstr "Ajuda"
+
+#: ../Source/Gui/Dialogs/LogWindow.cpp:205
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:526
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1933
+msgid "Hide"
+msgstr "Ocultar"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:696
+msgid "Hide blacklisted"
+msgstr "Ocultar bloqueados"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:238
+msgid "Hide options"
+msgstr "Opções de ocultação"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+msgid "Highlight"
+msgstr "Destacar"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2878
+msgid "History"
+msgstr "História"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:547
+msgid "History has been cleared successfully."
+msgstr "História foi apagada com sucesso."
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:53
+msgid "Horizontal interval:"
+msgstr "Intervalo horizontal:"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:218
+msgctxt "settings.menu"
+msgid "Hotkeys"
+msgstr "Atalhos"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:247
+msgid "I have an account on this server"
+msgstr "Tenho uma conta neste servidor"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:691
+msgid "Icons"
+msgstr "Ícones"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:26
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:49
+msgid "Ignore"
+msgstr "Ignorar"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:27
+msgid "Ignore all"
+msgstr "Ignorar tudo"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:146
+msgctxt "serverlist.servertype"
+msgid "Image"
+msgstr "Imagem"
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:87
+msgid "Image Downloader"
+msgstr "Baixador de Imagem"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:309
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:581
+msgid "Image Editor"
+msgstr "Editor de Imagem"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:211
+msgctxt "settings.menu"
+msgid "Image Editor"
+msgstr "Editor de Imagem"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1758
+msgid "Image Editor (%1%x%2%)"
+msgstr "Editor de Imagem (%1%x%2%)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1763
+msgid "Image Editor - %1% (%2%x%3%)"
+msgstr "Editor de Imagem - %1% (%2%x%3%)"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1024
+msgid "Image Settings and Server Selection"
+msgstr "Configurações de Imagem e Seleção de Servidor"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:39
+msgid "Image editor:"
+msgstr "Editor de Imagem:"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:86
+msgctxt "server_information.server_type"
+msgid "Image hosting"
+msgstr "Host de Imagens"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:47
+msgid "Image processing"
+msgstr "Processamento de Imagens"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
+msgid "Image processing settings..."
+msgstr "Configurações de processamento de imagens..."
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:246
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:425
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:49
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:189
+msgid "Image settings"
+msgstr "Configurações de imagens"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:131
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:123
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1552
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2111
+msgid "Images"
+msgstr "Imagens"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:208
+msgctxt "settings.menu"
+msgid "Images"
+msgstr "Imagens"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:85
+msgid "Images from the web"
+msgstr "Imagens da web"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:92
+msgid "Images per row:"
+msgstr "Imagens por linha:"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:52
+msgid "Immediately begin uploading to the server"
+msgstr "Começar imediatamente a enviar para o servidor"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
+msgid "Implicit"
+msgstr "Implícita"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:262
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:572
+#: ../Source/Gui/Dialogs/MainDlg.cpp:74
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:539
+#: ../Source/Gui/Models/HotkeyList.cpp:67 ../Source/Gui/Win7JumpList.cpp:291
+msgid "Import Video File"
+msgstr "Importar Arquivo de Vídeo"
+
+#: ../Source/Core/Upload/UploadTask.cpp:380
+#: ../Source/Gui/Models/UploadListModel.cpp:21
+msgid "In queue"
+msgstr "Na fila"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1919
+msgid "Including subdirectories"
+msgstr "Incluindo subpastas"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:816
+msgid "Information"
+msgstr "Informação"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:107
+#, c-format
+msgid "Information about file \"%s\":"
+msgstr "Informações sobre o arquivo \"%s\":"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:298
+msgid "Information about the last video"
+msgstr "Informações sobre o último vídeo"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:58
+msgid "Initial value:"
+msgstr "Valor inicial:"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:216
+msgctxt "settings.menu"
+msgid "Integration"
+msgstr "Integração"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:55
+msgid "Integration with the \"Send to\" menu"
+msgstr "Integração com o menu \"Enviar para\""
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:210
+msgid "Intercept PrintScreen and Alt+PrintScreen hotkeys"
+msgstr "Interceptar atalhos PrintScreen e Alt+PrintScreen"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:36
+msgid "Interface language:"
+msgstr "Idioma da interface:"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:416
+#, c-format
+msgid ""
+"Invalid source URL: '%s'. Enter an absolute URL including the scheme (http, "
+"https, etc.)."
+msgstr ""
+"URL inválida: '%s'. Insira uma URL absoluta incluindo o esquema (http, https,"
+" etc.)."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:40
+msgid "Invert selection"
+msgstr "Inverter seleção"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:303
+msgid "Italic"
+msgstr "Itálico"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:322
+msgid "JPEG, PNG, GIF, WebP or any other file"
+msgstr "JPEG, PNG, GIF, WebP ou qualquer outro arquivo"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:98
+msgid "JSON files"
+msgstr "Arquivos JSON"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:21
+msgid "Just URL"
+msgstr "Apenas URL"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:60
+msgid ""
+"Just drag and drop your files into the program window, and it will process "
+"them."
+msgstr ""
+"Basta arrastar e soltar seus arquivos na janela do programa e ele os "
+"processará automaticamente."
+
+#: ../Source/Func/LangClass.cpp:107
+msgid "LAYOUT_DIRECTION"
+msgstr "LTR"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:337
+msgid "Last Region"
+msgstr "Última Região"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:22
+msgid "Last code type selected"
+msgstr "Tipo de código selecionado anteriormente"
+
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:209
+#: ../Source/Gui/Dialogs/TraySettings.cpp:35
+msgid "Launch program on Windows startup"
+msgstr "Iniciar o programa ao iniciar o Windows"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+msgid "Left"
+msgstr "Esquerda"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:30
+msgid "Left button double-click:"
+msgstr "Clique duplo no botão esquerdo:"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:31
+msgid "Left button single-click:"
+msgstr "Clique simples no botão esquerdo:"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
+msgid "Left to right"
+msgstr "Da esquerda para a direita"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:177
+msgid "Libraries:"
+msgstr "Bibliotecas:"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
+msgid "Line"
+msgstr "Linha"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
+msgid "Line thickness"
+msgstr "Espessura da linha"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:493
+msgid "Links"
+msgstr "Links"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:421
+#, c-format
+msgid "Links (%d)"
+msgstr "Links (%d)"
+
+#: ../Source/Gui/Dialogs/ResultsWindow.cpp:82
+msgid "Links (URLs)"
+msgstr "Links (URLs)"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:124
+msgid "Links to Images/Files"
+msgstr "Links para imagens/arquivos"
+
+#: ../Source/Gui/Controls/ThumbsView.cpp:326
+msgid "List of Images"
+msgstr "Lista de imagens"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:81
+msgid "List of URLs"
+msgstr "Lista de URLs"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:128
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:64
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:81
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:68
+msgid "List of macros"
+msgstr "Lista de macros"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:58
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:581
+msgid "Loading..."
+msgstr "Carregando..."
+
+#: ../Source/Gui/Dialogs/HotkeySettingsPage.cpp:37
+msgid "Local"
+msgstr "Local"
+
+#: ../Source/Gui/Dialogs/HotkeyEditor.cpp:60
+msgid "Local hotkey:"
+msgstr "Tecla local:"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:494
+msgid "Log"
+msgstr "Log"
+
+#: ../Source/Gui/Dialogs/LogWindow.cpp:176
+#, c-format
+msgid "Log Record [%s]"
+msgstr "Registro do log [%s]"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:462
+msgid "Logged out successfully."
+msgstr "Deslogado com sucesso."
+
+#: ../Source/Core/Upload/MegaNzUploadEngine.cpp:375
+msgid "Logging in..."
+msgstr "Entrando em login..."
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:244
+msgid "Login"
+msgstr "Login"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:21
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:206
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:251
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:65
+msgid "Login:"
+msgstr "Login:"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:62
+msgid "Logout"
+msgstr "Sair"
+
+#: ../Source/Func/UpdatePackage.cpp:516
+msgid "MD5 check failed for file %1%"
+msgstr "Verificação de MD5 falhou para o arquivo %1%"
+
+#: ../Source/Func/UpdatePackage.cpp:409
+msgid "MD5 check failed for update package %1%"
+msgstr "Verificação de MD5 falhou para o pacote de atualização %1%"
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:21
+msgid "MIME type"
+msgstr "Tipo MIME"
+
+#: ../Source/Gui/Controls/ServerListView.cpp:34
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
+msgid "Max. file size"
+msgstr "Tamanho máximo do arquivo"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:520
+msgid ""
+"MediaInfo.dll was not found!\n"
+"Technical information about media files will be unavailable."
+msgstr ""
+"MediaInfo.dll não foi encontrado!\n"
+"Informações técnicas sobre arquivos multimídia estarão indisponíveis."
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:32
+msgid "Middle button click:"
+msgstr "Clique no botão central:"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:599
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
+msgid "Monitor"
+msgstr "Monitor"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:98
+msgid "Monitor:"
+msgstr "Monitor:"
+
+#: ../Source/3rdpart/ColorButton.cpp:204
+#: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
+#: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:302
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
+msgid "More colors..."
+msgstr "Mais cores..."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:83
+msgid "Mosaic"
+msgstr "Mosaico"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:29
+msgid "Mouse click handlers"
+msgstr "Tratadores de clique do mouse"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
+msgid "Move"
+msgstr "Mover"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:76
+msgid "Move Down"
+msgstr "Mover para baixo"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:74
+msgid "Move Up"
+msgstr "Mover para cima"
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:19
+#: ../Source/Gui/Controls/NetworkDebugListView.cpp:22
+msgid "N"
+msgstr "N"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
+msgid "Name cannot be empty"
+msgstr "O nome não pode estar vazio"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:56
+msgid "Name:"
+msgstr "Nome:"
+
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:20
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2884
+msgid "Network Debugger"
+msgstr "Depurador de Rede"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:293
+msgid "New Profile Name"
+msgstr "Nome do novo perfil"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:945
+msgid "New folder"
+msgstr "Nova pasta"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:406
+msgid "New profile"
+msgstr "Novo perfil"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:171
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:815
+msgid "Next >"
+msgstr "Próximo >"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:350
+msgid "No"
+msgstr "Não"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:721
+msgid "No Folder Selected"
+msgstr "Nenhuma pasta selecionada"
+
+#: ../Source/Gui/Dialogs/FolderAddDlg.cpp:119
+msgid "No files were found."
+msgstr "Nenhum arquivo foi encontrado."
+
+#: ../Source/Gui/Dialogs/FolderAddDlg.cpp:119
+msgid "No pictures were found."
+msgstr "Nenhuma imagem foi encontrada."
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:16
+msgid "No proxy (direct connection)"
+msgstr "Sem proxy (conexão direta)"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:231
+#, c-format
+msgid "No updates for %s components are available"
+msgstr "Nenhum update disponível para os componentes %s"
+
+#: ../Source/3rdpart/WinHotkeyCtrl.cpp:99
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:156
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:146
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:185
+msgid "None"
+msgstr "Nenhum"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:51
+msgid "Number of columns:"
+msgstr "Número de colunas:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:81
+msgid "Number of frames:"
+msgstr "Número de quadros:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:17
+msgid "Number of threads:"
+msgstr "Número de threads:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:271
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:36
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:33
+#: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:42
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:57
+#: ../Source/Gui/Dialogs/HotkeyEditor.cpp:58
+#: ../Source/Gui/Dialogs/InputDialog.cpp:46
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:51
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:38
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:81
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:149
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:56
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:83
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:68
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:47
+#: ../Source/Gui/Dialogs/TextViewDlg.h:37
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:36
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:59
+msgid "OK"
+msgstr "OK"
+
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:35
+msgid "Older than 30 days"
+msgstr "Antigas de 30 dias"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
+msgid "Open arrow"
+msgstr "Seta aberta"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:70
+msgid "Open download page"
+msgstr "Abrir página de download"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:458
+msgid "Open folder with frames"
+msgstr "Abrir pasta com quadros"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:207
+#: ../Source/Gui/Dialogs/ServerFolderSelect.cpp:375
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:956
+msgid "Open in Web Browser"
+msgstr "Abrir no Navegador Web"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:638
+msgid "Open in Wizard"
+msgstr "Abrir no Assistente"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:218
+msgid "Open in external editor"
+msgstr "Abrir em editor externo"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:222
+#: ../Source/Gui/Dialogs/MainDlg.cpp:230
+msgid "Open in folder"
+msgstr "Abrir na pasta"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:626
+msgid "Open in the editor"
+msgstr "Abrir no editor"
+
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:53
+msgid "Open screenshot in the editor"
+msgstr "Abrir captura de tela no editor"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
+#: ../Source/Gui/Models/HotkeyList.cpp:82
+msgid "Open screenshots folder"
+msgstr "Abrir pasta de capturas"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:682
+msgid "Open servers folder"
+msgstr "Abrir pasta de servidores"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:79
+msgid "Open system connection settings"
+msgstr "Abrir configurações de conexão do sistema"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:812
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:87
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1064
+msgid "Open the website"
+msgstr "Abrir o site"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:214
+msgid "Open with..."
+msgstr "Abrir com..."
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:609
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:611
+msgid "Options"
+msgstr "Opções"
+
+#: ../Source/Func/MediaInfoHelper.cpp:165
+msgid "Overall bitrate: %1%"
+msgstr "Bitrate geral: %1%"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:60
+msgid "Parameters:"
+msgstr "Parâmetros:"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:33
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:22
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:207
+#: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:253
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:67
+msgid "Password:"
+msgstr "Senha:"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:565
+#: ../Source/Gui/Dialogs/MainDlg.cpp:178 ../Source/Gui/Models/HotkeyList.cpp:84
+msgid "Paste"
+msgstr "Colar"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
+msgctxt "editor.context_menu.paste"
+msgid "Paste"
+msgstr "Colar"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:83
+msgid "Paste HTML from clipboard"
+msgstr "Colar HTML do clipboard"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:85
+msgid "Paste HTML on Ctrl+V"
+msgstr "Colar HTML com Ctrl+V"
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:58
+msgid "Paste a link to shorten it:"
+msgstr "Colar um link para shortener:"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:70
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:469
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
+msgid "Pause"
+msgstr "Pausar"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
+msgid "Pixelation"
+msgstr "Pixelação"
+
+#: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:36
+msgid "Please choose a period:"
+msgstr "Por favor, escolha um período:"
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:108
+msgid "Please enter a URL"
+msgstr "Por favor, insira uma URL"
+
+#: ../Source/Func/WtlScriptDialogProvider.cpp:16
+msgid "Please enter the text you see in the image:"
+msgstr "Por favor, insira o texto que você vê na imagem:"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:35
+msgid ""
+"Please restart the program for the new language settings to take effect."
+msgstr ""
+"Por favor, reinicie o programa para que as novas configurações de idioma "
+"tenham efeito."
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:355
+#, c-format
+msgid "Please specify the authentication settings for the '%s' server!"
+msgstr ""
+"Por favor, especifique as configurações de autenticação para o servidor '%s'!"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:499
+msgid "Please wait while your history is being converted..."
+msgstr "Aguarde enquanto sua história está sendo convertida..."
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:18
+msgid "Port:"
+msgstr "Porta:"
+
+#: ../Source/Core/Upload/UploadTask.cpp:383
+msgid "Postponed"
+msgstr "Postergado"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:41
+msgid "Premium"
+msgstr "Premium"
+
+#: ../Source/Core/Upload/Filters/ImageConverterFilter.cpp:41
+msgid "Preparing image..."
+msgstr "Preparando imagem..."
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:58
+msgid "Preserve metadata (e.g. EXIF)"
+msgstr "Manter metadados (por exemplo, EXIF)"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:20
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:25
+msgid "Preset:"
+msgstr "Predefinição:"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1009
+msgid "Pressing this button while holding Shift will close the window."
+msgstr "Clicar neste botão enquanto mantiver Shift fechará a janela."
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1008
+msgid "Pressing this button while holding Shift will not close the window."
+msgstr "Clicar neste botão enquanto mantiver Shift não fechará a janela."
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:300
+msgid "Preview"
+msgstr "Visualização"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:564
+msgid "Preview Window"
+msgstr "Janela de visualização"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:219
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
+msgid "Print..."
+msgstr "Imprimir..."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
+msgid "Private key file doesn't exist."
+msgstr "O arquivo de chave privada não existe."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
+msgid "Private key file:"
+msgstr "Arquivo de chave privada:"
+
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:76
+msgid "Process Status"
+msgstr "Status do processo"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:50
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:190
+msgid "Process images before upload"
+msgstr "Processar imagens antes do envio"
+
+#: ../Source/Gui/Dialogs/FolderAddDlg.cpp:45
+msgid "Processing folder:"
+msgstr "Pasta de processamento:"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:643
+#, c-format
+msgid ""
+"Profile \"%s\" not found.\n"
+"It may be caused by a configuration error or usage of multiple versions of the application on the same computer."
+msgstr ""
+"Perfil \"%s\" não encontrado.\n"
+"Pode ser causado por erro de configuração ou uso de versões diferentes do aplicativo no mesmo computador."
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:40
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:51
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:188
+msgid "Profile:"
+msgstr "Perfil:"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:92
+msgid "Progress:"
+msgstr "Progresso:"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:76 ../Source/Gui/Dialogs/MainDlg.cpp:276
+msgid "Properties"
+msgstr "Propriedades"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:20
+msgid "Proxy authentication"
+msgstr "Autenticação de proxy"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:19
+msgid "Proxy type:"
+msgstr "Tipo de proxy:"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:16
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:22
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:21
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:27
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:42
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:34
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:57
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:62
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:185
+msgid "Quality:"
+msgstr "Qualidade:"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:245
+msgid "Queued"
+msgstr "Em fila"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:569
+#: ../Source/Gui/Models/HotkeyList.cpp:87
+msgid "Quickly upload an image from the clipboard"
+msgstr "Enviar rapidamente uma imagem do clipboard"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:76
+msgid "Re-upload images"
+msgstr "Reenviar imagens"
+
+#: ../Source/ScreenCapture/ScreenRecorder/VideoCodecs/VP8VideoCodec.h:39
+msgid "Real-time (fastest)"
+msgstr "Em tempo real (mais rápido)"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:120
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:335
+msgid "Reason:"
+msgstr "Motivo:"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+msgid "Record"
+msgstr "Gravar"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:94
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:823
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
+msgid "Rectangle"
+msgstr "Retângulo"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
+msgid "Redo"
+msgstr "Desfazer"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:38
+msgid "Registered user"
+msgstr "Usuário registrado"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:102
+msgid "Registration URL"
+msgstr "URL de registro"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:46
+msgid "Remember file server's settings in wizard"
+msgstr "Lembrar as configurações do servidor de arquivos no assistente"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:45
+msgid "Remember image server's settings in wizard"
+msgstr "Lembrar as configurações do servidor de imagens no assistente"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:34
+msgid "Remote directory:"
+msgstr "Diretório remoto:"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:275
+msgid "Remove"
+msgstr "Remover"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:72
+msgid "Remove Item"
+msgstr "Remover item"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:185
+msgid "Remove all"
+msgstr "Remover tudo"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:806
+msgid "Remove from blacklist"
+msgstr "Remover da lista negra"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:800
+msgid "Remove from favorites"
+msgstr "Remover dos favoritos"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:77
+msgid "Remove from list"
+msgstr "Remover da lista"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:80
+msgid "Remove this account from the list (not from the remote server)"
+msgstr "Remover esta conta da lista (não do servidor remoto)"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:48
+msgid "Resize mode:"
+msgstr "Modo de redimensionamento:"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:474
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:530
+msgid "Resume"
+msgstr "Continuar"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:16
+msgid "Retries per action:"
+msgstr "Repetições por ação:"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:15
+msgid "Retries per file:"
+msgstr "Repetições por arquivo:"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:98
+msgid "Retrieve thumbnails from the Internet"
+msgstr "Obter miniaturas da Internet"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:268
+msgid "Retry"
+msgstr "Tentar novamente"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:77
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:333 ../Source/Gui/Win7JumpList.cpp:211
+msgid "Reupload"
+msgstr "Reenviar"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:90
+msgid "Reupload images"
+msgstr "Reenviar imagens"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:86
+msgid "Reupload images in the text while preserving the original markup"
+msgstr "Reenviar imagens no texto, preservando a formatação original"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+msgid "Right"
+msgstr "Direita"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:33
+msgid "Right button click:"
+msgstr "Clique direito:"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
+msgid "Right to left"
+msgstr "Da direita para a esquerda"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1839
+msgid "Rotate clockwise (90°)"
+msgstr "Rotação no sentido horário (90°)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1840
+msgid "Rotate counterclockwise (-90°)"
+msgstr "Rotação no sentido anti-horário (-90°)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
+msgid "Rotate or flip"
+msgstr "Rotação ou reflexão"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:115
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:824
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:839
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:166
+msgid "Rounded rectangle"
+msgstr "Retângulo arredondado"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
+msgid "Rounding radius"
+msgstr "Raio de arredondamento"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
+msgid "SFTP"
+msgstr "SFTP"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:70
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:92
+msgid "Same format as image"
+msgstr "Mesmo formato da imagem"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:776
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
+msgid "Save"
+msgstr "Salvar"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#, c-format
+msgid "Save (%s)"
+msgstr "Salvar (%s)"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:394
+msgid "Save Profile"
+msgstr "Salvar perfil"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#, c-format
+msgid "Save and close (%s)"
+msgstr "Salvar e fechar (%s)"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:231
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:879
+msgid "Save as..."
+msgstr "Salvar como..."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:84
+msgid "Save as:"
+msgstr "Salvar como:"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1428
+msgid "Save changes?"
+msgstr "Salvar alterações?"
+
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:181
+msgid "Save log file"
+msgstr "Salvar arquivo de log"
+
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:26
+msgid "Save to file"
+msgstr "Salvar em arquivo"
+
+#: ../Source/Func/ImageGenerator.cpp:116
+msgid "Saving image..."
+msgstr "Salvando imagem..."
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:44
+msgid "Saving parameters"
+msgstr "Salvando parâmetros"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:56
+msgid "Scaling:"
+msgstr "Redimensionamento:"
+
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:50
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
+msgid "Screen Capture"
+msgstr "Captura de tela"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:210
+msgctxt "settings.menu"
+msgid "Screen Capture"
+msgstr "Captura de tela"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:115
+msgid "Screen Recording"
+msgstr "Gravação de tela"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:212
+msgctxt "settings.menu"
+msgid "Screen Recording"
+msgstr "Gravação de tela"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:80
+msgid "Screen Recording (cancel)"
+msgstr "Gravação de tela (cancelar)"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:79
+msgid "Screen Recording (pause)"
+msgstr "Gravação de tela (pausar)"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:77
+msgid "Screen Recording (start)"
+msgstr "Gravação de tela (iniciar)"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:78
+msgid "Screen Recording (stop)"
+msgstr "Gravação de tela (parar)"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:76
+msgid "Screen Recording Window"
+msgstr "Janela de gravação de tela"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:267
+msgid "Screen Recording..."
+msgstr "Gravando tela..."
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:116
+#, c-format
+msgid "Screen recording backend: %s"
+msgstr "Backend de gravação de tela: %s"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
+#: ../Source/Gui/Dialogs/MainDlg.cpp:75 ../Source/Gui/Models/HotkeyList.cpp:68
+msgid "Screenshot"
+msgstr "Captura de tela"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:650
+msgid "Screenshot Action"
+msgstr "Ação de captura de tela"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2537
+msgid "Screenshot has been copied to the clipboard."
+msgstr "A captura de tela foi copiada para a área de transferência."
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2535
+msgid "Screenshot has been saved and copied to the clipboard."
+msgstr "A captura de tela foi salva e copiada para a área de transferência."
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2539
+msgid "Screenshot has been saved."
+msgstr "A captura de tela foi salva."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1030
+msgid "Screenshot was uploaded"
+msgstr "A captura de tela foi enviada"
+
+#: ../Source/Gui/Win7JumpList.cpp:227
+msgid "Screenshot..."
+msgstr "Captura de tela..."
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:55
+msgid "Script: %1%"
+msgstr "Script: %1%"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:272
+#: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:53
+msgid "Search by image"
+msgstr "Buscar por imagem"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:93
+msgctxt "server_information.server_type"
+msgid "Search by image"
+msgstr "Buscar por imagem"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:911
+#, c-format
+msgid "Search by image (%s)"
+msgstr "Buscar por imagem (%s)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+msgid "Search on %1% (%2%)"
+msgstr "Buscar em %1% (%2%)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+msgid "Search on %1% and close (%2%)"
+msgstr "Buscar em %1% e fechar (%2%)"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1342
+#, c-format
+msgid "Search on %s"
+msgstr "Buscar em %s"
+
+#: ../Source/Gui/Dialogs/FolderAddDlg.cpp:31
+msgid "Searching for picture files..."
+msgstr "Procurando arquivos de imagem..."
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
+msgid "Secure connection:"
+msgstr "Conexão segura:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:452
+msgid "Seek to keyframes only"
+msgstr "Ir apenas para quadros-chave"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:336
+msgid "Select Region..."
+msgstr "Selecionar região..."
+
+#: ../Source/Gui/Controls/HyperLinkControlAccessible.cpp:87
+msgid "Select action:"
+msgstr "Selecionar ação:"
+
+#: ../Source/Gui/Dialogs/LogWindow.cpp:133
+msgid "Select all"
+msgstr "Selecionar tudo"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:379
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:233
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:155
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:180
+msgid "Select folder"
+msgstr "Selecionar pasta"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1584
+msgid "Select region"
+msgstr "Selecionar região"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:422
+msgid "Select region..."
+msgstr "Selecionar região..."
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:423
+msgid "Select window..."
+msgstr "Selecionar janela..."
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:59
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:62
+msgid "Select..."
+msgstr "Selecionar..."
+
+#: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:99
+#, c-format
+msgid "Selected server: %s"
+msgstr "Servidor selecionado: %s"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:82
+msgid "Separate frames"
+msgstr "Separar quadros"
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:24
+#: ../Source/Gui/Controls/ServerListView.cpp:33
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:173
+msgid "Server"
+msgstr "Servidor"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:30
+msgid "Server [:port]:"
+msgstr "Servidor [:port]:"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:516
+msgid "Server and authentication settings"
+msgstr "Configurações de servidor e autenticação"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
+msgid "Server for other file types"
+msgstr "Servidor para outros tipos de arquivo"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
+msgid "Server for quick screenshot uploading"
+msgstr "Servidor para upload rápido de capturas de tela"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:99
+msgid "Server for temporary images"
+msgstr "Servidor para imagens temporárias"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:87
+msgid "Server for uploading from Explorer's context menu"
+msgstr "Servidor para upload a partir do menu de contexto do Explorer"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:99
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:69
+msgid "Server for uploading images"
+msgstr "Servidor para upload de imagens"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:187
+msgid "Server information"
+msgstr "Informações do servidor"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+msgid "Server name cannot be empty"
+msgstr "O nome do servidor não pode estar vazio"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
+msgid "Server name:"
+msgstr "Nome do servidor:"
+
+#: ../Source/Gui/Controls/MultiServerSelectorControl.cpp:97
+msgid "Server not chosen"
+msgstr "Servidor não selecionado"
+
+#: ../Source/ServerListTool/ServersCheckerDlg.cpp:103
+msgid "Server settings"
+msgstr "Configurações do servidor"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:806
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1044
+msgid "Server settings..."
+msgstr "Configurações do servidor..."
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:198
+msgid "Server to host other file formats"
+msgstr "Servidor para hospedar outros formatos de arquivo"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:193
+msgid "Server to host your images"
+msgstr "Servidor para hospedar suas imagens"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:95
+msgctxt "server_information.server_type"
+msgid "Server type"
+msgstr "Tipo de servidor"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
+msgid "Server type:"
+msgstr "Tipo de servidor:"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:50
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:119
+msgid "Server: %1%"
+msgstr "Servidor: %1%"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:207
+msgctxt "settings.menu"
+msgid "Servers"
+msgstr "Servidores"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:94
+msgid "Session total:"
+msgstr "Total da sessão:"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:195
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2877
+#: ../Source/Gui/Models/HotkeyList.cpp:83
+msgid "Settings"
+msgstr "Configurações"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:164
+msgid "Settings file path:"
+msgstr "Caminho do arquivo de configurações:"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:71
+msgid "Settings have been saved."
+msgstr "As configurações foram salvas."
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
+msgid "Settings..."
+msgstr "Configurações..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
+msgid "Shape"
+msgstr "Forma"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:50
+msgid "Shell context menu integration"
+msgstr "Integração com o menu de contexto do Shell"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:948
+msgid "Short URL"
+msgstr "URL curta"
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:56
+msgid "Shorten"
+msgstr "Abridir"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:377
+msgid "Shorten URL"
+msgstr "Reduzir URL"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:375
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1234
+#, c-format
+msgid "Shorten URL using %s"
+msgstr "Reduzir URL usando %s"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:58
+msgid "Shorten URLs"
+msgstr "Reduzir URLs"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
+#: ../Source/Gui/Models/HotkeyList.cpp:88
+msgid "Shorten a Link"
+msgstr "Reduzir um link"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:89
+msgid "Shorten a link from the clipboard"
+msgstr "Reduzir um link do clipboard"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:465
+#, c-format
+msgid "Shortening URL \"%s\" using %s"
+msgstr "Reduzindo URL \"%s\" usando %s"
+
+#: ../Source/Gui/Models/UploadListModel.cpp:176
+msgid "Shortening link..."
+msgstr "Reduzindo link..."
+
+#: ../Source/Gui/Win7JumpList.cpp:235
+msgid "Shot of Selected Region..."
+msgstr "Captura da região selecionada..."
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:37
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:87
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
+msgid "Show Error Log"
+msgstr "Mostrar log de erros"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:694
+msgid "Show favorites only"
+msgstr "Mostrar apenas favoritos"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:210
+msgid "Show in default viewer"
+msgstr "Abrir no visualizador padrão"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:271
+msgid "Show log for this file"
+msgstr "Mostrar log deste arquivo"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:235
+msgid "Show options"
+msgstr "Mostrar opções"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
+#: ../Source/Gui/Models/HotkeyList.cpp:81
+msgid "Show program window"
+msgstr "Mostrar janela do programa"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:666
+msgid "Show results of last upload"
+msgstr "Mostrar resultados da última upload"
+
+#: ../Source/Gui/Dialogs/TraySettings.cpp:28
+msgid "Show tray icon"
+msgstr "Mostrar ícone no sistema"
+
+#: ../Source/Gui/Dialogs/GeneralSettings.cpp:46
+msgid "Show video previews in the file list"
+msgstr "Mostrar pré-visualizações de vídeo na lista de arquivos"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:61
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:350
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:460
+msgid "Sign in..."
+msgstr "Entrar..."
+
+#: ../Source/Gui/Controls/FileFormatErrorView.cpp:22
+msgid "Size"
+msgstr "Tamanho"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:23
+msgid "Skip all"
+msgstr "Pular todos"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:59
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:199
+msgid "Skip animated"
+msgstr "Pular animados"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:45
+msgid "Skip image processing if the image already meets the requirements"
+msgstr "Pular processamento de imagem se a imagem já atender aos requisitos"
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:22
+msgid "Skip selected"
+msgstr "Pular selecionado"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:84
+msgid "Source URL (optional):"
+msgstr "URL de origem (opcional):"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:80
+msgid "Source code"
+msgstr "Código fonte"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:707
+msgid "Specify account..."
+msgstr "Especificar conta..."
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1110
+msgid "Speech balloon"
+msgstr "Balão de fala"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:92
+msgid "Start"
+msgstr "Iniciar"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339 ../Source/Gui/Win7JumpList.cpp:275
+msgid "Start Recording"
+msgstr "Iniciar gravação"
+
+#: ../Source/Core/Upload/FileQueueUploaderPrivate.cpp:396
+msgid "Starting upload"
+msgstr "Iniciando upload"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:61
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:72
+msgid "Status"
+msgstr "Status"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+msgid "Step"
+msgstr "Etapa"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:479
+#: ../Source/Gui/Dialogs/StatusDlg.cpp:81
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:722
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
+msgid "Stop"
+msgstr "Pare"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:545
+msgid "Stop uploading"
+msgstr "Parar upload"
+
+#: ../Source/Core/Upload/UploadTask.cpp:371
+msgid "Stopped"
+msgstr "Parado"
+
+#: ../Source/Gui/Controls/ServerListView.cpp:35
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:151
+msgid "Storage time"
+msgstr "Tempo de armazenamento"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+msgid "Stretch"
+msgstr "Esticar"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:55
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:37
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:46
+msgid "Stroke color:"
+msgstr "Cor do traço:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:268
+msgid "Subtitles: %1%"
+msgstr "Legenda: %1%"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+msgid "Success"
+msgstr "Sucesso"
+
+#: ../Source/Gui/Dialogs/MediaInfoDlg.cpp:54
+msgid "Summary"
+msgstr "Resumo"
+
+#: ../Source/Gui/Dialogs/NewFolderDlg.cpp:35
+msgid "Summary:"
+msgstr "Resumo:"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:153
+msgid "Supported file formats"
+msgstr "Formatos de arquivo suportados"
+
+#: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:85
+msgid "Swap colors"
+msgstr "Alternar cores"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:689
+msgid "Table"
+msgstr "Tabela"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:121
+msgid "Table of clickable thumbnails"
+msgstr "Tabela de miniaturas clicáveis"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
+msgid "Test connection"
+msgstr "Testar conexão"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+msgid "Test failed"
+msgstr "Conexão falhou"
+
+#: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
+msgid "Text"
+msgstr "Texto"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:114
+msgid "Text Options"
+msgstr "Opções de texto"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:44
+msgid "Text Settings:"
+msgstr "Configurações de texto:"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:50
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
+msgid "Text color"
+msgstr "Cor do texto"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:54
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:45
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:58
+msgid "Text color:"
+msgstr "Cor do texto:"
+
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
+msgid "Text direction"
+msgstr "Direção do texto"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:97
+#: ../Source/Gui/Dialogs/LogWindow.cpp:180
+#: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:177
+msgid "Text files"
+msgstr "Arquivos de texto"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:89
+msgctxt "server_information.server_type"
+msgid "Text hosting"
+msgstr "Host de texto"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:52
+msgid "Text on image"
+msgstr "Texto na imagem"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:57
+msgid "Text position:"
+msgstr "Posição do texto:"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:47
+msgid "Text:"
+msgstr "Texto:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:112
+msgid "Thanks to the authors of the following open-source libraries:"
+msgstr "Obrigado aos autores das seguintes bibliotecas de código aberto:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:88
+msgid "Thanks to:"
+msgstr "Obrigado a:"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
+msgid "The download URL will look like this:"
+msgstr "A URL de download será semelhante a esta:"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:245
+#, c-format
+msgid "The field '%s' cannot be empty."
+msgstr "O campo '%s' não pode estar vazio."
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:102
+#, c-format
+msgid "The file exceeds the size limit for the \"%s\" server (%s)."
+msgstr "O arquivo excede o limite de tamanho para o servidor \"%s\" (%s)."
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:191
+#, c-format
+msgid ""
+"The file is not an image.\n"
+"URL: %s\n"
+"MIME type: %s"
+msgstr ""
+"O arquivo não é uma imagem.\n"
+"URL: %s\n"
+"Tipo MIME: %s"
+
+#: ../Source/Core/Utils/StringUtils.cpp:283
+msgid "The file name cannot be empty."
+msgstr "O nome do arquivo não pode estar vazio."
+
+#: ../Source/Core/Utils/StringUtils.cpp:298
+msgid "The file name cannot begin or end with a space, or end with a period."
+msgstr ""
+"O nome do arquivo não pode começar nem terminar com espaço, nem terminar com "
+"ponto."
+
+#: ../Source/Core/Utils/StringUtils.cpp:288
+#: ../Source/Core/Utils/StringUtils.cpp:293
+#: ../Source/Gui/Dialogs/InputDialog.cpp:86
+#: ../Source/Gui/Dialogs/MainDlg.cpp:896
+msgid "The file name contains forbidden characters."
+msgstr "O nome do arquivo contém caracteres proibidos."
+
+#: ../Source/Core/Utils/StringUtils.cpp:314
+msgid "The file name is reserved by the operating system."
+msgstr "O nome do arquivo é reservado pelo sistema operacional."
+
+#: ../Source/Core/Utils/StringUtils.cpp:319
+msgid "The file name is too long. Maximum length is 255 bytes in UTF-8."
+msgstr ""
+"O nome do arquivo é muito longo. O comprimento máximo é 255 bytes em UTF-8."
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:161
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:118
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:106
+msgid "The filename template cannot be empty!"
+msgstr "O modelo de nome de arquivo não pode estar vazio!"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:165
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:122
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:110
+msgid "The filename template contains forbidden characters!"
+msgstr "O modelo de nome de arquivo contém caracteres proibidos!"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:306
+msgid ""
+"The image editor does not support animated images. Editing this file will "
+"remove the animation. Do you want to continue?"
+msgstr ""
+"O editor de imagens não suporta imagens animadas. Editar este arquivo "
+"removerá a animação. Deseja continuar?"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:450
+msgid ""
+"The limit of monitored external editors has been reached. Changes made in "
+"this editor will not be tracked."
+msgstr ""
+"O limite de editores externos monitorados foi atingido. As alterações feitas "
+"neste editor não serão rastreadas."
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:203
+msgid "The short link has been copied to the clipboard!"
+msgstr "O link curto foi copiado para a área de transferência!"
+
+#: ../Source/Core/Upload/DefaultUploadEngine.cpp:76
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:395
+#: ../Source/Core/Upload/ScriptUploadEngine.cpp:420
+msgid "The user cancelled the operation."
+msgstr "O usuário cancelou a operação."
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
+msgid "The user cancelled the upload."
+msgstr "O usuário cancelou o upload."
+
+#: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:21
+msgid "These files cannot be uploaded to the selected servers:"
+msgstr "Estes arquivos não podem ser enviados para os servidores selecionados:"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:202
+msgid ""
+"This means that the website will create the thumbnail instead of the program."
+msgstr "Isso significa que o site criará o thumbnail em vez do programa."
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1079
+msgid "This server doesn't have any settings."
+msgstr "Este servidor não possui nenhuma configuração."
+
+#: ../Source/Gui/Controls/NetworkDebugListView.cpp:23
+msgid "Thread"
+msgstr "Fio"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:73
+msgid "Thumbnail"
+msgstr "Thumbnail"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:51
+msgid "Thumbnail Preset Editor"
+msgstr "Editor de pré-definição de thumbnail"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:53
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:55
+msgid "Thumbnail Preset:"
+msgstr "Pré-definição de thumbnail:"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:52
+msgid "Thumbnail settings"
+msgstr "Configurações de thumbnail"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:195
+msgid "Thumbnail size:"
+msgstr "Tamanho do thumbnail:"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:49
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:63
+msgid "Thumbnail text:"
+msgstr "Texto do miniatura:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:52
+msgid "Thumbnail width:"
+msgstr "Largura da miniatura:"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:191
+msgid "Thumbnails"
+msgstr "Miniaturas"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:209
+msgctxt "settings.menu"
+msgid "Thumbnails"
+msgstr "Miniaturas"
+
+#: ../Source/Gui/Controls/NetworkDebugListView.cpp:24
+msgid "Time"
+msgstr "Tempo"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:94
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:51
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:35
+msgid "Timeout:"
+msgstr "Timeout:"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:48
+msgid "To all"
+msgstr "Para todos"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:84
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:91
+msgid "Top center"
+msgstr "Topo central"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:83
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:90
+msgid "Top left corner"
+msgstr "Canto superior esquerdo"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:85
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:92
+msgid "Top right corner"
+msgstr "Canto superior direito"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:96
+msgid "Total size:"
+msgstr "Tamanho total:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:50
+msgid "Total width:"
+msgstr "Largura total:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:99
+msgid "Translators:"
+msgstr "Tradutores:"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:217
+msgctxt "settings.menu"
+msgid "Tray icon"
+msgstr "Ícone da bandeja"
+
+#: ../Source/Gui/Models/HotkeyList.cpp:63
+msgid "Tray icon context menu"
+msgstr "Menu de contexto do ícone da bandeja"
+
+#: ../Source/Gui/Controls/NetworkDebugListView.cpp:25
+msgid "Type"
+msgstr "Tipo"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:44
+msgid "Type of arrow"
+msgstr "Tipo de seta"
+
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:55
+msgid "URL Shortener"
+msgstr "Redutor de URL"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:91
+msgctxt "server_information.server_type"
+msgid "URL shortening"
+msgstr "Redução de URL"
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:111
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:86
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:1149
+msgid "URL shortening server"
+msgstr "Servidor de redução de URL"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:92
+msgid "URL:"
+msgstr "URL:"
+
+#: ../Source/Gui/Controls/MyImage.cpp:171
+#: ../Source/Gui/Controls/ThumbsView.cpp:328
+msgid "Unable to load picture"
+msgstr "Impossível carregar a imagem"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
+msgid "Unable to shorten the link..."
+msgstr "Impossível reduzir o link..."
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2504
+msgid "Unable to take a screenshot!"
+msgstr "Impossível capturar a tela!"
+
+#: ../Source/Func/UpdatePackage.cpp:419
+#, c-format
+msgid "Unable to unpack archive %s"
+msgstr "Impossível descompactar o arquivo %s"
+
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:305
+msgid "Underline"
+msgstr "Sublinhado"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
+msgid "Undo"
+msgstr "Desfazer"
+
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:231
+msgid "Undock options"
+msgstr "Desacoplar painel de opções"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:154
+msgctxt "server_information.file_formats"
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:139
+msgctxt "server_information.max_file_size"
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:17
+msgctxt "server_information.storage_time"
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: ../Source/Core/Upload/UploadTask.cpp:390
+msgid "Unknown status"
+msgstr "Status desconhecido"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:141
+msgctxt "server_information.max_file_size"
+msgid "Unlimited"
+msgstr "Ilimitado"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:20
+msgctxt "server_information.storage_time"
+msgid "Unlimited"
+msgstr "Ilimitado"
+
+#: ../Source/Func/UpdatePackage.cpp:436
+#, c-format
+msgid "Update complete. Updated %d of %d files."
+msgstr "Atualização concluída. Atualizado %d de %d arquivos."
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:213
+msgid "Update components"
+msgstr "Atualizar componentes"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:23
+msgid "Upload Buffer Size:"
+msgstr "Tamanho do buffer de upload:"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:97
+msgid "Upload History"
+msgstr "Histórico de upload"
+
+#: ../Source/Gui/Win7JumpList.cpp:196
+msgid "Upload Images"
+msgstr "Enviar imagens"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
+msgid "Upload complete."
+msgstr "Upload concluído."
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:76
+msgid "Upload failed! (retry limit reached)"
+msgstr "Upload falhou! (limite de tentativas atingido)"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:74
+#, c-format
+msgid "Upload failed. Another retry (%d)..."
+msgstr "Upload falhou. Tentativa adicional (%d)..."
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:260
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:547
+#: ../Source/Gui/Models/HotkeyList.cpp:65
+msgid "Upload files"
+msgstr "Enviar arquivos"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:548
+#: ../Source/Gui/Models/HotkeyList.cpp:66
+msgid "Upload folder"
+msgstr "Enviar pasta"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:259
+#: ../Source/Gui/Models/HotkeyList.cpp:64
+msgid "Upload images"
+msgstr "Enviar imagens"
+
+#: ../Source/Core/Settings/WtlGuiSettings.cpp:261
+msgid "Upload images only"
+msgstr "Enviar imagens apenas"
+
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:492
+msgid "Upload progress"
+msgstr "Progresso do upload"
+
+#: ../Source/Gui/Dialogs/ResultsWindow.cpp:74
+msgid "Upload results"
+msgstr "Resultados do upload"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:24
+msgid "Upload speed limit per thread:"
+msgstr "Limite de velocidade de upload por thread:"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:127
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1904
+#, c-format
+msgid "Upload to %s"
+msgstr "Enviar para %s"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:630
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1901
+msgid "Upload to Web"
+msgstr "Enviar para Web"
+
+#: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:562
+msgid "Uploaded images: %1%, downloaded: %2%/%3%"
+msgstr "Imagens enviadas: %1%, baixadas: %2%/%3%"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:215
+msgctxt "settings.menu"
+msgid "Uploading"
+msgstr "Enviando"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1026
+msgid "Uploading Files to Server"
+msgstr "Enviando arquivos para o servidor"
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:14
+msgid "Uploading errors"
+msgstr "Erros durante o upload"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:881
+msgid "Uploading file \"%1%\" to server \"%2%\"..."
+msgstr "Enviando o arquivo \"%1%\" para o servidor \"%2%\"..."
+
+#: ../Source/Gui/Dialogs/SearchByImageDlg.cpp:78
+msgid "Uploading image..."
+msgstr "Carregando imagem..."
+
+#: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:19
+msgid "Uploading initiated from tray"
+msgstr "Iniciando o carregamento a partir da área de notificação"
+
+#: ../Source/Func/DefaultUploadErrorHandler.cpp:80
+msgid "Uploading module"
+msgstr "Módulo de carregamento"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:885
+msgid "Uploading screenshot"
+msgstr "Carregando captura de tela"
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:335
+#, c-format
+msgid ""
+"Uploading to the server '%s' requires an account.\n"
+"Sign up on the server and enter your account details in the program settings."
+msgstr ""
+"O carregamento para o servidor '%s' exige uma conta.\n"
+"Crie uma conta no servidor e insira seus dados na configuração do programa."
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:57
+msgid "Use default thumbnail settings"
+msgstr "Usar configurações padrão de miniatura"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:385
+msgid "Use direct links"
+msgstr "Usar links diretos"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:14
+msgid "Use provided proxy:"
+msgstr "Usar proxy fornecido:"
+
+#: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:54
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:194
+msgid "Use server-side thumbnails"
+msgstr "Usar miniaturas geradas no servidor"
+
+#: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:15
+msgid "Use system proxy settings"
+msgstr "Usar configurações de proxy do sistema"
+
+#: ../Source/Gui/Dialogs/ResultsPanel.cpp:398
+msgid "Use template"
+msgstr "Usar modelo"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:51
+msgid "Use the old method for selecting a rectangular area"
+msgstr "Usar o método antigo para selecionar uma área retangular"
+
+#: ../Source/Gui/Controls/ServerSelectorControl.cpp:89
+msgid "User name"
+msgstr "Nome de usuário"
+
+#: ../Source/Gui/Controls/ThumbsView.cpp:386
+#, c-format
+msgid "VIDEO %s"
+msgstr "VÍDEO %s"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
+msgid "Vertical interval:"
+msgstr "Intervalo vertical:"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:148
+msgctxt "serverlist.servertype"
+msgid "Video"
+msgstr "Vídeo"
+
+#: ../Source/Gui/Dialogs/SettingsDlg.cpp:213
+msgctxt "settings.menu"
+msgid "Video"
+msgstr "Vídeo"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:448
+msgid "Video backend"
+msgstr "Backend de vídeo"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:15
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:20
+msgid "Video codec:"
+msgstr "Código de vídeo:"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:332
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:1793
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2083
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2112
+msgid "Video files"
+msgstr "Arquivos de vídeo"
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:425
+msgid "Video frame extraction is complete."
+msgstr "Extração de quadros do vídeo concluída."
+
+#: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:279
+msgid "Video frame extraction was stopped by the user."
+msgstr "A extração de quadros do vídeo foi interrompida pelo usuário."
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:88
+msgctxt "server_information.server_type"
+msgid "Video hosting"
+msgstr "Host de vídeo"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:20
+msgid "Video recordings folder:"
+msgstr "Pasta de gravações de vídeo:"
+
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:19
+msgid "Video source:"
+msgstr "Fonte de vídeo:"
+
+#: ../Source/Func/MediaInfoHelper.cpp:220
+msgid "Video: %1%"
+msgstr "Vídeo: %1%"
+
+#: ../Source/Gui/Dialogs/MainDlg.cpp:207
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:266
+msgid "View"
+msgstr "Visualizar"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:216
+msgid "View BBCode/HTML codes"
+msgstr "Visualizar códigos BBCode/HTML"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:345
+#: ../Source/Gui/Models/HotkeyList.cpp:86
+msgid "View Media File Information"
+msgstr "Visualizar informações do arquivo de mídia"
+
+#: ../Source/Gui/Dialogs/ServerListPopup.cpp:692
+msgid "View Mode"
+msgstr "Modo de visualização"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:952
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:972
+msgid "View log for details."
+msgstr "Ver log para detalhes."
+
+#: ../Source/Core/Upload/UploadTask.cpp:386
+msgid "Waiting for child tasks"
+msgstr "Aguardando tarefas filhas"
+
+#: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:188
+msgid "Waiting..."
+msgstr "Aguardando..."
+
+#: ../Source/Gui/Dialogs/ImageDownloaderDlg.cpp:91
+msgid "Watch Clipboard for URLs"
+msgstr "Monitorar o clipboard para URLs"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:51
+msgid "Watermark"
+msgstr "Marca d'água"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:50
+msgid "Watermark position:"
+msgstr "Posição da marca d'água:"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
+msgid "WebDAV"
+msgstr "WebDAV"
+
+#: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:99
+msgid "Website"
+msgstr "Site"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:273
+msgid "Website:"
+msgstr "Site:"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:61
+msgid ""
+"Welcome to the pictures publishing wizard, which will help you upload your "
+"images, photos, and video frames to the Internet!"
+msgstr ""
+"Bem-vindo ao assistente de publicação de imagens, que irá ajudá-lo a enviar "
+"suas imagens, fotos e quadros de vídeo para a Internet!"
+
+#: ../Source/Gui/Dialogs/ThumbEditor.cpp:43
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:51
+msgid "Width:"
+msgstr "Largura:"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:424
+msgid "Window"
+msgstr "Janela"
+
+#: ../Source/Gui/Dialogs/IntegrationSettings.cpp:49
+msgid "Windows Explorer integration"
+msgstr "Integração com o Windows Explorer"
+
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2731
+msgid "Work in progress"
+msgstr "Em desenvolvimento"
+
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
+msgid "Yes"
+msgstr "Sim"
+
+#: ../Source/Gui/Dialogs/UpdateDlg.cpp:187
+#, c-format
+msgid "You are using the latest version of %s."
+msgstr "Você está usando a versão mais recente do %s."
+
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:151
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:162
+#, c-format
+msgid "You have not selected \"%s\""
+msgstr "Você não selecionou \"%s\""
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:346
+msgid "You have not selected a file server"
+msgstr "Você não selecionou um servidor de arquivos"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:113
+msgid "You have not selected a server"
+msgstr "Você não selecionou um servidor"
+
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:139
+msgid "You have not selected a server!"
+msgstr "Você não selecionou um servidor!"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:81
+#: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:168
+#: ../Source/Gui/Dialogs/ServerProfileGroupSelectDialog.cpp:133
+#: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:117
+#: ../Source/Gui/Dialogs/SizeExceed.cpp:144
+#, c-format
+msgid "You have not selected an account for the server \"%s\""
+msgstr "Você não selecionou uma conta para o servidor \"%s\""
+
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:325
+msgid "You have not selected an image server"
+msgstr "Você não selecionou um servidor de imagens"
+
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1125
+msgid "Zoom"
+msgstr "Aumentar"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:334
+msgid "a screenshot of the entire screen or a selected region"
+msgstr "uma captura de tela da tela inteira ou de uma região selecionada"
+
+#: ../Source/Gui/Dialogs/LogoSettings.cpp:47
+#: ../Source/Gui/Dialogs/UploadSettings.cpp:187
+msgid "and/or height:"
+msgstr "e/ou altura:"
+
+#: ../Source/Gui/Models/ServerListModel.cpp:358
+msgctxt "storage_time.days_suffix"
+msgid "d"
+msgstr "d"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:250
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:173
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:198
+msgid "day"
+msgstr "dia"
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
+msgid "extracting frames from video"
+msgstr "extrair quadros do vídeo"
+
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:451
+msgid "file size"
+msgstr "tamanho do arquivo"
+
+#: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:138
+#, c-format
+msgid "folder \"%s\""
+msgstr "pasta \"%s\""
+
+#: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
+msgid "for easier link sharing"
+msgstr "para facilitar o compartilhamento de links"
+
+#: ../Source/Gui/Models/ServerListModel.cpp:360
+msgctxt "storage_time.hours_suffix"
+msgid "h"
+msgstr "h"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:18
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:23
+msgid "high quality (100)"
+msgstr "qualidade alta (100)"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:251
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:174
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:199
+msgid "hour"
+msgstr "hora"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:179
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:450
+msgid "image height"
+msgstr "altura da imagem"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:178
+#: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:449
+msgid "image width"
+msgstr "largura da imagem"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:254
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:177
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:202
+msgid "index"
+msgstr "índice"
+
+#: ../Source/Gui/Dialogs/DXGISettingsPage.cpp:17
+#: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:22
+msgid "low quality (0)"
+msgstr "qualidade baixa (0)"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:252
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:175
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:200
+msgid "minute"
+msgstr "minuto"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:249
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:172
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:197
+msgid "month"
+msgstr "mês"
+
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:38
+msgid "msec"
+msgstr "msec"
+
+#: ../Source/Gui/Dialogs/ServerParamsDlg.cpp:215
+msgid "not selected"
+msgstr "não selecionado"
+
+#: ../Source/Gui/Models/ServerListModel.cpp:292
+msgctxt "serverlist.account"
+msgid "required"
+msgstr "obrigatório"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:95
+#: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:52
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:37
+msgid "sec"
+msgstr "seg"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:253
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:176
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:201
+msgid "second"
+msgstr "segundo"
+
+#: ../Source/Gui/Dialogs/HistoryWindow.cpp:90
+msgid "to:"
+msgstr "para:"
+
+#: ../Source/Gui/Dialogs/AboutDlg.cpp:94
+msgid "translator_name"
+msgstr "translator_name"
+
+#: ../Source/Gui/Controls/HistoryTreeControl.cpp:213
+msgid "unknown server"
+msgstr "servidor desconhecido"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:195
+msgid "video file extension"
+msgstr "extensão de arquivo de vídeo"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:194
+msgid "video file name"
+msgstr "nome de arquivo de vídeo"
+
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:193
+msgid "video file name without extension"
+msgstr "nome de arquivo de vídeo sem extensão"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:256
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:204
+msgid "video height"
+msgstr "altura do vídeo"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:255
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:203
+msgid "video width"
+msgstr "largura do vídeo"
+
+#: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:248
+#: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:171
+#: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:196
+msgid "year"
+msgstr "ano"

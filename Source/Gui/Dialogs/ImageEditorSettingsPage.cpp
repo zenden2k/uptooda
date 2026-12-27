@@ -26,9 +26,9 @@
 LRESULT CImageEditorSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
     auto settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
 
-    TRC(IDC_ALLOWALTTABINIMAGEEDITOR, "Allow Alt+Tab in fullscreen editor");
-    TRC(IDC_ALLOWFULLSCREENEDITORCHECK, "Allow opening existing images in fullscreen mode");
-    TRC(IDC_CLOSEIMAGEEDITORONCOPY, "Close window after actions when taking screenshot");
+    TRC(IDC_ALLOWALTTABINIMAGEEDITOR, "Allow Alt+Tab in the full-screen editor");
+    TRC(IDC_ALLOWFULLSCREENEDITORCHECK, "Allow opening existing images in full-screen mode");
+    TRC(IDC_CLOSEIMAGEEDITORONCOPY, "Close the window after completing screenshot actions");
 
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWALTTABINIMAGEEDITOR, settings->ImageEditorSettings.AllowAltTab);
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWFULLSCREENEDITORCHECK, settings->ImageEditorSettings.AllowEditingInFullscreen);

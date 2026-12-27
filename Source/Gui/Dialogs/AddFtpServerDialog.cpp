@@ -2,13 +2,14 @@
 // AddFtpServerDialog.cpp : Implementation of CAddFtpServerDialog
 
 #include "AddFtpServerDialog.h"
-#include "Gui/GuiTools.h"
 #include "Core/ServerListManager.h"
 #include "Core/Settings/WtlGuiSettings.h"
 #include "Core/Upload/TestConnectionTask.h"
-#include "Gui/Components/MyFileDialog.h"
 #include "Core/Upload/UploadManager.h"
 #include "Core/UploadEngineList.h"
+#include "Core/Utils/StringUtils.h"
+#include "Gui/Components/MyFileDialog.h"
+#include "Gui/GuiTools.h"
 
 // CAddFtpServerDialog
 CAddFtpServerDialog::CAddFtpServerDialog(CUploadEngineList* uploadEngineList)
@@ -26,20 +27,20 @@ LRESULT CAddFtpServerDialog::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
     backgroundBrush_.CreateSysColorBrush(COLOR_BTNFACE);
 
     SetWindowText(TR("Add server"));
-    TRC(IDC_CONNECTIONNAMELABEL, "Connection  name:");
+    TRC(IDC_CONNECTIONNAMELABEL, "Connection name:");
     TRC(IDC_SERVERSTATIC, "Server [:port]:");
-    TRC(IDC_AUTHENTICATIONLABEL, "Authenticaton:");
+    TRC(IDC_AUTHENTICATIONLABEL, "Authentication:");
     TRC(IDC_LOGINLABEL, "Login:");
     TRC(IDC_PASSWORDLABEL, "Password:");
     TRC(IDC_REMOTEDIRECTORYLABEL, "Remote directory:");
-    TRC(IDC_DOWNLOADURLLABEL, "URL for downloading:");
+    TRC(IDC_DOWNLOADURLLABEL, "Download URL:");
     TRC(IDOK, "OK");
     TRC(IDCANCEL, "Cancel");
-    TRC(IDC_THEURLOFUPLOADEDLABEL, "URL for downloading will look like:");
+    TRC(IDC_THEURLOFUPLOADEDLABEL, "The download URL will look like this:");
     TRC(IDC_SERVERTYPELABEL, "Server type:");
     TRC(IDC_PRIVATEKEYLABEL, "Private key file:");
     TRC(IDC_TESTCONNECTIONBTN, "Test connection");
-    TRC(IDC_SECUREDCONNECTIONLABEL, "Secured connection:");
+    TRC(IDC_SECUREDCONNECTIONLABEL, "Secure connection:");
     TRC(IDC_ACTIVECONNECTIONCHECKBOX, "Active connection");
 
     serverTypeComboBox_ = GetDlgItem(IDC_SERVERTYPECOMBO);
@@ -246,7 +247,7 @@ void CAddFtpServerDialog::addServer(bool test) {
     serverName.Trim(_T(" "));
 
     if (serverName.IsEmpty()) {
-        MessageBox(TR("Server's name cannot be empty"), TR("Error"), MB_ICONERROR);
+        MessageBox(TR("Server name cannot be empty"), TR("Error"), MB_ICONERROR);
         return;
     }
     CString connectionName = GuiTools::GetDlgItemText(m_hWnd, IDC_CONNECTIONNAMEEDIT);
@@ -332,7 +333,9 @@ void CAddFtpServerDialog::addServer(bool test) {
         CString errorMessage = TR("Could not add server.");
         const CString reason = U2W(ex.what());
         if (!reason.IsEmpty()) {
-            errorMessage += CString(L"\r\n") + TR("Reason:") + L"\r\n" + reason;
+            errorMessage = str(IuStringUtils::FormatWide(TR("%1%\nReason:\n%2%")) % errorMessage.GetString()
+                               % reason.GetString())
+                               .c_str();
         }
         LocalizedMessageBox(errorMessage, TR("Error"), MB_ICONERROR);
     }

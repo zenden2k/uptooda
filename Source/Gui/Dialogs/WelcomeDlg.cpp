@@ -319,7 +319,7 @@ void CWelcomeDlg::fillHyperLinksControl(int dpiX, int dpiY) {
     };
 
     ListBox.Init(GetSysColor(COLOR_WINDOW));
-    ListBox.AddString(TR("Add Images"), TR("JPEG, PNG, GIF, WEBP or any other file"), IDC_ADDIMAGES,
+    ListBox.AddString(TR("Add Images"), TR("JPEG, PNG, GIF, WebP or any other file"), IDC_ADDIMAGES,
                       loadBigIcon(IDI_IMAGES));
 
     ListBox.AddString(TR("Add Files..."), 0, IDC_ADDFILES, loadSmallIcon(IDI_ICONADD));
@@ -331,7 +331,8 @@ void CWelcomeDlg::fillHyperLinksControl(int dpiX, int dpiY) {
     ListBox.AddString(TR("From Clipboard"), 0, IDC_CLIPBOARD, loadSmallIcon(IDI_CLIPBOARD), true);
 
     ListBox.AddString(TR("Reupload"), 0, IDC_REUPLOADIMAGES, loadSmallIcon(IDI_ICONRELOAD), true, 0, true);
-    ListBox.AddString(TR("Screen Capture"), TR("a pic of the whole screen or selected region"), IDC_SCREENSHOT, loadBigIcon(IDI_SCREENSHOT));
+    ListBox.AddString(TR("Screen Capture"), TR("a screenshot of the entire screen or a selected region"),
+                      IDC_SCREENSHOT, loadBigIcon(IDI_SCREENSHOT));
     ListBox.AddString(TR("Select Region..."), 0, IDC_REGIONPRINT, loadSmallIcon(IDI_ICONREGION));
     ListBox.AddString(TR("Last Region"), 0, IDC_LASTREGIONSCREENSHOT, loadSmallIcon(IDI_ICONLASTREGION));
     ListBox.AddString(TR("Screen Recording..."), 0, IDC_RECORDSCREENDLG, loadSmallIcon(IDI_ICONRECORD), true, 0, true);

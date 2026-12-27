@@ -35,7 +35,7 @@
 
 namespace MediaInfoHelper {
 
-// Заменяет все вхождения from на to в строке str
+// Replace all occurrences of from with to in str.
 void StrReplaceAll(std::wstring& str, const std::wstring& from, const std::wstring& to)
 {
     if (from.empty()) return;
@@ -46,13 +46,13 @@ void StrReplaceAll(std::wstring& str, const std::wstring& from, const std::wstri
     }
 }
 
-// Добавляет str2 в поток, если он не пуст
+// Append str2 if it is not empty.
 inline void AddStr(std::wostringstream& out, const CString& str2)
 {
     if (str2.GetLength() > 0) out << str2.GetString();
 }
 
-// Добавляет prefix + str2 + postfix в поток, если str2 не пуст
+// Append the prefix, value and suffix if the value is not empty.
 inline void AddStr(std::wostringstream& out, const CString& str2, const CString& postfix,
                     const CString& prefix = CString(_T("")))
 {
@@ -138,11 +138,13 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
     int SubsCount = mi.Count_Get(Stream_Text);
     fullInfo = mi.Inform().c_str();
 
-    result << TR_COND("Filename: ") << WinUtils::DoExtractFileName(fileName).GetString() << L"\r\n";
+    result << str(IuStringUtils::FormatWide(TR_COND("Filename: %1%"))
+                  % WinUtils::DoExtractFileName(fileName).GetString())
+           << L"\r\n";
 
     CString fileSize = mi.Get(Stream_General, 0, _T("FileSize/String"), Info_Text, Info_Name).c_str();
     fileSize.Replace(_T("iB"), _T("B")); // MiB --> MB
-    result << TR_COND("Filesize: ") << fileSize.GetString() << L"\r\n";
+    result << str(IuStringUtils::FormatWide(TR_COND("File size: %1%")) % fileSize.GetString()) << L"\r\n";
 
     CString Duration;
     CString DurationStr = mi.Get(Stream_General, 0, _T("Duration"), Info_Text, Info_Name).c_str();
@@ -153,18 +155,20 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
         Duration = mi.Get(Stream_General, 0, _T("Duration/String"), Info_Text, Info_Name).c_str();
     }
 
-    AddStr(result, Duration, _T("\r\n"), TR_COND("Duration: "));
-
-    if (count + VideoCount > 1) {// if file contains более одного аудио/видео потока
-        AddStr(result, mi.Get(Stream_General, 0, _T("OverallBitRate/String"), Info_Text, Info_Name).c_str(),
-               _T("\r\n"), TR_COND("Overall bitrate: "));
+    if (!Duration.IsEmpty()) {
+        result << str(IuStringUtils::FormatWide(TR_COND("Duration: %1%")) % Duration.GetString()) << L"\r\n";
     }
 
-    if (VideoCount) { // Если файл содержит один или несколько видеопотоков
-        // Информация берётся только из первого видеопотока
-        // (поддержки нескольких видеопотоков нет)
+    if (count + VideoCount > 1) { // Show the overall bitrate for multiple audio or video streams.
+        const auto bitrate = mi.Get(Stream_General, 0, _T("OverallBitRate/String"), Info_Text, Info_Name);
+        if (!bitrate.empty()) {
+            result << str(IuStringUtils::FormatWide(TR_COND("Overall bitrate: %1%")) % bitrate.c_str()) << L"\r\n";
+        }
+    }
+
+    if (VideoCount) { // The file contains at least one video stream.
+        // Only the first video stream is supported.
         std::wostringstream videoTotal;
-        videoTotal << TR_COND("Video: ");
 
         videoFormat = VIDEO("Format");
         videoVersion = VIDEO("Format_Version");
@@ -201,7 +205,7 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
         videoNominalBitrate = VIDEO("BitRate_Nominal/String");
         videoBitrate = VIDEO("BitRate/String");
 
-        if (!videoNominalBitrate.IsEmpty()) // Номинальный битрейт приоритетнее фактического
+        if (!videoNominalBitrate.IsEmpty()) // Prefer the nominal bitrate.
         {
             videoTotal << L", " << videoNominalBitrate.GetString();
         } else if (videoBitrate.GetLength()) {
@@ -213,18 +217,11 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
             videoTotal << L" (" << videoBitsperPixel.GetString() << L" bit/pixel)";
         }
 
-        result << videoTotal.str() << L"\r\n";
-    }  // Конец получения информации о видеопотоке
+        result << str(IuStringUtils::FormatWide(TR_COND("Video: %1%")) % videoTotal.str()) << L"\r\n";
+    }
 
     for (int i = 0; i < count; i++) {
         std::wostringstream AudioTotal;
-        CString buf;
-        buf.Format(CString(TR_COND("Audio")) + _T(" #%d: "), i + 1);
-
-        if (count > 1)
-            AudioTotal << buf.GetString();
-        else
-            AudioTotal << TR_COND("Audio") << L": ";
 
         audioFormat = AUDIO(i, "Format");
         audioFormatProfile = AUDIO(i, "Format_Profile");
@@ -241,15 +238,19 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
         AddStr(AudioTotal, audioBitrate, _T(""), _T(", "));
         AddStr(AudioTotal, audioBitrateMode, _T(""), _T(", "));
         AddStr(AudioTotal, audioLanguage, _T(")"), _T(" ("));
-        AudioTotal << L"\r\n";
 
         std::wstring audioTotalStr = AudioTotal.str();
         StrReplaceAll(audioTotalStr, L"MPEG Audio Layer ", L"MP");
         StrReplaceAll(audioTotalStr, L" ,", L"");
         StrReplaceAll(audioTotalStr, L",,", L",");
 
-        result << audioTotalStr;
-    } // Конец получения информации об аудиопотоках
+        if (count > 1) {
+            result << str(IuStringUtils::FormatWide(TR_COND("Audio #%1%: %2%")) % (i + 1) % audioTotalStr);
+        } else {
+            result << str(IuStringUtils::FormatWide(TR_COND("Audio: %1%")) % audioTotalStr);
+        }
+        result << L"\r\n";
+    }
 
     if (SubsCount > 0) {
         std::wostringstream SubsTotal;
@@ -264,7 +265,7 @@ bool GetMediaFileInfo(LPCWSTR fileName, CString& buffer, CString& fullInfo, bool
 
         std::wstring subsTotalStr = SubsTotal.str();
         if (!subsTotalStr.empty()) {
-            result << TR_COND("Subtitles: ") << subsTotalStr << L"\r\n";
+            result << str(IuStringUtils::FormatWide(TR_COND("Subtitles: %1%")) % subsTotalStr) << L"\r\n";
         }
     }
 

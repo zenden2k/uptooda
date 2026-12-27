@@ -19,6 +19,7 @@
 */
 
 #include "ThumbsView.h"
+#include "Core/Utils/StringUtils.h"
 
 #include <algorithm>
 #include <strsafe.h>
@@ -321,9 +322,9 @@ CThumbsView::ThumbnailResult CThumbsView::renderThumbnail(ThumbnailRequest reque
         format.SetAlignment(StringAlignmentCenter);
         format.SetLineAlignment(StringAlignmentCenter);
         Font font(L"Arial", 15 * dpiScale, FontStyleBold, Gdiplus::UnitPixel);
-        ServiceLocator::instance()->logger()->write(ILogger::logWarning, TR("List of Images"),
-                                                    TR("Cannot load thumbnail for image."),
-                                                    CString(TR("File:")) + _T(" ") + filename);
+        ServiceLocator::instance()->logger()->write(
+            ILogger::logWarning, TR("List of Images"), TR("Cannot load the thumbnail for this image."),
+            str(IuStringUtils::FormatWide(TR("File: %1%")) % filename.GetString()).c_str());
         gr.DrawString(TR("Unable to load picture"), -1, &font, bounds, &format, &brush);
     }
 

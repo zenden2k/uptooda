@@ -154,7 +154,8 @@ LRESULT ScreenRecorderWindow::onCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 
             screenRecorder_ = std::make_shared<FFmpegScreenRecorder>(ffmpegCLIPath, fileName, rect, std::move(options));
         } else {
-            GuiTools::LocalizedMessageBox(m_hWnd, TR("Could not find ffmpeg executable!"), TR("Error"), MB_ICONERROR);
+            GuiTools::LocalizedMessageBox(m_hWnd, TR("Could not find the FFmpeg executable!"), TR("Error"),
+                                          MB_ICONERROR);
         }
     } else if (settings->ScreenRecordingSettings.Backend == ScreenRecordingStruct::ScreenRecordingBackendDirectX) {  
             DXGIOptions options;
@@ -572,10 +573,10 @@ void ScreenRecorderWindow::registerHotkeys() {
         const auto& hotkey = (*hotkeys_)[i];
         if (hotkey.groupId == HOTKEY_GROUP_SCREEN_RECORDER_WINDOW && hotkey.globalKey.keyCode) {
             if (!RegisterHotKey(m_hWnd, i, hotkey.globalKey.keyModifier, hotkey.globalKey.keyCode)) {
-                const std::wstring msg = str(IuStringUtils::FormatWide(
-                    TR("Cannot register global hotkey:\n%s.\n Maybe it is being used by another process."))
-                    % hotkey.globalKey.toString().GetString()
-                );
+                const std::wstring msg
+                    = str(IuStringUtils::FormatWide(
+                              TR("Cannot register global hotkey:\n%s.\nIt may already be in use by another process."))
+                          % hotkey.globalKey.toString().GetString());
 
                 ServiceLocator::instance()->logger()->write(ILogger::logWarning, _T("Screen Recorder Hotkeys"), msg.c_str());
             }

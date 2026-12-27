@@ -162,7 +162,7 @@ void CUpdateDlg::CheckUpdates()
                 return;
             }
             TRC(IDCANCEL, "Close");
-            CString errorStr = TR("An error occured while receiving update information from server.");
+            CString errorStr = TR("An error occurred while retrieving update information from the server.");
             errorStr += "\r\n";
             errorStr += m_UpdateManager.ErrorString();
             SetDlgItemText(IDC_UPDATEINFO, errorStr);
@@ -183,7 +183,8 @@ void CUpdateDlg::CheckUpdates()
             SetDlgItemText(IDC_MANUALUPDATEINFO, message + _T("\r\n") + text2);
             ::ShowWindow(GetDlgItem(IDC_DOWNLOADBUTTON), SW_SHOW);
         } else {
-            std::wstring title = str(IuStringUtils::FormatWide(TR("You are using the latest %s version.")) % APP_NAME);
+            std::wstring title
+                = str(IuStringUtils::FormatWide(TR("You are using the latest version of %s.")) % APP_NAME);
             SetDlgItemText(IDC_MANUALUPDATEINFO, title.c_str());
         }
     });

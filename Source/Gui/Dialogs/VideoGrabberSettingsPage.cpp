@@ -52,8 +52,8 @@ LRESULT CVideoGrabberSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM
     TRC(IDC_PREVIEWWIDTHLABEL, "Thumbnail width:");
     TRC(IDC_INTERVALHORLABEL, "Horizontal interval:");
     TRC(IDC_INTERVALVERTLABEL, "Vertical interval:");
-    TRC(IDC_APPEARANCEGROUP, "Frames layout");
-    TRC(IDC_MEDIAINFOONIMAGE, "Display video file information on resulting picture");
+    TRC(IDC_APPEARANCEGROUP, "Frame layout");
+    TRC(IDC_MEDIAINFOONIMAGE, "Display video file information on the resulting image");
     TRC(IDC_MEDIAINFOFONT, "Font...");
     TRC(IDC_TEXTCOLORLABEL, "Text color:");
     TRC(IDC_SNAPSHOTFILENAMELABEL, "Filename and path template:");
@@ -65,7 +65,7 @@ LRESULT CVideoGrabberSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM
 
     filepathTemplateEdit_.Attach(GetDlgItem(IDC_SNAPSHOTFILENAMEEDIT));
     filepathMacrosButton_.Attach(GetDlgItem(IDC_VIDEOGRABBERMACROSBUTTON));
-    CString tooltipText = TR("Macros list");
+    CString tooltipText = TR("List of macros");
     CToolInfo tip(TTF_SUBCLASS, filepathMacrosButton_, 0, nullptr, const_cast<LPTSTR>(tooltipText.GetString()));
     tooltipControl_.AddTool(tip);
 

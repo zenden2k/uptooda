@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "Image Uploader uygulamasının Dropbox hesabınıza bağlanabilmesi için tarayıcıda İzin ver düğmesine, ardından Tamam düğmesine tıklayın.",
+        "browser": {
+            "title": "Dropbox yetkilendirmesi"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "Yeni açılan tarayıcıda Yandex.Disk hesabınızda oturum açın ve onay kodunu aşağıdaki alana kopyalayın.\n\nOnay kodunu girin:\n"
+        },
+        "privacy": {
+            "public": "Genel",
+            "private": "Özel"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "Onay başarılı! Bu sayfayı kapatabilirsiniz.",
+            "failed": "Onay kodu alınamadı",
+            "title": "Oturum açma"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Tüm kullanıcılar",
+            "friends_only": "Sadece arkadaşlar",
+            "friends_and_friends_of_friends": "Arkadaşlar ve arkadaşların arkadaşları",
+            "just_me": "Sadece ben"
+        },
+        "browser": {
+            "title": "VK oturum açma"
+        },
+        "errors": {
+            "no_albums": "Profilinizde albüm bulunmuyor."
+        },
+        "default_album_desc": "Image Uploader uygulamasıyla yüklü resimler"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "Image Uploader uygulamasının Flickr hesabınıza bağlanabilmesi için tarayıcıda İzin ver düğmesine, ardından Tamam düğmesine tıklayın."
+        },
+        "verification": "Onay kodunu girin:"
+    },
+    "imgbb": {
+        "expiration": "Saklama süresi (anonim yüklemeler)",
+        "expiration_authorized": "Dakika cinsinden saklama süresi (hesapla)",
+        "never": "Yok"
+    },
+    "ftp": {
+        "server": "Sunucu IP adresi veya ana bilgisayar adı [:port]",
+        "download_path": "İndirme yolu (HTTP)",
+        "secure_connection": "Güvenli bağlantı (SSL/TLS)",
+        "active_connection_port": "Aktif mod portu",
+        "remote_dir": "Uzak klasör",
+        "secure_connection_no": "Hayır",
+        "secure_connection_explicit": "Açık (Explicit)",
+        "secure_connection_implicit": "Örtük (Implicit)"
+    },
+    "chevereto": {
+        "expiration": "Saklama süresi",
+        "never": "Yok",
+        "api_key_not_set": "API anahtarı eksik. Onay penceresinde girin."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "Yeni açılan tarayıcıda Imgur hesabınızda oturum açın ve onay kodunu aşağıdaki alana kopyalayın. Onay kodunu girin:"
+        }
+    },
+    "oauth": {
+        "success": "Onay başarılı! Bu sayfayı kapatabilirsiniz.",
+        "failed": "Onay kodu alınamadı",
+        "title": "Oturum açma"
+    },
+    "telebox": {
+        "api_token": "API belirteci"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive yetkilendirmesi"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 dakika",
+        "15_minutes": "15 dakika",
+        "30_minutes": "30 dakika",
+        "1_hour": "1 saat",
+        "3_hours": "3 saat",
+        "6_hours": "6 saat",
+        "12_hours": "12 saat",
+        "24_hours": "24 saat",
+        "1_day": "1 gün",
+        "2_days": "2 gün",
+        "3_days": "3 gün",
+        "4_days": "4 gün",
+        "5_days": "5 gün",
+        "6_days": "6 gün",
+        "7_days": "7 gün",
+        "30_days": "30 gün",
+        "1_week": "1 hafta",
+        "2_weeks": "2 hafta",
+        "3_weeks": "3 hafta",
+        "1_month": "1 ay",
+        "2_months": "2 ay",
+        "3_months": "3 ay",
+        "4_months": "4 ay",
+        "5_months": "5 ay",
+        "6_months": "6 ay"
+    }
+}

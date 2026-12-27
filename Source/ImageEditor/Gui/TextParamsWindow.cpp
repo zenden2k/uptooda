@@ -133,7 +133,7 @@ LRESULT TextParamsWindow::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
     textColorButton_.SubclassWindow(textColorPickerHost_.m_hWnd);
     textColorButton_.SetColor(textColor_.ToCOLORREF());
     textColorButton_.SetCustomText(TR("More colors..."));
-    textColorButton_.SetColorCodeText(TR("Get color's code..."));
+    textColorButton_.SetColorCodeText(TR("Get color code..."));
     textColorButton_.setOnSelChangeCallback([this](COLORREF color, BOOL valid) {
         if (!valid) {
             return;

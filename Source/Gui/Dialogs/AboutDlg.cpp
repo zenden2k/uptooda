@@ -105,7 +105,7 @@ LRESULT CAboutDlg::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lPara
         memoText += L"\r\n"+ trans + L"\r\n"+ translatorName +L"\r\n\r\n";
     }
 
-    memoText += TR("Beta-testers:")+ CString("\r\n");
+    memoText += TR("Beta testers:") + CString("\r\n");
     memoText += L"Graf, CKA3O4H1K, Geslot, Alex_Qwerty\r\n\r\n";
 
     //memoText += CString(T_R("Thanks to the authors of the following open-source libraries:"))+L"\r\n\r\n";

@@ -125,7 +125,7 @@ LRESULT CScreenRecordingSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPA
     CToolInfo tip(TTF_SUBCLASS, helpButton_, 0, nullptr, const_cast<LPTSTR>(tooltipText.GetString()));
     toolTip_.AddTool(tip);
 
-    tooltipText = TR("Macros list");
+    tooltipText = TR("List of macros");
     CToolInfo fileNameMacrosTooltip(TTF_SUBCLASS, fileNameMacrosButton_, 0, nullptr, const_cast<LPTSTR>(tooltipText.GetString()));
     toolTip_.AddTool(fileNameMacrosTooltip);
 

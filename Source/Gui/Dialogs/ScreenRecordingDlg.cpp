@@ -112,7 +112,7 @@ LRESULT CScreenRecordingDlg::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lPara
     SetIcon(icon_, TRUE);
     SetIcon(iconSmall_, FALSE);
 
-    SetWindowText(TR("Screen Recoding"));
+    SetWindowText(TR("Screen Recording"));
     std::wstring labelText = str(IuStringUtils::FormatWide(TR("Screen recording backend: %s")) % IuCoreUtils::Utf8ToWstring(settings->ScreenRecordingSettings.Backend));
     SetDlgItemText(IDC_BACKENDLABEL, labelText.c_str());
     regionSelectButton_.SetButtonStyle(BS_SPLITBUTTON);

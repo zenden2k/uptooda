@@ -228,9 +228,10 @@ bool DirectshowFrameGrabber2::open(const std::string& fileName) {
 
     if (FAILED(hr)) {
 
-        LOG(ERROR) << _(
-                "Cannot connect filters (format probably is not supported).\nMake sure you have the required codecs installed on your system.")
-            << std::endl << DirectShowUtil::GetMessageForHresult(hr);
+        LOG(ERROR) << _("Cannot connect filters (the format may be unsupported).\nMake sure you have the required "
+                        "codecs installed on your system.")
+                   << std::endl
+                   << DirectShowUtil::GetMessageForHresult(hr);
 
         return false;
     }

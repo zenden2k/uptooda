@@ -192,12 +192,14 @@ void CUploadSettings::TranslateUI()
     TRC(IDC_CREATETHUMBNAILS, "Create thumbnails");
     TRC(IDC_IMAGESERVERGROUPBOX, "Server to host your images");
     TRC(IDC_USESERVERTHUMBNAILS, "Use server-side thumbnails");
-    TRC(IDC_WIDTHLABEL, "Thumbnail's size:");
-    TRC(IDC_ADDFILESIZE, "Add text on thumbnail");
-    TRC(IDC_PRESSUPLOADBUTTON, "Click button \"Upload\" for starting process of uploading.");
+    TRC(IDC_WIDTHLABEL, "Thumbnail size:");
+    TRC(IDC_ADDFILESIZE, "Add text to thumbnail");
+    TRC(IDC_PRESSUPLOADBUTTON, "Click \"Upload\" to start uploading.");
     TRC(IDC_FILESERVERGROUPBOX, "Server to host other file formats");
     TRC(IDC_SKIPANIMATEDCHECKBOX, "Skip animated");
-    useServerThumbnailsTooltip_ = GuiTools::CreateToolTipForWindow(GetDlgItem(IDC_USESERVERTHUMBNAILS), TR("This means that the thumbnail will be created by site, not the program."));
+    useServerThumbnailsTooltip_ = GuiTools::CreateToolTipForWindow(
+        GetDlgItem(IDC_USESERVERTHUMBNAILS),
+        TR("This means that the website will create the thumbnail instead of the program."));
 }
 
 LRESULT CUploadSettings::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled)
@@ -330,7 +332,9 @@ bool CUploadSettings::OnNext()
         if (ue->NeedAuthorization == CUploadEngineData::naObligatory && sessionImageServer.profileName().empty())
         {
             CString errorMsg;
-            errorMsg.Format(TR("Upload to server '%s' is impossible without account.\nYou should sign Up on this server and specify your account details in program settings."), (LPCTSTR)Utf8ToWCstring(m_EngineList->getServerDisplayName(ue)));
+            errorMsg.Format(TR("Uploading to the server '%s' requires an account.\nSign up on the server and enter "
+                               "your account details in the program settings."),
+                            (LPCTSTR)Utf8ToWCstring(m_EngineList->getServerDisplayName(ue)));
             GuiTools::LocalizedMessageBox(m_hWnd, errorMsg, APP_NAME, MB_ICONERROR);
             return false;
         }
@@ -339,7 +343,7 @@ bool CUploadSettings::OnNext()
     auto& sessionFileServer = getSessionFileServerItem();
 
     if (sessionFileServer.isNull()) {
-        GuiTools::LocalizedMessageBox(m_hWnd, TR("You have not selected an file server"), TR("Error"), MB_ICONERROR);
+        GuiTools::LocalizedMessageBox(m_hWnd, TR("You have not selected a file server"), TR("Error"), MB_ICONERROR);
         return false;
     }
     if(!sessionFileServer.serverName().empty())
@@ -348,7 +352,8 @@ bool CUploadSettings::OnNext()
         if (ue2->NeedAuthorization == CUploadEngineData::naObligatory && sessionFileServer.profileName().empty())
         {
             CString errorMsg;
-            errorMsg.Format(TR("Please specify authentication settings for '%s' server!"), static_cast<LPCTSTR>(U2W(m_EngineList->getServerDisplayName(ue2))));
+            errorMsg.Format(TR("Please specify the authentication settings for the '%s' server!"),
+                            static_cast<LPCTSTR>(U2W(m_EngineList->getServerDisplayName(ue2))));
             GuiTools::LocalizedMessageBox(m_hWnd, errorMsg, APP_NAME, MB_ICONWARNING);
             return false;
         }
@@ -1049,7 +1054,7 @@ void CUploadSettings::OnServerButtonContextMenu(POINT pt, bool isImageServerTool
     if(!serverProfile.uploadEngineData()->RegistrationUrl.empty())
     {
         mi.wID = IDC_OPENREGISTERURL + (int)isImageServerToolbar;
-        CString goToSignupPageStr = TR("Go to signup page");
+        CString goToSignupPageStr = TR("Go to the sign-up page");
         mi.dwTypeData = const_cast<LPWSTR>(goToSignupPageStr.GetString());
         mi.cch = goToSignupPageStr.GetLength();
         sub.InsertMenuItem(1, true, &mi);

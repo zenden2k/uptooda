@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "Klicka på Tillåt i webbläsaren så att Image Uploader kan ansluta till ditt Dropbox-konto. Klicka sedan på OK.",
+        "browser": {
+            "title": "Dropbox-auktorisering"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "Logga in på ditt Yandex.Disk-konto i webbläsaren som just öppnades och kopiera bekräftelsekoden till fältet nedan.\n\nAnge bekräftelsekoden:\n"
+        },
+        "privacy": {
+            "public": "Offentlig",
+            "private": "Privat"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "Autentiseringen gick bra! Du kan nu stänga denna sida.",
+            "failed": "Det gick inte att hämta bekräftelsekoden",
+            "title": "Autentisering"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Alla användare",
+            "friends_only": "Endast vänner",
+            "friends_and_friends_of_friends": "Vänner och vänner av vänner",
+            "just_me": "Endast jag"
+        },
+        "browser": {
+            "title": "VK-autentisering"
+        },
+        "errors": {
+            "no_albums": "Det finns inga album i ditt profil."
+        },
+        "default_album_desc": "Bilder uppladdade med Image Uploader-applikationen"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "Klicka på Tillåt i webbläsaren så att Image Uploader kan ansluta till ditt Flickr-konto. Klicka sedan på OK."
+        },
+        "verification": "Ange bekräftelsekoden:"
+    },
+    "imgbb": {
+        "expiration": "Utgångstid (anonyma uppladdningar)",
+        "expiration_authorized": "Utgångstid i minuter (med konto)",
+        "never": "Alltid"
+    },
+    "ftp": {
+        "server": "Serverns IP-adress eller domännamn [:port]",
+        "download_path": "Nedladdningsväg (HTTP)",
+        "secure_connection": "Säker anslutning (SSL/TLS)",
+        "active_connection_port": "Port för aktivt läge",
+        "remote_dir": "Fjärrkatalog",
+        "secure_connection_no": "Nej",
+        "secure_connection_explicit": "Explicit",
+        "secure_connection_implicit": "Implicit"
+    },
+    "chevereto": {
+        "expiration": "Utgångstid",
+        "never": "Alltid",
+        "api_key_not_set": "API-närheten saknas. Ange den i autentiseringsskärmen."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "Logga in på ditt Imgur-konto i webbläsaren som just öppnades och kopiera bekräftelsekoden till fältet nedan. Ange bekräftelsekoden:"
+        }
+    },
+    "oauth": {
+        "success": "Autentiseringen gick bra! Du kan nu stänga denna sida.",
+        "failed": "Det gick inte att hämta bekräftelsekoden",
+        "title": "Autentisering"
+    },
+    "telebox": {
+        "api_token": "API-token"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "OneDrive-auktorisering"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minuter",
+        "15_minutes": "15 minuter",
+        "30_minutes": "30 minuter",
+        "1_hour": "1 timme",
+        "3_hours": "3 timmar",
+        "6_hours": "6 timmar",
+        "12_hours": "12 timmar",
+        "24_hours": "24 timmar",
+        "1_day": "1 dag",
+        "2_days": "2 dagar",
+        "3_days": "3 dagar",
+        "4_days": "4 dagar",
+        "5_days": "5 dagar",
+        "6_days": "6 dagar",
+        "7_days": "7 dagar",
+        "30_days": "30 dagar",
+        "1_week": "1 vecka",
+        "2_weeks": "2 veckor",
+        "3_weeks": "3 veckor",
+        "1_month": "1 månad",
+        "2_months": "2 månader",
+        "3_months": "3 månader",
+        "4_months": "4 månader",
+        "5_months": "5 månader",
+        "6_months": "6 månader"
+    }
+}

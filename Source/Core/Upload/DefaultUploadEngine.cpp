@@ -73,7 +73,7 @@ int CDefaultUploadEngine::doUpload(std::shared_ptr<UploadTask> task, UploadParam
             UploadError(true, "Upload task of type '" + task->toString() + "' is not supported", nullptr, false);
         }
     } catch (const INetworkClient::AbortedException& ex) {
-        UploadError(false, _("Operation was cancelled by user."), nullptr, false);
+        UploadError(false, _("The user cancelled the operation."), nullptr, false);
         res = 0;
     } catch(std::exception& ex) {
         UploadError(false, ex.what(), nullptr, false);

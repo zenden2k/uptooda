@@ -19,6 +19,7 @@
 */
 
 #include "UploadDlg.h"
+#include "Core/Utils/StringUtils.h"
 
 #include <shobjidl.h>
 #include <boost/format.hpp>
@@ -624,10 +625,10 @@ void CUploadDlg::onSessionFinished(UploadSession* session) {
             progressLabelText = TR("All files have been successfully uploaded.");
         } else {
             if (CancelByUser) {
-                progressLabelText = TR("File uploading was cancelled by user.");
+                progressLabelText = TR("The user cancelled the upload.");
             } else if (failedFileCount) {
-                progressLabelText.Format(TR("Errors: %d"), failedFileCount);
-                progressLabelText = CString(TR("Uploading has been finished.")) + _T(" ") + progressLabelText;
+                progressLabelText
+                    = str(IuStringUtils::FormatWide(TR("Upload complete. Errors: %d")) % failedFileCount).c_str();
             }
         }
 

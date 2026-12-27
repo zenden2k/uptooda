@@ -212,14 +212,11 @@ ReadyMemoGroup=Dosarul Meniului de Start:
 ReadyMemoTasks=Sarcini Suplimentare:
 
 ; *** TDownloadWizardPage wizard page and DownloadTemporaryFile
-DownloadingLabel=Descarc file suplimentare...
 ButtonStopDownload=O&preºte descãrcarea
 StopDownload=Sigur vrei sã opreºti descãrcarea?
 ErrorDownloadAborted=Descãrcare abandonatã
 ErrorDownloadFailed=Descãrcare eºuatã: %1 %2
 ErrorDownloadSizeFailed=Obþinerea mãrimii a eºuat: %1 %2
-ErrorFileHash1=Haºul filei a eºuat: %1
-ErrorFileHash2=Haºul filei e nevalid: aºteptat %1, gãsit %2
 ErrorProgress=Progres nevalid: %1 of %2
 ErrorFileSize=Mãrime a filei nevalidã: aºteptatã %1, gãsitã %2
 
@@ -368,6 +365,30 @@ ShutdownBlockReasonUninstallingApp=Dezinstalez %1.
 
 ; The custom messages below aren't used by Setup itself, but if you make
 ; use of them in your scripts, you'll want to translate them.
+
+DownloadingLabel2=Se descarcã fiºierele...
+ExtractingLabel=Se extrag fiºierele...
+ButtonStopExtraction=&Opriþi extragerea
+StopExtraction=Sigur doriþi sã opriþi extragerea?
+ErrorExtractionAborted=Extragerea a fost întreruptã
+ErrorExtractionFailed=Extragerea a eºuat: %1
+ArchiveIncorrectPassword=Parola este incorectã
+ArchiveIsCorrupted=Arhiva este deterioratã
+ArchiveUnsupportedFormat=Formatul arhivei nu este acceptat
+RetryCancelSelectAction=Selectaþi acþiunea
+RetryCancelRetry=Î&ncercaþi din nou
+RetryCancelCancel=Anulare
+StatusDownloadFiles=Se descarcã fiºierele...
+SourceVerificationFailed=Verificarea fiºierului sursã a eºuat: %1
+VerificationSignatureDoesntExist=Fiºierul de semnãturã „%1” nu existã
+VerificationSignatureInvalid=Fiºierul de semnãturã „%1” nu este valid
+VerificationKeyNotFound=Fiºierul de semnãturã „%1” foloseºte o cheie necunoscutã
+VerificationFileNameIncorrect=Numele fiºierului este incorect
+VerificationFileTagIncorrect=Eticheta fiºierului este incorectã
+VerificationFileSizeIncorrect=Dimensiunea fiºierului este incorectã
+VerificationFileHashIncorrect=Valoarea hash a fiºierului este incorectã
+ErrorDownloading=A apãrut o eroare la descãrcarea unui fiºier:
+ErrorExtracting=A apãrut o eroare la extragerea unei arhive:
 
 [CustomMessages]
 

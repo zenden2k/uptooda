@@ -83,7 +83,7 @@ LRESULT CVideoGrabberPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam,
     TRC(IDC_SAVEASONE, "Mosaic");
     TRC(IDC_SAVEAS, "Save as:");
     TRC(IDC_GRAB, "Grab");
-    TRC(IDC_FILEINFOBUTTON, "Information about file");
+    TRC(IDC_FILEINFOBUTTON, "File information");
     TRC(IDC_OPTIONSBUTTON, "Options");
 
     optionsButton_.SetButtonStyle(BS_SPLITBUTTON);
@@ -195,7 +195,7 @@ bool CVideoGrabberPage::OnAddImage(Gdiplus::Bitmap *bm, CString title)
     auto* settings = ServiceLocator::instance()->settings<WtlGuiSettings>();
     CString fileNameBuffer;
 
-    SetGrabbingStatusText(CString(TR("Extracting frame ")) + title);
+    SetGrabbingStatusText(str(IuStringUtils::FormatWide(TR("Extracting frame %1%")) % title.GetString()).c_str());
 
     if (deinterlace_)
     {
@@ -276,7 +276,7 @@ int CVideoGrabberPage::ThreadTerminated()
     ::ShowWindow(GetDlgItem(IDC_STOP), SW_HIDE);
     ::ShowWindow(GetDlgItem(IDC_PROGRESSBAR), SW_HIDE);
     if (CanceledByUser)
-        SetGrabbingStatusText(TR("Extracting video frames was stopped by user."));
+        SetGrabbingStatusText(TR("Video frame extraction was stopped by the user."));
 
     ::ShowWindow(GetDlgItem(IDC_FRAMELABEL), SW_SHOW);
     ::ShowWindow(GetDlgItem(IDC_NUMOFFRAMESEDIT), SW_SHOW);
@@ -422,7 +422,8 @@ void CVideoGrabberPage::OnFrameGrabbingFinished(bool success)
     ThreadTerminated();
 
     if (!CanceledByUser) {
-        SetGrabbingStatusText(success ? TR("Extracting video frames was finished."): TR("An error occured while extracting video frames."));
+        SetGrabbingStatusText(success ? TR("Video frame extraction is complete.")
+                                      : TR("An error occurred while extracting video frames."));
     }
 }
 

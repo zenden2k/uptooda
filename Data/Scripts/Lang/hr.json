@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "U pregledniku kliknite „Dopusti” kako bi se Image Uploader povezao s vašim računom za Dropbox, a zatim kliknite „U redu”.",
+        "browser": {
+            "title": "Autorizacija za Dropbox"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "U pregledniku koji se upravo otvorio prijavite se na svoj račun za Yandex.Disk pa kopirajte potvrdni kod u polje u nastavku.\n\nUnesite potvrdni kod:\n"
+        },
+        "privacy": {
+            "public": "Javni",
+            "private": "Privatni"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "Odobrenje je uspješno! Sada možete zatvoriti ovu stranicu.",
+            "failed": "Nije uspješno dohvaćeno potvrđenje",
+            "title": "Odobrenje"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Svi korisnici",
+            "friends_only": "Samo prijatelji",
+            "friends_and_friends_of_friends": "Prijatelji i prijatelji prijatelja",
+            "just_me": "Samo ja"
+        },
+        "browser": {
+            "title": "Odobrenje VK"
+        },
+        "errors": {
+            "no_albums": "U vašem profilu nema albuma."
+        },
+        "default_album_desc": "Slike premašene pomoću aplikacije Image Uploader"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "U pregledniku kliknite „Dopusti” kako bi se Image Uploader povezao s vašim računom za Flickr, a zatim kliknite „U redu”."
+        },
+        "verification": "Unesite potvrdni kod:"
+    },
+    "imgbb": {
+        "expiration": "Rok čuvanja (anonimno slanje)",
+        "expiration_authorized": "Rok čuvanja u minutama (s računom)",
+        "never": "Nikad"
+    },
+    "ftp": {
+        "server": "IP adresa ili naziv servera [:port]",
+        "download_path": "Putanja preuzimanja (HTTP)",
+        "secure_connection": "Sigurno povezivanje (SSL/TLS)",
+        "active_connection_port": "Port aktivnog režima",
+        "remote_dir": "Remote direktorij",
+        "secure_connection_no": "Ne",
+        "secure_connection_explicit": "Eksplicitno",
+        "secure_connection_implicit": "Implicitno"
+    },
+    "chevereto": {
+        "expiration": "Rok čuvanja",
+        "never": "Nikad",
+        "api_key_not_set": "API ključ je nedostupan. Unesite ga u dijalog za odobrenje."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "U pregledniku koji se upravo otvorio prijavite se na svoj račun za Imgur pa kopirajte potvrdni kod u polje u nastavku. Unesite potvrdni kod:"
+        }
+    },
+    "oauth": {
+        "success": "Odobrenje je uspješno! Sada možete zatvoriti ovu stranicu.",
+        "failed": "Nije uspješno dohvaćeno potvrđenje",
+        "title": "Odobrenje"
+    },
+    "telebox": {
+        "api_token": "API token"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "Autorizacija za OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minuta",
+        "15_minutes": "15 minuta",
+        "30_minutes": "30 minuta",
+        "1_hour": "1 sat",
+        "3_hours": "3 sata",
+        "6_hours": "6 sati",
+        "12_hours": "12 sati",
+        "24_hours": "24 sata",
+        "1_day": "1 dan",
+        "2_days": "2 dana",
+        "3_days": "3 dana",
+        "4_days": "4 dana",
+        "5_days": "5 dana",
+        "6_days": "6 dana",
+        "7_days": "7 dana",
+        "30_days": "30 dana",
+        "1_week": "1 tjedan",
+        "2_weeks": "2 tjedna",
+        "3_weeks": "3 tjedna",
+        "1_month": "1 mjesec",
+        "2_months": "2 mjeseca",
+        "3_months": "3 mjeseca",
+        "4_months": "4 mjeseca",
+        "5_months": "5 mjeseci",
+        "6_months": "6 mjeseci"
+    }
+}

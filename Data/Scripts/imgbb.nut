@@ -125,91 +125,91 @@ function GetServerParamList() {
                 },
                 {
                     id = "PT5M",
-                    label = "5 minutes"
+                    label = tr("duration.5_minutes", "5 minutes")
                 },
                 {
                     id = "PT15M",
-                    label = "15 minutes"
+                    label = tr("duration.15_minutes", "15 minutes")
                 },
                 {
                     id = "PT30M",
-                    label = "30 minutes"
+                    label = tr("duration.30_minutes", "30 minutes")
                 },
                 {
                     id = "PT1H",
-                    label = "1 hour"
+                    label = tr("duration.1_hour", "1 hour")
                 },
                 {
                     id = "PT3H",
-                    label = "3 hours"
+                    label = tr("duration.3_hours", "3 hours")
                 },
                 {
                     id = "PT6H",
-                    label = "6 hours"
+                    label = tr("duration.6_hours", "6 hours")
                 },
                 {
                     id = "PT12H",
-                    label = "12 hours"
+                    label = tr("duration.12_hours", "12 hours")
                 },
                 {
                     id = "P1D",
-                    label = "1 day"
+                    label = tr("duration.1_day", "1 day")
                 },
                 {
                     id = "P2D",
-                    label = "2 days"
+                    label = tr("duration.2_days", "2 days")
                 },
                 {
                     id = "P3D",
-                    label = "3 days"
+                    label = tr("duration.3_days", "3 days")
                 },
                 {
                     id = "P4D",
-                    label = "4 days"
+                    label = tr("duration.4_days", "4 days")
                 },
                 {
                     id = "P5D",
-                    label = "5 days"
+                    label = tr("duration.5_days", "5 days")
                 },
                 {
                     id = "P6D",
-                    label = "6 days"
+                    label = tr("duration.6_days", "6 days")
                 },
                 {
                     id = "P1W",
-                    label = "1 week"
+                    label = tr("duration.1_week", "1 week")
                 },
                 {
                     id = "P2W",
-                    label = "2 weeks"
+                    label = tr("duration.2_weeks", "2 weeks")
                 },
                 {
                     id = "P3W",
-                    label = "3 weeks"
+                    label = tr("duration.3_weeks", "3 weeks")
                 },
                 {
                     id = "P1M",
-                    label = "1 month"
+                    label = tr("duration.1_month", "1 month")
                 },
                 {
                     id = "P2M",
-                    label = "2 months"
+                    label = tr("duration.2_months", "2 months")
                 },
                 {
                     id = "P3M",
-                    label = "3 months"
+                    label = tr("duration.3_months", "3 months")
                 },
                 {
                     id = "P4M",
-                    label = "4 months"
+                    label = tr("duration.4_months", "4 months")
                 },
                 {
                     id = "P5M",
-                    label = "5 months"
+                    label = tr("duration.5_months", "5 months")
                 },
                 {
                     id = "P6M",
-                    label = "6 months"
+                    label = tr("duration.6_months", "6 months")
                 }
             ]
         }

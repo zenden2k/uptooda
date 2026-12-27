@@ -303,8 +303,8 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         CTaskDialog dlg;
         CString verText = TR("Do not ask again");
         dlg.SetVerificationText(verText);
-        CString contentText = TR("Image Editor cannot deal with animated images. If you edit this file, animation will "
-                                 "be lost. Do you wish to continue?");
+        CString contentText = TR("The image editor does not support animated images. Editing this file will remove the "
+                                 "animation. Do you want to continue?");
         dlg.SetContentText(contentText);
         CString windowTitle = TR("Image Editor");
         dlg.SetWindowTitle(windowTitle);
@@ -888,8 +888,8 @@ LRESULT ImageEditorWindow::OnDropDownMouseDown(UINT /*uMsg*/, WPARAM wParam, LPA
         RECT rc = item->rect;
         horizontalToolbar_.ClientToScreen(&rc);
         rectangleMenu.CreatePopupMenu();
-        rectangleMenu.AppendMenu(MF_STRING, ID_COPYBITMAPTOCLIBOARDASDATAURI, TR("Copy in data:URI format"));
-        rectangleMenu.AppendMenu(MF_STRING, ID_COPYBITMAPTOCLIBOARDASDATAURIHTML, TR("Copy in data:URI format (html)"));
+        rectangleMenu.AppendMenu(MF_STRING, ID_COPYBITMAPTOCLIBOARDASDATAURI, TR("Copy as a data URI"));
+        rectangleMenu.AppendMenu(MF_STRING, ID_COPYBITMAPTOCLIBOARDASDATAURIHTML, TR("Copy as a data URI (HTML)"));
         TPMPARAMS excludeArea;
         ZeroMemory(&excludeArea, sizeof(excludeArea));
         excludeArea.cbSize = sizeof(excludeArea);
@@ -1755,7 +1755,7 @@ void ImageEditorWindow::updateWindowTitle() {
     std::wstring windowTitle;
     if (sourceFileName_.IsEmpty()) {
         windowTitle
-            = str(boost::wformat(TR("Image Editor  (%1%x%2%)")) % currentDoc_->getWidth() % currentDoc_->getHeight());
+            = str(boost::wformat(TR("Image Editor (%1%x%2%)")) % currentDoc_->getWidth() % currentDoc_->getHeight());
     } else {
         CString fileNameStr = WinUtils::TrimString(WinUtils::DoExtractFileName(sourceFileName_), 60);
         std::wstring fileNameWstring { fileNameStr };
@@ -1837,10 +1837,10 @@ void ImageEditorWindow::showMoreActionsDropdownMenu(Toolbar::Item* item) {
     icon2->GetHBITMAP({ }, &bmIconFlipVertical_.m_hBitmap);
 
     GuiTools::InsertMenu(rectangleMenu, i++, ID_ROTATECLOCKWISE, TR("Rotate clockwise (90°)"), bmIconRotateCW_);
-    GuiTools::InsertMenu(rectangleMenu, i++, ID_ROTATECOUNTERCLOCKWISE, TR("Rotate counter clockwise (-90°)"),
+    GuiTools::InsertMenu(rectangleMenu, i++, ID_ROTATECOUNTERCLOCKWISE, TR("Rotate counterclockwise (-90°)"),
                          bmIconRotate_);
-    GuiTools::InsertMenu(rectangleMenu, i++, ID_FLIPHORIZONTAL, TR("Flip horizontal"), bmIconFlipHorizontal_);
-    GuiTools::InsertMenu(rectangleMenu, i++, ID_FLIPVERTICAL, TR("Flip vertical"), bmIconFlipVertical_);
+    GuiTools::InsertMenu(rectangleMenu, i++, ID_FLIPHORIZONTAL, TR("Flip horizontally"), bmIconFlipHorizontal_);
+    GuiTools::InsertMenu(rectangleMenu, i++, ID_FLIPVERTICAL, TR("Flip vertically"), bmIconFlipVertical_);
 
     TPMPARAMS excludeArea;
     ZeroMemory(&excludeArea, sizeof(excludeArea));

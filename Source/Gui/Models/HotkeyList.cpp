@@ -82,9 +82,9 @@ CHotkeyList::CHotkeyList()
     add(TR("Open screenshots folder"), _T("open_screenshot_folder"), IDM_OPENSCREENSHOTSFOLDER);
     add(TR("Settings"),_T("settings"), IDM_SETTINGS);
     add(TR("Paste"),_T("paste"), IDM_PASTEFROMCLIPBOARD,true,0x56, MOD_CONTROL); // Ctrl+V keyboard shortcut
-    add(TR("Images from web"),_T("downloadimages"), IDM_PASTEFROMWEB);
+    add(TR("Images from the web"), _T("downloadimages"), IDM_PASTEFROMWEB);
     add(TR("View Media File Information"),_T("mediainfo"), IDM_MEDIAINFO);
-    add(TR("Quick upload image from clipboard"), _T("uploadfromclipboard"), IDM_QUICKUPLOADFROMCLIPBOARD);
+    add(TR("Quickly upload an image from the clipboard"), _T("uploadfromclipboard"), IDM_QUICKUPLOADFROMCLIPBOARD);
     add(TR("Shorten a Link"),_T("shortenurl"), IDM_SHORTENURL);
     add(TR("Shorten a link from the clipboard"),_T("shortenurlclipboard"), IDM_SHORTENURLCLIPBOARD);
     add(TR("Reupload images"),_T("reuploadimages"), IDM_REUPLOADIMAGES);

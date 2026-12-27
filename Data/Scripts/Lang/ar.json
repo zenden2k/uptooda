@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "انقر على «السماح» في المتصفح لربط Image Uploader بحسابك على Dropbox، ثم انقر على «موافق».",
+        "browser": {
+            "title": "تفويض Dropbox"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "سجّل الدخول إلى حسابك على Yandex.Disk في المتصفح الذي فُتح للتو، ثم انسخ رمز التأكيد إلى الحقل أدناه.\n\nأدخل رمز التأكيد:\n"
+        },
+        "privacy": {
+            "public": "عام",
+            "private": "خاص"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "تم التصريح بنجاح! يمكنك الآن إغلاق هذه الصفحة.",
+            "failed": "فشل في الحصول على رمز التأكيد",
+            "title": "التصريح"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "جميع المستخدمين",
+            "friends_only": "فقط الأصدقاء",
+            "friends_and_friends_of_friends": "الأصدقاء والأصدقاء الأصدقاء",
+            "just_me": "فقط أنا"
+        },
+        "browser": {
+            "title": "تصريح فيكتور"
+        },
+        "errors": {
+            "no_albums": "لا توجد ألبومات في ملفك الشخصي."
+        },
+        "default_album_desc": "الصور المُرفعَة باستخدام تطبيق Image Uploader"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "انقر على «السماح» في المتصفح لربط Image Uploader بحسابك على Flickr، ثم انقر على «موافق»."
+        },
+        "verification": "أدخل رمز التأكيد:"
+    },
+    "imgbb": {
+        "expiration": "الانتهاء (رفع صور غير مُسجلين)",
+        "expiration_authorized": "الانتهاء بالدقيقة (مع حساب)",
+        "never": "أبدًا"
+    },
+    "ftp": {
+        "server": "عنوان IP أو اسم الخادم [:المنفذ]",
+        "download_path": "مسار التحميل (HTTP)",
+        "secure_connection": "اتصال آمن (SSL/TLS)",
+        "active_connection_port": "منفذ الوضع النشط",
+        "remote_dir": "الدليل البعيد",
+        "secure_connection_no": "لا",
+        "secure_connection_explicit": "صريح",
+        "secure_connection_implicit": "ضمني"
+    },
+    "chevereto": {
+        "expiration": "الانتهاء",
+        "never": "أبدًا",
+        "api_key_not_set": "مفتاح الـ API مفقود. أدخله في مربع التصريح."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "سجّل الدخول إلى حسابك على Imgur في المتصفح الذي فُتح للتو، ثم انسخ رمز التأكيد إلى الحقل أدناه. أدخل رمز التأكيد:"
+        }
+    },
+    "oauth": {
+        "success": "تم التصريح بنجاح! يمكنك الآن إغلاق هذه الصفحة.",
+        "failed": "فشل في الحصول على رمز التأكيد",
+        "title": "التصريح"
+    },
+    "telebox": {
+        "api_token": "رمز API"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "تفويض OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 دقائق",
+        "15_minutes": "15 دقيقة",
+        "30_minutes": "30 دقيقة",
+        "1_hour": "1 ساعة",
+        "3_hours": "3 ساعات",
+        "6_hours": "6 ساعات",
+        "12_hours": "12 ساعة",
+        "24_hours": "24 ساعة",
+        "1_day": "1 يوم",
+        "2_days": "يومان",
+        "3_days": "3 أيام",
+        "4_days": "4 أيام",
+        "5_days": "5 أيام",
+        "6_days": "6 أيام",
+        "7_days": "7 أيام",
+        "30_days": "30 يوم",
+        "1_week": "1 أسبوع",
+        "2_weeks": "أسبوعان",
+        "3_weeks": "3 أسابيع",
+        "1_month": "1 شهر",
+        "2_months": "شهران",
+        "3_months": "3 أشهر",
+        "4_months": "4 أشهر",
+        "5_months": "5 أشهر",
+        "6_months": "6 أشهر"
+    }
+}

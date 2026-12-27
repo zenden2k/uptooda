@@ -1,1 +1,110 @@
-{}
+{
+    "dropbox": {
+        "please_allow": "برای اتصال Image Uploader به حساب Dropbox خود، در مرورگر روی «اجازه دادن» و سپس در برنامه روی «تأیید» کلیک کنید.",
+        "browser": {
+            "title": "مجوز دسترسی به Dropbox"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "در مرورگری که به‌تازگی باز شده است وارد حساب Yandex.Disk خود شوید و کد تأیید را در کادر زیر کپی کنید.\n\nکد تأیید را وارد کنید:\n"
+        },
+        "privacy": {
+            "public": "عمومی",
+            "private": "خصوصی"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "تایید شد! اکنون می‌توانید این صفحه را ببندید.",
+            "failed": "کد تایید دریافت نشد",
+            "title": "تایید کاربر"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "همه کاربران",
+            "friends_only": "فقط دوستان",
+            "friends_and_friends_of_friends": "دوستان و دوستان دوستان",
+            "just_me": "فقط من"
+        },
+        "browser": {
+            "title": "تایید VK"
+        },
+        "errors": {
+            "no_albums": "در پروفایل شما هیچ آلبومی وجود ندارد."
+        },
+        "default_album_desc": "تصاویر با استفاده از برنامه Image Uploader آپلود شده‌اند"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "برای اتصال Image Uploader به حساب Flickr خود، در مرورگر روی «اجازه دادن» و سپس در برنامه روی «تأیید» کلیک کنید."
+        },
+        "verification": "کد تأیید را وارد کنید:"
+    },
+    "imgbb": {
+        "expiration": "تاریخ انقضای (آپلود‌های ناشناس)",
+        "expiration_authorized": "تاریخ انقضای در دقیقه‌ها (با حساب)",
+        "never": "هرگز"
+    },
+    "ftp": {
+        "server": "آدرس IP سرور یا نام دامنه [:پورت]",
+        "download_path": "مسیر دانلود (HTTP)",
+        "secure_connection": "اتصال امن (SSL/TLS)",
+        "active_connection_port": "پورت حالت فعال",
+        "remote_dir": "پوشه دوردست",
+        "secure_connection_no": "خیر",
+        "secure_connection_explicit": "صریح",
+        "secure_connection_implicit": "ضمنی"
+    },
+    "chevereto": {
+        "expiration": "انقضای مدت",
+        "never": "هرگز",
+        "api_key_not_set": "کلید API وجود ندارد. لطفاً در دیالوگ تایید آن را وارد کنید."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "در مرورگری که به‌تازگی باز شده است وارد حساب Imgur خود شوید و کد تأیید را در کادر زیر کپی کنید. کد تأیید را وارد کنید:"
+        }
+    },
+    "oauth": {
+        "success": "تایید شد! اکنون می‌توانید این صفحه را ببندید.",
+        "failed": "کد تایید دریافت نشد",
+        "title": "تایید کاربر"
+    },
+    "telebox": {
+        "api_token": "توکن API"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "مجوز دسترسی به OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 دقیقه",
+        "15_minutes": "15 دقیقه",
+        "30_minutes": "30 دقیقه",
+        "1_hour": "1 ساعت",
+        "3_hours": "3 ساعت",
+        "6_hours": "6 ساعت",
+        "12_hours": "12 ساعت",
+        "24_hours": "24 ساعت",
+        "1_day": "1 روز",
+        "2_days": "2 روز",
+        "3_days": "3 روز",
+        "4_days": "4 روز",
+        "5_days": "5 روز",
+        "6_days": "6 روز",
+        "7_days": "7 روز",
+        "30_days": "30 روز",
+        "1_week": "1 هفته",
+        "2_weeks": "2 هفته",
+        "3_weeks": "3 هفته",
+        "1_month": "1 ماه",
+        "2_months": "2 ماه",
+        "3_months": "3 ماه",
+        "4_months": "4 ماه",
+        "5_months": "5 ماه",
+        "6_months": "6 ماه"
+    }
+}

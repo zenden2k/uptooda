@@ -10,7 +10,10 @@
         "secure_connection_implicit": "Implicite"
     },
     "dropbox": {
-        "please_allow": "Veuillez autoriser Image Uploader à se connecter à votre compte Dropbox en cliquant sur le bouton Autoriser dans votre navigateur, puis cliquez sur OK."
+        "please_allow": "Veuillez autoriser Image Uploader à se connecter à votre compte Dropbox en cliquant sur le bouton Autoriser dans votre navigateur, puis cliquez sur OK.",
+        "browser": {
+            "title": "Autorisation Dropbox"
+        }
     },
     "yandexdisk": {
         "privacy": {
@@ -56,7 +59,8 @@
     },
     "chevereto": {
         "expiration": "Expiration",
-        "never": "Jamais"
+        "never": "Jamais",
+        "api_key_not_set": "Clé API non définie ! Vous devez la spécifier dans la boîte de dialogue d'autorisation."
     },
     "imgur": {
         "confirmation": {
@@ -65,6 +69,42 @@
     },
     "oauth": {
         "failed": "Impossible d’obtenir un code de confirmation",
-        "title": "Autorisation"
+        "title": "Autorisation",
+        "success": "Autorisation a réussi ! Vous pouvez désormais fermer cette page."
+    },
+    "telebox": {
+        "api_token": "Jeton d’API"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "Autorisation OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minutes",
+        "15_minutes": "15 minutes",
+        "30_minutes": "30 minutes",
+        "1_hour": "1 heure",
+        "3_hours": "3 heures",
+        "6_hours": "6 heures",
+        "12_hours": "12 heures",
+        "24_hours": "24 heures",
+        "1_day": "1 jour",
+        "2_days": "2 jours",
+        "3_days": "3 jours",
+        "4_days": "4 jours",
+        "5_days": "5 jours",
+        "6_days": "6 jours",
+        "7_days": "7 jours",
+        "30_days": "30 jours",
+        "1_week": "1 semaine",
+        "2_weeks": "2 semaines",
+        "3_weeks": "3 semaines",
+        "1_month": "1 mois",
+        "2_months": "2 mois",
+        "3_months": "3 mois",
+        "4_months": "4 mois",
+        "5_months": "5 mois",
+        "6_months": "6 mois"
     }
 }

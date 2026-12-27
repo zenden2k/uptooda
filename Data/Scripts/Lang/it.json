@@ -1,0 +1,110 @@
+{
+    "dropbox": {
+        "please_allow": "Fai clic su «Consenti» nel browser per collegare Image Uploader al tuo account Dropbox, quindi fai clic su «OK».",
+        "browser": {
+            "title": "Autorizzazione Dropbox"
+        }
+    },
+    "yandexdisk": {
+        "confirmation": {
+            "text": "Accedi al tuo account Yandex.Disk nel browser appena aperto e copia il codice di conferma nel campo sottostante.\n\nInserisci il codice di conferma:\n"
+        },
+        "privacy": {
+            "public": "Pubblico",
+            "private": "Privato"
+        }
+    },
+    "googledrive": {
+        "oauth": {
+            "success": "L'accesso è stato effettuato con successo! Ora puoi chiudere questa pagina.",
+            "failed": "Impossibile ottenere il codice di conferma",
+            "title": "Accesso"
+        }
+    },
+    "vk": {
+        "privacy": {
+            "all_users": "Tutti gli utenti",
+            "friends_only": "Solo amici",
+            "friends_and_friends_of_friends": "Amici e amici degli amici",
+            "just_me": "Solo io"
+        },
+        "browser": {
+            "title": "Accesso a VK"
+        },
+        "errors": {
+            "no_albums": "Nessun album nel tuo profilo."
+        },
+        "default_album_desc": "Immagini caricate con l'applicazione Image Uploader"
+    },
+    "flickr": {
+        "confirmation": {
+            "text": "Fai clic su «Consenti» nel browser per collegare Image Uploader al tuo account Flickr, quindi fai clic su «OK»."
+        },
+        "verification": "Inserisci il codice di conferma:"
+    },
+    "imgbb": {
+        "expiration": "Scadenza (caricamenti anonimi)",
+        "expiration_authorized": "Scadenza in minuti (con account)",
+        "never": "Mai"
+    },
+    "ftp": {
+        "server": "Indirizzo IP del server o nome host [:porta]",
+        "download_path": "Percorso di download (HTTP)",
+        "secure_connection": "Connessione sicura (SSL/TLS)",
+        "active_connection_port": "Porta in modalità attiva",
+        "remote_dir": "Cartella remota",
+        "secure_connection_no": "No",
+        "secure_connection_explicit": "Esplicita",
+        "secure_connection_implicit": "Implicita"
+    },
+    "chevereto": {
+        "expiration": "Scadenza",
+        "never": "Mai",
+        "api_key_not_set": "La chiave API manca. Inseriscila nella finestra di autorizzazione."
+    },
+    "imgur": {
+        "confirmation": {
+            "text": "Accedi al tuo account Imgur nel browser appena aperto e copia il codice di conferma nel campo sottostante. Inserisci il codice di conferma:"
+        }
+    },
+    "oauth": {
+        "success": "L'accesso è stato effettuato con successo! Ora puoi chiudere questa pagina.",
+        "failed": "Impossibile ottenere il codice di conferma",
+        "title": "Accesso"
+    },
+    "telebox": {
+        "api_token": "Token API"
+    },
+    "onedrive": {
+        "browser": {
+            "title": "Autorizzazione OneDrive"
+        }
+    },
+    "duration": {
+        "5_minutes": "5 minuti",
+        "15_minutes": "15 minuti",
+        "30_minutes": "30 minuti",
+        "1_hour": "1 ora",
+        "3_hours": "3 ore",
+        "6_hours": "6 ore",
+        "12_hours": "12 ore",
+        "24_hours": "24 ore",
+        "1_day": "1 giorno",
+        "2_days": "2 giorni",
+        "3_days": "3 giorni",
+        "4_days": "4 giorni",
+        "5_days": "5 giorni",
+        "6_days": "6 giorni",
+        "7_days": "7 giorni",
+        "30_days": "30 giorni",
+        "1_week": "1 settimana",
+        "2_weeks": "2 settimane",
+        "3_weeks": "3 settimane",
+        "1_month": "1 mese",
+        "2_months": "2 mesi",
+        "3_months": "3 mesi",
+        "4_months": "4 mesi",
+        "5_months": "5 mesi",
+        "6_months": "6 mesi"
+    }
+}
