@@ -1,3 +1,5 @@
+include(./msvc_x86_openssl)
+
 [settings]
 os=Windows
 arch=x86

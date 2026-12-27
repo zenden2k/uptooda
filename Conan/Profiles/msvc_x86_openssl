@@ -1,0 +1,6 @@
+[options]
+# The OpenSSL 4.1.1 recipe expects this path even on x86, where the default includes "(x86)".
+openssl/4.1.1:extra_build_opts=--openssldir="C:/Program Files/Common Files/SSL"
+
+[conf]
+openssl/4.1.1:user.openssl:target=VC-WIN32
