@@ -598,7 +598,7 @@ msgstr "Copiar automáticamente los resultados al portapapeles"
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:40
 msgid "Automatically show the log window when an error occurs"
-msgstr "Mostrar automáticamente la ventana de registro cuando ocurra un error"
+msgstr "Mostrar el registro si hay un error"
 
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:19
 msgid "Backend:"
@@ -662,7 +662,7 @@ msgstr "Canto inferior derecho"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:45
 msgid "Bring the window to the foreground when selected with the mouse"
-msgstr "Poner la ventana al frente cuando se seleccione con el ratón"
+msgstr "Traer ventana al frente al hacer clic"
 
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:18
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:21

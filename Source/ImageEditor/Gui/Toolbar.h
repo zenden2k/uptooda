@@ -26,6 +26,7 @@ public:
     static constexpr int HEIGHT = 18;
 
     BEGIN_MSG_MAP(OptionsButton)
+    MESSAGE_HANDLER(WM_ERASEBKGND, onEraseBackground)
     MESSAGE_HANDLER(WM_MOUSEMOVE, onMouse)
     MESSAGE_HANDLER(WM_MOUSELEAVE, onMouse)
     END_MSG_MAP()
@@ -39,6 +40,10 @@ private:
     CToolTipCtrl tooltip_;
     OptionsAction action_ { };
     bool hovered_ = false;
+    LRESULT onEraseBackground(UINT, WPARAM, LPARAM, BOOL&) {
+        // The owner paints the entire button, including the background.
+        return TRUE;
+    }
     LRESULT onMouse(UINT message, WPARAM, LPARAM, BOOL& handled);
 };
 

@@ -2050,8 +2050,7 @@ msgstr "Elaborazione immagini"
 
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Image processing settings..."
-msgstr "Impostazioni elaborazione immagini..."
-
+msgstr "Elaborazione immagini..."
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:246
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:425
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:49

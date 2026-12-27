@@ -869,11 +869,14 @@ LRESULT Toolbar::OnDrawItem(UINT, WPARAM id, LPARAM lParam, BOOL& handled) {
         handled = FALSE;
         return 0;
     }
-    const auto& item = *reinterpret_cast<DRAWITEMSTRUCT*>(lParam);
-    CDCHandle dc(item.hDC);
-    CRect rect(item.rcItem);
+    auto item = *reinterpret_cast<const DRAWITEMSTRUCT*>(lParam);
+    const CRect rect(item.rcItem);
+    if (rect.IsRectEmpty())
+        return TRUE;
+    CMemoryDC dc(item.hDC, rect);
     // Continue the toolbar gradient around the rounded corners.
     dc.BitBlt(0, 0, rect.Width(), rect.Height(), backBufferDc_, itemMargin_, itemMargin_, SRCCOPY);
+    item.hDC = dc;
     toggle_.draw(item);
     return TRUE;
 }
