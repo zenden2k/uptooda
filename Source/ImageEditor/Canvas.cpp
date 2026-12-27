@@ -128,6 +128,9 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
 
     if (message == WM_CAPTURECHANGED) {
         if (mouseDown_) {
+            if (drawingToolType_ == DrawingToolType::dtMarker && currentDrawingTool_) {
+                currentDrawingTool_->applyOperation();
+            }
             mouseDown_ = false;
             onDrawingStateChanged();
         }
