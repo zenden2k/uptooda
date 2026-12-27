@@ -558,8 +558,6 @@ WtlGuiSettings::WtlGuiSettings() : CommonGuiSettings(), floatWnd_(nullptr) {
     ImageEditorSettings.ForegroundColor = Gdiplus::Color(255, 0, 0);
     ImageEditorSettings.TextColor = Gdiplus::Color(255, 0, 0, 0);
 
-    ImageEditorSettings.StepBackgroundColor = Gdiplus::Color(0, 255, 138);
-    ImageEditorSettings.StepForegroundColor = Gdiplus::Color(255, 255, 255);
     ImageEditorSettings.PenSize = 12;
     ImageEditorSettings.RoundingRadius = ImageEditorSettings.PenSize;
     ImageEditorSettings.BlurRadius = 4.0f;
@@ -825,11 +823,8 @@ void WtlGuiSettings::BindToManager() {
     screenshot.nm_bind(ScreenshotSettings, MonitorMode);
 
     SettingsNode& imageEditor = mgr_["ImageEditor"];
-    imageEditor.nm_bind(ImageEditorSettings, ForegroundColor);
-    imageEditor.nm_bind(ImageEditorSettings, BackgroundColor);
+    ImageEditorSettings.bindCanvasSettings(imageEditor);
     imageEditor.nm_bind(ImageEditorSettings, TextColor);
-    imageEditor.nm_bind(ImageEditorSettings, StepForegroundColor);
-    imageEditor.nm_bind(ImageEditorSettings, StepBackgroundColor);
     imageEditor.nm_bind(ImageEditorSettings, PenSize);
     imageEditor.nm_bind(ImageEditorSettings, RoundingRadius);
     imageEditor.nm_bind(ImageEditorSettings, BlurRadius);
@@ -840,7 +835,6 @@ void WtlGuiSettings::BindToManager() {
     imageEditor.nm_bind(ImageEditorSettings, InvertSelection);
     imageEditor.nm_bind(ImageEditorSettings, DrawBorder);
 
-    imageEditor.nm_bind(ImageEditorSettings, OptionsPanelMode);
     imageEditor.nm_bind(ImageEditorSettings, AllowAltTab);
     imageEditor.nm_bind(ImageEditorSettings, CloseWindowAfterActionInFullScreen);
     screenshot.nm_bind(ImageEditorSettings, AllowEditingInFullscreen);

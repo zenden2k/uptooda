@@ -385,17 +385,14 @@ msgstr "Совет:"
 msgid "Aero only (Windows Vista or later)"
 msgstr "Только для Aero (Windows Vista и новее)"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:132
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
 msgid "Align center"
 msgstr "Выравнивание по центру"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:130
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Align left"
 msgstr "Выравнивание по левому краю"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:131
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
 msgid "Align right"
 msgstr "Выравнивание по правому краю"
@@ -806,6 +803,7 @@ msgid "Cascaded context menu"
 msgstr "Вложенное контекстное меню"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Center"
 msgstr "По центру"
 
@@ -2220,6 +2218,10 @@ msgstr "Последний выбранный тип кода"
 msgid "Launch program on Windows startup"
 msgstr "Запуск программы при старте Windows"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+msgid "Left"
+msgstr "По левому краю"
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:30
 msgid "Left button double-click:"
 msgstr "Двойной клик левой кнопкой:"
@@ -2878,6 +2880,10 @@ msgstr "Перезаливка изображений"
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:86
 msgid "Reuploading images in the text with preserving it's original markup"
 msgstr "Перезаливка изображений в тексте с сохранением исходной разметки"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+msgid "Right"
+msgstr "По правому краю"
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:33
 msgid "Right button click:"

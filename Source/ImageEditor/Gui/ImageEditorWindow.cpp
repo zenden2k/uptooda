@@ -477,6 +477,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
                                              static_cast<OptionsPanelMode>(editorSettings.OptionsPanelMode));
         verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
         canvas_->onOptionsChanged.connect([this] { refreshOptions(); });
+        canvas_->onDrawingStateChanged.connect([this] { refreshOptions(!canvas_->isDrawing()); });
         canvas_->onTextEditStarted.connect([this](auto&& PH1) { OnTextEditStarted(std::forward<decltype(PH1)>(PH1)); });
         canvas_->onTextEditFinished.connect(
             [this](auto&& PH1) { OnTextEditFinished(std::forward<decltype(PH1)>(PH1)); });
@@ -1267,7 +1268,6 @@ void ImageEditorWindow::OnCropFinished(int x, int y, int w, int h) {
         verticalToolbar_.ShowWindow(SW_SHOW);
         horizontalToolbar_.ShowWindow(SW_SHOW);
     }
-    refreshOptions(w > 0 && h > 0);
 }
 
 void ImageEditorWindow::OnDrawingToolChanged(DrawingToolType drawingTool) {
@@ -1310,25 +1310,27 @@ void ImageEditorWindow::OnTextEditFinished(ImageEditor::TextElement* textElement
 }
 
 void ImageEditorWindow::OnSelectionChanged() {
+    optionsPanel_->selectionChanged();
     refreshOptions();
 }
 
-void ImageEditorWindow::refreshOptions(bool cropFinished) {
+void ImageEditorWindow::refreshOptions(bool drawingFinished) {
     if (!optionsPanel_)
         return;
     const auto& options = canvas_->activeOptions();
-    const auto foreground = options.type() == DrawingToolType::dtText ? OptionId::TEXT_COLOR : OptionId::FOREGROUND;
-    if (options.find(foreground))
-        colorsDelegate_->setForegroundColor(options.get<Gdiplus::Color>(foreground));
-    if (options.find(OptionId::BACKGROUND))
-        colorsDelegate_->setBackgroundColor(options.get<Gdiplus::Color>(OptionId::BACKGROUND));
-    verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
+    const auto& defaults = canvas_->defaults();
+    if (colorsDelegate_->getForegroundColor().GetValue() != defaults.foregroundColor().GetValue()
+        || colorsDelegate_->getBackgroundColor().GetValue() != defaults.backgroundColor().GetValue()) {
+        colorsDelegate_->setForegroundColor(defaults.foregroundColor());
+        colorsDelegate_->setBackgroundColor(defaults.backgroundColor());
+        verticalToolbar_.repaintItem(colorsDelegate_->itemIndex());
+    }
     if (canvas_->getCurrentlyEditedTextElement() && options.find(OptionId::FONT)) {
         textParamsWindow_.setFont(options.get<LOGFONT>(OptionId::FONT));
         textParamsWindow_.setTextColor(options.get<Gdiplus::Color>(OptionId::TEXT_COLOR));
         textParamsWindow_.setTextAlignment(static_cast<WORD>(options.get<int>(OptionId::ALIGNMENT)));
     }
-    optionsPanel_->refresh(cropFinished);
+    optionsPanel_->refresh(drawingFinished);
     verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
 }
 
@@ -1632,6 +1634,8 @@ void ImageEditorWindow::saveSettings() {
     if (!optionsPanel_)
         return;
     auto& editorSettings = settings_.ImageEditorSettings;
+    editorSettings.ForegroundColor = canvas_->defaults().foregroundColor();
+    editorSettings.BackgroundColor = canvas_->defaults().backgroundColor();
     editorSettings.Options = std::make_shared<OptionCollection>(canvas_->defaults());
     editorSettings.OptionsPanelMode = static_cast<int>(optionsPanel_->preferredMode());
     if (!settings_.SaveSettings())

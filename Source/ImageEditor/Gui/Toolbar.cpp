@@ -200,9 +200,12 @@ int Toolbar::firstItemY() const {
     return itemMargin_ + (showOptionsToggle_ ? MulDiv(OptionsButton::HEIGHT, dpiY_, 96) + itemMargin_ : 0);
 }
 
-void Toolbar::setOptionsAction(OptionsPanelMode action) {
-    if (toggle_.IsWindow())
-        toggle_.setAction(action);
+void Toolbar::setOptionsAction(std::optional<OptionsPanelMode> action) {
+    if (!toggle_.IsWindow())
+        return;
+    if (action)
+        toggle_.setAction(*action);
+    toggle_.EnableWindow(action.has_value());
 }
 
 void OptionsButton::create(HWND parent, UINT id, OptionsPanelMode action, bool tabStop) {
@@ -255,7 +258,8 @@ LRESULT OptionsButton::onMouse(UINT message, WPARAM, LPARAM, BOOL& handled) {
 }
 
 LRESULT Toolbar::onToggleOptions(WORD, WORD, HWND, BOOL&) {
-    toggle_.invoke(GetParent());
+    if (toggle_.IsWindowEnabled())
+        toggle_.invoke(GetParent());
     return 0;
 }
 
@@ -873,8 +877,9 @@ LRESULT Toolbar::OnDrawItem(UINT, WPARAM id, LPARAM lParam, BOOL& handled) {
 void OptionsButton::draw(const DRAWITEMSTRUCT& item) {
     using namespace Gdiplus;
     const CRect rect(item.rcItem);
-    const bool down = (item.itemState & ODS_SELECTED) != 0;
-    const bool hot = hovered_ || (item.itemState & ODS_FOCUS);
+    const bool disabled = (item.itemState & ODS_DISABLED) != 0;
+    const bool down = !disabled && (item.itemState & ODS_SELECTED);
+    const bool hot = !disabled && (hovered_ || (item.itemState & ODS_FOCUS));
     const BYTE gray = down ? 207 : hot ? 228 : 244;
     SolidBrush fill(Color(gray, gray, gray));
     Graphics gr(item.hDC);
@@ -883,7 +888,8 @@ void OptionsButton::draw(const DRAWITEMSTRUCT& item) {
     roundRect.FillRoundRect(&gr, &fill, Rect(0, 0, rect.Width(), rect.Height()),
                             Color(BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY, BUTTON_BORDER_GRAY), BUTTON_RADIUS);
     const float scale = DPIHelper::GetDpiForWindow(m_hWnd) / 96.0f;
-    const Color accent(1, 87, 124);
+    Color accent;
+    accent.SetFromCOLORREF(disabled ? ::GetSysColor(COLOR_GRAYTEXT) : Toolbar::BORDER_COLOR);
     // Show the target layout, leaving room for the button border at every DPI.
     gr.SetSmoothingMode(SmoothingModeNone);
     gr.TranslateTransform(rect.Width() / 2.f, rect.Height() / 2.f + (down ? scale : 0));

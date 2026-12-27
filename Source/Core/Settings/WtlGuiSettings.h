@@ -30,8 +30,9 @@ struct ImageReuploaderSettingsStruct {
 struct ImageEditorSettingsStruct {
     std::shared_ptr<ImageEditor::OptionCollection> Options;
     int OptionsPanelMode = 0;
+    Gdiplus::Color ForegroundColor, BackgroundColor;
     // Used to seed per-tool options when reading older settings files.
-    Gdiplus::Color ForegroundColor, BackgroundColor, TextColor, StepForegroundColor, StepBackgroundColor;
+    Gdiplus::Color TextColor;
     int PenSize;
     int RoundingRadius;
     float BlurRadius;
@@ -44,6 +45,8 @@ struct ImageEditorSettingsStruct {
     int ArrowType;
     int SpeechBalloonShape = 0;
     bool CloseWindowAfterActionInFullScreen = false; // Close after copying or searching
+
+    void bindCanvasSettings(SettingsNode& node);
 };
 
 struct TrayIconSettingsStruct {
@@ -92,6 +95,7 @@ inline void myFromString(const std::string& text, LOGFONT& value) {
     value = font;
 }
 
+template <>
 inline std::string myToString(const Gdiplus::Color& value) {
     char buffer[30];
     sprintf(buffer, "rgba(%d,%d,%d,%1.4f)", (int)value.GetR(), (int)value.GetG(), (int)value.GetB(),
@@ -99,7 +103,16 @@ inline std::string myToString(const Gdiplus::Color& value) {
     return buffer;
 }
 
-inline void myFromString(const std::string& text, Gdiplus::Color& value) { value = ImageUtils::StringToColor(text); }
+template <>
+inline void myFromString(const std::string& text, Gdiplus::Color& value) {
+    value = ImageUtils::StringToColor(text);
+}
+
+inline void ImageEditorSettingsStruct::bindCanvasSettings(SettingsNode& node) {
+    node["ForegroundColor"].bind(ForegroundColor);
+    node["BackgroundColor"].bind(BackgroundColor);
+    node["OptionsPanelMode"].bind(OptionsPanelMode);
+}
 
 class WtlGuiSettings : public CommonGuiSettings {
 public:

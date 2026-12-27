@@ -11,11 +11,13 @@
 #include "Gui/GuiTools.h"
 #include "Gui/Helpers/DPIHelper.h"
 #include "ImageEditor/Canvas.h"
+#include "ImageEditor/MovableElements.h"
+#include "OptionsPanelPlacement.h"
 #include "Toolbar.h"
 
 namespace ImageEditor {
 namespace {
-constexpr int WIDTH = 298;
+constexpr int WIDTH = 348;
 constexpr int FRAME_INSET = (Toolbar::CORNER_DIAMETER + 1) / 2;
 constexpr int ROW = 32;
 constexpr int MARGIN = 9;
@@ -120,25 +122,64 @@ private:
     CButton button_;
 };
 
+class ArrowComboBox : public CWindowImpl<ArrowComboBox, CComboBox> {
+public:
+    BEGIN_MSG_MAP(ArrowComboBox)
+    MESSAGE_HANDLER(OCM_DRAWITEM, onDrawItem)
+    END_MSG_MAP()
+
+private:
+    LRESULT onDrawItem(UINT, WPARAM, LPARAM lParam, BOOL&) {
+        const auto& item = *reinterpret_cast<const DRAWITEMSTRUCT*>(lParam);
+        const bool highlighted
+            = !(item.itemState & ODS_COMBOBOXEDIT) && (item.itemState & (ODS_SELECTED | ODS_HOTLIGHT));
+        const CRect rect(item.rcItem);
+        ::FillRect(item.hDC, &rect, ::GetSysColorBrush(highlighted ? COLOR_HIGHLIGHT : COLOR_WINDOW));
+        if (item.itemID != static_cast<UINT>(-1)) {
+            Gdiplus::Color color;
+            color.SetFromCOLORREF(::GetSysColor(highlighted ? COLOR_HIGHLIGHTTEXT : COLOR_WINDOWTEXT));
+            Gdiplus::Graphics graphics(item.hDC);
+            graphics.SetSmoothingMode(Gdiplus::SmoothingModeAntiAlias);
+            const int thickness = std::max(1, rect.Height() / 6);
+            const int inset = rect.Height() / 2;
+            const int y = rect.CenterPoint().y;
+            Arrow::render(&graphics, color, thickness, { rect.left + inset, y }, { rect.right - inset, y },
+                          static_cast<Arrow::ArrowMode>(item.itemID));
+        }
+        if ((item.itemState & ODS_FOCUS) && !(item.itemState & ODS_NOFOCUSRECT))
+            ::DrawFocusRect(item.hDC, &rect);
+        return TRUE;
+    }
+};
+
 class ChoiceControl final : public OptionControl {
 public:
     using OptionControl::OptionControl;
     void create(HWND page, UINT controlId, const AbstractOption& option) override {
-        control_ = combo_.Create(page, CWindow::rcDefault, nullptr, CONTROL | CBS_DROPDOWNLIST, 0, controlId);
+        DWORD style = CONTROL | CBS_DROPDOWNLIST;
+        if (id_ == OptionId::ARROW)
+            style |= CBS_OWNERDRAWFIXED | CBS_HASSTRINGS;
+        control_ = combo_.Create(page, CWindow::rcDefault, nullptr, style, 0, controlId);
         first_ = option.Minimum;
         if (id_ == OptionId::SHAPE) {
             combo_.AddString(TR("Ellipse"));
             combo_.AddString(TR("Rounded rectangle"));
         } else if (id_ == OptionId::ALIGNMENT) {
-            combo_.AddString(TR("Align left"));
-            combo_.AddString(TR("Align right"));
-            combo_.AddString(TR("Align center"));
-        } else {
+            combo_.AddString(TR("Left"));
+            combo_.AddString(TR("Right"));
+            combo_.AddString(TR("Center"));
+        } else if (id_ == OptionId::ARROW) {
+            arrowCombo_.SubclassWindow(control_);
             combo_.AddString(TR("Filled arrow"));
             combo_.AddString(TR("Open arrow"));
         }
     }
     void position(CRect rect, int dpi) override {
+        if (id_ == OptionId::ARROW) {
+            const int height = MulDiv(18, dpi, 96);
+            combo_.SetItemHeight(0, height);
+            combo_.SetItemHeight(-1, height);
+        }
         rect.bottom += MulDiv(100, dpi, 96);
         combo_.MoveWindow(rect);
     }
@@ -154,6 +195,7 @@ public:
 
 private:
     CComboBox combo_;
+    ArrowComboBox arrowCombo_;
     int first_ = 0;
 };
 
@@ -210,7 +252,7 @@ public:
     }
     void position(CRect rect, int dpi) override {
         CRect value(rect);
-        rect.right -= MulDiv(46, dpi, 96);
+        rect.right -= MulDiv(60, dpi, 96);
         value.left = rect.right;
         value_.MoveWindow(value);
         slider_.MoveWindow(rect);
@@ -338,10 +380,7 @@ public:
 
     OptionsPage(HWND parent, HWND editor, Canvas& canvas, const OptionList& options) : editor_(editor) {
         Create(parent, CWindow::rcDefault, nullptr, WS_CHILD | WS_CLIPCHILDREN, WS_EX_CONTROLPARENT);
-        if (options.type() == DrawingToolType::dtCrop && canvas.getCropOnExport()) {
-            // In screenshot mode the crop is applied on export.
-            cropSize_.Create(m_hWnd, CWindow::rcDefault, nullptr, WS_CHILD | WS_VISIBLE | SS_CENTER | SS_CENTERIMAGE);
-        } else if (options.type() == DrawingToolType::dtCrop) {
+        if (options.type() == DrawingToolType::dtCrop) {
             apply_.Create(m_hWnd, CWindow::rcDefault, TR("Apply crop"), CONTROL | BS_PUSHBUTTON, 0, APPLY);
             cancel_.Create(m_hWnd, CWindow::rcDefault, TR("Cancel"), CONTROL | BS_PUSHBUTTON, 0, CANCEL);
         }
@@ -354,12 +393,6 @@ public:
 
     void refresh(const Canvas& canvas) {
         const auto& options = canvas.activeOptions();
-        if (cropSize_.IsWindow()) {
-            const auto crop = canvas.lastCrop();
-            CString text;
-            text.Format(L"%s   %d \u00d7 %d px", static_cast<LPCTSTR>(TR("Crop")), crop.Width, crop.Height);
-            cropSize_.SetWindowText(text);
-        }
         updating_ = true;
         for (auto& control : controls_)
             control->update(options);
@@ -391,8 +424,6 @@ public:
             control->layout(y, dpi);
             y += ROW;
         }
-        if (cropSize_.IsWindow())
-            cropSize_.MoveWindow(CRect(MARGIN, MARGIN, WIDTH - MARGIN, MARGIN + 24).MulDiv(dpi, 96));
         if (apply_.IsWindow()) {
             apply_.MoveWindow(CRect(MARGIN, MARGIN, WIDTH / 2 - 3, MARGIN + 24).MulDiv(dpi, 96));
             cancel_.MoveWindow(CRect(WIDTH / 2 + 3, MARGIN, WIDTH - MARGIN, MARGIN + 24).MulDiv(dpi, 96));
@@ -406,7 +437,6 @@ private:
     HWND editor_;
     std::vector<std::unique_ptr<OptionControl>> controls_;
     CButton apply_, cancel_;
-    CStatic cropSize_;
     CFont font_;
     bool updating_ = true;
     int dpi_ = 0;
@@ -639,56 +669,84 @@ OptionsPanel::OptionsPanel(HWND editor, HWND toolbar, HWND view, Canvas& canvas,
 OptionsPanel::~OptionsPanel() = default;
 
 OptionsHost& OptionsPanel::host() const {
-    return mode_ == OptionsPanelMode::FLOATING ? *palette_ : *dock_;
+    return temporaryCrop_ || mode_ == OptionsPanelMode::FLOATING ? *palette_ : *dock_;
 }
 
-void OptionsPanel::refresh(bool cropFinished) {
+bool OptionsPanel::hasContent() const {
+    const auto& options = canvas_.activeOptions();
+    if (options.type() == DrawingToolType::dtCrop)
+        return windowed_ && canvas_.hasElementOfType(ElementType::etCrop);
+    return !options.items().empty();
+}
+
+void OptionsPanel::hide() {
+    if (active_) {
+        host().hide();
+        active_->ShowWindow(SW_HIDE);
+        active_ = nullptr;
+    }
+}
+
+void OptionsPanel::refresh(bool drawingFinished) {
+    if (canvas_.isDrawing()) {
+        obscured_ = false;
+        hide();
+        return;
+    }
+    if (!hasContent()) {
+        hide();
+        temporaryCrop_ = false;
+        obscured_ = false;
+        return;
+    }
+    if (obscured_)
+        return;
     const auto& options = canvas_.activeOptions();
     const auto type = options.type();
-    const bool crop = type == DrawingToolType::dtCrop && canvas_.hasElementOfType(ElementType::etCrop)
-        && (windowed_ || ::IsWindowVisible(toolbar_));
-    // A windowed crop needs Apply/Cancel even when the user normally hides the panel.
-    if (windowed_ && cropFinished && crop && mode_ == OptionsPanelMode::HIDDEN) {
+    const bool crop = type == DrawingToolType::dtCrop;
+    // Show Apply/Cancel without changing the saved panel mode.
+    if (mode_ == OptionsPanelMode::HIDDEN) {
+        if (!crop) {
+            hide();
+            temporaryCrop_ = false;
+            return;
+        }
+        if (!drawingFinished && !temporaryCrop_)
+            return;
         temporaryCrop_ = true;
-        mode_ = OptionsPanelMode::FLOATING;
-    } else if (temporaryCrop_ && !crop) {
-        setMode(OptionsPanelMode::HIDDEN);
-        return;
     }
-    if (mode_ == OptionsPanelMode::HIDDEN)
-        return;
-    OptionsPage* page = nullptr;
-    if (crop || !options.items().empty()) {
-        auto& cached = pages_[type];
-        if (!cached)
-            cached = std::make_unique<OptionsPage>(host(), editor_, canvas_, options);
-        page = cached.get();
-    }
-    if (active_ == page && page && page->GetParent() == host().m_hWnd && (host().GetStyle() & WS_VISIBLE)) {
+    auto& page = pages_[type];
+    if (!page)
+        page = std::make_unique<OptionsPage>(host(), editor_, canvas_, options);
+    if (active_ == page.get() && page->GetParent() == host().m_hWnd && (host().GetStyle() & WS_VISIBLE)) {
         page->refresh(canvas_);
         return;
     }
-    if (active_ != page) {
-        if (active_)
-            active_->ShowWindow(SW_HIDE);
-        active_ = page;
-    }
-    if (!active_) {
-        host().hide();
-        return;
-    }
+    if (active_ && active_ != page.get())
+        active_->ShowWindow(SW_HIDE);
+    active_ = page.get();
     if (active_->GetParent() != host().m_hWnd) {
         active_->ShowWindow(SW_HIDE);
         active_->SetParent(host());
     }
     active_->refresh(canvas_);
-    reposition();
+    if (!position(drawingFinished && !crop ? visibleDrawingRect() : CRect(0, 0, 0, 0))) {
+        obscured_ = true;
+        hide();
+        return;
+    }
     active_->ShowWindow(SW_SHOWNOACTIVATE);
     if (!(host().GetStyle() & WS_VISIBLE))
         host().ShowWindow(SW_SHOWNOACTIVATE);
 }
 
-OptionsPanelMode OptionsPanel::nextMode() const {
+std::optional<OptionsPanelMode> OptionsPanel::nextMode() const {
+    if (!hasContent())
+        return std::nullopt;
+    if (obscured_)
+        return mode_;
+    if (temporaryCrop_)
+        return OptionsPanelMode::HIDDEN;
     switch (mode_) {
     case OptionsPanelMode::DOCKED:
         return OptionsPanelMode::FLOATING;
@@ -700,16 +758,12 @@ OptionsPanelMode OptionsPanel::nextMode() const {
 }
 
 void OptionsPanel::setMode(OptionsPanelMode mode) {
-    temporaryCrop_ = false;
-    if (mode_ == mode)
+    if (mode_ == mode && !obscured_ && !temporaryCrop_)
         return;
     canvas_.endOptionEdit();
-    if (active_) {
-        active_->ShowWindow(SW_HIDE);
-        active_ = nullptr;
-    }
-    if (mode_ != OptionsPanelMode::HIDDEN)
-        host().hide();
+    hide();
+    temporaryCrop_ = false;
+    obscured_ = false;
     mode_ = mode;
     if (mode_ != OptionsPanelMode::HIDDEN)
         refresh();
@@ -731,11 +785,29 @@ bool OptionsPanel::preferLeft(const CRect& bar, const CRect& bounds, int width) 
     return false;
 }
 
+CRect OptionsPanel::visibleDrawingRect() const {
+    const CRect drawing(canvas_.drawingBounds());
+    if (drawing.IsRectEmpty())
+        return CRect(0, 0, 0, 0);
+    CRect visible(canvas_.imageToClient(drawing.TopLeft()), canvas_.imageToClient(drawing.BottomRight()));
+    // At fractional zoom the two edges of a thin stroke can round to the same pixel.
+    if (canvas_.getZoomFactor() < 1.f)
+        visible.InflateRect(1, 1);
+    CRect view;
+    ::GetClientRect(view_, &view);
+    visible.IntersectRect(visible, view);
+    ::MapWindowPoints(view_, nullptr, reinterpret_cast<POINT*>(&visible), 2);
+    return visible;
+}
+
 void OptionsPanel::reposition() {
-    if (!active_ || positioning_ || !host().IsWindow())
-        return;
+    if (active_ && !positioning_ && host().IsWindow())
+        position(CRect(0, 0, 0, 0));
+}
+
+bool OptionsPanel::position(const CRect& avoid) {
     positioning_ = true;
-    const bool floating = mode_ == OptionsPanelMode::FLOATING;
+    const bool floating = temporaryCrop_ || mode_ == OptionsPanelMode::FLOATING;
     auto& window = host();
     const int dpi = DPIHelper::GetDpiForWindow(floating && positioned_ ? window.m_hWnd : toolbar_);
     const auto size = window.layout(*active_, dpi);
@@ -746,6 +818,7 @@ void OptionsPanel::reposition() {
     const int width = size.cx + outer.Width() - client.Width();
     const int height = size.cy + outer.Height() - client.Height();
     bool left = false;
+    CRect bounds(0, 0, 0, 0);
     int x, y;
     if (windowed_ && !floating) {
         ::MapWindowPoints(nullptr, editor_, reinterpret_cast<POINT*>(&bar), 2);
@@ -755,7 +828,7 @@ void OptionsPanel::reposition() {
         MONITORINFO mi { sizeof(MONITORINFO) };
         ::GetMonitorInfo(
             ::MonitorFromWindow(floating && positioned_ ? window.m_hWnd : toolbar_, MONITOR_DEFAULTTONEAREST), &mi);
-        const CRect bounds = windowed_ ? mi.rcWork : mi.rcMonitor;
+        bounds = windowed_ ? mi.rcWork : mi.rcMonitor;
         left = !floating && preferLeft(bar, bounds, width);
         x = left ? bar.left - width : bar.right;
         y = bar.top + Toolbar::CORNER_DIAMETER;
@@ -766,15 +839,28 @@ void OptionsPanel::reposition() {
         x = std::clamp(x, int(bounds.left), std::max(int(bounds.left), int(bounds.right) - width));
         const int minY = bounds.top + (floating ? 0 : Toolbar::CORNER_DIAMETER);
         y = std::clamp(y, minY, std::max(minY, int(bounds.bottom) - height));
-        if (floating) {
-            positioned_ = true;
-        } else {
-            // Keep the join below the toolbar corner even when dragging against a monitor edge.
-            const int barX = left ? x + width : x - bar.Width();
-            const int barY = y - Toolbar::CORNER_DIAMETER;
-            if (barX != bar.left || barY != bar.top)
-                ::SetWindowPos(toolbar_, nullptr, barX, barY, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
+    }
+
+    CRect panel(x, y, x + width, y + height);
+    if (!avoid.IsRectEmpty()) {
+        // Child windows use editor coordinates, floating windows use screen coordinates.
+        CRect object(avoid);
+        if (windowed_ && !floating)
+            ::MapWindowPoints(nullptr, editor_, reinterpret_cast<POINT*>(&object), 2);
+        if (!PlaceOptionsPanel(panel, object, bounds, floating)) {
+            positioning_ = false;
+            return false;
         }
+    }
+
+    if (floating) {
+        positioned_ = true;
+    } else if (!windowed_) {
+        // Keep the join below the toolbar corner even when dragging against a monitor edge.
+        const int barX = left ? x + width : x - bar.Width();
+        const int barY = y - Toolbar::CORNER_DIAMETER;
+        if (barX != bar.left || barY != bar.top)
+            ::SetWindowPos(toolbar_, nullptr, barX, barY, 0, 0, SWP_NOSIZE | SWP_NOACTIVATE | SWP_NOZORDER);
     }
 
     // The full-screen toolbar can be topmost independently of the editor (Alt+Tab).
@@ -788,8 +874,9 @@ void OptionsPanel::reposition() {
     } else if (window.GetExStyle() & WS_EX_TOPMOST) {
         insertAfter = HWND_NOTOPMOST;
     }
-    window.position(insertAfter, CRect(x, y, x + width, y + height), left, flags);
+    window.position(insertAfter, panel, left, flags);
     positioning_ = false;
+    return true;
 }
 
 bool OptionsPanel::contains(HWND window) const {

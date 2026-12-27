@@ -80,6 +80,7 @@ public:
     void setSize(int x, int y);
     bool handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, POINT scrollOffset);
     bool isDrawing() const;
+    RECT drawingBounds() const;
     bool containsClientPoint(POINT point) const;
     POINT clientToImage(POINT point) const;
     POINT imageToClient(POINT point) const;
@@ -174,6 +175,7 @@ public:
     boost::signals2::signal<void(int, int, int, int)> onCropFinished;
     boost::signals2::signal<void(DrawingToolType)> onDrawingToolChanged;
     boost::signals2::signal<void()> onOptionsChanged;
+    boost::signals2::signal<void()> onDrawingStateChanged;
     boost::signals2::signal<void(TextElement*)> onTextEditStarted;
     boost::signals2::signal<void(TextElement*)> onTextEditFinished;
     boost::signals2::signal<void()> onSelectionChanged;
@@ -224,6 +226,7 @@ private:
     int zoomWheelDelta_ = 0;
     POINT mouseClientPoint_ { };
     bool mouseDown_ = false;
+    RECT strokeBounds_ { };
     bool textMouseCaptured_ = false;
     std::unique_ptr<InputBoxControl> inputBox_;
     TextElement* inputBoxOwner_ = nullptr;

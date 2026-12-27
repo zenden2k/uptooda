@@ -29,7 +29,8 @@ VectorElementTool::VectorElementTool(Canvas* canvas, ElementType type) : MoveAnd
 }
 
 CursorType VectorElementTool::getCursor(int x, int y) {
-    return CursorType::ctCross;
+    const auto grip = checkElementsBoundaries();
+    return grip.bt == BoundaryType::btNone ? CursorType::ctCross : MovableElement::GetCursorForBoundary(grip.bt);
 }
 
 }

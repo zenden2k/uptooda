@@ -177,10 +177,19 @@ public:
     const OptionList& forTool(DrawingToolType type) const {
         return lists_.at(type);
     }
+    Gdiplus::Color foregroundColor() const {
+        return foregroundColor_;
+    }
+    Gdiplus::Color backgroundColor() const {
+        return backgroundColor_;
+    }
+    void setColors(Gdiplus::Color foreground, Gdiplus::Color background);
     void remember(const OptionList& list);
     void bind(SettingsNode& node);
 
 private:
+    Gdiplus::Color foregroundColor_;
+    Gdiplus::Color backgroundColor_;
     std::map<DrawingToolType, OptionList> lists_;
 };
 

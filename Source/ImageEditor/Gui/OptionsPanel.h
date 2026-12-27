@@ -2,6 +2,7 @@
 
 #include <map>
 #include <memory>
+#include <optional>
 
 #include "ImageEditor/Options.h"
 #include "atlheaders.h"
@@ -18,13 +19,16 @@ class OptionsPanel {
 public:
     OptionsPanel(HWND editor, HWND toolbar, HWND view, Canvas& canvas, bool windowed, OptionsPanelMode mode);
     ~OptionsPanel();
-    void refresh(bool cropFinished = false);
+    void refresh(bool drawingFinished = false);
+    void selectionChanged() {
+        obscured_ = false;
+    }
     void reposition();
     void setMode(OptionsPanelMode mode);
     OptionsPanelMode preferredMode() const {
-        return temporaryCrop_ ? OptionsPanelMode::HIDDEN : mode_;
+        return mode_;
     }
-    OptionsPanelMode nextMode() const;
+    std::optional<OptionsPanelMode> nextMode() const;
     bool preTranslate(MSG* message);
     bool contains(HWND window) const;
     void enable(bool enabled);
@@ -37,13 +41,18 @@ private:
     bool windowed_;
     OptionsPanelMode mode_;
     bool temporaryCrop_ = false;
+    bool obscured_ = false;
     bool positioned_ = false;
     bool positioning_ = false;
     std::unique_ptr<OptionsHost> dock_;
     std::unique_ptr<OptionsHost> palette_;
     std::map<DrawingToolType, std::unique_ptr<OptionsPage>> pages_;
     OptionsPage* active_ = nullptr;
+    bool hasContent() const;
+    void hide();
     OptionsHost& host() const;
+    CRect visibleDrawingRect() const;
+    bool position(const CRect& avoid);
     bool preferLeft(const CRect& bar, const CRect& bounds, int width) const;
 };
 }

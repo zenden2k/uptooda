@@ -377,17 +377,14 @@ msgstr ""
 msgid "Aero only (Windows Vista or later)"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:132
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
 msgid "Align center"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:130
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Align left"
 msgstr ""
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:131
 #: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
 msgid "Align right"
 msgstr ""
@@ -784,6 +781,7 @@ msgid "Cascaded context menu"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Center"
 msgstr ""
 
@@ -2176,6 +2174,10 @@ msgstr ""
 msgid "Launch program on Windows startup"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+msgid "Left"
+msgstr ""
+
 #: ../Source/Gui/Dialogs/TraySettings.cpp:30
 msgid "Left button double-click:"
 msgstr ""
@@ -2825,6 +2827,10 @@ msgstr ""
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:86
 msgid "Reuploading images in the text with preserving it's original markup"
+msgstr ""
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+msgid "Right"
 msgstr ""
 
 #: ../Source/Gui/Dialogs/TraySettings.cpp:33

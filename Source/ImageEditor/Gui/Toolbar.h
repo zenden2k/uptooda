@@ -4,6 +4,7 @@
 #include "atlheaders.h"
 
 #include <memory>
+#include <optional>
 #include <utility>
 #include <vector>
 
@@ -108,7 +109,7 @@ public:
     Item* getItem(int index);
     void repaintItem(int index);
     void clickButton(int index);
-    void setOptionsAction(OptionsPanelMode action);
+    void setOptionsAction(std::optional<OptionsPanelMode> action);
     void setMovable(bool value);
     void setShowButtonText(bool show);
     void enableButton(int index, bool enable);

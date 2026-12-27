@@ -313,7 +313,7 @@ private:
     void OnTextEditStarted(ImageEditor::TextElement* textElement);
     void OnTextEditFinished(ImageEditor::TextElement* textElement);
     void OnSelectionChanged();
-    void refreshOptions(bool cropFinished = false);
+    void refreshOptions(bool drawingFinished = false);
     void layoutView();
     void updateSearchButton();
     std::shared_ptr<Gdiplus::Bitmap> loadToolbarIcon(int resource, bool resize = false);

@@ -83,12 +83,21 @@ bool OptionList::set(OptionId id, const OptionValue& value, DWORD fontMask) {
     return false;
 }
 
-void OptionList::bind(SettingsNode& node) {
-    for (auto& option : items_)
-        node[option->Name].bind(*option);
+namespace {
+bool IsCanvasColor(OptionId id) {
+    return id == OptionId::FOREGROUND || id == OptionId::BACKGROUND;
+}
 }
 
-OptionCollection::OptionCollection(const ImageEditorSettingsStruct& legacy) {
+void OptionList::bind(SettingsNode& node) {
+    for (auto& option : items_) {
+        if (!IsCanvasColor(option->Id))
+            node[option->Name].bind(*option);
+    }
+}
+
+OptionCollection::OptionCollection(const ImageEditorSettingsStruct& legacy) :
+    foregroundColor_(legacy.ForegroundColor), backgroundColor_(legacy.BackgroundColor) {
     using enum DrawingToolType;
     using enum OptionId;
     auto create = [&](DrawingToolType type, const char* name) -> OptionList& {
@@ -128,10 +137,7 @@ OptionCollection::OptionCollection(const ImageEditorSettingsStruct& legacy) {
     create(ZOOM, "Zoom");
     create(dtPen, "Pen").add<ColorOption>(FOREGROUND, "ForegroundColor", legacy.ForegroundColor);
     stroke(create(dtBrush, "Brush"));
-    auto& marker = create(dtMarker, "Marker");
-    stroke(marker);
-    // Earlier versions always drew the highlighter in yellow.
-    marker.set(FOREGROUND, Gdiplus::Color(255, 255, 0));
+    stroke(create(dtMarker, "Marker"));
     create(dtBlur, "Blur").add<SliderOption>(PEN_SIZE, "PenSize", std::clamp(legacy.PenSize, 1, 50), 1, 50);
     stroke(create(dtLine, "Line"));
     auto& arrow = create(dtArrow, "Arrow");
@@ -153,18 +159,29 @@ OptionCollection::OptionCollection(const ImageEditorSettingsStruct& legacy) {
     text(balloon);
     stroke(balloon);
     auto& step = create(dtStepNumber, "StepNumber");
-    step.add<ColorOption>(FOREGROUND, "ForegroundColor", legacy.StepForegroundColor);
-    step.add<ColorOption>(BACKGROUND, "BackgroundColor", legacy.StepBackgroundColor);
+    step.add<ColorOption>(FOREGROUND, "ForegroundColor", legacy.ForegroundColor);
+    step.add<ColorOption>(BACKGROUND, "BackgroundColor", legacy.BackgroundColor);
     step.add<NumberOption>(STEP_SIZE, "FontSize", 14, 1, 100);
     step.add<NumberOption>(FIRST_NUMBER, "InitialValue", 1, 1, 999999);
+}
+
+void OptionCollection::setColors(Gdiplus::Color foreground, Gdiplus::Color background) {
+    foregroundColor_ = foreground;
+    backgroundColor_ = background;
+    for (auto& [type, list] : lists_) {
+        list.sync(OptionId::FOREGROUND, foreground);
+        list.sync(OptionId::BACKGROUND, background);
+    }
 }
 
 void OptionCollection::remember(const OptionList& list) {
     auto& target = forTool(list.type());
     if (&target == &list)
         return;
-    for (const auto& option : list.items())
-        target.set(option->Id, option->value());
+    for (const auto& option : list.items()) {
+        if (!IsCanvasColor(option->Id))
+            target.set(option->Id, option->value());
+    }
 }
 
 void OptionCollection::bind(SettingsNode& node) {

@@ -59,19 +59,20 @@ MoveAndResizeTool::MoveAndResizeTool(Canvas* canvas, ElementType type) : Abstrac
 
 void MoveAndResizeTool::beginDraw( int x, int y ) {
     elementJustCreated_ = false;
-    if ( allowMovingElements_ ) {
-        draggedBoundary_ = checkElementsBoundaries(&currentElement_);
-        if ( draggedBoundary_.bt!= BoundaryType::btNone ) {
-            canvas_->unselectAllElements();
-            currentElement_->setSelected(true);
-            canvas_->updateView(currentElement_->getPaintBoundingRect());
-            canvas_->selectionChanged();
-            currentElement_->beginMove();
-            originalStartPoint_ = currentElement_->getStartPoint();
-            originalEndPoint_ = currentElement_->getEndPoint();
-            prevPaintBoundingRect_ = currentElement_->getPaintBoundingRect();
-            return;
-        }
+    // Grips on the newly selected shape work even while the drawing tool is still active.
+    draggedBoundary_ = checkElementsBoundaries(&currentElement_);
+    if (draggedBoundary_.bt != BoundaryType::btNone) {
+        canvas_->unselectAllElements();
+        currentElement_->setSelected(true);
+        canvas_->updateView(currentElement_->getPaintBoundingRect());
+        canvas_->selectionChanged();
+        currentElement_->beginMove();
+        originalStartPoint_ = currentElement_->getStartPoint();
+        originalEndPoint_ = currentElement_->getEndPoint();
+        prevPaintBoundingRect_ = currentElement_->getPaintBoundingRect();
+        return;
+    }
+    if (allowMovingElements_) {
         MovableElement* el = canvas_->getElementAtPosition(
             x, y, elementType_ == ElementType::etCrop ? ElementType::etCrop : ElementType::etNone);
         if (el && canActivateElement(el)) {
@@ -352,6 +353,11 @@ void MoveAndResizeTool::endDraw( int x, int y ) {
             canvas_->addUndoHistoryItem(std::move(uhi));
         }
 
+        if (elementJustCreated_ && currentElement_->getType() != ElementType::etCrop
+            && currentElement_->getType() != ElementType::etSelection) {
+            currentElement_->setSelected(true);
+            canvas_->selectionChanged();
+        }
         elementJustCreated_ = false;
         RECT paintBoundingRect = currentElement_->getPaintBoundingRect();
         RECT updateRect;
@@ -362,8 +368,6 @@ void MoveAndResizeTool::endDraw( int x, int y ) {
         prevPaintBoundingRect_.right = -1;
         prevPaintBoundingRect_.top = -1;
         canvas_->updateView(updateRect);
-        //currentElement_->setSelected(true);
-
     }
 
     startPoint_.x = -1;
@@ -460,9 +464,7 @@ bool MoveAndResizeTool::canActivateElement(const MovableElement* element) const 
 }
 
 MovableElement::Grip MoveAndResizeTool::checkElementsBoundaries(MovableElement** hitElement) {
-    std::vector<MovableElement*> elements;
-    canvas_->getElementsByType(ElementType::etNone, elements);
-
+    const auto& elements = canvas_->elementsOnCanvas_;
     for (auto it = elements.rbegin(); it != elements.rend(); ++it) {
         MovableElement* element = *it;
 

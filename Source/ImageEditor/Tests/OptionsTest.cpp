@@ -2,6 +2,8 @@
 
 #include "Core/Settings/WtlGuiSettings.h"
 #include "Core/SettingsManager.h"
+#include "ImageEditor/Gui/OptionsPanel.h"
+#include "ImageEditor/Gui/OptionsPanelPlacement.h"
 #include "ImageEditor/Options.h"
 
 namespace ImageEditor {
@@ -12,6 +14,7 @@ ImageEditorSettingsStruct LegacySettings() {
     settings.RoundingRadius = 11;
     settings.BlurRadius = 3.5f;
     settings.ForegroundColor = Gdiplus::Color(220, 32, 54);
+    settings.BackgroundColor = Gdiplus::Color(42, 78, 123);
     WinUtils::StringToFont(L"Arial,12,b,204", &settings.Font);
     return settings;
 }
@@ -19,7 +22,7 @@ ImageEditorSettingsStruct LegacySettings() {
 TEST(EditorOptions, IndependentCopiesAndPerToolDefaults) {
     OptionCollection defaults(LegacySettings());
     auto& line = defaults.forTool(DrawingToolType::dtLine);
-    EXPECT_EQ(Gdiplus::Color(255, 255, 0).GetValue(),
+    EXPECT_EQ(defaults.foregroundColor().GetValue(),
               defaults.forTool(DrawingToolType::dtMarker).get<Gdiplus::Color>(OptionId::FOREGROUND).GetValue());
     int changes = 0;
     OptionList first(line);
@@ -40,6 +43,87 @@ TEST(EditorOptions, IndependentCopiesAndPerToolDefaults) {
     EXPECT_EQ(1, changes);
     EXPECT_EQ(18, line.get<int>(OptionId::PEN_SIZE));
     EXPECT_EQ(9, defaults.forTool(DrawingToolType::dtArrow).get<int>(OptionId::PEN_SIZE));
+}
+
+TEST(EditorOptions, CanvasColorsAreSharedButElementsKeepTheirOwnColors) {
+    using enum DrawingToolType;
+    using enum OptionId;
+    const auto settings = LegacySettings();
+    OptionCollection defaults(settings);
+    OptionList element(defaults.forTool(dtFilledRectangle));
+    const Gdiplus::Color foreground(12, 34, 56);
+    const Gdiplus::Color background(78, 90, 12);
+    defaults.setColors(foreground, background);
+    EXPECT_EQ(settings.ForegroundColor.GetValue(), element.get<Gdiplus::Color>(FOREGROUND).GetValue());
+    EXPECT_EQ(settings.BackgroundColor.GetValue(), element.get<Gdiplus::Color>(BACKGROUND).GetValue());
+
+    element.set(FOREGROUND, Gdiplus::Color(1, 2, 3));
+    element.set(BACKGROUND, Gdiplus::Color(4, 5, 6));
+    element.set(PEN_SIZE, 17);
+    defaults.remember(element);
+    EXPECT_EQ(17, defaults.forTool(dtFilledRectangle).get<int>(PEN_SIZE));
+    for (auto type : { dtMarker, dtPen, dtArrow, dtFilledRectangle, dtSpeechBalloon, dtStepNumber }) {
+        EXPECT_EQ(foreground.GetValue(), defaults.forTool(type).get<Gdiplus::Color>(FOREGROUND).GetValue());
+    }
+    for (auto type : { dtText, dtFilledRectangle, dtSpeechBalloon, dtStepNumber }) {
+        EXPECT_EQ(background.GetValue(), defaults.forTool(type).get<Gdiplus::Color>(BACKGROUND).GetValue());
+    }
+    EXPECT_EQ(settings.TextColor.GetValue(), defaults.forTool(dtText).get<Gdiplus::Color>(TEXT_COLOR).GetValue());
+}
+
+TEST(EditorOptions, CanvasSettingsRoundTripOutsideToolOptions) {
+    using enum OptionsPanelMode;
+    for (auto mode : { DOCKED, FLOATING, HIDDEN }) {
+        auto settings = LegacySettings();
+        settings.OptionsPanelMode = static_cast<int>(mode);
+        OptionCollection options(settings);
+        SettingsManager writer;
+        settings.bindCanvasSettings(writer["ImageEditor"]);
+        options.bind(writer["ImageEditor"]["Options"]);
+        SimpleXml xml;
+        auto root = xml.getRoot("Settings");
+        writer.saveToXmlNode(root);
+        auto tools = root.GetChild("ImageEditor").GetChild("Options");
+        EXPECT_TRUE(tools.GetChild("FilledRectangle").GetChild("ForegroundColor", false).IsNull());
+        EXPECT_TRUE(tools.GetChild("FilledRectangle").GetChild("BackgroundColor", false).IsNull());
+
+        // Older files can contain overrides for each tool.
+        tools.GetChild("FilledRectangle").GetChild("ForegroundColor").SetText("rgba(1,2,3,1.0000)");
+        ImageEditorSettingsStruct restored { };
+        restored.OptionsPanelMode = -1;
+        SettingsManager reader;
+        restored.bindCanvasSettings(reader["ImageEditor"]);
+        reader.loadFromXmlNode(root);
+        EXPECT_EQ(static_cast<int>(mode), restored.OptionsPanelMode);
+        OptionCollection loaded(restored);
+        SettingsManager toolReader;
+        loaded.bind(toolReader["ImageEditor"]["Options"]);
+        toolReader.loadFromXmlNode(root);
+        const auto& rect = loaded.forTool(DrawingToolType::dtFilledRectangle);
+        EXPECT_EQ(settings.ForegroundColor.GetValue(), rect.get<Gdiplus::Color>(OptionId::FOREGROUND).GetValue());
+        EXPECT_EQ(settings.BackgroundColor.GetValue(), rect.get<Gdiplus::Color>(OptionId::BACKGROUND).GetValue());
+    }
+}
+
+TEST(EditorOptions, PanelPlacementAvoidsDrawing) {
+    const RECT bounds { -800, 0, 0, 600 };
+    const RECT original { -600, 50, -300, 150 };
+    RECT panel = original;
+    const RECT object { -400, 20, -100, 400 };
+    EXPECT_FALSE(PlaceOptionsPanel(panel, object, bounds, false));
+    EXPECT_TRUE(EqualRect(&panel, &original));
+    EXPECT_TRUE(PlaceOptionsPanel(panel, object, bounds, true));
+    EXPECT_EQ(-400, panel.right);
+    EXPECT_EQ(50, panel.top);
+    EXPECT_TRUE(PlaceOptionsPanel(panel, object, bounds, false));
+    EXPECT_FALSE(PlaceOptionsPanel(panel, bounds, bounds, true));
+    EXPECT_TRUE(PlaceOptionsPanel(panel, { -800, 0, 0, 250 }, bounds, true));
+    EXPECT_EQ(250, panel.top);
+    EXPECT_TRUE(PlaceOptionsPanel(panel, { -800, 250, 0, 600 }, bounds, true));
+    EXPECT_EQ(250, panel.bottom);
+    EXPECT_TRUE(PlaceOptionsPanel(panel, { -800, 0, -500, 600 }, bounds, true));
+    EXPECT_EQ(-500, panel.left);
+    EXPECT_EQ(-200, panel.right);
 }
 
 TEST(EditorOptions, ColorControlsAreConsecutive) {

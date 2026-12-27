@@ -127,7 +127,10 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
     }
 
     if (message == WM_CAPTURECHANGED) {
-        mouseDown_ = false;
+        if (mouseDown_) {
+            mouseDown_ = false;
+            onDrawingStateChanged();
+        }
         textMouseCaptured_ = false;
         return true;
     }
@@ -167,7 +170,9 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
             }
             if (insideCanvas) {
                 mouseDown_ = true;
+                strokeBounds_ = { };
                 ::SetCapture(parentWindow_);
+                onDrawingStateChanged();
                 currentDrawingTool_->beginDraw(point.x, point.y);
             }
         }
@@ -182,6 +187,7 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
             currentDrawingTool_->endDraw(point.x, point.y);
             mouseDown_ = false;
             ::ReleaseCapture();
+            onDrawingStateChanged();
         }
         break;
 
@@ -202,6 +208,12 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
 
 bool Canvas::isDrawing() const {
     return mouseDown_;
+}
+
+RECT Canvas::drawingBounds() const {
+    if (auto* element = selectedElement())
+        return element->getPaintBoundingRect();
+    return strokeBounds_;
 }
 
 bool Canvas::containsClientPoint(POINT point) const {
@@ -403,12 +415,15 @@ int Canvas::getPenSize() const {
 }
 
 void Canvas::setForegroundColor(Gdiplus::Color color) {
-    changeOption(activeOptions().type() == DrawingToolType::dtText ? OptionId::TEXT_COLOR : OptionId::FOREGROUND,
-                 color);
+    defaults_.setColors(color, defaults_.backgroundColor());
+    updateToolOptions();
+    onOptionsChanged();
 }
 
 void Canvas::setBackgroundColor(Gdiplus::Color color) {
-    changeOption(OptionId::BACKGROUND, color);
+    defaults_.setColors(defaults_.foregroundColor(), color);
+    updateToolOptions();
+    onOptionsChanged();
 }
 
 void Canvas::changeOption(OptionId id, const OptionValue& value, DWORD fontMask) {
@@ -418,8 +433,12 @@ void Canvas::changeOption(OptionId id, const OptionValue& value, DWORD fontMask)
     }
     auto& list = defaults_.forTool(activeOptions().type());
     const auto* option = list.find(id);
-    if (!option)
+    if (!option || !option->accepts(value))
         return;
+    if (id == OptionId::FOREGROUND)
+        return setForegroundColor(std::get<Gdiplus::Color>(value));
+    if (id == OptionId::BACKGROUND)
+        return setBackgroundColor(std::get<Gdiplus::Color>(value));
     const auto old = option->value();
     if (!list.set(id, value, fontMask))
         return;
@@ -785,6 +804,12 @@ void Canvas::updateView(RECT boundingRect) {
                  boundingRect.bottom - boundingRect.top);
     if (!newRect.Intersect(Rect(0, 0, canvasWidth_, canvasHeight_))) {
         return;
+    }
+    // Raster strokes have no selectable element. Accumulate their painted area across repaints.
+    if (mouseDown_
+        && (drawingToolType_ == DrawingToolType::dtBrush || drawingToolType_ == DrawingToolType::dtMarker
+            || drawingToolType_ == DrawingToolType::dtPen || drawingToolType_ == DrawingToolType::dtBlur)) {
+        UnionRect(&strokeBounds_, &strokeBounds_, &boundingRect);
     }
     canvasChanged_ = true;
 
