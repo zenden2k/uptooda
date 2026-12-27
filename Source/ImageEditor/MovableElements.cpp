@@ -892,7 +892,9 @@ void BlurringRectangle::render(Painter* gr) {
     Rect currentRenderingRect = canvas_->currentRenderingRect();
     Rect canvasRect(0, 0, canvas_->getWidth(), canvas_->getHeigth());
     Rect elRect(getX(), getY(), getWidth(), getHeight());
-    elRect.Intersect(currentRenderingRect);
+    if (!invertSelection_) {
+        elRect.Intersect(currentRenderingRect);
+    }
     elRect.Intersect(canvasRect);
     if (elRect.Width < 1 || elRect.Height < 1) {
         return;
@@ -907,14 +909,17 @@ void BlurringRectangle::render(Painter* gr) {
         } else {
 #if GDIPVER >= 0x0110
             Blur blur;
-            BlurParams blurParams;
+            BlurParams blurParams { };
             blurParams.radius = blurRadius_ * 3;
             blur.SetParameters(&blurParams);
             Matrix matrix;
-            Status st;
-            RectF sourceRect(elRect.X, elRect.Y, elRect.Width, elRect.Height);
-
-            st = gr->DrawImage(background, &sourceRect, &matrix, &blur, 0, Gdiplus::UnitPixel);
+            RectF sourceRect(applyRect.X, applyRect.Y, applyRect.Width, applyRect.Height);
+            const auto state = gr->Save();
+            if (invertSelection_) {
+                gr->ExcludeClip(excludeRect);
+            }
+            gr->DrawImage(background, &sourceRect, &matrix, &blur, 0, Gdiplus::UnitPixel);
+            gr->Restore(state);
 #else
             ImageUtils::ApplyGaussianBlur(background, applyRect.X, applyRect.Y, applyRect.Width, applyRect.Height,
                                           blurRadius_, excludeRect);

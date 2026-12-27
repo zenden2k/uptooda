@@ -167,7 +167,7 @@ public:
     MESSAGE_HANDLER(WM_GETMINMAXINFO, OnGetMinMaxInfo)
     MESSAGE_HANDLER(MTBM_DROPDOWNMOUSEDOWN, OnDropDownMouseDown)
     MESSAGE_HANDLER(MTBM_DROPDOWNCLICKED, OnDropDownClicked)
-    MESSAGE_HANDLER(MTBM_SET_OPTIONS_MODE, onSetOptionsMode)
+    MESSAGE_HANDLER(MTBM_OPTIONS_ACTION, onOptionsAction)
     MESSAGE_HANDLER(MTBM_TOOLBAR_MOVED, onToolbarMoved)
     MESSAGE_HANDLER(MTBM_APPLY, OnApplyOperation)
     MESSAGE_HANDLER(MTBM_CANCEL, OnCancelOperation)
@@ -254,7 +254,7 @@ private:
     LRESULT OnUnselectAll(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnPrintImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
-    LRESULT onSetOptionsMode(UINT, WPARAM, LPARAM, BOOL&);
+    LRESULT onOptionsAction(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT onToolbarMoved(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT OnEnable(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnApplyOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);

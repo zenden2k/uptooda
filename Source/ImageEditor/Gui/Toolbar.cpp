@@ -192,7 +192,7 @@ LRESULT Toolbar::OnCreate(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, B
     tooltip_.SetWindowPos(HWND_TOPMOST, 0, 0, 0, 0, SWP_NOMOVE | SWP_NOSIZE | SWP_NOACTIVATE);
 
     if (showOptionsToggle_)
-        toggle_.create(m_hWnd, ID_TOGGLE_OPTIONS, OptionsPanelMode::FLOATING, false);
+        toggle_.create(m_hWnd, ID_TOGGLE_OPTIONS, OptionsAction::SHOW_DOCKED, false);
     return 0;
 }
 
@@ -200,7 +200,7 @@ int Toolbar::firstItemY() const {
     return itemMargin_ + (showOptionsToggle_ ? MulDiv(OptionsButton::HEIGHT, dpiY_, 96) + itemMargin_ : 0);
 }
 
-void Toolbar::setOptionsAction(std::optional<OptionsPanelMode> action) {
+void Toolbar::setOptionsAction(std::optional<OptionsAction> action) {
     if (!toggle_.IsWindow())
         return;
     if (action)
@@ -208,7 +208,7 @@ void Toolbar::setOptionsAction(std::optional<OptionsPanelMode> action) {
     toggle_.EnableWindow(action.has_value());
 }
 
-void OptionsButton::create(HWND parent, UINT id, OptionsPanelMode action, bool tabStop) {
+void OptionsButton::create(HWND parent, UINT id, OptionsAction action, bool tabStop) {
     CButton button;
     button.Create(parent, CRect(0, 0, 0, 0), nullptr, WS_CHILD | WS_VISIBLE | BS_OWNERDRAW | (tabStop ? WS_TABSTOP : 0),
                   0, id);
@@ -218,19 +218,23 @@ void OptionsButton::create(HWND parent, UINT id, OptionsPanelMode action, bool t
     setAction(action);
 }
 
-void OptionsButton::setAction(OptionsPanelMode action) {
+void OptionsButton::setAction(OptionsAction action) {
     if (action == action_ && GetWindowTextLength())
         return;
     action_ = action;
     CString hint;
     switch (action) {
-    case OptionsPanelMode::DOCKED:
+    case OptionsAction::DOCK:
         hint = TR("Dock options");
         break;
-    case OptionsPanelMode::FLOATING:
+    case OptionsAction::UNDOCK:
         hint = TR("Undock options");
         break;
-    case OptionsPanelMode::HIDDEN:
+    case OptionsAction::SHOW_DOCKED:
+    case OptionsAction::SHOW_FLOATING:
+        hint = TR("Show options");
+        break;
+    case OptionsAction::HIDE:
         hint = TR("Hide options");
         break;
     }
@@ -240,7 +244,7 @@ void OptionsButton::setAction(OptionsPanelMode action) {
 }
 
 void OptionsButton::invoke(HWND editor) const {
-    ::SendMessage(editor, MTBM_SET_OPTIONS_MODE, static_cast<WPARAM>(action_), 0);
+    ::SendMessage(editor, MTBM_OPTIONS_ACTION, static_cast<WPARAM>(action_), 0);
 }
 
 LRESULT OptionsButton::onMouse(UINT message, WPARAM, LPARAM, BOOL& handled) {
@@ -896,14 +900,15 @@ void OptionsButton::draw(const DRAWITEMSTRUCT& item) {
     gr.ScaleTransform(scale, scale);
     Pen outline(accent);
     SolidBrush ink(accent);
-    if (action_ == OptionsPanelMode::HIDDEN) {
+    if (action_ == OptionsAction::HIDE && item.CtlID != Toolbar::ID_TOGGLE_OPTIONS) {
         outline.SetWidth(1.5f);
         gr.SetSmoothingMode(SmoothingModeAntiAlias);
         gr.DrawLine(&outline, -4, -4, 4, 4);
         gr.DrawLine(&outline, 4, -4, -4, 4);
-    } else if (action_ == OptionsPanelMode::DOCKED) {
+    } else if (action_ != OptionsAction::UNDOCK && action_ != OptionsAction::SHOW_FLOATING) {
         gr.DrawRectangle(&outline, -7, -5, 14, 10);
-        gr.FillRectangle(&ink, -6, -4, 3, 9);
+        if (action_ != OptionsAction::HIDE)
+            gr.FillRectangle(&ink, -6, -4, 3, 9);
     } else {
         gr.DrawRectangle(&outline, -7, -5, 11, 7);
         gr.FillRectangle(&fill, -4, -2, 11, 7);

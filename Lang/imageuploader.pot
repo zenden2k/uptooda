@@ -1334,6 +1334,10 @@ msgstr ""
 msgid "Dock options"
 msgstr ""
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:234
+msgid "Show options"
+msgstr ""
+
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:217
 msgid "Hide options"
 msgstr ""

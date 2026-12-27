@@ -334,12 +334,38 @@ public:
         CHOOSEFONT dialog { sizeof(CHOOSEFONT) };
         dialog.hwndOwner = ::GetAncestor(control_, GA_ROOTOWNER);
         dialog.lpLogFont = &font;
-        dialog.Flags = CF_SCREENFONTS | CF_INITTOLOGFONTSTRUCT | CF_FORCEFONTEXIST;
+        dialog.Flags = CF_SCREENFONTS | CF_INITTOLOGFONTSTRUCT | CF_FORCEFONTEXIST | CF_ENABLEHOOK;
+        dialog.lpfnHook = centerFontDialog;
+        dialog.lCustData = reinterpret_cast<LPARAM>(::MonitorFromWindow(control_, MONITOR_DEFAULTTONEAREST));
         if (::ChooseFont(&dialog))
             canvas_.changeOption(id_, font);
     }
 
 private:
+    static UINT_PTR CALLBACK centerFontDialog(HWND window, UINT message, WPARAM, LPARAM lParam) {
+        if (message != WM_INITDIALOG)
+            return 0;
+
+        const auto* dialog = reinterpret_cast<const CHOOSEFONT*>(lParam);
+        MONITORINFO monitor { sizeof(MONITORINFO) };
+        if (!::GetMonitorInfo(reinterpret_cast<HMONITOR>(dialog->lCustData), &monitor))
+            return 0;
+
+        const CRect workArea(monitor.rcWork);
+        // Moving to a monitor with a different DPI can resize the dialog.
+        for (int attempt = 0; attempt < 2; ++attempt) {
+            CRect bounds;
+            if (!::GetWindowRect(window, &bounds))
+                break;
+            const int x = workArea.left + std::max(0, (workArea.Width() - bounds.Width()) / 2);
+            const int y = workArea.top + std::max(0, (workArea.Height() - bounds.Height()) / 2);
+            if (bounds.left == x && bounds.top == y)
+                break;
+            ::SetWindowPos(window, nullptr, x, y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+        }
+        return 0;
+    }
+
     LOGFONT font_ { };
 };
 
@@ -471,14 +497,15 @@ private:
 };
 
 // Keep native controls in a normal window. Only the frame behind them needs per-pixel alpha.
-class DockFrame : public CWindowImpl<DockFrame> {
+class OptionsFrame : public CWindowImpl<OptionsFrame> {
 public:
     DECLARE_WND_CLASS_EX(L"ImageEditor_OptionsFrame", 0, COLOR_BTNFACE)
-    BEGIN_MSG_MAP(DockFrame)
+    BEGIN_MSG_MAP(OptionsFrame)
     MESSAGE_HANDLER(WM_PAINT, onPaint)
     END_MSG_MAP()
 
-    void create(HWND editor, bool child) {
+    void create(HWND editor, bool child, bool floating) {
+        floating_ = floating;
         DWORD exStyle = WS_EX_NOACTIVATE | (child ? 0 : WS_EX_TOOLWINDOW);
         if (IsWindows8OrGreater())
             exStyle |= WS_EX_LAYERED;
@@ -501,6 +528,7 @@ public:
 
 private:
     CSize size_ { 0, 0 };
+    bool floating_ = false;
     bool left_ = false;
     COLORREF background_ = CLR_INVALID;
 
@@ -529,7 +557,8 @@ private:
             Pen pen(border);
             // Extend the near edge beyond the bitmap so only the toolbar draws the shared border.
             const int diameter = Toolbar::CORNER_DIAMETER;
-            Rect outline(left_ ? 0 : -diameter, 0, size_.cx + diameter - 1, size_.cy - 1);
+            const int extension = floating_ ? 0 : diameter;
+            Rect outline(left_ ? 0 : -extension, 0, size_.cx + extension - 1, size_.cy - 1);
             ImageUtils::DrawRoundedRectangle(&graphics, outline, diameter, &pen, &fill);
         }
         CDC dc;
@@ -545,9 +574,11 @@ private:
     LRESULT onPaint(UINT, WPARAM, LPARAM, BOOL&) {
         CPaintDC dc(m_hWnd);
         if (!(GetExStyle() & WS_EX_LAYERED)) {
-            // Windows 7 does not support layered child windows.
+            // Keep both panel modes square on Windows 7.
             dc.FillSolidRect(0, 0, size_.cx, 1, Toolbar::BORDER_COLOR);
             dc.FillSolidRect(0, size_.cy - 1, size_.cx, 1, Toolbar::BORDER_COLOR);
+            if (floating_)
+                dc.FillSolidRect(0, 0, 1, size_.cy, Toolbar::BORDER_COLOR);
             dc.FillSolidRect(left_ ? 0 : size_.cx - 1, 0, 1, size_.cy, Toolbar::BORDER_COLOR);
         }
         return 0;
@@ -558,34 +589,31 @@ class OptionsHost : public CWindowImpl<OptionsHost> {
 public:
     DECLARE_WND_CLASS_EX(L"ImageEditor_Options", 0, COLOR_BTNFACE)
     BEGIN_MSG_MAP(OptionsHost)
-    COMMAND_ID_HANDLER(ID_HIDE, onHide)
+    COMMAND_ID_HANDLER(ID_HIDE, onButton)
+    COMMAND_ID_HANDLER(ID_DOCK, onButton)
+    MESSAGE_HANDLER(WM_NCHITTEST, onHitTest)
+    MESSAGE_HANDLER(WM_WINDOWPOSCHANGED, onPositionChanged)
     MESSAGE_HANDLER(WM_DRAWITEM, onDrawItem)
     MESSAGE_HANDLER(WM_CLOSE, onClose)
     MESSAGE_HANDLER(WM_DPICHANGED, onDpiChanged)
     END_MSG_MAP()
 
-    OptionsHost(HWND editor, bool child, bool palette) : editor_(editor) {
+    OptionsHost(HWND editor, bool child, bool palette) : editor_(editor), floating_(palette) {
         DWORD exStyle = WS_EX_CONTROLPARENT;
         if (!child) {
             exStyle |= WS_EX_TOOLWINDOW;
             if (::GetWindowLong(editor, GWL_EXSTYLE) & WS_EX_TOPMOST)
                 exStyle |= WS_EX_TOPMOST;
         }
-        if (!palette)
-            frame_.create(editor, child);
+        frame_.create(editor, child, palette);
         Create(editor, CRect(0, 0, WIDTH, 100), TR("Options"),
-               (child ? WS_CHILD : WS_POPUP) | WS_CLIPCHILDREN | WS_CLIPSIBLINGS
-                   | (palette ? WS_CAPTION | WS_SYSMENU : 0),
-               exStyle);
-        if (!palette) {
-            caption_.Create(m_hWnd, rcDefault, TR("Options"), WS_CHILD | WS_VISIBLE | SS_CENTERIMAGE | SS_ENDELLIPSIS);
-            hideButton_.create(m_hWnd, ID_HIDE, OptionsPanelMode::HIDDEN, true);
-        }
+               (child ? WS_CHILD : WS_POPUP) | WS_CLIPCHILDREN | WS_CLIPSIBLINGS, exStyle);
+        caption_.Create(m_hWnd, rcDefault, TR("Options"), WS_CHILD | WS_VISIBLE | SS_CENTERIMAGE | SS_ENDELLIPSIS);
+        dockButton_.create(m_hWnd, ID_DOCK, palette ? OptionsAction::DOCK : OptionsAction::UNDOCK, true);
+        hideButton_.create(m_hWnd, ID_HIDE, OptionsAction::HIDE, true);
     }
 
     CSize layout(OptionsPage& page, int dpi) {
-        if (!hideButton_.IsWindow())
-            return page.layout(dpi, 0);
         const int height = MulDiv(OptionsButton::HEIGHT, dpi, 96);
         CSize size = page.layout(dpi, height);
         if (dpi_ != dpi) {
@@ -597,7 +625,9 @@ public:
                 font_.DeleteObject();
             font_.Attach(font.Detach());
             const int margin = MulDiv(MARGIN, dpi, 96);
-            caption_.MoveWindow(margin, 0, size.cx - height - 2 * margin, height);
+            const int dockX = size.cx - 2 * height - MulDiv(6, dpi, 96);
+            caption_.MoveWindow(margin, 0, dockX - 2 * margin, height);
+            dockButton_.SetWindowPos(HWND_BOTTOM, dockX, 0, height, height, SWP_NOACTIVATE);
             hideButton_.SetWindowPos(HWND_BOTTOM, size.cx - height, 0, height, height, SWP_NOACTIVATE);
         }
         size.cx += 2 * FRAME_INSET;
@@ -607,47 +637,72 @@ public:
 
     void position(HWND insertAfter, CRect bounds, bool left, UINT flags) {
         CRect content(bounds);
-        if (frame_.IsWindow())
-            content.DeflateRect(FRAME_INSET, FRAME_INSET);
+        content.DeflateRect(FRAME_INSET, FRAME_INSET);
         SetWindowPos(insertAfter, content, flags);
-        if (frame_.IsWindow())
+        if (!floating_)
             frame_.position(m_hWnd, bounds, left);
     }
 
     void hide() {
-        if (frame_.IsWindow())
-            frame_.ShowWindow(SW_HIDE);
+        frame_.ShowWindow(SW_HIDE);
         ShowWindow(SW_HIDE);
     }
 
 private:
     HWND editor_;
-    DockFrame frame_;
+    bool floating_;
+    OptionsFrame frame_;
     static constexpr int ID_HIDE = 12002;
+    static constexpr int ID_DOCK = 12003;
+    OptionsButton dockButton_;
     OptionsButton hideButton_;
     CStatic caption_;
     CFont font_;
     int dpi_ = 0;
 
     LRESULT onDrawItem(UINT, WPARAM id, LPARAM lParam, BOOL& handled) {
-        if (id != ID_HIDE) {
+        if (id != ID_HIDE && id != ID_DOCK) {
             handled = FALSE;
             return 0;
         }
         const auto& item = *reinterpret_cast<DRAWITEMSTRUCT*>(lParam);
         ::FillRect(item.hDC, &item.rcItem, ::GetSysColorBrush(COLOR_BTNFACE));
-        hideButton_.draw(item);
+        (id == ID_HIDE ? hideButton_ : dockButton_).draw(item);
         return TRUE;
     }
 
-    LRESULT onHide(WORD, WORD, HWND, BOOL&) {
-        hideButton_.invoke(editor_);
+    LRESULT onButton(WORD, WORD id, HWND, BOOL&) {
+        (id == ID_HIDE ? hideButton_ : dockButton_).invoke(editor_);
         return 0;
     }
 
+    LRESULT onPositionChanged(UINT, WPARAM, LPARAM, BOOL& handled) {
+        handled = FALSE;
+        // The system moves the floating content directly during a caption drag.
+        if (floating_ && (GetStyle() & WS_VISIBLE)) {
+            CRect bounds;
+            GetWindowRect(bounds);
+            bounds.InflateRect(FRAME_INSET, FRAME_INSET);
+            frame_.position(m_hWnd, bounds, false);
+        }
+        return 0;
+    }
+
+    LRESULT onHitTest(UINT message, WPARAM wParam, LPARAM lParam, BOOL&) {
+        const auto hit = DefWindowProc(message, wParam, lParam);
+        if (hit == HTCLIENT && floating_ && dockButton_.IsWindow()) {
+            CRect button;
+            dockButton_.GetWindowRect(button);
+            const CPoint point(lParam);
+            if (point.x < button.left && point.y >= button.top && point.y < button.bottom)
+                return HTCAPTION;
+        }
+        return hit;
+    }
+
     LRESULT onClose(UINT, WPARAM, LPARAM, BOOL&) {
-        if (IsWindowVisible() && (GetStyle() & WS_SYSMENU))
-            ::SendMessage(editor_, MTBM_SET_OPTIONS_MODE, static_cast<WPARAM>(OptionsPanelMode::HIDDEN), 0);
+        if (IsWindowVisible() && floating_)
+            hideButton_.invoke(editor_);
         return 0;
     }
     LRESULT onDpiChanged(UINT, WPARAM, LPARAM lParam, BOOL&) {
@@ -662,7 +717,10 @@ OptionsPanel::OptionsPanel(HWND editor, HWND toolbar, HWND view, Canvas& canvas,
     editor_(editor), toolbar_(toolbar), view_(view), canvas_(canvas), windowed_(windowed), mode_(mode),
     dock_(std::make_unique<OptionsHost>(editor, windowed, false)),
     palette_(std::make_unique<OptionsHost>(editor, false, true)) {
-    if (mode_ != OptionsPanelMode::FLOATING && mode_ != OptionsPanelMode::HIDDEN)
+    hidden_ = mode == OptionsPanelMode::HIDDEN || mode == OptionsPanelMode::HIDDEN_FLOATING;
+    if (mode == OptionsPanelMode::HIDDEN_FLOATING)
+        mode_ = OptionsPanelMode::FLOATING;
+    else if (mode != OptionsPanelMode::FLOATING)
         mode_ = OptionsPanelMode::DOCKED;
 }
 
@@ -705,7 +763,7 @@ void OptionsPanel::refresh(bool drawingFinished) {
     const auto type = options.type();
     const bool crop = type == DrawingToolType::dtCrop;
     // Show Apply/Cancel without changing the saved panel mode.
-    if (mode_ == OptionsPanelMode::HIDDEN) {
+    if (hidden_) {
         if (!crop) {
             hide();
             temporaryCrop_ = false;
@@ -740,32 +798,25 @@ void OptionsPanel::refresh(bool drawingFinished) {
         host().ShowWindow(SW_SHOWNOACTIVATE);
 }
 
-std::optional<OptionsPanelMode> OptionsPanel::nextMode() const {
+std::optional<OptionsAction> OptionsPanel::visibilityAction() const {
     if (!hasContent())
         return std::nullopt;
-    if (obscured_)
-        return mode_;
-    if (temporaryCrop_)
-        return OptionsPanelMode::HIDDEN;
-    switch (mode_) {
-    case OptionsPanelMode::DOCKED:
-        return OptionsPanelMode::FLOATING;
-    case OptionsPanelMode::FLOATING:
-        return OptionsPanelMode::HIDDEN;
-    default:
-        return OptionsPanelMode::DOCKED;
-    }
+    if (!obscured_ && (!hidden_ || temporaryCrop_))
+        return OptionsAction::HIDE;
+    return mode_ == OptionsPanelMode::FLOATING ? OptionsAction::SHOW_FLOATING : OptionsAction::SHOW_DOCKED;
 }
 
-void OptionsPanel::setMode(OptionsPanelMode mode) {
-    if (mode_ == mode && !obscured_ && !temporaryCrop_)
-        return;
+void OptionsPanel::performAction(OptionsAction action) {
     canvas_.endOptionEdit();
     hide();
     temporaryCrop_ = false;
     obscured_ = false;
-    mode_ = mode;
-    if (mode_ != OptionsPanelMode::HIDDEN)
+    hidden_ = action == OptionsAction::HIDE;
+    if (action == OptionsAction::DOCK)
+        mode_ = OptionsPanelMode::DOCKED;
+    else if (action == OptionsAction::UNDOCK)
+        mode_ = OptionsPanelMode::FLOATING;
+    if (!hidden_)
         refresh();
 }
 
@@ -833,8 +884,8 @@ bool OptionsPanel::position(const CRect& avoid) {
         x = left ? bar.left - width : bar.right;
         y = bar.top + Toolbar::CORNER_DIAMETER;
         if (floating && positioned_) {
-            x = outer.left;
-            y = outer.top;
+            x = outer.left - FRAME_INSET;
+            y = outer.top - FRAME_INSET;
         }
         x = std::clamp(x, int(bounds.left), std::max(int(bounds.left), int(bounds.right) - width));
         const int minY = bounds.top + (floating ? 0 : Toolbar::CORNER_DIAMETER);

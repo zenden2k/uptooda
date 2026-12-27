@@ -12,14 +12,14 @@
 #include "Core/Utils/CoreTypes.h"
 
 constexpr UINT MTBM_DROPDOWNMOUSEDOWN = WM_USER + 400;
-constexpr UINT MTBM_SET_OPTIONS_MODE = WM_USER + 401;
+constexpr UINT MTBM_OPTIONS_ACTION = WM_USER + 401;
 constexpr UINT MTBM_TOOLBAR_MOVED = WM_USER + 402;
 constexpr UINT MTBM_APPLY = WM_USER + 405;
 constexpr UINT MTBM_CANCEL = WM_USER + 406;
 constexpr UINT MTBM_DROPDOWNCLICKED = WM_USER + 409;
 namespace ImageEditor {
 
-enum class OptionsPanelMode;
+enum class OptionsAction;
 
 class OptionsButton : public CWindowImpl<OptionsButton, CButton, CControlWinTraits> {
 public:
@@ -30,14 +30,14 @@ public:
     MESSAGE_HANDLER(WM_MOUSELEAVE, onMouse)
     END_MSG_MAP()
 
-    void create(HWND parent, UINT id, OptionsPanelMode action, bool tabStop);
-    void setAction(OptionsPanelMode action);
+    void create(HWND parent, UINT id, OptionsAction action, bool tabStop);
+    void setAction(OptionsAction action);
     void draw(const DRAWITEMSTRUCT& item);
     void invoke(HWND editor) const;
 
 private:
     CToolTipCtrl tooltip_;
-    OptionsPanelMode action_ { };
+    OptionsAction action_ { };
     bool hovered_ = false;
     LRESULT onMouse(UINT message, WPARAM, LPARAM, BOOL& handled);
 };
@@ -109,7 +109,7 @@ public:
     Item* getItem(int index);
     void repaintItem(int index);
     void clickButton(int index);
-    void setOptionsAction(std::optional<OptionsPanelMode> action);
+    void setOptionsAction(std::optional<OptionsAction> action);
     void setMovable(bool value);
     void setShowButtonText(bool show);
     void enableButton(int index, bool enable);

@@ -475,7 +475,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         optionsPanel_
             = std::make_unique<OptionsPanel>(m_hWnd, verticalToolbar_, m_view, *canvas_, displayMode_ == wdmWindowed,
                                              static_cast<OptionsPanelMode>(editorSettings.OptionsPanelMode));
-        verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
+        verticalToolbar_.setOptionsAction(optionsPanel_->visibilityAction());
         canvas_->onOptionsChanged.connect([this] { refreshOptions(); });
         canvas_->onDrawingStateChanged.connect([this] { refreshOptions(!canvas_->isDrawing()); });
         canvas_->onTextEditStarted.connect([this](auto&& PH1) { OnTextEditStarted(std::forward<decltype(PH1)>(PH1)); });
@@ -617,10 +617,10 @@ void ImageEditorWindow::layoutView() {
         optionsPanel_->reposition();
 }
 
-LRESULT ImageEditorWindow::onSetOptionsMode(UINT, WPARAM mode, LPARAM, BOOL&) {
+LRESULT ImageEditorWindow::onOptionsAction(UINT, WPARAM action, LPARAM, BOOL&) {
     if (optionsPanel_) {
-        optionsPanel_->setMode(static_cast<OptionsPanelMode>(mode));
-        verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
+        optionsPanel_->performAction(static_cast<OptionsAction>(action));
+        verticalToolbar_.setOptionsAction(optionsPanel_->visibilityAction());
         m_view.SetFocus();
     }
     return 0;
@@ -1331,7 +1331,7 @@ void ImageEditorWindow::refreshOptions(bool drawingFinished) {
         textParamsWindow_.setTextAlignment(static_cast<WORD>(options.get<int>(OptionId::ALIGNMENT)));
     }
     optionsPanel_->refresh(drawingFinished);
-    verticalToolbar_.setOptionsAction(optionsPanel_->nextMode());
+    verticalToolbar_.setOptionsAction(optionsPanel_->visibilityAction());
 }
 
 void ImageEditorWindow::updateSearchButton() {

@@ -13,7 +13,8 @@ class OptionsPage;
 class OptionsHost;
 
 // Values are persisted in the editor settings.
-enum class OptionsPanelMode { DOCKED = 0, FLOATING = 1, HIDDEN = 2 };
+enum class OptionsPanelMode { DOCKED = 0, FLOATING = 1, HIDDEN = 2, HIDDEN_FLOATING = 3 };
+enum class OptionsAction { SHOW_DOCKED, SHOW_FLOATING, HIDE, DOCK, UNDOCK };
 
 class OptionsPanel {
 public:
@@ -24,11 +25,13 @@ public:
         obscured_ = false;
     }
     void reposition();
-    void setMode(OptionsPanelMode mode);
+    void performAction(OptionsAction action);
     OptionsPanelMode preferredMode() const {
-        return mode_;
+        if (!hidden_)
+            return mode_;
+        return mode_ == OptionsPanelMode::FLOATING ? OptionsPanelMode::HIDDEN_FLOATING : OptionsPanelMode::HIDDEN;
     }
-    std::optional<OptionsPanelMode> nextMode() const;
+    std::optional<OptionsAction> visibilityAction() const;
     bool preTranslate(MSG* message);
     bool contains(HWND window) const;
     void enable(bool enabled);
@@ -40,6 +43,7 @@ private:
     Canvas& canvas_;
     bool windowed_;
     OptionsPanelMode mode_;
+    bool hidden_ = false;
     bool temporaryCrop_ = false;
     bool obscured_ = false;
     bool positioned_ = false;

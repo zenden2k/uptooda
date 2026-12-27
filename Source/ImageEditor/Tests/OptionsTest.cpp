@@ -73,7 +73,7 @@ TEST(EditorOptions, CanvasColorsAreSharedButElementsKeepTheirOwnColors) {
 
 TEST(EditorOptions, CanvasSettingsRoundTripOutsideToolOptions) {
     using enum OptionsPanelMode;
-    for (auto mode : { DOCKED, FLOATING, HIDDEN }) {
+    for (auto mode : { DOCKED, FLOATING, HIDDEN, HIDDEN_FLOATING }) {
         auto settings = LegacySettings();
         settings.OptionsPanelMode = static_cast<int>(mode);
         OptionCollection options(settings);

@@ -1365,6 +1365,10 @@ msgstr "Нет действия"
 msgid "Dock options"
 msgstr "Закрепить панель параметров"
 
+#: ../Source/ImageEditor/Gui/Toolbar.cpp:234
+msgid "Show options"
+msgstr "Показать панель параметров"
+
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:217
 msgid "Hide options"
 msgstr "Скрыть панель параметров"
