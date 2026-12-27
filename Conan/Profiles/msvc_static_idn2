@@ -1,0 +1,8 @@
+[options]
+libidn2/*:shared=False
+
+[conf]
+# curl's CMake build can lose the static libidn2 target's compile definitions.
+# Include the define in the package ID to avoid reusing DLL-import binaries.
+libcurl/*:tools.build:defines+=['IDN2_STATIC']
+libcurl/*:tools.info.package_id:confs+=['tools.build:defines']

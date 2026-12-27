@@ -1,3 +1,5 @@
+include(./msvc_static_idn2)
+
 [settings]
 os=Windows
 arch=x86_64
