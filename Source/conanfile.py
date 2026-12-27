@@ -46,6 +46,9 @@ class ImageUploaderRecipe(ConanFile):
             self.options["ffmpeg/*"].with_xlib = False
             
         if self.settings.os == "Windows" and self.settings.arch == "armv8":
+            # OpenSSL 4 uses clang-cl for ARM64 assembly even with MSVC.
+            if self.settings.compiler == "msvc":
+                self.options["openssl/*"].extra_build_opts = "no-asm"
             self.options["libheif/*"].with_dav1d = False
             self.options["ffmpeg/*"].with_asm = False
             self.options["ffmpeg/*"].with_libdav1d = False
