@@ -1,4 +1,6 @@
 #include <cstring>
+#include <memory>
+#include "Core/Network/CurlShare.h"
 
 #include <curl/curl.h>
 #include <gtest/gtest.h>
@@ -37,3 +39,42 @@ TEST_F(CurlTest, CurlTest) {
     //EXPECT_NE(data->features & CURL_VERSION_HTTP2, 0);
 }
 
+
+TEST(CurlShareTest, MergeOverlappingRequests) {
+    CurlShare share;
+    using Handle = std::unique_ptr<CURL, decltype(&curl_easy_cleanup)>;
+    Handle first(curl_easy_init(), curl_easy_cleanup);
+    Handle second(curl_easy_init(), curl_easy_cleanup);
+    ASSERT_TRUE(first && second);
+    constexpr auto ORIGINAL = "example.org\tFALSE\t/\tFALSE\t0\tsid\told";
+    constexpr auto UPDATED = "#HttpOnly_example.org\tFALSE\t/\tFALSE\t0\tsid\tnew";
+    constexpr auto OTHER = "example.org\tFALSE\t/files\tFALSE\t0\tsid\tother";
+
+    ASSERT_EQ(CURLE_OK, curl_easy_setopt(first.get(), CURLOPT_COOKIELIST, ORIGINAL));
+    ASSERT_EQ(CURLE_OK, share.saveCookies(first.get(), { }));
+    CurlShare::CookieSnapshot a, b;
+    ASSERT_EQ(CURLE_OK, share.loadCookies(first.get(), a));
+    ASSERT_EQ(CURLE_OK, share.loadCookies(second.get(), b));
+    ASSERT_EQ(1u, b.size());
+    EXPECT_EQ(ORIGINAL, b.begin()->second);
+
+    ASSERT_EQ(CURLE_OK, curl_easy_setopt(first.get(), CURLOPT_COOKIELIST, UPDATED));
+    ASSERT_EQ(CURLE_OK, curl_easy_setopt(second.get(), CURLOPT_COOKIELIST, OTHER));
+    ASSERT_EQ(CURLE_OK, share.saveCookies(first.get(), a));
+    ASSERT_EQ(CURLE_OK, share.saveCookies(second.get(), b));
+    ASSERT_EQ(CURLE_OK, share.loadCookies(first.get(), a));
+    ASSERT_EQ(CURLE_OK, share.loadCookies(second.get(), b));
+    ASSERT_EQ(2u, a.size());
+    EXPECT_EQ(UPDATED, a.at({ "example.org", "/", "sid" }));
+    EXPECT_EQ(OTHER, a.at({ "example.org", "/files", "sid" }));
+
+    ASSERT_EQ(CURLE_OK, curl_easy_setopt(first.get(), CURLOPT_COOKIELIST, "ALL"));
+    ASSERT_EQ(CURLE_OK, share.saveCookies(first.get(), a));
+    ASSERT_EQ(CURLE_OK, share.saveCookies(second.get(), b));
+    ASSERT_EQ(CURLE_OK, share.loadCookies(second.get(), b));
+    EXPECT_TRUE(b.empty());
+    curl_slist* list = nullptr;
+    ASSERT_EQ(CURLE_OK, curl_easy_getinfo(second.get(), CURLINFO_COOKIELIST, &list));
+    EXPECT_EQ(nullptr, list);
+    curl_slist_free_all(list);
+}

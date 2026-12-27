@@ -161,20 +161,19 @@ void DefaultProxyProvider::closeWinHttpSession() {
 
 std::string DefaultProxyProvider::extractProxyForUrlFromList(const std::string& proxyList, const std::string& url) {
     uriparser::Uri uri(url);
-    std::string uriProtocol = uri.scheme();
+    std::string uriProtocol = IuStringUtils::ToLower(uri.scheme());
     if (uriProtocol.empty()) {
         uriProtocol = "http";
     }
     std::vector<std::string> tokens;
-    IuStringUtils::Split(proxyList, "; ", tokens, 10);
+    IuStringUtils::Split(proxyList, "; ", tokens);
     std::map<std::string, std::string> proxies;
     std::string defaultProxy;
     for (const auto& token : tokens) {
         std::string tokenTrimmed = IuStringUtils::Trim(token);
         if (!tokenTrimmed.empty()) {
             auto it = tokenTrimmed.find('=');
-            if (it == std::string::npos) {
-                proxies["http"] = tokenTrimmed;
+            if (it == std::string::npos || it > tokenTrimmed.find("://")) {
                 defaultProxy = tokenTrimmed;
             } else {
                 std::string protocol = IuStringUtils::ToLower(tokenTrimmed.substr(0, it));
@@ -182,19 +181,20 @@ std::string DefaultProxyProvider::extractProxyForUrlFromList(const std::string& 
             }
         }
     }
-    auto it2 = proxies.find(uriProtocol);
-    std::string proxy;
-    if (it2 != proxies.end()) {
-        proxy = it2->first + "://" + it2->second;
-    } else {
-        auto it3 = proxies.find("socks");
-        if (it3 != proxies.end()) {
-            proxy = "socks4://" + it3->second;
-        } else {
-            proxy = defaultProxy;
+    // The mapping key selects the destination protocol, not the proxy transport.
+    auto proxyAddress = [](const std::string& address, const char* prefix) {
+        if (address.empty() || address.find("://") != std::string::npos) {
+            return address;
         }
+        return prefix + address;
+    };
+    if (auto it = proxies.find(uriProtocol); it != proxies.end()) {
+        return proxyAddress(it->second, "http://");
     }
-    return proxy;
+    if (auto it = proxies.find("socks"); it != proxies.end()) {
+        return proxyAddress(it->second, "socks4://");
+    }
+    return proxyAddress(defaultProxy, "http://");
 }
 
 bool DefaultProxyProvider::obtainProxyConfig() {

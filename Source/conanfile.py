@@ -63,7 +63,7 @@ class ImageUploaderRecipe(ConanFile):
 
     def requirements(self):
         self.requires("boost/1.91.0")
-        self.requires("libcurl/8.10.1") # cookie sharing between threads is causing crash in newer versions
+        self.requires("libcurl/8.24.0")
         self.requires("libssh2/1.11.1", force=True)
         self.requires("pcre/8.45")
         self.requires("uriparser/1.0.2")

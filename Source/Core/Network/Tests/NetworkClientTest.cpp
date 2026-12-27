@@ -8,6 +8,31 @@
 #include "Core/Network/NetworkClient.h"
 #include "Tests/TestHelpers.h"
 
+#ifdef _WIN32
+#include "Core/DefaultProxyProvider.h"
+
+class SystemProxyTest : public DefaultProxyProvider {
+public:
+    using DefaultProxyProvider::extractProxyForUrlFromList;
+};
+
+TEST(DefaultProxyProviderTest, PreserveProxyScheme) {
+    constexpr auto PROXY = "http://127.0.0.1:2080";
+    EXPECT_EQ(PROXY, SystemProxyTest::extractProxyForUrlFromList(PROXY, "http://example.org/image.jpg"));
+    EXPECT_EQ(PROXY, SystemProxyTest::extractProxyForUrlFromList(PROXY, "https://example.org"));
+    EXPECT_EQ(PROXY, SystemProxyTest::extractProxyForUrlFromList("127.0.0.1:2080", "http://example.org"));
+}
+
+TEST(DefaultProxyProviderTest, SelectProxyByDestination) {
+    constexpr auto LIST = "http=http://one:80;https=two:8080;socks=three:1080";
+    EXPECT_EQ("http://one:80", SystemProxyTest::extractProxyForUrlFromList(LIST, "http://example.org"));
+    EXPECT_EQ("http://two:8080", SystemProxyTest::extractProxyForUrlFromList(LIST, "https://example.org"));
+    EXPECT_EQ("socks4://three:1080", SystemProxyTest::extractProxyForUrlFromList(LIST, "ftp://example.org"));
+    EXPECT_EQ("socks5://three:1080",
+              SystemProxyTest::extractProxyForUrlFromList("socks=socks5://three:1080", "https://example.org"));
+}
+#endif
+
 constexpr int SERVER_PORT = 5000;
 
 class NetworkClientTest : public ::testing::Test {

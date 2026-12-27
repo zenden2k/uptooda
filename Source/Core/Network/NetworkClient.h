@@ -291,6 +291,7 @@ class NetworkClient: public INetworkClient
         static int set_sockopts(void * clientp, curl_socket_t sockfd, curlsocktype purpose);
         static int debug_callback(CURL* handle, curl_infotype type, char* data, size_t size, void* clientp);
         bool private_apply_method();
+        CURLcode performRequest();
         void private_parse_headers();
         void private_cleanup_before();
         bool private_on_finish_request();

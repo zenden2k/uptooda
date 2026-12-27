@@ -555,9 +555,26 @@ bool NetworkClient::doUploadMultipartData()
     curl_easy_setopt(curl_handle, CURLOPT_MIMEPOST, mime);
 
     m_currentActionType = ActionType::atUpload;
-    curl_result = curl_easy_perform(curl_handle);
+    curl_result = performRequest();
     curl_mime_free(mime);
     return private_on_finish_request();
+}
+
+CURLcode NetworkClient::performRequest() {
+    auto* share = curlShare_;
+    if (!share) {
+        return curl_easy_perform(curl_handle);
+    }
+
+    CurlShare::CookieSnapshot before;
+    auto result = share->loadCookies(curl_handle, before);
+    if (result != CURLE_OK) {
+        return result;
+    }
+
+    result = curl_easy_perform(curl_handle);
+    auto cookieResult = share->saveCookies(curl_handle, before);
+    return result == CURLE_OK ? cookieResult : result;
 }
 
 bool NetworkClient::private_on_finish_request()
@@ -603,7 +620,7 @@ bool NetworkClient::doGet(const std::string &url)
     if(!private_apply_method())
         curl_easy_setopt(curl_handle, CURLOPT_HTTPGET, 1);
     m_currentActionType = ActionType::atGet;
-    curl_result = curl_easy_perform(curl_handle);
+    curl_result = performRequest();
     return private_on_finish_request();
 }
 
@@ -634,7 +651,7 @@ bool NetworkClient::doPost(const std::string& data)
     }
 
     m_currentActionType = ActionType::atPost;
-    curl_result = curl_easy_perform(curl_handle);
+    curl_result = performRequest();
     return private_on_finish_request();
 }
 
@@ -989,7 +1006,7 @@ bool NetworkClient::doUpload(const std::string& fileName, const std::string &dat
 
     curl_easy_setopt(curl_handle, CURLOPT_INFILESIZE_LARGE, static_cast<curl_off_t>(m_currentUploadDataSize));
 
-    curl_result = curl_easy_perform(curl_handle);
+    curl_result = performRequest();
     if(m_uploadingFile)
          fclose(m_uploadingFile);
     bool res = private_on_finish_request();
