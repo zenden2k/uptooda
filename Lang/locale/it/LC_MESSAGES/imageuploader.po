@@ -2310,6 +2310,10 @@ msgstr "Controllo MD5 fallito per il pacchetto di aggiornamento %1%"
 msgid "MIME type"
 msgstr "Tipo MIME"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "La lente di ingrandimento segue il cursore"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3305,6 +3309,10 @@ msgstr "Apri in visualizzatore predefinito"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Mostra log per questo file"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Mostra lente di ingrandimento"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

@@ -2278,6 +2278,10 @@ msgstr "アップデートパッケージ %1% の MD5 検証に失敗しまし�
 msgid "MIME type"
 msgstr "MIMEタイプ"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "拡大鏡をカーソルに追従させる"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3268,6 +3272,10 @@ msgstr "デフォルトの閲覧ツールで開く"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "このファイルのログを表示"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "拡大鏡を表示"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

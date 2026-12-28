@@ -451,8 +451,10 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
     textParamsWindow_.Create(m_hWnd);
 
     allowAltTab_ = editorSettings.AllowAltTab;
-    m_view.setCanvas(canvas_.get());
+    m_view.setCanvas(canvas_.get(), magnifier_);
     createToolbars();
+    if (editorSettings.ShowMagnifier)
+        magnifier_.create(m_hWnd, editorSettings.MagnifierFollowsCursor);
     RECT horToolbarRect;
     RECT vertToolbarRect;
     horizontalToolbar_.GetClientRect(&horToolbarRect);
@@ -523,6 +525,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
     // displayMode_ = wdmWindowed;
     ShowWindow(SW_SHOW);
     SetForegroundWindow(m_hWnd);
+    positionMagnifier();
     // BringWindowToTop();
     // m_view.Invalidate(false);
 
@@ -615,6 +618,29 @@ void ImageEditorWindow::layoutView() {
     m_view.SetWindowPos(nullptr, rc, SWP_NOZORDER | SWP_NOACTIVATE);
     if (optionsPanel_)
         optionsPanel_->reposition();
+    positionMagnifier();
+}
+
+LRESULT ImageEditorWindow::onMove(UINT, WPARAM, LPARAM, BOOL& handled) {
+    handled = FALSE;
+    positionMagnifier();
+    return 0;
+}
+
+void ImageEditorWindow::positionMagnifier() {
+    if (!magnifier_.IsWindow() || !IsWindowVisible() || !m_view.IsWindow() || !horizontalToolbar_.IsWindow()
+        || !verticalToolbar_.IsWindow())
+        return;
+
+    CRect view, horizontal(0, 0, 0, 0), vertical(0, 0, 0, 0);
+    m_view.GetClientRect(view);
+    m_view.ClientToScreen(view);
+    if (horizontalToolbar_.IsWindowVisible())
+        horizontalToolbar_.GetWindowRect(horizontal);
+    if (verticalToolbar_.IsWindowVisible())
+        verticalToolbar_.GetWindowRect(vertical);
+    const CRect options = optionsPanel_ ? optionsPanel_->visibleBounds() : CRect(0, 0, 0, 0);
+    magnifier_.place(view, horizontal, vertical, options, displayMode_ == wdmWindowed);
 }
 
 LRESULT ImageEditorWindow::onOptionsAction(UINT, WPARAM action, LPARAM, BOOL&) {
@@ -622,13 +648,15 @@ LRESULT ImageEditorWindow::onOptionsAction(UINT, WPARAM action, LPARAM, BOOL&) {
         optionsPanel_->performAction(static_cast<OptionsAction>(action));
         verticalToolbar_.setOptionsAction(optionsPanel_->visibilityAction());
         m_view.SetFocus();
+        positionMagnifier();
     }
     return 0;
 }
 
-LRESULT ImageEditorWindow::onToolbarMoved(UINT, WPARAM, LPARAM, BOOL&) {
-    if (optionsPanel_)
+LRESULT ImageEditorWindow::onToolbarMoved(UINT, WPARAM source, LPARAM, BOOL&) {
+    if (optionsPanel_ && (!source || reinterpret_cast<HWND>(source) == verticalToolbar_.m_hWnd))
         optionsPanel_->reposition();
+    positionMagnifier();
     return 0;
 }
 
@@ -1267,6 +1295,7 @@ void ImageEditorWindow::OnCropFinished(int x, int y, int w, int h) {
         && (!horizontalToolbar_.IsWindowVisible() || !verticalToolbar_.IsWindowVisible())) {
         verticalToolbar_.ShowWindow(SW_SHOW);
         horizontalToolbar_.ShowWindow(SW_SHOW);
+        positionMagnifier();
     }
 }
 
@@ -1331,6 +1360,7 @@ void ImageEditorWindow::refreshOptions(bool drawingFinished) {
         textParamsWindow_.setTextAlignment(static_cast<WORD>(options.get<int>(OptionId::ALIGNMENT)));
     }
     optionsPanel_->refresh(drawingFinished);
+    positionMagnifier();
     verticalToolbar_.setOptionsAction(optionsPanel_->visibilityAction());
 }
 
@@ -1738,6 +1768,8 @@ LRESULT ImageEditorWindow::OnUnselectAll(WORD wNotifyCode, WORD wID, HWND hWndCt
 }
 
 void ImageEditorWindow::enableToolbarsIfNecessary(bool enable) {
+    if (magnifier_.IsWindow())
+        magnifier_.EnableWindow(enable);
     if (optionsPanel_)
         optionsPanel_->enable(enable);
     if (displayMode_ == wdmFullscreen) {
@@ -1799,6 +1831,17 @@ void ImageEditorWindow::repositionToolbar(Toolbar& toolbar, const CRect& otherTo
     toolbar.GetClientRect(toolbarRc);
     toolbar.ClientToScreen(toolbarRc);
 
+    if (magnifier_.IsWindow() && !settings_.ImageEditorSettings.MagnifierFollowsCursor) {
+        // Leave room outside the initial L-shaped toolbar layout when the monitor permits it.
+        const int space = magnifier_.diameter() + 2 * kToolbarOffset;
+        CPoint corner(0, 0);
+        ClientToScreen(&corner);
+        if (toolbar.orientation() == Toolbar::orHorizontal && space + toolbarRc.Width() <= workArea.Width())
+            toolbarRc.MoveToX(corner.x + space);
+        if (toolbar.orientation() == Toolbar::orVertical && space + toolbarRc.Height() <= workArea.Height())
+            toolbarRc.MoveToY(corner.y + space);
+    }
+
     bool needRepos = false;
 
     if (enumerator.enumDisplayMonitors(nullptr, nullptr)) {
@@ -1821,8 +1864,9 @@ void ImageEditorWindow::repositionToolbar(Toolbar& toolbar, const CRect& otherTo
         } else {
             newPos = CPoint(workArea.left, workArea.top + otherToolbarRect.Height() + kCanvasMargin);
         }
-        toolbar.SetWindowPos(nullptr, newPos.x, newPos.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER);
+        toolbarRc.MoveToXY(newPos);
     }
+    toolbar.SetWindowPos(nullptr, toolbarRc.left, toolbarRc.top, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
 }
 
 void ImageEditorWindow::showMoreActionsDropdownMenu(Toolbar::Item* item) {

@@ -25,9 +25,11 @@
 
 namespace ImageEditor {
 
-TextTool::TextTool(Canvas* canvas, ElementType elementType) : MoveAndResizeTool(canvas, elementType) { }
+TextTool::TextTool(Canvas* canvas, ElementType elementType) : MoveAndResizeTool(canvas, elementType) {
+}
 
 void TextTool::beginDraw(int x, int y) {
+    isMoving_ = false;
     allowCreatingElements_ = true;
     auto* textEl = dynamic_cast<TextElement*>(currentElement_);
     if (textEl && textEl->getInputBox() && textEl->getInputBox()->isVisible()) {
@@ -40,7 +42,9 @@ void TextTool::beginDraw(int x, int y) {
     }
 }
 
-void TextTool::continueDraw(int x, int y, DWORD flags) { MoveAndResizeTool::continueDraw(x, y, flags); }
+void TextTool::continueDraw(int x, int y, DWORD flags) {
+    MoveAndResizeTool::continueDraw(x, y, flags);
+}
 
 void TextTool::endDraw(int x, int y) {
     if (!currentElement_) {
@@ -73,31 +77,26 @@ void TextTool::endDraw(int x, int y) {
     canvas_->updateView(textElement->getPaintBoundingRect());
 }
 
-void TextTool::render(Painter* gr) { }
+void TextTool::render(Painter* gr) {
+}
 
 CursorType TextTool::getCursor(int x, int y) {
-    CursorType ct = MoveAndResizeTool::getCursor(x, y);
+    if (canvas_->isDrawing() && elementJustCreated_) {
+        return CursorType::ctCross;
+    }
+
     auto* textElement = dynamic_cast<TextElement*>(canvas_->getElementAtPosition(x, y));
-
-    auto inputBox = textElement ? textElement->getInputBox() : nullptr;
-    const Gdiplus::Rect inputRect = textElement ? textElement->getInputBoxRect() : Gdiplus::Rect();
-    const bool inputBoxUnderCursor = textElement && inputBox && inputBox->isVisible() && textElement->isSelected() && x >= inputRect.X
-        && x < inputRect.GetRight() && y >= inputRect.Y && y < inputRect.GetBottom();
-
-    if (inputBoxUnderCursor) {
+    auto* inputBox = textElement ? textElement->getInputBox() : nullptr;
+    if (inputBox && inputBox->isVisible() && textElement->isSelected()
+        && textElement->getInputBoxRect().Contains(x, y)) {
         return CursorType::ctEdit;
     }
 
-    if (!textElement && elementType_ == ElementType::etSpeechBalloon) {
-        ct = CursorType::ctCross;
+    const auto grip = checkElementsBoundaries();
+    if (grip.bt != BoundaryType::btNone) {
+        return MovableElement::GetCursorForBoundary(grip.bt);
     }
-
-    /*if ((ct == CursorType::ctDefault
-         || (ct == CursorType::ctMove && canvas_->getElementAtPosition(x, y) != currentElement_))
-        && (!inputBox || !inputBox->isVisible())) {
-        ct =  CursorType::ctEdit;
-    }*/
-    return ct;
+    return textElement ? CursorType::ctMove : CursorType::ctCross;
 }
 
 }

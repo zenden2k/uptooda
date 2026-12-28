@@ -38,6 +38,8 @@ struct ImageEditorSettingsStruct {
     float BlurRadius;
     LOGFONT Font;
     bool AllowAltTab;
+    bool ShowMagnifier = true;
+    bool MagnifierFollowsCursor = false;
     bool AllowEditingInFullscreen;
     bool FillTextBackground = false;
     bool InvertSelection = false;

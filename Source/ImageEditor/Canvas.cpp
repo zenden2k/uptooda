@@ -290,17 +290,12 @@ void Canvas::render(HDC dc, const RECT& paintRect, POINT scrollOffset) {
         return;
     }
 
-    if (canvasChanged_ || fullRender_) {
-        renderInBuffer(updatedRect_);
-    }
-
+    previewBitmap();
     if (!blitBitmap(dc, visibleRect, scrollOffset)) {
         return;
     }
-    if (zoomFactor_ == 1) {
-        return;
-    }
 
+    // Keep grips and crop shading out of the image sampled by the magnifier and color picker.
     Graphics graphics(dc);
     graphics.SetPageUnit(UnitPixel);
     graphics.SetClip(Rect(visibleRect.left, visibleRect.top, visibleRect.right - visibleRect.left,
@@ -525,7 +520,9 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
         unselectAllElements();
     }
 
-    // showOverlay(toolType == dtCrop );
+    if (previousDrawingTool_ == DrawingToolType::dtCrop && !hasElementOfType(ElementType::etCrop)) {
+        showOverlay(false);
+    }
 
     delete currentDrawingTool_;
     currentDrawingTool_ = nullptr;
@@ -847,16 +844,11 @@ void Canvas::setCursor(CursorType cursorType) {
     currentCursor_ = cursorType;
 }
 
-void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport, bool includeOverlays) {
+void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
     using namespace Gdiplus;
     if (buffer_.use_count() > 1) {
         // An exported bitmap can outlive the next preview repaint.
         createDoubleBuffer();
-    }
-    const bool overlaysInBuffer = !forExport && includeOverlays && zoomFactor_ == 1;
-    if (overlaysInBuffer && hasBlurRectangles()) {
-        // Blur and pixelation sample neighboring pixels from the same buffer.
-        fullRender_ = true;
     }
     if (fullRender_) {
         rc = Rect(0, 0, getWidth(), getHeigth());
@@ -958,11 +950,6 @@ void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport, bool includeOverla
         element->render(bufferedGr_.get());
     }
 
-    if (overlaysInBuffer) {
-        bufferedGr_->SetClip(rc);
-        renderOverlays(bufferedGr_.get());
-    }
-
     canvasChanged_ = false;
     fullRender_ = forExport;
     updatedRect_ = Rect();
@@ -995,9 +982,6 @@ void Canvas::setZoomFactor(float zoomFactor, POINT anchor, POINT scrollOffset) {
     }
 
     const SIZE oldSize = getZoomedSize();
-    if (zoomFactor_ == 1 || zoomFactor == 1) {
-        fullRender_ = true;
-    }
     zoomFactor_ = zoomFactor;
     const SIZE newSize = getZoomedSize();
     const auto getNewOffset = [](LONG anchor, LONG offset, LONG oldExtent, LONG newExtent, int imageExtent) {
@@ -1030,6 +1014,12 @@ Gdiplus::Bitmap* Canvas::getBufferBitmap() const {
     return buffer_.get();
 }
 
+Gdiplus::Bitmap& Canvas::previewBitmap() {
+    if (canvasChanged_ || fullRender_)
+        renderInBuffer(updatedRect_);
+    return *buffer_;
+}
+
 void Canvas::addUndoHistoryItem(std::unique_ptr<UndoHistoryItem> item) {
     undoHistory_.push(std::move(item));
     setDocumentModified(true);
@@ -1041,11 +1031,7 @@ bool Canvas::sampleImageColor(POINT imagePoint, Gdiplus::Color& color) {
         return false;
     }
 
-    fullRender_ = true;
-    renderInBuffer(Gdiplus::Rect(0, 0, canvasWidth_, canvasHeight_), false, false);
-    // At 100%, grips and guides are cached in the same buffer as the image.
-    fullRender_ = zoomFactor_ == 1;
-    return buffer_->GetPixel(imagePoint.x, imagePoint.y, &color) == Gdiplus::Ok;
+    return previewBitmap().GetPixel(imagePoint.x, imagePoint.y, &color) == Gdiplus::Ok;
 }
 
 std::shared_ptr<Gdiplus::Bitmap> Canvas::getBitmapForExport() {

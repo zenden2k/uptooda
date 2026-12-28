@@ -113,6 +113,7 @@ public:
     void getElementsByType(ElementType elementType, std::vector<MovableElement*>& out) const;
     void zoomBySteps(int steps, POINT anchor, POINT scrollOffset);
     Gdiplus::Bitmap* getBufferBitmap() const;
+    Gdiplus::Bitmap& previewBitmap();
     void addUndoHistoryItem(std::unique_ptr<UndoHistoryItem> item);
     bool sampleImageColor(POINT imagePoint, Gdiplus::Color& color);
     std::shared_ptr<Gdiplus::Bitmap> getBitmapForExport();
@@ -195,7 +196,7 @@ private:
     void setZoomFactor(float zoomFactor, POINT anchor, POINT scrollOffset);
     void createDoubleBuffer();
     void setCursor(CursorType cursor);
-    void renderInBuffer(Gdiplus::Rect rc, bool forExport = false, bool includeOverlays = true);
+    void renderInBuffer(Gdiplus::Rect rc, bool forExport = false);
     bool blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) const;
     void renderOverlays(Painter* graphics);
     void recalcStepNumbers();

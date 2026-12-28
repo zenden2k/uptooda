@@ -2311,6 +2311,10 @@ msgstr "Pogrešan MD5 za paket ažuriranja %1%"
 msgid "MIME type"
 msgstr "Tip datoteke"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Povećalo prati pokazivač"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3301,6 +3305,10 @@ msgstr "Prikaži u zadnjem pregledniku"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Prikaži log za ovaj fajl"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Prikaži povećalo"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

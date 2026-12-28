@@ -83,6 +83,11 @@ void SpeechBalloon::render(Painter* gr) {
     }
 
     drawDashedRectangle_ = isSelected() || firstEdit_;
+    if (firstEdit_ && !isSelected()) {
+        // Only the dashed overlay is visible while the initial bounds are being drawn.
+        return;
+    }
+
     const int borderWidth = getBorderWidth();
     const int borderInset = GetStrokeInset(borderWidth);
     const Geometry geometry = getGeometry(borderInset);

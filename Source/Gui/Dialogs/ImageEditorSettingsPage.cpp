@@ -29,12 +29,23 @@ LRESULT CImageEditorSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM 
     TRC(IDC_ALLOWALTTABINIMAGEEDITOR, "Allow Alt+Tab in the full-screen editor");
     TRC(IDC_ALLOWFULLSCREENEDITORCHECK, "Allow opening existing images in full-screen mode");
     TRC(IDC_CLOSEIMAGEEDITORONCOPY, "Close the window after completing screenshot actions");
+    TRC(IDC_SHOWMAGNIFIER, "Show magnifier");
+    TRC(IDC_MAGNIFIERFOLLOWCURSOR, "Magnifier follows the cursor");
 
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWALTTABINIMAGEEDITOR, settings->ImageEditorSettings.AllowAltTab);
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWFULLSCREENEDITORCHECK, settings->ImageEditorSettings.AllowEditingInFullscreen);
-    GuiTools::SetCheck(m_hWnd, IDC_CLOSEIMAGEEDITORONCOPY, settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen);
+    GuiTools::SetCheck(m_hWnd, IDC_CLOSEIMAGEEDITORONCOPY,
+                       settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen);
+    GuiTools::SetCheck(m_hWnd, IDC_SHOWMAGNIFIER, settings->ImageEditorSettings.ShowMagnifier);
 
+    GuiTools::SetCheck(m_hWnd, IDC_MAGNIFIERFOLLOWCURSOR, settings->ImageEditorSettings.MagnifierFollowsCursor);
+    GetDlgItem(IDC_MAGNIFIERFOLLOWCURSOR).EnableWindow(settings->ImageEditorSettings.ShowMagnifier);
     return 1; // Let the system set the focus
+}
+
+LRESULT CImageEditorSettingsPage::onShowMagnifier(WORD, WORD, HWND, BOOL&) {
+    GetDlgItem(IDC_MAGNIFIERFOLLOWCURSOR).EnableWindow(GuiTools::GetCheck(m_hWnd, IDC_SHOWMAGNIFIER));
+    return 0;
 }
 
 bool CImageEditorSettingsPage::apply() {
@@ -42,8 +53,10 @@ bool CImageEditorSettingsPage::apply() {
 
     settings->ImageEditorSettings.AllowAltTab = GuiTools::GetCheck(m_hWnd, IDC_ALLOWALTTABINIMAGEEDITOR);
     settings->ImageEditorSettings.AllowEditingInFullscreen = GuiTools::GetCheck(m_hWnd, IDC_ALLOWFULLSCREENEDITORCHECK);
-    settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen = GuiTools::GetCheck(m_hWnd, IDC_CLOSEIMAGEEDITORONCOPY);
+    settings->ImageEditorSettings.CloseWindowAfterActionInFullScreen
+        = GuiTools::GetCheck(m_hWnd, IDC_CLOSEIMAGEEDITORONCOPY);
+    settings->ImageEditorSettings.ShowMagnifier = GuiTools::GetCheck(m_hWnd, IDC_SHOWMAGNIFIER);
+    settings->ImageEditorSettings.MagnifierFollowsCursor = GuiTools::GetCheck(m_hWnd, IDC_MAGNIFIERFOLLOWCURSOR);
 
     return true;
 }
-

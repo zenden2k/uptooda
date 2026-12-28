@@ -2319,6 +2319,10 @@ msgstr "Помилка перевірки MD5 пакету оновлення %1
 msgid "MIME type"
 msgstr "MIME-тип"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Лупа слідує за курсором"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3313,6 +3317,10 @@ msgstr "Показати в типовій програмі перегляду"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Показати журнал для цього файлу"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Показувати лупу"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

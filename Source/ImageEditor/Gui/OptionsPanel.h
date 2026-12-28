@@ -25,6 +25,7 @@ public:
         obscured_ = false;
     }
     void reposition();
+    CRect visibleBounds() const;
     void performAction(OptionsAction action);
     OptionsPanelMode preferredMode() const {
         if (!hidden_)

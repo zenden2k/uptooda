@@ -2327,6 +2327,10 @@ msgstr "MD5 التحقق من حزمة التحديث فشل %1%"
 msgid "MIME type"
 msgstr "نوع الملف"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "تتبع العدسة المكبرة مؤشر الماوس"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3319,6 +3323,10 @@ msgstr "اظهار الافتراضي في العارض"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "عرض السجل لهذا الملف"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "إظهار العدسة المكبرة"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

@@ -2321,6 +2321,10 @@ msgstr "Échec de la vérification MD5 du package de mise à jour %1%"
 msgid "MIME type"
 msgstr "Type MIME"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "La loupe suit le curseur"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3318,6 +3322,10 @@ msgstr "Afficher dans la visionneuse par défaut"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Afficher le journal de ce fichier"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Afficher la loupe"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

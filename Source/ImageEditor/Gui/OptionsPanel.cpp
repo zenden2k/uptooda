@@ -596,6 +596,7 @@ public:
     MESSAGE_HANDLER(WM_DRAWITEM, onDrawItem)
     MESSAGE_HANDLER(WM_CLOSE, onClose)
     MESSAGE_HANDLER(WM_DPICHANGED, onDpiChanged)
+    MESSAGE_HANDLER(WM_EXITSIZEMOVE, onMoveFinished)
     END_MSG_MAP()
 
     OptionsHost(HWND editor, bool child, bool palette) : editor_(editor), floating_(palette) {
@@ -703,6 +704,10 @@ private:
     LRESULT onClose(UINT, WPARAM, LPARAM, BOOL&) {
         if (IsWindowVisible() && floating_)
             hideButton_.invoke(editor_);
+        return 0;
+    }
+    LRESULT onMoveFinished(UINT, WPARAM, LPARAM, BOOL&) {
+        ::PostMessage(editor_, MTBM_TOOLBAR_MOVED, reinterpret_cast<WPARAM>(m_hWnd), 0);
         return 0;
     }
     LRESULT onDpiChanged(UINT, WPARAM, LPARAM lParam, BOOL&) {
@@ -849,6 +854,13 @@ CRect OptionsPanel::visibleDrawingRect() const {
     visible.IntersectRect(visible, view);
     ::MapWindowPoints(view_, nullptr, reinterpret_cast<POINT*>(&visible), 2);
     return visible;
+}
+
+CRect OptionsPanel::visibleBounds() const {
+    CRect bounds(0, 0, 0, 0);
+    if (active_ && host().IsWindowVisible())
+        host().GetWindowRect(bounds);
+    return bounds;
 }
 
 void OptionsPanel::reposition() {

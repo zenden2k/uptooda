@@ -32,13 +32,15 @@ class CImageEditorSettingsPage :    public CDialogImpl<CImageEditorSettingsPage>
 
     protected:
         BEGIN_MSG_MAP(CImageEditorSettingsPage)
-            MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
+        MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
+        COMMAND_ID_HANDLER(IDC_SHOWMAGNIFIER, onShowMagnifier)
         END_MSG_MAP()
         // Handler prototypes:
         //  LRESULT MessageHandler(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
         //  LRESULT CommandHandler(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
         //  LRESULT NotifyHandler(int idCtrl, LPNMHDR pnmh, BOOL& bHandled);
         LRESULT OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
+        LRESULT onShowMagnifier(WORD, WORD, HWND, BOOL&);
         bool apply() override;
 };
 

@@ -2308,6 +2308,10 @@ msgstr "Провера MD5 није успела за ажурирање пак�
 msgid "MIME type"
 msgstr "Медијски тип"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Лупа прати курсор"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3300,6 +3304,10 @@ msgstr "Пrikaзати у подразумеваном прегледнику"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Пrikaзати дневник за ову датотеку"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Прикажи лупу"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

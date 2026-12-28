@@ -2282,6 +2282,10 @@ msgstr "업데이트 패키지의 MD5 검사 실패 %1%"
 msgid "MIME type"
 msgstr "마임 유형"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "돋보기가 커서를 따라 이동"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3272,6 +3276,10 @@ msgstr "기본 뷰어에 표시"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "이 파일에 대한 로그 표시"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "돋보기 표시"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

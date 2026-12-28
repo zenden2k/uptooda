@@ -2300,6 +2300,10 @@ msgstr "بررسی MD5 بسته به‌روزرسانی فایل %1% با شکس
 msgid "MIME type"
 msgstr "نوع میمی"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "ذره‌بین نشانگر ماوس را دنبال کند"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3290,6 +3294,10 @@ msgstr "در نظرگیری در نمایش پیش فرض"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "نمایش لاگ این فایل"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "نمایش ذره‌بین"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

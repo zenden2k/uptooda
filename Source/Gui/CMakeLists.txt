@@ -145,6 +145,7 @@ set(SRC_LIST
         ../ImageEditor/Gui/ColorsDelegate.cpp
         ../ImageEditor/Gui/ImageEditorView.cpp
         ../ImageEditor/Gui/ImageEditorWindow.cpp
+        ../ImageEditor/Gui/MagnifierWindow.cpp
         ../ImageEditor/Gui/InputBoxControl.cpp
         ../ImageEditor/Gui/CustomTrackBarControl.cpp
         ../ImageEditor/Gui/TextParamsWindow.cpp
@@ -323,6 +324,7 @@ set(HEADER_LIST
         ../ImageEditor/Gui/ColorsDelegate.h
         ../ImageEditor/Gui/ImageEditorView.h
         ../ImageEditor/Gui/ImageEditorWindow.h
+        ../ImageEditor/Gui/MagnifierWindow.h
         ../ImageEditor/Gui/InputBoxControl.h
         ../ImageEditor/Gui/CustomTrackBarControl.h
         ../ImageEditor/Gui/TextParamsWindow.h

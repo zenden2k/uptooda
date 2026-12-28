@@ -2307,6 +2307,10 @@ msgstr "Güncelleştirme paketi MD5 kontrolü başarısız oldu %1%"
 msgid "MIME type"
 msgstr "Mime türü"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Büyüteç imleci takip etsin"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3297,6 +3301,10 @@ msgstr "Varsayılan görüntüleyicide aç"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Bu dosyanın logunu göster"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Büyüteci göster"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

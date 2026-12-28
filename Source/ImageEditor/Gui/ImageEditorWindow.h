@@ -13,6 +13,7 @@
 #include "Func/IuCommonFunctions.h"
 #include "ImageEditor/Document.h"
 #include "ImageEditorView.h"
+#include "MagnifierWindow.h"
 #include "TextParamsWindow.h"
 #include "Toolbar.h"
 #include "atlheaders.h"
@@ -161,6 +162,7 @@ public:
     MESSAGE_HANDLER(WM_KEYDOWN, OnKeyDown)
     MESSAGE_HANDLER(WM_KEYUP, OnKeyUp)
     MESSAGE_HANDLER(WM_SIZE, OnSize)
+    MESSAGE_HANDLER(WM_MOVE, onMove)
     // MESSAGE_HANDLER( WM_PAINT, OnPaint )
     // MESSAGE_HANDLER( WM_ACTIVATE, OnActivate )
     MESSAGE_HANDLER(WM_ACTIVATEAPP, OnActivateApp)
@@ -255,6 +257,7 @@ private:
     LRESULT OnPrintImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnSearchByImage(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT onOptionsAction(UINT, WPARAM, LPARAM, BOOL&);
+    LRESULT onMove(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT onToolbarMoved(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT OnEnable(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
     LRESULT OnApplyOperation(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
@@ -276,6 +279,7 @@ private:
     Toolbar verticalToolbar_;
     std::unique_ptr<ImageEditor::Canvas> canvas_;
     std::unique_ptr<OptionsPanel> optionsPanel_;
+    MagnifierWindow magnifier_;
     std::map<int, DrawingToolType> menuItems_;
     std::map<DrawingToolType, SubMenuItem> subMenuItems_;
     std::map<int, int> selectedSubMenuItems_;
@@ -315,6 +319,7 @@ private:
     void OnSelectionChanged();
     void refreshOptions(bool drawingFinished = false);
     void layoutView();
+    void positionMagnifier();
     void updateSearchButton();
     std::shared_ptr<Gdiplus::Bitmap> loadToolbarIcon(int resource, bool resize = false);
     std::shared_ptr<Gdiplus::Bitmap> loadMenuIcon(int resource, bool resize = false);

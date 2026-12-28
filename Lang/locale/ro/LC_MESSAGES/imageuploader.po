@@ -2318,6 +2318,10 @@ msgstr "Verificarea MD5 a pachetului de actualizare a eșuat %1%"
 msgid "MIME type"
 msgstr "Tip MIME"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Lupa urmărește cursorul"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3312,6 +3316,10 @@ msgstr "Afișați în vizualizatorul implicit"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Arata jurnalul pentru acest fișier"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Afișează lupa"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

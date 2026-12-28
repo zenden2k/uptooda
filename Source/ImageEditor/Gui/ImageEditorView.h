@@ -12,6 +12,8 @@
 
 namespace ImageEditor {
 
+class MagnifierWindow;
+
 class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public ImageEditor::Canvas::Callback
 {
     public:
@@ -56,7 +58,7 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
         CHAIN_MSG_MAP(TBase);
         END_MSG_MAP()
 
-        void setCanvas(Canvas* canvas);
+        void setCanvas(Canvas* canvas, MagnifierWindow& magnifier);
         void updateView(Canvas* canvas, Gdiplus::Rect rect, bool fullRender) override;
 
     protected:
@@ -78,6 +80,8 @@ class CImageEditorView : public CScrollWindowImpl<CImageEditorView>, public Imag
 
     private:
         Canvas* canvas_ = nullptr;
+        MagnifierWindow* magnifier_ = nullptr;
+        void updateMagnifier(POINT clientPoint);
         std::map<CursorType, CCursor> cursorCache_;
         std::map<int, CCursor> colorPickerCursorCache_;
         std::map<int, CIcon> brushCursorCache_;

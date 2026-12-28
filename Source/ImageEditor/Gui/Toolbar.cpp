@@ -269,8 +269,7 @@ LRESULT Toolbar::onToggleOptions(WORD, WORD, HWND, BOOL&) {
 
 LRESULT Toolbar::onPositionChanged(UINT, WPARAM, LPARAM, BOOL& handled) {
     handled = FALSE;
-    if (showOptionsToggle_ && toggle_.IsWindow())
-        ::SendMessage(GetParent(), MTBM_TOOLBAR_MOVED, 0, 0);
+    ::SendMessage(GetParent(), MTBM_TOOLBAR_MOVED, reinterpret_cast<WPARAM>(m_hWnd), 0);
     return 0;
 }
 

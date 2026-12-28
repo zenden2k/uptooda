@@ -2309,6 +2309,10 @@ msgstr "MD5 frissítési csomag ellenőrzése sikertelen %1%"
 msgid "MIME type"
 msgstr "Mime-típus"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "A nagyító követi a kurzort"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3301,6 +3305,10 @@ msgstr "Megjelenítés az alapértelmezett nézőkében"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Ez a fájl naplója megjelenítése"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Nagyító megjelenítése"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

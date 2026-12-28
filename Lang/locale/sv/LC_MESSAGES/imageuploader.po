@@ -2305,6 +2305,10 @@ msgstr "MD5-kontroll av uppdateringspaketet misslyckades %1%"
 msgid "MIME type"
 msgstr "MIME-typ"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+msgid "Magnifier follows the cursor"
+msgstr "Förstoringsglaset följer muspekaren"
+
 #: ../Source/Gui/Controls/ServerListView.cpp:34
 #: ../Source/Gui/Dialogs/ServerInformationWindow.cpp:152
 msgid "Max. file size"
@@ -3298,6 +3302,10 @@ msgstr "Visa i standardvisare"
 #: ../Source/Gui/Dialogs/UploadDlg.cpp:271
 msgid "Show log for this file"
 msgstr "Visa logg för filen"
+
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:32
+msgid "Show magnifier"
+msgstr "Visa förstoringsglas"
 
 #: ../Source/ImageEditor/Gui/Toolbar.cpp:235
 msgid "Show options"

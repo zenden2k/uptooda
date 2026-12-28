@@ -3,6 +3,7 @@
 /////////////////////////////////////////////////////////////////////////////
 
 #include "ImageEditorView.h"
+#include "MagnifierWindow.h"
 
 #include "3rdpart/GdiPlusH.h"
 #include "Gui/GuiTools.h"
@@ -71,6 +72,11 @@ LRESULT CImageEditorView::OnPaint(UINT, WPARAM, LPARAM, BOOL&) {
     RECT clientRect;
     GetClientRect(&clientRect);
     paintFrame(dc, paintRect, { clientRect.right, clientRect.bottom });
+    POINT cursor;
+    if (GetCursorPos(&cursor) && (WindowFromPoint(cursor) == m_hWnd || GetCapture() == m_hWnd)) {
+        ScreenToClient(&cursor);
+        updateMagnifier(cursor);
+    }
     return 0;
 }
 
@@ -102,18 +108,6 @@ void CImageEditorView::paintFrame(HDC dc, const RECT& paintRect, SIZE clientSize
 
     POINT scrollOffset;
     GetScrollOffset(scrollOffset);
-    if (canvas_->getZoomFactor() == 1) {
-        // Keep the current image visible until the completed canvas buffer is copied to the window.
-        const int right = std::clamp(canvas_->getWidth() - scrollOffset.x, paintRect.left, paintRect.right);
-        const int bottom = std::clamp(canvas_->getHeigth() - scrollOffset.y, paintRect.top, paintRect.bottom);
-        const RECT rightMargin = { right, paintRect.top, paintRect.right, bottom };
-        const RECT bottomMargin = { paintRect.left, bottom, paintRect.right, paintRect.bottom };
-        ::FillRect(dc, &rightMargin, backgroundBrush_);
-        ::FillRect(dc, &bottomMargin, backgroundBrush_);
-        canvas_->render(dc, paintRect, scrollOffset);
-        return;
-    }
-
     const HBITMAP oldBitmap = ensurePaintBuffer(dc, clientSize) ? paintBufferDc_.SelectBitmap(paintBuffer_) : nullptr;
     HDC target = dc;
     if (oldBitmap) {
@@ -172,7 +166,17 @@ LRESULT CImageEditorView::OnCreate(UINT, WPARAM, LPARAM, BOOL&) {
     return 0;
 }
 
-void CImageEditorView::setCanvas(Canvas* canvas) {
+void CImageEditorView::updateMagnifier(POINT clientPoint) {
+    if (!magnifier_ || !magnifier_->IsWindow() || !canvas_ || !canvas_->currentDocument())
+        return;
+    CRect client;
+    GetClientRect(client);
+    if (client.PtInRect(clientPoint) && canvas_->containsClientPoint(clientPoint))
+        magnifier_->sample(canvas_->previewBitmap(), canvas_->clientToImage(clientPoint));
+}
+
+void CImageEditorView::setCanvas(Canvas* canvas, MagnifierWindow& magnifier) {
+    magnifier_ = &magnifier;
     canvas_ = canvas;
     if (canvas_) {
         canvasSizeChanged();
@@ -196,14 +200,21 @@ LRESULT CImageEditorView::OnMouse(UINT message, WPARAM wParam, LPARAM lParam, BO
     POINT scrollOffset;
     GetScrollOffset(scrollOffset);
     const bool handled = canvas_->handleMouseMessage(message, wParam, clientPoint, scrollOffset);
+    if (magnifier_ && (message == WM_LBUTTONUP || message == WM_CAPTURECHANGED))
+        magnifier_->finishDrawing();
     if (isMiddleClick) {
         bHandled = handled;
         return 0;
     }
 
     if (message == WM_MOUSEMOVE || message == WM_LBUTTONDOWN) {
+        // A pending repaint will sample the completed stroke from the refreshed canvas buffer.
+        if (!GetUpdateRect(nullptr, FALSE))
+            updateMagnifier(clientPoint);
         POINT screenPoint = clientPoint;
         ClientToScreen(&screenPoint);
+        if (magnifier_)
+            magnifier_->trackCursor(screenPoint, canvas_->isDrawing());
         const DWORD now = GetTickCount();
         const DWORD elapsed = now - lastCursorTick_;
         if (message == WM_LBUTTONDOWN) {
@@ -455,11 +466,6 @@ void CImageEditorView::canvasSizeChanged() {
 }
 
 POINT CImageEditorView::canvasZoomChanged(POINT scrollOffset) {
-    if (canvas_->getZoomFactor() == 1 && !paintBuffer_.IsNull()) {
-        paintBuffer_.DeleteObject();
-        paintBufferSize_ = { };
-    }
-
     SetScrollSize(canvas_->getZoomedSize(), TRUE, false);
     SetScrollOffset(scrollOffset);
     GetScrollOffset(scrollOffset);

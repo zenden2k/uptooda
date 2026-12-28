@@ -248,6 +248,10 @@ BEGIN
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,25,246,10
     CONTROL         "#close imageeditor on copy and search",IDC_CLOSEIMAGEEDITORONCOPY,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,39,246,10
+    CONTROL         "#Show magnifier",IDC_SHOWMAGNIFIER,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,53,246,10
+    CONTROL         "#Magnifier follows the cursor",IDC_MAGNIFIERFOLLOWCURSOR,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,67,235,10
 END
 
 IDD_SERVERLISTPOPUP DIALOGEX 0, 0, 473, 245
