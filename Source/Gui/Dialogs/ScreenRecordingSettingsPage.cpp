@@ -1,15 +1,15 @@
 #include "ScreenRecordingSettingsPage.h"
 
 #include "Core/CommonDefs.h"
-#include "WizardDlg.h"
-#include "Gui/GuiTools.h"
-#include "Func/WinUtils.h"
-#include "Gui/Components/NewStyleFolderDialog.h"
 #include "Core/Settings/WtlGuiSettings.h"
-#include "FFmpegSettingsPage.h"
 #include "DXGISettingsPage.h"
-#include "Gui/Helpers/DPIHelper.h"
+#include "FFmpegSettingsPage.h"
+#include "Func/Common.h"
+#include "Gui/Components/NewStyleFolderDialog.h"
 #include "Gui/Constants.h"
+#include "Gui/GuiTools.h"
+#include "Gui/Helpers/DPIHelper.h"
+#include "WizardDlg.h"
 
 CScreenRecordingSettingsPage::CScreenRecordingSettingsPage() {
     settings_ = ServiceLocator::instance()->settings<WtlGuiSettings>();
@@ -144,7 +144,7 @@ LRESULT CScreenRecordingSettingsPage::OnBackendChanged(WORD wNotifyCode, WORD wI
 }
 
 LRESULT CScreenRecordingSettingsPage::OnBnClickedHelpButton(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled) {
-    WinUtils::ShellOpenFileOrUrl(_T("https://svistunov.dev/screen-recording"), m_hWnd);
+    OpenDocumentation(m_hWnd, _T("screen-recording"));
     return 0;
 }
 

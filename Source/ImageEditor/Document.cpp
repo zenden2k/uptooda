@@ -164,7 +164,7 @@ void Document::saveDocumentState(bool full) {
                 }
             }
         }
-        currentImage_->UnlockBits(&bdSrc);
+        srcImage->UnlockBits(&bdSrc);
     }
 
     HistoryItem item;
@@ -276,12 +276,13 @@ Painter* Document::getGraphicsObject() const {
 }
 
 void Document::applyCrop(int cropX, int cropY, int cropWidth, int cropHeight) {
-    saveDocumentState(true);
     auto newBitmap = std::make_shared<Bitmap>(cropWidth, cropHeight);
-    Graphics gr(newBitmap.get());
-    gr.Clear(Color::Transparent);
-    gr.DrawImage(currentImage_.get(), 0, 0, cropX, cropY, cropWidth, cropHeight, UnitPixel);
-    currentImage_ = newBitmap;
+    {
+        Graphics gr(newBitmap.get());
+        gr.Clear(Color::Transparent);
+        gr.DrawImage(currentImage_.get(), 0, 0, cropX, cropY, cropWidth, cropHeight, UnitPixel);
+    }
+    updateBitmap(std::move(newBitmap));
 }
 
 bool Document::isSrcMultiFrame() const {

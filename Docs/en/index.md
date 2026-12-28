@@ -39,7 +39,7 @@ Record your screen to create tutorials or demonstrations. Uptooda offers two rec
 - **Simple recording** works immediately after installation on Windows 8 and later. It records H.264 video and can capture audio from several sources simultaneously.
 - **Advanced recording** uses FFmpeg and supports more video formats and settings. Capturing system audio may require additional audio drivers.
 
-Both methods capture the screen for high-quality video recordings.
+[Learn how to set up screen recording and capture system audio](screen-recording.md).
 
 ### Drag and drop and clipboard support
 

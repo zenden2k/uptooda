@@ -25,7 +25,10 @@ set(SRC_LIST
 )
 if(WIN32)
     list(APPEND SRC_LIST 
+        ../ImageEditor/Document.cpp
+        ../ImageEditor/DrawingElement.cpp
         ../ImageEditor/Options.cpp
+        ../ImageEditor/Tests/DocumentTest.cpp
         ../ImageEditor/Tests/MarkerStrokeTest.cpp
         ../ImageEditor/Tests/OptionsTest.cpp
         ../Func/Tests/CmdLineTest.cpp 

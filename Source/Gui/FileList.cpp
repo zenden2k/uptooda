@@ -5,7 +5,6 @@
 
 #include "Core/Images/ImageLoader.h"
 #include "Core/Utils/CoreUtils.h"
-#include "Func/IuCommonFunctions.h"
 
 std::string FileListItem::getFileName() const {
     return W2U(FileName);
