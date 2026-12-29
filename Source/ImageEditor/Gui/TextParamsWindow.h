@@ -29,7 +29,6 @@
 #include "3rdpart/GdiPlusH.h"
 #include "Gui/Controls/DialogIndirect.h"
 
-class FontEnumerator;
 class TextParamsWindow;
 class CustomEdit : public CWindowImpl<CustomEdit, CEdit, CControlWinTraits> {
 public:
@@ -60,6 +59,7 @@ public:
         TPWM_FONTCHANGED = WM_USER + 123,
         TPWM_TEXTALIGNCHANGED,
         TPWM_TEXTCOLORCHANGED,
+        TPWM_FONTSREADY = WM_APP + 1,
         IDC_BOLD = 1500,
         IDC_ITALIC,
         IDC_UNDERLINE,
@@ -78,6 +78,7 @@ public:
 protected:
     BEGIN_MSG_MAP(CTextParamsWindow)
     MESSAGE_HANDLER(WM_INITDIALOG, OnInitDialog)
+    MESSAGE_HANDLER(TPWM_FONTSREADY, onFontsReady)
     MESSAGE_HANDLER(WM_DESTROY, OnDestroy)
     MESSAGE_HANDLER(WM_CLOSE, OnClose)
     MESSAGE_HANDLER(WM_DPICHANGED, OnDpiChanged)
@@ -109,7 +110,8 @@ protected:
     LRESULT OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/);
 
     CToolBarCtrl textToolbar_;
-    void OnFontEnumerationFinished();
+    LRESULT onFontsReady(UINT, WPARAM, LPARAM, BOOL&);
+    void selectCurrentFont();
     void createToolbar();
     HICON createTextColorIcon(int width, int height) const;
     std::thread fontEnumerationThread_;
@@ -119,7 +121,6 @@ protected:
     CColorButton textColorButton_;
     CFont textColorPickerFont_;
     CustomEdit fontSizeComboboxCustomEdit_;
-    CString fontName_;
     LOGFONT font_ { };
     CImageListManaged toolbarImageList_;
     void NotifyParent(DWORD changeMask);
@@ -127,6 +128,5 @@ protected:
     std::vector<LOGFONT> fonts_;
     WORD textAlignment_ { PFA_LEFT };
     Gdiplus::Color textColor_ { 255, 0, 0, 0 };
-    HDC windowDc_;
     friend class CustomEdit;
 };

@@ -40,6 +40,7 @@ struct ImageEditorSettingsStruct {
     bool AllowAltTab;
     bool ShowMagnifier = true;
     bool MagnifierFollowsCursor = false;
+    bool DisableShadows = false;
     bool AllowEditingInFullscreen;
     bool FillTextBackground = false;
     bool InvertSelection = false;

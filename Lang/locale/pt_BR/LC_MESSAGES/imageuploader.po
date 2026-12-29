@@ -1350,6 +1350,10 @@ msgstr "Diretório para salvar capturas de tela:"
 msgid "Disable localization"
 msgstr "Desabilitar localização"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "Desativar sombras"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "Exibir informações do arquivo de vídeo na imagem resultante"
@@ -2211,6 +2215,10 @@ msgstr "Bibliotecas:"
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "Linha"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "Espessura da borda"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
@@ -3232,6 +3240,10 @@ msgstr "As configurações foram salvas."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "Configurações..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "Sombra"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

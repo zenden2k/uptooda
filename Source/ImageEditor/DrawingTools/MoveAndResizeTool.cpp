@@ -138,6 +138,9 @@ void MoveAndResizeTool::beginDraw( int x, int y ) {
 }
 
 void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
+    if (currentElement_)
+        canvas_->setDraggingElement(true);
+
     if ( currentElement_ && currentElement_->isResizable() && draggedBoundary_.bt!= BoundaryType::btNone ) {
         if (currentElement_->getType() == ElementType::etSpeechBalloon
             && draggedBoundary_.gpt == MovableElement::GripPointType::gptNone) {
@@ -190,6 +193,9 @@ void MoveAndResizeTool::continueDraw( int x, int y, DWORD flags ) {
             return;
         }
 
+        const POINT offset = currentElement_->selectionOffset(draggedBoundary_.bt);
+        x -= offset.x;
+        y -= offset.y;
         POINT* elementBasePoint = 0;
         if ( draggedBoundary_.gpt == MovableElement::GripPointType::gptStartPoint ) {
             elementBasePoint = &currentElement_->startPoint_;

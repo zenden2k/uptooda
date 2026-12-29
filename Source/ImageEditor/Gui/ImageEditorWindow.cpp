@@ -441,7 +441,7 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
                                            WS_CHILD | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN, 0);
 
     const auto& editorSettings = settings_.ImageEditorSettings;
-    canvas_ = std::make_unique<ImageEditor::Canvas>(m_view, *editorSettings.Options);
+    canvas_ = std::make_unique<ImageEditor::Canvas>(m_view, *editorSettings.Options, editorSettings.DisableShadows);
     canvas_->setSize(currentDoc_->getWidth(), currentDoc_->getHeight());
     canvas_->setDocument(currentDoc_.get());
     canvas_->setCropOnExport(displayMode_ == wdmFullscreen);

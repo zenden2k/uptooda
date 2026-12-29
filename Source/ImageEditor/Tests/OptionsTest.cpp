@@ -62,12 +62,21 @@ TEST(EditorOptions, CanvasColorsAreSharedButElementsKeepTheirOwnColors) {
     element.set(PEN_SIZE, 17);
     defaults.remember(element);
     EXPECT_EQ(17, defaults.forTool(dtFilledRectangle).get<int>(PEN_SIZE));
-    for (auto type : { dtMarker, dtPen, dtArrow, dtFilledRectangle, dtSpeechBalloon, dtStepNumber }) {
+    for (auto type : { dtMarker, dtPen, dtArrow, dtFilledRectangle, dtText, dtSpeechBalloon }) {
         EXPECT_EQ(foreground.GetValue(), defaults.forTool(type).get<Gdiplus::Color>(FOREGROUND).GetValue());
     }
     for (auto type : { dtText, dtFilledRectangle, dtSpeechBalloon, dtStepNumber }) {
         EXPECT_EQ(background.GetValue(), defaults.forTool(type).get<Gdiplus::Color>(BACKGROUND).GetValue());
     }
+    const auto& step = defaults.forTool(dtStepNumber);
+    EXPECT_EQ(nullptr, step.find(FOREGROUND));
+    ASSERT_NE(nullptr, step.find(TEXT_COLOR));
+    EXPECT_EQ(settings.TextColor.GetValue(), step.get<Gdiplus::Color>(TEXT_COLOR).GetValue());
+    OptionList number(step);
+    EXPECT_TRUE(number.set(TEXT_COLOR, Gdiplus::Color(32, 64, 96)));
+    defaults.remember(number);
+    EXPECT_EQ(Gdiplus::Color(32, 64, 96).GetValue(), step.get<Gdiplus::Color>(TEXT_COLOR).GetValue());
+    EXPECT_EQ(foreground.GetValue(), defaults.foregroundColor().GetValue());
     EXPECT_EQ(settings.TextColor.GetValue(), defaults.forTool(dtText).get<Gdiplus::Color>(TEXT_COLOR).GetValue());
 }
 
@@ -126,6 +135,38 @@ TEST(EditorOptions, PanelPlacementAvoidsDrawing) {
     EXPECT_EQ(-200, panel.right);
 }
 
+TEST(EditorOptions, ShadowsDefaultToEnabledForMovableAnnotations) {
+    using enum DrawingToolType;
+    OptionCollection options(LegacySettings());
+    for (auto type : { dtLine, dtArrow, dtRectangle, dtFilledRectangle, dtRoundedRectangle, dtFilledRoundedRectangle,
+                       dtEllipse, dtFilledEllipse, dtText, dtSpeechBalloon, dtStepNumber }) {
+        auto& list = options.forTool(type);
+        SCOPED_TRACE(list.name());
+        EXPECT_TRUE(list.get<bool>(OptionId::SHADOW));
+        EXPECT_TRUE(list.set(OptionId::SHADOW, false));
+    }
+    for (auto type :
+         { dtBlur, dtBlurringRectangle, dtPixelateRectangle, dtPen, dtBrush, dtMarker, dtCrop, dtSelection }) {
+        EXPECT_EQ(nullptr, options.forTool(type).find(OptionId::SHADOW));
+    }
+}
+
+TEST(EditorOptions, TextFrameDefaultsAndLimits) {
+    using enum OptionId;
+    OptionCollection options(LegacySettings());
+    auto& text = options.forTool(DrawingToolType::dtText);
+    EXPECT_TRUE(text.get<bool>(FILL));
+    EXPECT_EQ(2, text.get<int>(PEN_SIZE));
+    EXPECT_EQ(8, text.get<int>(ROUNDING));
+    for (auto id : { PEN_SIZE, ROUNDING }) {
+        ASSERT_NE(nullptr, text.find(id));
+        EXPECT_EQ(OptionKind::SLIDER, text.find(id)->kind());
+        EXPECT_FALSE(text.set(id, -1));
+        EXPECT_TRUE(text.set(id, 50));
+        EXPECT_TRUE(text.set(id, 0));
+    }
+}
+
 TEST(EditorOptions, ColorControlsAreConsecutive) {
     using enum DrawingToolType;
     const OptionCollection options(LegacySettings());
@@ -139,7 +180,7 @@ TEST(EditorOptions, ColorControlsAreConsecutive) {
             if (items[i]->kind() == OptionKind::COLOR)
                 positions.push_back(i);
         }
-        ASSERT_EQ(type == dtSpeechBalloon ? 3u : 2u, positions.size());
+        ASSERT_EQ(type == dtSpeechBalloon || type == dtText ? 3u : 2u, positions.size());
         EXPECT_EQ(positions.size(), positions.back() - positions.front() + 1);
     }
 }
@@ -154,10 +195,16 @@ TEST(EditorOptions, SettingsRoundTrip) {
     balloon.set(OptionId::SHAPE, 1);
     const Gdiplus::Color color(166, 12, 34, 56);
     balloon.set(OptionId::TEXT_COLOR, color);
+    auto& text = options.forTool(DrawingToolType::dtText);
+    text.set(OptionId::PEN_SIZE, 4);
+    text.set(OptionId::ROUNDING, 12);
+    text.set(OptionId::SHADOW, false);
     auto& pixels = options.forTool(DrawingToolType::dtPixelateRectangle);
     pixels.set(OptionId::BLUR, 6.75f);
     pixels.set(OptionId::INVERT, true);
-    options.forTool(DrawingToolType::dtStepNumber).set(OptionId::FIRST_NUMBER, 20);
+    auto& step = options.forTool(DrawingToolType::dtStepNumber);
+    step.set(OptionId::FIRST_NUMBER, 20);
+    step.set(OptionId::TEXT_COLOR, color);
 
     SimpleXml xml;
     auto root = xml.getRoot("Settings");
@@ -174,11 +221,17 @@ TEST(EditorOptions, SettingsRoundTrip) {
     EXPECT_EQ(1, restoredBalloon.get<int>(OptionId::SHAPE));
     EXPECT_EQ(color.GetValue(), restoredBalloon.get<Gdiplus::Color>(OptionId::TEXT_COLOR).GetValue());
     EXPECT_TRUE(EqualOptionValues(font, restoredBalloon.get<LOGFONT>(OptionId::FONT)));
-    EXPECT_TRUE(EqualOptionValues(legacy.Font, restored.forTool(DrawingToolType::dtText).get<LOGFONT>(OptionId::FONT)));
+    const auto& restoredText = restored.forTool(DrawingToolType::dtText);
+    EXPECT_TRUE(EqualOptionValues(legacy.Font, restoredText.get<LOGFONT>(OptionId::FONT)));
+    EXPECT_EQ(4, restoredText.get<int>(OptionId::PEN_SIZE));
+    EXPECT_EQ(12, restoredText.get<int>(OptionId::ROUNDING));
+    EXPECT_FALSE(restoredText.get<bool>(OptionId::SHADOW));
     const auto& restoredPixels = restored.forTool(DrawingToolType::dtPixelateRectangle);
     EXPECT_EQ(6.75f, restoredPixels.get<float>(OptionId::BLUR));
     EXPECT_TRUE(restoredPixels.get<bool>(OptionId::INVERT));
-    EXPECT_EQ(20, restored.forTool(DrawingToolType::dtStepNumber).get<int>(OptionId::FIRST_NUMBER));
+    const auto& restoredStep = restored.forTool(DrawingToolType::dtStepNumber);
+    EXPECT_EQ(20, restoredStep.get<int>(OptionId::FIRST_NUMBER));
+    EXPECT_EQ(color.GetValue(), restoredStep.get<Gdiplus::Color>(OptionId::TEXT_COLOR).GetValue());
 }
 
 TEST(EditorOptions, MissingAndOutOfRangeValuesKeepDefaults) {

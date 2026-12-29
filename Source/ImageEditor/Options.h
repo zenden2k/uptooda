@@ -57,6 +57,7 @@ enum class OptionId {
     TEXT_COLOR,
     ALIGNMENT,
     FILL,
+    SHADOW,
     STEP_SIZE,
     FIRST_NUMBER
 };

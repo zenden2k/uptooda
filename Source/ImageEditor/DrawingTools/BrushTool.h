@@ -1,30 +1,27 @@
-#ifndef BrushTool_h__
-#define BrushTool_h__
+#pragma once
 
-#include "3rdpart/GdiPlusH.h"
-#include "../DrawingElement.h"
-#include "../MovableElement.h"
+#include <optional>
+
 #include "AbstractDrawingTool.h"
+#include "BrushStroke.h"
 
 namespace ImageEditor {
 
-class Canvas;
-
-class BrushTool: public AbstractDrawingTool  {
+class BrushTool : public AbstractDrawingTool {
 public:
-    explicit BrushTool( Canvas* canvas );
-    void beginDraw( int x, int y ) override;
-    void continueDraw( int x, int y, DWORD flags) override;
-    void endDraw( int x, int y ) override;
-    void render( Painter* gr ) override;
+    explicit BrushTool(Canvas* canvas, float opacity = 1.0f);
+    void beginDraw(int x, int y) override;
+    void continueDraw(int x, int y, DWORD flags) override;
+    void endDraw(int x, int y) override;
+    bool applyOperation() override;
+    void render(Painter* gr) override;
     CursorType getCursor(int x, int y) override;
-protected:
-    POINT oldPoint_;
+
+private:
+    float opacity_;
+    std::optional<BrushStroke> stroke_;
     AffectedSegments segments_;
-    Gdiplus::Region affectedRegion_;
-    virtual void drawLine(int x0, int y0, int x1, int y1);
+    bool horizontal_ = false;
 };
 
 }
-
-#endif // BrushTool_h__

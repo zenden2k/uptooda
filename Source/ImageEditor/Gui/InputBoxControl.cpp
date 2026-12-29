@@ -20,6 +20,8 @@
 
 #include "InputBoxControl.h"
 
+#include <cmath>
+
 #include <ComDef.h>
 #include <Windows.ApplicationModel.Appointments.h>
 #include <cstring>
@@ -727,7 +729,6 @@ void InputBoxControl::renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* b
         cache->Dpi = DPIHelper::GetDpiForWindow(m_hWnd);
     };
 
-    const bool showCaret = !cache && visible_ && caretVisible_ && caretCreated_ && caretBlinkOn_;
     if (!d2dMode_ || !services2 || !InitializeD2D()) {
         HDC mainHdc = graphics->GetHDC();
 
@@ -769,25 +770,6 @@ void InputBoxControl::renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* b
         RECTL rc = { 0, 0, static_cast<LONG>(layoutArea.Width), static_cast<LONG>(layoutArea.Height) };
         const HRESULT drawResult = services.TxDraw(DVASPECT_CONTENT, 0, nullptr, nullptr, memHdc, nullptr, &rc,
                                                      nullptr, nullptr, nullptr, 0, 0);
-        if (showCaret) {
-            const int caretWidth = std::max(1, caretWidth_);
-
-            if (isCaretItalic()) {
-                const int slant = std::max(1, caretHeight_ / 4);
-                POINT points[] = { { caretPos_.x + slant, caretPos_.y },
-                                   { caretPos_.x + slant + caretWidth, caretPos_.y },
-                                   { caretPos_.x + caretWidth, caretPos_.y + caretHeight_ },
-                                   { caretPos_.x, caretPos_.y + caretHeight_ } };
-                CRgn caretRegion;
-                caretRegion.CreatePolygonRgn(points, 4, WINDING);
-                if (caretRegion) {
-                    memHdc.FillRgn(caretRegion, static_cast<HBRUSH>(::GetStockObject(BLACK_BRUSH)));
-                }
-            } else {
-                RECT caretRect = { caretPos_.x, caretPos_.y, caretPos_.x + caretWidth, caretPos_.y + caretHeight_ };
-                memHdc.FillRect(&caretRect, static_cast<HBRUSH>(::GetStockObject(BLACK_BRUSH)));
-            }
-        }
         graphics->ReleaseHDC(mainHdc);
         memHdc.SelectBitmap(oldBitmap);
         // Composite the temporary bitmap through GDI+ so the canvas clip is preserved.
@@ -852,29 +834,6 @@ void InputBoxControl::renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* b
     RECTL textRect = { 0, 0, layoutArea.Width, layoutArea.Height };
     const HRESULT drawResult = services2->TxDrawD2D(renderTarget_, &textRect, &layoutRect, 0);
 
-    if (showCaret) {
-        int caretX = MulDiv(caretPos_.x, USER_DEFAULT_SCREEN_DPI, dpiX);
-        int caretY = MulDiv(caretPos_.y, USER_DEFAULT_SCREEN_DPI, dpiY);
-        int caretWidth = MulDiv(caretWidth_, USER_DEFAULT_SCREEN_DPI, dpiX);
-        int caretHeight = MulDiv(caretHeight_, USER_DEFAULT_SCREEN_DPI, dpiY);
-
-        CComPtr<ID2D1SolidColorBrush> caretBrush;
-        if (SUCCEEDED(renderTarget_->CreateSolidColorBrush(D2D1::ColorF(D2D1::ColorF::Black), &caretBrush))) {
-            if (isCaretItalic()) {
-                const FLOAT slant = static_cast<FLOAT>(std::max(1, caretHeight / 4));
-                renderTarget_->DrawLine(
-                    D2D1::Point2F(static_cast<FLOAT>(caretX) + slant, static_cast<FLOAT>(caretY)),
-                    D2D1::Point2F(static_cast<FLOAT>(caretX), static_cast<FLOAT>(caretY + caretHeight)), caretBrush,
-                    static_cast<FLOAT>(std::max(1, caretWidth)));
-            } else {
-                const D2D1_RECT_F caretRect = D2D1::RectF(static_cast<FLOAT>(caretX), static_cast<FLOAT>(caretY),
-                                                          static_cast<FLOAT>(caretX + std::max(1, caretWidth)),
-                                                          static_cast<FLOAT>(caretY + caretHeight));
-                renderTarget_->FillRectangle(caretRect, caretBrush);
-            }
-        }
-    }
-
     hr = renderTarget_->EndDraw();
     if (hr == D2DERR_RECREATE_TARGET) {
         renderTarget_.Release();
@@ -884,6 +843,62 @@ void InputBoxControl::renderText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* b
     if (SUCCEEDED(hr)) {
         drawTextBitmap(textBitmap, backgroundReady && SUCCEEDED(drawResult));
     }
+}
+
+void InputBoxControl::renderCaret(Gdiplus::Graphics* graphics, const Gdiplus::Rect& layout) {
+    using namespace Gdiplus;
+    if (!visible_ || !caretVisible_ || !caretCreated_ || !caretBlinkOn_ || layout.IsEmptyArea())
+        return;
+
+    const SIZE size = canvas_->getZoomedSize();
+    const REAL scaleX = static_cast<REAL>(size.cx) / canvas_->getWidth();
+    const REAL scaleY = static_cast<REAL>(size.cy) / canvas_->getHeigth();
+    const REAL x = std::round((layout.X + caretPos_.x) * scaleX);
+    const REAL y = (layout.Y + caretPos_.y) * scaleY;
+    const REAL width = std::max(1.0f, std::max(1, caretWidth_) * scaleX);
+    const REAL height = caretHeight_ * scaleY;
+    const REAL slant = isCaretItalic() ? height / 4.0f : 0.0f;
+    const PointF points[]
+        = { { x + slant, y }, { x + slant + width, y }, { x + width, y + height }, { x, y + height } };
+
+    // Choose one color along the stroke so background pixels cannot break up its edges.
+    const int leftEdge = static_cast<int>(std::floor(x / scaleX));
+    const int rightEdge = static_cast<int>(std::ceil((x + width + slant) / scaleX));
+    Rect bounds(leftEdge, layout.Y + caretPos_.y, rightEdge - leftEdge, caretHeight_);
+    if (!bounds.Intersect(Rect(0, 0, canvas_->getWidth(), canvas_->getHeigth())))
+        return;
+
+    auto* buffer = canvas_->getBufferBitmap();
+    BitmapData data;
+    if (buffer->LockBits(&bounds, ImageLockModeRead, PixelFormat32bppARGB, &data) != Ok)
+        return;
+    int dark = 0;
+    int light = 0;
+    for (int row = 0; row < bounds.Height; ++row) {
+        const auto* pixels = reinterpret_cast<const ARGB*>(static_cast<BYTE*>(data.Scan0) + row * data.Stride);
+        const REAL progress = (bounds.Y + row + 0.5f - layout.Y - caretPos_.y) / caretHeight_;
+        const REAL left = (x + slant * (1.0f - progress)) / scaleX - bounds.X;
+        const int first = std::max(0, static_cast<int>(std::floor(left)));
+        const int last = std::min(bounds.Width, static_cast<int>(std::ceil(left + width / scaleX)));
+        for (int col = first; col < last; ++col) {
+            const Color bg(pixels[col]);
+            const int luma = 299 * bg.GetR() + 587 * bg.GetG() + 114 * bg.GetB();
+            if (luma < 128000)
+                ++dark;
+            else
+                ++light;
+        }
+    }
+    buffer->UnlockBits(&data);
+
+    const auto state = graphics->Save();
+    graphics->SetClip(RectF(layout.X * scaleX, layout.Y * scaleY, layout.Width * scaleX, layout.Height * scaleY),
+                      CombineModeIntersect);
+    graphics->SetSmoothingMode(SmoothingModeAntiAlias8x8);
+    graphics->SetPixelOffsetMode(PixelOffsetModeHalf);
+    SolidBrush brush(dark > light ? Color::White : Color::Black);
+    graphics->FillPolygon(&brush, points, 4);
+    graphics->Restore(state);
 }
 
 bool InputBoxControl::isCaretItalic() {

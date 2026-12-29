@@ -76,6 +76,7 @@ protected:
     virtual void onControlResized(int w, int h);
 
 private:
+    void renderShape(Painter* graphics) override;
     void attachInputBox();
     void endEdit(bool saveToHistory);
     void onTextChanged(LPCTSTR text);

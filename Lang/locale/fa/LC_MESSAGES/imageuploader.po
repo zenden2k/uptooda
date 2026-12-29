@@ -1346,6 +1346,10 @@ msgstr "پوشه ذخیره ساختارهای صفحه:"
 msgid "Disable localization"
 msgstr "غیرفعال کردن محلی‌سازی"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "غیرفعال کردن سایه‌ها"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "نمایش اطلاعات فایل ویدیو در نتیجه عکس"
@@ -2205,6 +2209,10 @@ msgstr "کتابخانه‌ها:"
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "خط"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "ضخامت حاشیه"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
@@ -3223,6 +3231,10 @@ msgstr "تنظیمات ذخیره شدند."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "...تنظیمات"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "سایه"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

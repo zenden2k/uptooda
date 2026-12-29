@@ -37,6 +37,7 @@ class MovableElement: public DrawingElement {
         }
         virtual void applyOption(OptionId id, DWORD fontMask, bool restoring);
         void render(Painter* gr) override;
+        void renderShadow(Painter* graphics, const Gdiplus::Rect& dirtyRect);
         void renderGrips(Painter* gr);
         Grip hitTestGrip(POINT clientPoint);
         virtual void setSelected(bool selected);
@@ -65,6 +66,8 @@ class MovableElement: public DrawingElement {
         bool getDrawBorder() const;
 
     protected:
+        POINT selectionOffset(BoundaryType boundary) const;
+        virtual void renderShape(Painter* graphics);
         std::unique_ptr<OptionList> options_;
         bool isSelected_;
         bool drawDashedRectangle_;

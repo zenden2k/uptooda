@@ -88,6 +88,19 @@ void SpeechBalloon::render(Painter* gr) {
         return;
     }
 
+    renderShape(gr);
+    if (hasRenderableText()) {
+        const Rect inputRect = getInputBoxRect();
+        if (!inputRect.IsEmptyArea()) {
+            renderText(gr, inputRect);
+        }
+    }
+}
+
+void SpeechBalloon::renderShape(Painter* gr) {
+    using namespace Gdiplus;
+    if (firstEdit_ && !isSelected())
+        return;
     const int borderWidth = getBorderWidth();
     const int borderInset = GetStrokeInset(borderWidth);
     const Geometry geometry = getGeometry(borderInset);
@@ -100,19 +113,15 @@ void SpeechBalloon::render(Painter* gr) {
         addRoundedRectanglePath(bubblePath, geometry, radius);
     }
 
+    const auto previous = gr->GetSmoothingMode();
+    gr->SetSmoothingMode(SmoothingModeAntiAlias8x8);
     SolidBrush backgroundBrush(backgroundColor_);
     gr->FillPath(&backgroundBrush, &bubblePath);
 
     Pen borderPen(color_, static_cast<REAL>(borderWidth));
     borderPen.SetLineJoin(LineJoinRound);
     gr->DrawPath(&borderPen, &bubblePath);
-
-    if (hasRenderableText()) {
-        const Rect inputRect = getInputBoxRect();
-        if (!inputRect.IsEmptyArea()) {
-            renderText(gr, inputRect);
-        }
-    }
+    gr->SetSmoothingMode(previous);
 }
 
 void SpeechBalloon::resize(int width, int height) {

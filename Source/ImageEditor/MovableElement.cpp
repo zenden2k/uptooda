@@ -22,20 +22,30 @@
 
 #include "3rdpart/GdiPlusH.h"
 #include "Canvas.h"
+#include "Core/Images/Utils.h"
 
 namespace ImageEditor {
 
 using namespace Gdiplus;
 
 namespace {
-POINT AlignToPixelEdge(POINT position, BoundaryType boundary, float zoomFactor) {
-    // At integer magnification, the last screen pixel is one before the next image pixel starts.
-    const LONG edgeOffset = std::max(1L, static_cast<LONG>(zoomFactor)) - 1;
+POINT BoundaryDirection(BoundaryType boundary) {
+    const bool left = boundary == BoundaryType::btLeft || boundary == BoundaryType::btTopLeft
+        || boundary == BoundaryType::btBottomLeft;
+    const bool top = boundary == BoundaryType::btTop || boundary == BoundaryType::btTopLeft
+        || boundary == BoundaryType::btTopRight;
     const bool right = boundary == BoundaryType::btRight || boundary == BoundaryType::btTopRight
         || boundary == BoundaryType::btBottomRight;
     const bool bottom = boundary == BoundaryType::btBottom || boundary == BoundaryType::btBottomLeft
         || boundary == BoundaryType::btBottomRight;
-    return { position.x + (right ? edgeOffset : 0), position.y + (bottom ? edgeOffset : 0) };
+    return { right - left, bottom - top };
+}
+
+POINT AlignToPixelEdge(POINT position, BoundaryType boundary, float zoomFactor) {
+    // At integer magnification, the last screen pixel is one before the next image pixel starts.
+    const LONG edgeOffset = std::max(1L, static_cast<LONG>(zoomFactor)) - 1;
+    const POINT direction = BoundaryDirection(boundary);
+    return { position.x + (direction.x > 0 ? edgeOffset : 0), position.y + (direction.y > 0 ? edgeOffset : 0) };
 }
 }
 
@@ -86,13 +96,63 @@ void MovableElement::applyOption(OptionId id, DWORD, bool) {
 void MovableElement::render(Painter* gr) {
 }
 
+namespace {
+constexpr int SHADOW_OFFSET = 3;
+constexpr int SHADOW_PADDING = 8;
+}
+
+void MovableElement::renderShape(Painter* graphics) {
+    render(graphics);
+}
+
+void MovableElement::renderShadow(Painter* graphics, const Rect& dirtyRect) {
+    if (!options_->get<bool>(OptionId::SHADOW))
+        return;
+
+    // Include surrounding pixels needed by the blur when only part of the canvas is dirty.
+    const RECT bounds = getPaintBoundingRect();
+    Rect area = dirtyRect;
+    area.Offset(-SHADOW_OFFSET, -SHADOW_OFFSET);
+    area.Inflate(SHADOW_PADDING, SHADOW_PADDING);
+    if (!area.Intersect(Rect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top)))
+        return;
+
+    Bitmap mask(area.Width, area.Height, PixelFormat32bppARGB);
+    if (mask.GetLastStatus() != Ok)
+        return;
+    {
+        Graphics layer(&mask);
+        layer.Clear(Color::Transparent);
+        layer.SetSmoothingMode(SmoothingModeAntiAlias);
+        layer.TranslateTransform(static_cast<REAL>(-area.X), static_cast<REAL>(-area.Y));
+        renderShape(&layer);
+    }
+    ImageUtils::ApplyGaussianBlur(&mask, 0, 0, area.Width, area.Height, 2.5f);
+    ColorMatrix tint { };
+    tint.m[3][3] = 0.4f;
+    tint.m[4][4] = 1.f;
+    ImageAttributes attributes;
+    attributes.SetColorMatrix(&tint);
+    area.Offset(SHADOW_OFFSET, SHADOW_OFFSET);
+    graphics->DrawImage(&mask, area, 0, 0, area.Width, area.Height, UnitPixel, &attributes);
+}
+
+POINT MovableElement::selectionOffset(BoundaryType boundary) const {
+    // Text borders extend outside the layout rectangle on all four sides.
+    if (getType() != ElementType::etText)
+        return { };
+    const POINT direction = BoundaryDirection(boundary);
+    return { direction.x * penSize_, direction.y * penSize_ };
+}
+
 void MovableElement::renderGrips(Painter* gr) {
     const float zoomFactor = canvas_->getZoomFactor();
     if ((isSelected_ && drawDashedRectangleWhenSelected_) || drawDashedRectangle_) {
-        const POINT topLeft = canvas_->imageToZoomed({ getX(), getY() });
-        const POINT bottomRight
-            = AlignToPixelEdge(canvas_->imageToZoomed({ getX() + getWidth() - 1, getY() + getHeight() - 1 }),
-                               BoundaryType::btBottomRight, zoomFactor);
+        const POINT offset = selectionOffset(BoundaryType::btBottomRight);
+        const POINT topLeft = canvas_->imageToZoomed({ getX() - offset.x, getY() - offset.y });
+        const POINT bottomRight = AlignToPixelEdge(
+            canvas_->imageToZoomed({ getX() + getWidth() - 1 + offset.x, getY() + getHeight() - 1 + offset.y }),
+            BoundaryType::btBottomRight, zoomFactor);
         const Rect rect(topLeft.x, topLeft.y, bottomRight.x - topLeft.x, bottomRight.y - topLeft.y);
         REAL dashPattern[] = { 4, 4 };
         Pen pen(Color::Black);
@@ -105,14 +165,20 @@ void MovableElement::renderGrips(Painter* gr) {
 
     if ((isSelected_ || getType() == ElementType::etCrop) && isResizable()) {
         createGrips();
-        Pen pen(Color::White);
-        SolidBrush brush(Color(10, 10, 10));
+        const REAL diameter = static_cast<REAL>(std::min(gripWidth_, gripHeight_));
+        const REAL scale = diameter / kGripSize;
+        SolidBrush outline(Color(125, 12, 31, 56));
+        SolidBrush rim(Color::White);
+        SolidBrush fill(Color(26, 114, 226));
         for (const auto& grip : grips_) {
             const POINT center = AlignToPixelEdge(canvas_->imageToZoomed(grip.pt), grip.bt, zoomFactor);
-            const int x = center.x - gripWidth_ / 2;
-            const int y = center.y - gripHeight_ / 2;
-            gr->FillRectangle(&brush, x, y, gripWidth_, gripHeight_);
-            gr->DrawRectangle(&pen, x - 1, y - 1, gripWidth_ + 1, gripHeight_ + 1);
+            RectF circle(center.x + 0.5f - diameter / 2, center.y + 0.5f - diameter / 2, diameter, diameter);
+            circle.Inflate(2 * scale, 2 * scale);
+            gr->FillEllipse(&outline, circle);
+            circle.Inflate(-scale, -scale);
+            gr->FillEllipse(&rim, circle);
+            circle.Inflate(-scale, -scale);
+            gr->FillEllipse(&fill, circle);
         }
     }
 }
@@ -186,6 +252,10 @@ int MovableElement::getY() {
 
 RECT MovableElement::getPaintBoundingRect() {
     int radius = (std::max<int>)(penSize_, gripWidth_);
+    if (getType() == ElementType::etText)
+        radius = penSize_ + gripWidth_;
+    if (!canvas_->shadowsDisabled() && options_->get<bool>(OptionId::SHADOW))
+        radius += SHADOW_PADDING + SHADOW_OFFSET;
     radius += static_cast<int>(std::ceil(options_->get<float>(OptionId::BLUR)));
     RECT res = { getX() - radius, getY() - radius, getWidth() + radius * 2, getHeight() + radius * 2 };
     res.right += res.left;
@@ -292,6 +362,9 @@ void MovableElement::createGrips() {
             grip.gpt = GripPointType::gptEndPoint;
         }
         grip.bt = static_cast<BoundaryType>(i);
+        const POINT offset = selectionOffset(grip.bt);
+        grip.pt.x += offset.x;
+        grip.pt.y += offset.y;
         grips_[i] = grip;
     }
 }

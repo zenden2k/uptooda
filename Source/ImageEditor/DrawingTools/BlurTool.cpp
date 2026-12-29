@@ -33,9 +33,29 @@
 namespace ImageEditor {
 
 #if GDIPVER >= 0x0110
-BlurTool::BlurTool(Canvas* canvas) : BrushTool(canvas)
-{
+BlurTool::BlurTool(Canvas* canvas) : AbstractDrawingTool(canvas) {
+}
 
+void BlurTool::beginDraw(int x, int y) {
+    Gdiplus::Region exclRegion(Gdiplus::Rect(0, 0, canvas_->getWidth(), canvas_->getHeigth()));
+    affectedRegion_.Exclude(&exclRegion);
+    canvas_->beginDocDrawing();
+    oldPoint_.x = x;
+    oldPoint_.y = y;
+    startPoint_.x = x;
+    startPoint_.y = y;
+}
+
+void BlurTool::continueDraw(int x, int y, DWORD flags) {
+    if (flags & MK_CONTROL) {
+        y = oldPoint_.y;
+    }
+    if (startPoint_.x != -1 || startPoint_.y != -1) {
+        drawLine(oldPoint_.x, oldPoint_.y, x, y);
+    }
+
+    oldPoint_.x = x;
+    oldPoint_.y = y;
 }
 
 void BlurTool::drawLine(int x0, int y0, int x1, int y1)
@@ -138,17 +158,11 @@ void BlurTool::drawLine(int x0, int y0, int x1, int y1)
     }
 }
 
-void BlurTool::endDraw(int x, int y)
-{
+void BlurTool::endDraw(int x, int y) {
     using namespace Gdiplus;
-    Graphics *gr = canvas_->currentDocument()->getGraphicsObject();
+    Graphics* gr = canvas_->currentDocument()->getGraphicsObject();
 
-    gr->SetClip(Rect(0,0,canvas_->getWidth(), canvas_->getHeigth()));
-    /*SolidBrush br(Color(100,255,0,0));
-    gr->SetClip(&affectedRegion_);
-    gr->FillRectangle(&br, 0,0, canvas_->getWidth(), canvas_->getHeigth());
-    BrushTool::endDraw(x,y);
-    canvas_->updateView();*/
+    gr->SetClip(Rect(0, 0, canvas_->getWidth(), canvas_->getHeigth()));
 }
 
 #endif

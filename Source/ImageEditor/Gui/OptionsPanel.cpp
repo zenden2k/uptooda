@@ -3,6 +3,7 @@
 #include <VersionHelpers.h>
 #include <algorithm>
 #include <cmath>
+#include <vsstyle.h>
 
 #include "3rdpart/ColorButton.h"
 #include "Core/Images/Utils.h"
@@ -52,6 +53,8 @@ CString Label(OptionId id) {
         return TR("Alignment");
     case FILL:
         return TR("Fill background");
+    case SHADOW:
+        return TR("Shadow");
     case STEP_SIZE:
         return TR("Font size:");
     case FIRST_NUMBER:
@@ -77,7 +80,9 @@ public:
 
     void init(HWND page, UINT controlId, const AbstractOption& option) {
         if (option.kind() != OptionKind::CHECK) {
-            label_.Create(page, CWindow::rcDefault, Label(id_),
+            const bool textBorder
+                = id_ == OptionId::PEN_SIZE && canvas_.activeOptions().type() == DrawingToolType::dtText;
+            label_.Create(page, CWindow::rcDefault, textBorder ? TR("Border thickness") : Label(id_),
                           WS_CHILD | WS_VISIBLE | SS_CENTERIMAGE | SS_ENDELLIPSIS);
         }
         create(page, controlId, option);
@@ -199,23 +204,77 @@ private:
     int first_ = 0;
 };
 
+class NumberEdit : public CWindowImpl<NumberEdit, CEdit> {
+public:
+    BEGIN_MSG_MAP(NumberEdit)
+    MESSAGE_HANDLER(WM_NCPAINT, onPaintBorder)
+    MESSAGE_HANDLER(WM_MOUSEMOVE, onMouse)
+    MESSAGE_HANDLER(WM_MOUSELEAVE, onMouse)
+    MESSAGE_HANDLER(WM_SETFOCUS, onFocus)
+    MESSAGE_HANDLER(WM_KILLFOCUS, onFocus)
+    END_MSG_MAP()
+
+private:
+    bool hot_ = false;
+
+    LRESULT onPaintBorder(UINT, WPARAM wParam, LPARAM, BOOL& handled) {
+        handled = FALSE;
+        if (HTHEME theme = ::OpenThemeData(m_hWnd, L"EDIT")) {
+            int state = hot_ ? EPSN_HOT : EPSN_NORMAL;
+            if (!IsWindowEnabled())
+                state = EPSN_DISABLED;
+            else if (::GetFocus() == m_hWnd)
+                state = EPSN_FOCUSED;
+            const auto region = wParam == 1 ? nullptr : reinterpret_cast<HRGN>(wParam);
+            handled = AtlDrawThemeClientEdge(theme, m_hWnd, region, ::GetSysColorBrush(COLOR_WINDOW),
+                                             EP_EDITBORDER_NOSCROLL, state);
+            ::CloseThemeData(theme);
+        }
+        return 0;
+    }
+
+    LRESULT onMouse(UINT message, WPARAM, LPARAM, BOOL& handled) {
+        handled = FALSE;
+        const bool hot = message == WM_MOUSEMOVE;
+        if (hot != hot_) {
+            hot_ = hot;
+            if (hot_) {
+                TRACKMOUSEEVENT event { sizeof(event), TME_LEAVE, m_hWnd, 0 };
+                ::TrackMouseEvent(&event);
+            }
+            RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_FRAME);
+        }
+        return 0;
+    }
+
+    LRESULT onFocus(UINT, WPARAM, LPARAM, BOOL& handled) {
+        handled = FALSE;
+        RedrawWindow(nullptr, nullptr, RDW_INVALIDATE | RDW_FRAME);
+        return 0;
+    }
+};
+
 class NumberControl final : public OptionControl {
 public:
     using OptionControl::OptionControl;
     void create(HWND page, UINT controlId, const AbstractOption& option) override {
-        control_ = edit_.Create(page, CWindow::rcDefault, nullptr, CONTROL | ES_NUMBER | ES_AUTOHSCROLL,
-                                WS_EX_CLIENTEDGE, controlId);
+        CEdit edit;
+        control_ = edit.Create(page, CWindow::rcDefault, nullptr,
+                               CONTROL | WS_CLIPCHILDREN | ES_NUMBER | ES_AUTOHSCROLL, WS_EX_CLIENTEDGE, controlId);
+        edit_.SubclassWindow(control_);
         edit_.SetLimitText(6);
-        spin_.Create(page, CWindow::rcDefault, nullptr,
+        spin_.Create(edit_, CWindow::rcDefault, nullptr,
                      WS_CHILD | WS_VISIBLE | UDS_SETBUDDYINT | UDS_ARROWKEYS | UDS_NOTHOUSANDS);
         spin_.SetRange32(option.Minimum, option.Maximum);
         spin_.SetBuddy(edit_);
     }
     void position(CRect rect, int dpi) override {
         const int width = DPIHelper::GetSystemMetricsForDpi(SM_CXVSCROLL, dpi);
-        rect.right -= width;
         edit_.MoveWindow(rect);
-        spin_.MoveWindow(rect.right, rect.top, width, rect.Height());
+        CRect client;
+        edit_.GetClientRect(client);
+        edit_.SetMargins(0, width + MulDiv(2, dpi, 96), EC_RIGHTMARGIN);
+        spin_.MoveWindow(client.right - width, client.top, width, client.Height());
     }
     void refresh(const OptionValue& value) override {
         const int v = std::get<int>(value);
@@ -237,7 +296,7 @@ public:
     }
 
 private:
-    CEdit edit_;
+    NumberEdit edit_;
     CUpDownCtrl spin_;
 };
 
@@ -307,7 +366,9 @@ public:
         });
     }
     void refresh(const OptionValue& value) override {
-        color_.SetColor(std::get<Gdiplus::Color>(value).ToCOLORREF());
+        const COLORREF color = std::get<Gdiplus::Color>(value).ToCOLORREF();
+        if (color_.GetColor() != color)
+            color_.SetColor(color);
     }
 
 private:
@@ -399,7 +460,6 @@ public:
     MESSAGE_HANDLER(WM_HSCROLL, onScroll)
     MESSAGE_HANDLER(WM_CTLCOLORSTATIC, onControlColor)
     MESSAGE_HANDLER(WM_CTLCOLORBTN, onControlColor)
-    MESSAGE_HANDLER(WM_CTLCOLOREDIT, onControlColor)
     MESSAGE_HANDLER(WM_CTLCOLORLISTBOX, onControlColor)
     REFLECT_NOTIFICATIONS()
     END_MSG_MAP()
@@ -411,6 +471,8 @@ public:
             cancel_.Create(m_hWnd, CWindow::rcDefault, TR("Cancel"), CONTROL | BS_PUSHBUTTON, 0, CANCEL);
         }
         for (const auto& option : options.items()) {
+            if (option->Id == OptionId::SHADOW && canvas.shadowsDisabled())
+                continue;
             auto control = OptionControlFactory::create(canvas, *option);
             control->init(m_hWnd, FIRST + static_cast<UINT>(controls_.size()), *option);
             controls_.push_back(std::move(control));

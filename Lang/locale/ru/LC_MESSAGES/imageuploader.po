@@ -1360,6 +1360,10 @@ msgstr "Папка для сохранения скриншотов:"
 msgid "Disable localization"
 msgstr "Отключить локализацию"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "Отключить тени"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "Отобразить информацию о видеофайле на картинке"
@@ -2221,6 +2225,10 @@ msgstr "Библиотеки:"
 msgid "Line"
 msgstr "Линия"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "Толщина границы"
+
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
 msgstr "Толщина линии"
@@ -2894,7 +2902,7 @@ msgstr "Скругленный прямоугольник"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
 msgid "Rounding radius"
-msgstr "Радиус закругления"
+msgstr "Радиус скругления"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
 msgid "SFTP"
@@ -3241,6 +3249,10 @@ msgstr "Настройки сохранены."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "Параметры..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "Тень"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

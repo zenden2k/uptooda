@@ -1,26 +1,28 @@
-#ifndef BlurTool_h__
-#define BlurTool_h__
+#pragma once
 
-#include "3rdpart/GdiPlusH.h"
-#include "../DrawingElement.h"
-#include "../MovableElement.h"
 #include "AbstractDrawingTool.h"
-#include "BrushTool.h"
+
 namespace ImageEditor {
 
-    class Canvas;
-
-#if GDIPVER >= 0x0110 
-class BlurTool: public BrushTool  {
+#if GDIPVER >= 0x0110
+class BlurTool : public AbstractDrawingTool {
 public:
-    BlurTool( Canvas* canvas );
-protected:
-    virtual void drawLine(int x0, int y0, int x1, int y1);
+    explicit BlurTool(Canvas* canvas);
+    void beginDraw(int x, int y) override;
+    void continueDraw(int x, int y, DWORD flags) override;
+    void endDraw(int x, int y) override;
+    void render(Painter*) override {
+    }
+    CursorType getCursor(int, int) override {
+        return CursorType::ctBrush;
+    }
 
-    virtual void endDraw(int x, int y);
-
+private:
+    void drawLine(int x0, int y0, int x1, int y1);
+    POINT oldPoint_ { -1, -1 };
+    AffectedSegments segments_;
+    Gdiplus::Region affectedRegion_;
 };
 #endif
 
 }
-#endif // BlurTool_h__

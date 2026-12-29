@@ -153,16 +153,23 @@ OptionCollection::OptionCollection(const ImageEditorSettingsStruct& legacy) :
     blur(dtPixelateRectangle, "PixelateRectangle");
     auto& label = create(dtText, "Text");
     text(label);
-    label.add<BoolOption>(FILL, "FillBackground", legacy.FillTextBackground);
+    label.add<ColorOption>(FOREGROUND, "ForegroundColor", legacy.ForegroundColor);
+    label.add<BoolOption>(FILL, "FillBackground", true);
+    label.add<SliderOption>(PEN_SIZE, "BorderThickness", 2, 0, 50);
+    label.add<SliderOption>(ROUNDING, "RoundingRadius", 8, 0, 50);
     auto& balloon = create(dtSpeechBalloon, "SpeechBalloon");
     balloon.add<ChoiceOption>(SHAPE, "Shape", legacy.SpeechBalloonShape == 1 ? 1 : 0, 0, 1);
     text(balloon);
     stroke(balloon);
     auto& step = create(dtStepNumber, "StepNumber");
-    step.add<ColorOption>(FOREGROUND, "ForegroundColor", legacy.ForegroundColor);
+    step.add<ColorOption>(TEXT_COLOR, "TextColor", legacy.TextColor);
     step.add<ColorOption>(BACKGROUND, "BackgroundColor", legacy.BackgroundColor);
     step.add<NumberOption>(STEP_SIZE, "FontSize", 14, 1, 100);
     step.add<NumberOption>(FIRST_NUMBER, "InitialValue", 1, 1, 999999);
+    for (auto type : { dtLine, dtArrow, dtRectangle, dtFilledRectangle, dtRoundedRectangle, dtFilledRoundedRectangle,
+                       dtEllipse, dtFilledEllipse, dtText, dtSpeechBalloon, dtStepNumber }) {
+        forTool(type).add<BoolOption>(SHADOW, "Shadow", true);
+    }
 }
 
 void OptionCollection::setColors(Gdiplus::Color foreground, Gdiplus::Color background) {

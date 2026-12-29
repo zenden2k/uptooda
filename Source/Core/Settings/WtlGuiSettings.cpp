@@ -840,6 +840,7 @@ void WtlGuiSettings::BindToManager() {
     imageEditor.nm_bind(ImageEditorSettings, AllowAltTab);
     imageEditor.nm_bind(ImageEditorSettings, ShowMagnifier);
     imageEditor.nm_bind(ImageEditorSettings, MagnifierFollowsCursor);
+    imageEditor.nm_bind(ImageEditorSettings, DisableShadows);
     imageEditor.nm_bind(ImageEditorSettings, CloseWindowAfterActionInFullScreen);
     screenshot.nm_bind(ImageEditorSettings, AllowEditingInFullscreen);
     // screenshot.nm_bind(ImageEditorSettings, SearchEngine);

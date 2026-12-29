@@ -192,6 +192,31 @@ void TextElement::applyOption(OptionId id, DWORD fontMask, bool restoring) {
         setFillBackground(options_->get<bool>(id));
 }
 
+void TextElement::renderShape(Painter* graphics) {
+    using namespace Gdiplus;
+    if (!fillBackground_ && !penSize_)
+        return;
+    // Keep the entire stroke outside the text box so its width never affects line wrapping.
+    const int inset = (penSize_ + 1) / 2;
+    const Rect bounds(getX() - inset, getY() - inset, getWidth() + penSize_, getHeight() + penSize_);
+    const int diameter = std::min({ roundingRadius_ * 2, bounds.Width, bounds.Height });
+    SolidBrush fill(backgroundColor_);
+    Pen border(color_, static_cast<REAL>(penSize_));
+    const auto previous = graphics->GetSmoothingMode();
+    if (diameter > 0) {
+        graphics->SetSmoothingMode(SmoothingModeAntiAlias);
+        ImageUtils::DrawRoundedRectangle(graphics, bounds, diameter, penSize_ ? &border : nullptr,
+                                         fillBackground_ ? &fill : nullptr);
+    } else {
+        graphics->SetSmoothingMode(SmoothingModeNone);
+        if (fillBackground_)
+            graphics->FillRectangle(&fill, bounds);
+        if (penSize_)
+            graphics->DrawRectangle(&border, bounds);
+    }
+    graphics->SetSmoothingMode(previous);
+}
+
 void TextElement::render(Painter* gr) {
     using namespace Gdiplus;
     if (!gr) {
@@ -199,18 +224,20 @@ void TextElement::render(Painter* gr) {
     }
 
     drawDashedRectangle_ = isSelected() || firstEdit_;
-    if (fillBackground_) {
-        auto prevSmoothingMode = gr->GetSmoothingMode();
-        gr->SetSmoothingMode(SmoothingModeNone);
-        SolidBrush br(backgroundColor_);
-        gr->FillRectangle(&br, getX(), getY(), getWidth(), getHeight());
-        gr->SetSmoothingMode(prevSmoothingMode);
+    const Rect layout = getInputBoxRect();
+    renderShape(gr);
+    // RichEdit needs the same rounded frame on its copy of the canvas background.
+    if (backgroundBitmap_ && roundingRadius_ && (fillBackground_ || penSize_)) {
+        Graphics backdrop(backgroundBitmap_.get());
+        backdrop.TranslateTransform(static_cast<REAL>(-layout.X), static_cast<REAL>(-layout.Y));
+        renderShape(&backdrop);
     }
-    renderText(gr, getInputBoxRect());
+    renderText(gr, layout);
 }
 
 void TextElement::renderText(Painter* graphics, const Gdiplus::Rect& layout) {
-    auto* background = fillBackground_ ? nullptr : backgroundBitmap_.get();
+    const bool roundedFill = getType() == ElementType::etText && roundingRadius_ > 0;
+    auto* background = fillBackground_ && !roundedFill ? nullptr : backgroundBitmap_.get();
     if (inputBox_) {
         inputBox_->render(graphics, background, backgroundColor_, layout);
     } else if (!storedTextEmpty_) {
@@ -222,11 +249,8 @@ void TextElement::renderText(Painter* graphics, const Gdiplus::Rect& layout) {
 }
 
 void TextElement::getAffectedSegments(AffectedSegments* segments) {
-    int x = getX();
-    int y = getY();
-    int width = getWidth();
-    int height = getHeight();
-    segments->markRect(x, y, width, height); // top
+    const RECT bounds = getPaintBoundingRect();
+    segments->markRect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top);
 }
 
 void TextElement::resize(int width, int height) {
@@ -594,7 +618,7 @@ RECT Crop::getPaintBoundingRect() {
     if (canvas_->getZoomFactor() == 1) {
         // Allow room for the label on either side of the crop's upper-left corner.
         const float fontSize = GetCropLabelFontSize(*canvas_);
-        InflateRect(&rect, static_cast<int>(std::ceil(12 * fontSize)), static_cast<int>(std::ceil(2 * fontSize)));
+        InflateRect(&rect, static_cast<int>(std::ceil(14 * fontSize)), static_cast<int>(std::ceil(3 * fontSize)));
     }
     return rect;
 }
@@ -606,7 +630,7 @@ CropOverlay::CropOverlay(Canvas* canvas, int startX, int startY, int endX, int e
     endPoint_.x = endX;
     endPoint_.y = endY;
     using namespace Gdiplus;
-    FontFamily ff(L"Arial");
+    FontFamily ff(L"Segoe UI");
     font_ = std::make_unique<Font>(&ff, GetCropLabelFontSize(*canvas), FontStyleBold, UnitPixel);
 }
 
@@ -647,21 +671,33 @@ void CropOverlay::render(Painter* gr) {
     auto* crop = crops.back();
     const POINT anchor = canvas_->imageToZoomed({ crop->getX(), crop->getY() });
     CString text;
-    text.Format(_T("%dx%d"), crop->getWidth(), crop->getHeight());
+    text.Format(_T("%d \u00D7 %d"), crop->getWidth(), crop->getHeight());
 
     const auto oldTextHint = gr->GetTextRenderingHint();
     gr->SetTextRenderingHint(TextRenderingHintAntiAlias);
     RectF textBounds;
     gr->MeasureString(text, -1, font_.get(), PointF(0, 0), &textBounds);
 
-    const REAL left = anchor.x - textBounds.Width;
-    const REAL top = anchor.y - textBounds.Height;
-    const REAL x = left < 0 ? static_cast<REAL>(anchor.x) : left;
-    const REAL y = top < 0 ? static_cast<REAL>(anchor.y) : top;
-    SolidBrush textBrush(Color(200, 255, 255, 255));
-    SolidBrush backgroundBrush(Color(210, 120, 120, 120));
-    gr->FillRectangle(&backgroundBrush, RectF(x, y, textBounds.Width, textBounds.Height));
-    gr->DrawString(text, -1, font_.get(), PointF(x, y), &textBrush);
+    const float scale = canvas_->getDpi().second;
+    const int paddingX = std::lround(7 * scale);
+    const int paddingY = std::lround(3 * scale);
+    const int gap = std::lround(9 * scale);
+    const int width = static_cast<int>(std::ceil(textBounds.Width)) + 2 * paddingX;
+    const int height = static_cast<int>(std::ceil(textBounds.Height)) + 2 * paddingY;
+    const auto position = [gap](int origin, int extent, int limit) {
+        if (origin >= extent + gap)
+            return origin - extent - gap;
+        return std::min(origin + gap, std::max(0, limit - extent));
+    };
+    const Rect label(position(anchor.x, width, size.cx), position(anchor.y, height, size.cy), width, height);
+
+    SolidBrush backgroundBrush(Color(210, 26, 30, 36));
+    SolidBrush textBrush(Color(255, 255, 255, 255));
+    gr->SetSmoothingMode(SmoothingModeAntiAlias);
+    ImageUtils::DrawRoundedRectangle(gr, label, std::lround(14 * scale), nullptr, &backgroundBrush);
+    gr->SetSmoothingMode(prevSmoothingMode);
+    gr->DrawString(text, -1, font_.get(), PointF(label.X + paddingX - textBounds.X, label.Y + paddingY - textBounds.Y),
+                   &textBrush);
     gr->SetTextRenderingHint(oldTextHint);
 }
 
@@ -1114,22 +1150,23 @@ void StepNumber::render(Painter* gr) {
     Region rgn(max(x, 0), max(0, y), width, height);
     gr->SetClip(rgn.toNativeRegion().get(), CombineModeIntersect);
     gr->FillEllipse(&br, x, y, width - 1, height - 1);
-    SolidBrush textBrush(color_);
+    SolidBrush textBrush(options_->get<Color>(OptionId::TEXT_COLOR));
 
     FontFamily ff(L"Arial");
-    Font font(&ff, static_cast<REAL>(fontSize_), FontStyleBold);
-
-    StringFormat format;
-    format.SetLineAlignment(StringAlignmentCenter);
-    format.SetAlignment(StringAlignmentCenter);
-
-    RectF textRect(static_cast<REAL>(x), static_cast<REAL>(y), static_cast<REAL>(width), static_cast<REAL>(height));
     CString s;
     s.Format(L"%d", number_);
-    auto oldTextHint = gr->GetTextRenderingHint();
-    gr->SetTextRenderingHint(TextRenderingHintAntiAlias);
-    gr->DrawString(s, -1, &font, textRect, &format, &textBrush);
-    gr->SetTextRenderingHint(oldTextHint);
+
+    // Center the visible digits in the painted ellipse, excluding the font's line spacing.
+    const REAL emSize = fontSize_ * gr->GetDpiY() / 72.0f;
+    GraphicsPath digits;
+    digits.AddString(s, -1, &ff, FontStyleBold, emSize, PointF(0, 0), StringFormat::GenericTypographic());
+    RectF bounds;
+    digits.GetBounds(&bounds);
+    Matrix offset;
+    offset.Translate(x + (width - 1 - bounds.Width) / 2.0f - bounds.X,
+                     y + (height - 1 - bounds.Height) / 2.0f - bounds.Y);
+    digits.Transform(&offset);
+    gr->FillPath(&textBrush, &digits);
     gr->SetClip(canvas_->currentRenderingRect()); // restoring clip
 }
 

@@ -252,6 +252,8 @@ BEGIN
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,53,246,10
     CONTROL         "#Magnifier follows the cursor",IDC_MAGNIFIERFOLLOWCURSOR,
                     "Button",BS_AUTOCHECKBOX | WS_TABSTOP,21,67,235,10
+    CONTROL         "#Disable shadows",IDC_DISABLESHADOWS,
+                    "Button",BS_AUTOCHECKBOX | WS_TABSTOP,10,81,246,10
 END
 
 IDD_SERVERLISTPOPUP DIALOGEX 0, 0, 473, 245

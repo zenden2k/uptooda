@@ -352,6 +352,12 @@ LRESULT CImageEditorView::OnKeyDown(UINT uMsg, WPARAM wParam, LPARAM lParam, BOO
 {
     if (auto* textElement = canvas_ ? canvas_->activeTextElement() : nullptr)
         return textElement->getInputBox()->handleMessage(uMsg, wParam, lParam);
+    // The following magnifier passes mouse clicks through to the canvas.
+    if (magnifier_ && magnifier_->IsWindow() && magnifier_->IsWindowVisible()
+        && (wParam == VK_APPS || (wParam == VK_F10 && (::GetKeyState(VK_SHIFT) & 0x8000)))) {
+        magnifier_->SendMessage(WM_CONTEXTMENU, reinterpret_cast<WPARAM>(magnifier_->m_hWnd), -1);
+        return 0;
+    }
     ::SendMessage(GetParent(), uMsg, wParam, lParam);
     return 0;
 }

@@ -4,6 +4,7 @@
 #include <memory>
 #include <optional>
 #include <stack>
+#include <unordered_set>
 #include <utility>
 #include <vector>
 
@@ -74,12 +75,15 @@ public:
         std::vector<std::unique_ptr<UndoHistoryItem>> changes;
     };
 
-    Canvas(HWND parent, const OptionCollection& options);
+    Canvas(HWND parent, const OptionCollection& options, bool disableShadows);
     ~Canvas();
     void setDocument(Document* doc);
     void setSize(int x, int y);
     bool handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, POINT scrollOffset);
     bool isDrawing() const;
+    bool shadowsDisabled() const {
+        return disableShadows_;
+    }
     RECT drawingBounds() const;
     bool containsClientPoint(POINT point) const;
     POINT clientToImage(POINT point) const;
@@ -196,6 +200,7 @@ private:
     void setZoomFactor(float zoomFactor, POINT anchor, POINT scrollOffset);
     void createDoubleBuffer();
     void setCursor(CursorType cursor);
+    void setDraggingElement(bool dragging);
     void renderInBuffer(Gdiplus::Rect rc, bool forExport = false);
     bool blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) const;
     void renderOverlays(Painter* graphics);
@@ -206,6 +211,7 @@ private:
     Document* doc_;
     std::unique_ptr<Gdiplus::Graphics> bufferedGr_;
     OptionCollection defaults_;
+    const bool disableShadows_;
     MovableElement* selectedElement() const;
     void elementOptionChanged(MovableElement* element, const AbstractOption& option, const OptionValue& previous,
                               DWORD fontMask);
@@ -226,6 +232,8 @@ private:
     float zoomFactor_;
     int zoomWheelDelta_ = 0;
     POINT mouseClientPoint_ { };
+    bool draggingElement_ = false;
+    std::unordered_set<MovableElement*> hiddenShadows_;
     bool mouseDown_ = false;
     RECT strokeBounds_ { };
     bool textMouseCaptured_ = false;

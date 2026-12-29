@@ -17,6 +17,50 @@ Color PixelAt(Bitmap& bitmap, int x, int y) {
     return color;
 }
 
+TEST_F(MarkerStrokeTest, BrushSmoothsDenseDiagonalWithoutBuildingUpOpacity) {
+    Bitmap bitmap(48, 48, PixelFormat32bppARGB);
+    Graphics graphics(&bitmap);
+    for (int opacity : { 128, 255 }) {
+        graphics.Clear(Color::Transparent);
+        BrushStroke stroke(Color(static_cast<BYTE>(opacity), 255, 0, 0), 7);
+        for (int x = 4; x <= 40; ++x)
+            stroke.addPoint(x, x);
+        stroke.draw(graphics);
+
+        for (int x = 10; x <= 34; ++x) {
+            EXPECT_EQ(opacity, PixelAt(bitmap, x, x).GetA());
+            bool partial = false;
+            for (int y = x + 1; y <= x + 7; ++y) {
+                const auto alpha = PixelAt(bitmap, x, y).GetA();
+                partial |= alpha > 0 && alpha < opacity;
+            }
+            EXPECT_TRUE(partial) << x;
+        }
+    }
+}
+
+TEST_F(MarkerStrokeTest, SmoothsHandJitterAndPreservesEndpoints) {
+    Bitmap bitmap(48, 32, PixelFormat32bppARGB);
+    Graphics graphics(&bitmap);
+    auto checkStroke = [&](BrushStroke& stroke, int opacity) {
+        graphics.Clear(Color::Transparent);
+        for (int i = 0; i <= 10; ++i)
+            stroke.addPoint(4 + 4 * i, i % 2 ? 15 : 17);
+        stroke.draw(graphics);
+        EXPECT_EQ(opacity, PixelAt(bitmap, 4, 17).GetA());
+        EXPECT_EQ(opacity, PixelAt(bitmap, 44, 17).GetA());
+        for (int x = 12; x <= 36; ++x) {
+            EXPECT_EQ(opacity, PixelAt(bitmap, x, 16).GetA());
+            EXPECT_EQ(0, PixelAt(bitmap, x, 14).GetA());
+            EXPECT_EQ(0, PixelAt(bitmap, x, 18).GetA());
+        }
+    };
+    BrushStroke brush(Color::Red, 2);
+    MarkerStroke marker(Color::Red, 2);
+    checkStroke(brush, 255);
+    checkStroke(marker, 102);
+}
+
 TEST_F(MarkerStrokeTest, HighlightsLightDarkColoredAndTransparentPixels) {
     Bitmap bitmap(40, 16, PixelFormat32bppARGB);
     Graphics graphics(&bitmap);

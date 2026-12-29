@@ -44,7 +44,8 @@ LONG ZoomedToImagePixel(LONG position, LONG zoomedExtent, int imageExtent) {
 }
 }
 
-Canvas::Canvas(HWND parent, const OptionCollection& options) : defaults_(options) {
+Canvas::Canvas(HWND parent, const OptionCollection& options, bool disableShadows) :
+    defaults_(options), disableShadows_(disableShadows) {
     parentWindow_ = parent;
     callback_ = nullptr;
     drawingToolType_ = DrawingToolType::dtNone;
@@ -132,6 +133,7 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
                 currentDrawingTool_->applyOperation();
             }
             mouseDown_ = false;
+            setDraggingElement(false);
             onDrawingStateChanged();
         }
         textMouseCaptured_ = false;
@@ -189,6 +191,7 @@ bool Canvas::handleMouseMessage(UINT message, WPARAM wParam, POINT clientPoint, 
         } else if (mouseDown_) {
             currentDrawingTool_->endDraw(point.x, point.y);
             mouseDown_ = false;
+            setDraggingElement(false);
             ::ReleaseCapture();
             onDrawingStateChanged();
         }
@@ -362,6 +365,9 @@ bool Canvas::blitBitmap(HDC dc, const RECT& visibleRect, POINT scrollOffset) con
 }
 
 void Canvas::renderOverlays(Painter* graphics) {
+    if (auto* text = activeTextElement()) {
+        inputBox_->renderCaret(graphics, text->getInputBoxRect());
+    }
     if (overlay_ && showOverlay_) {
         overlay_->render(graphics);
     }
@@ -511,6 +517,7 @@ AbstractDrawingTool* Canvas::setDrawingToolType(DrawingToolType toolType, bool n
     if (drawingToolType_ == toolType) {
         return currentDrawingTool_;
     }
+    setDraggingElement(false);
     previousDrawingTool_ = drawingToolType_;
     drawingToolType_ = toolType;
     if (previousDrawingTool_ == DrawingToolType::ZOOM) {
@@ -811,6 +818,22 @@ void Canvas::updateView(RECT boundingRect) {
             || drawingToolType_ == DrawingToolType::dtPen || drawingToolType_ == DrawingToolType::dtBlur)) {
         UnionRect(&strokeBounds_, &strokeBounds_, &boundingRect);
     }
+    if (draggingElement_) {
+        // Test the original damage only. Expanding it to erase a whole shadow must not hide its neighbors.
+        const RECT damage = { newRect.X, newRect.Y, newRect.GetRight(), newRect.GetBottom() };
+        for (auto* element : elementsOnCanvas_) {
+            if (hiddenShadows_.contains(element))
+                continue;
+            const RECT bounds = element->getPaintBoundingRect();
+            RECT intersection;
+            if (IntersectRect(&intersection, &damage, &bounds) && element->options().get<bool>(OptionId::SHADOW)) {
+                hiddenShadows_.insert(element);
+                Rect::Union(newRect, newRect,
+                            Rect(bounds.left, bounds.top, bounds.right - bounds.left, bounds.bottom - bounds.top));
+            }
+        }
+        newRect.Intersect(Rect(0, 0, canvasWidth_, canvasHeight_));
+    }
     canvasChanged_ = true;
 
     if (updatedRect_.IsEmptyArea()) {
@@ -842,6 +865,26 @@ void Canvas::setCursor(CursorType cursorType) {
     }
 
     currentCursor_ = cursorType;
+}
+
+void Canvas::setDraggingElement(bool dragging) {
+    if (disableShadows_ || draggingElement_ == dragging)
+        return;
+
+    draggingElement_ = dragging;
+    if (dragging || hiddenShadows_.empty())
+        return;
+
+    RECT bounds { };
+    for (auto* element : elementsOnCanvas_) {
+        if (hiddenShadows_.contains(element)) {
+            const RECT rect = element->getPaintBoundingRect();
+            UnionRect(&bounds, &bounds, &rect);
+        }
+    }
+    hiddenShadows_.clear();
+    if (!IsRectEmpty(&bounds))
+        updateView(bounds);
 }
 
 void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
@@ -935,6 +978,8 @@ void Canvas::renderInBuffer(Gdiplus::Rect rc, bool forExport) {
             continue;
         }
 
+        if (!disableShadows_ && (forExport || !hiddenShadows_.contains(element)))
+            element->renderShadow(bufferedGr_.get(), rc);
         auto* textElement = IsTextElementType(element->getType()) ? static_cast<TextElement*>(element) : nullptr;
         if (textElement && textElement->hasRenderableText()) {
             bufferedGr_->Flush();

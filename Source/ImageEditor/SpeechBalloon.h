@@ -22,6 +22,7 @@ protected:
     void onControlResized(int width, int height) override;
 
 private:
+    void renderShape(Painter* graphics) override;
     enum class TailSide { LEFT, TOP, RIGHT, BOTTOM };
 
     struct Geometry {

@@ -4,14 +4,18 @@
 #include <cfloat>
 #include <cstring>
 
+#include "Core/ServiceLocator.h"
+#include "Core/Settings/WtlGuiSettings.h"
+#include "Core/i18n/Translator.h"
 #include "Gui/Helpers/DPIHelper.h"
 
 namespace ImageEditor {
 namespace {
+constexpr int LENS_WIDTH_IN_MARGINS = 9;
 constexpr float RIM_WIDTH = 6.0f;
 constexpr float FRAME_SCALE = 16.0f;
 
-int CellSize(HWND editor) {
+int LensMargin(HWND editor) {
     return MulDiv(14, DPIHelper::GetDpiForWindow(editor), USER_DEFAULT_SCREEN_DPI);
 }
 
@@ -63,13 +67,13 @@ CPoint FindPosition(CPoint preferred, const CRect& bounds, int size, std::array<
 
 void MagnifierWindow::create(HWND editor, bool followCursor) {
     followCursor_ = followCursor;
-    cell_ = CellSize(editor);
+    margin_ = LensMargin(editor);
     Create(editor, CRect(0, 0, diameter(), diameter()), nullptr, WS_POPUP,
            WS_EX_LAYERED | WS_EX_TOOLWINDOW | WS_EX_NOACTIVATE | (followCursor ? WS_EX_TRANSPARENT : 0));
 }
 
 int MagnifierWindow::diameter() const {
-    return (COUNT + 2) * cell_;
+    return (LENS_WIDTH_IN_MARGINS + 2) * margin_;
 }
 
 void MagnifierWindow::place(const CRect& view, const CRect& horizontal, const CRect& vertical, const CRect& options,
@@ -80,9 +84,9 @@ void MagnifierWindow::place(const CRect& view, const CRect& horizontal, const CR
     obstacles_ = { horizontal, vertical, options };
     windowed_ = windowed;
     cursorMonitor_ = nullptr;
-    const int cell = CellSize(GetParent());
-    if (cell != cell_) {
-        cell_ = cell;
+    const int margin = LensMargin(GetParent());
+    if (margin != margin_) {
+        margin_ = margin;
         frame_.clear();
         render();
     }
@@ -94,7 +98,7 @@ void MagnifierWindow::place(const CRect& view, const CRect& horizontal, const CR
         return;
     }
     const int size = diameter();
-    const int gap = cell_ / 2;
+    const int gap = margin_ / 2;
     CPoint target(view.right - size - gap, view.bottom - size - gap);
     if (offset_) {
         target = view.TopLeft() + *offset_;
@@ -136,7 +140,7 @@ bool MagnifierWindow::placeOnMonitor(HMONITOR monitor) {
     MONITORINFO info { sizeof(info) };
     if (!::GetMonitorInfo(monitor, &info))
         return false;
-    const int inset = diameter() + cell_ / 2;
+    const int inset = diameter() + margin_ / 2;
     preferred_ = CPoint(info.rcMonitor.right - inset, info.rcMonitor.bottom - inset);
     moveTo(preferred_);
     return true;
@@ -150,7 +154,7 @@ void MagnifierWindow::avoidCursor(CPoint cursor) {
     GetWindowRect(rect);
     // Hit-test the outer rim, excluding the shadow and transparent corners.
     const CSize delta = cursor - rect.CenterPoint();
-    const float radius = cell_ * (COUNT / 2.0f + RIM_WIDTH / FRAME_SCALE);
+    const float radius = margin_ * (LENS_WIDTH_IN_MARGINS / 2.0f + RIM_WIDTH / FRAME_SCALE);
     if (delta.cx * delta.cx + delta.cy * delta.cy > radius * radius)
         return;
 
@@ -185,16 +189,46 @@ void MagnifierWindow::moveTo(CPoint target, bool dragging) {
 
     CRect avoid = cursorArea_;
     if (followCursor_) {
-        const int gap = 2 * cell_;
+        const int gap = 2 * margin_;
         avoid = CRect(target, CSize(1, 1));
-        avoid.InflateRect(cell_, cell_);
+        avoid.InflateRect(margin_, margin_);
         target.x += target.x + gap + size <= bounds.right ? gap : -gap - size;
         target.y += target.y + gap + size <= bounds.bottom ? gap : -gap - size;
     }
     const CPoint point = dragging
         ? Constrain(target, bounds, size)
-        : FindPosition(target, bounds, size, { obstacles_[0], obstacles_[1], obstacles_[2], avoid }, cell_ / 2);
+        : FindPosition(target, bounds, size, { obstacles_[0], obstacles_[1], obstacles_[2], avoid }, margin_ / 2);
     SetWindowPos(nullptr, point.x, point.y, 0, 0, SWP_NOSIZE | SWP_NOZORDER | SWP_NOACTIVATE);
+}
+
+LRESULT MagnifierWindow::onContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&) {
+    CPoint point(lParam);
+    if (point == CPoint(-1, -1)) {
+        CRect rect;
+        GetWindowRect(rect);
+        point = rect.CenterPoint();
+    }
+
+    constexpr UINT FOLLOW_CURSOR = 1;
+    CMenu menu;
+    menu.CreatePopupMenu();
+    menu.AppendMenu(MF_STRING | (followCursor_ ? MF_CHECKED : MF_UNCHECKED), FOLLOW_CURSOR,
+                    TR("Magnifier follows the cursor"));
+    menu.AppendMenu(MF_SEPARATOR);
+    menu.AppendMenu(MF_STRING, IDCLOSE, TR("Close"));
+    const UINT command = menu.TrackPopupMenu(TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, m_hWnd);
+    auto& settings = ServiceLocator::instance()->settings<WtlGuiSettings>()->ImageEditorSettings;
+    if (command == FOLLOW_CURSOR) {
+        followCursor_ = !followCursor_;
+        settings.MagnifierFollowsCursor = followCursor_;
+        ModifyStyleEx(WS_EX_TRANSPARENT, followCursor_ ? WS_EX_TRANSPARENT : 0);
+        cursorArea_.SetRectEmpty();
+        place(view_, obstacles_[0], obstacles_[1], obstacles_[2], windowed_);
+    } else if (command == IDCLOSE) {
+        settings.ShowMagnifier = false;
+        DestroyWindow();
+    }
+    return 0;
 }
 
 LRESULT MagnifierWindow::onSetCursor(UINT, WPARAM, LPARAM, BOOL&) {
@@ -257,9 +291,9 @@ void MagnifierWindow::prepareFrame() {
     graphics.Clear(Color::Transparent);
     graphics.SetSmoothingMode(SmoothingModeAntiAlias8x8);
     graphics.SetPixelOffsetMode(PixelOffsetModeHalf);
-    const REAL scale = cell_ / FRAME_SCALE;
+    const REAL scale = margin_ / FRAME_SCALE;
     const auto disc = [&](Brush& brush, REAL inset, REAL offset = 0) {
-        const REAL edge = cell_ + inset * scale;
+        const REAL edge = margin_ + inset * scale;
         graphics.FillEllipse(&brush, edge, edge + offset * scale, size - 2 * edge, size - 2 * edge);
     };
 
@@ -281,7 +315,11 @@ void MagnifierWindow::render() {
         return;
 
     const int size = diameter();
-    const int width = COUNT * cell_;
+    const int width = size - 2 * margin_;
+    // Round shared edges so the grid fills the lens exactly at any DPI.
+    std::array<int, COUNT + 1> edges;
+    for (int i = 0; i <= COUNT; ++i)
+        edges[i] = MulDiv(i, width, COUNT);
     Bitmap grid(width, width, PixelFormat32bppPARGB);
     {
         Graphics graphics(&grid);
@@ -289,7 +327,7 @@ void MagnifierWindow::render() {
         SolidBrush highlight(Color(85, 255, 190, 25));
         for (int y = 0; y < COUNT; ++y) {
             for (int x = 0; x < COUNT; ++x) {
-                const Rect cell(x * cell_, y * cell_, cell_, cell_);
+                const Rect cell(edges[x], edges[y], edges[x + 1] - edges[x], edges[y + 1] - edges[y]);
                 pixel.SetColor(Color((*pixels_)[y * COUNT + x]));
                 graphics.FillRectangle(&pixel, cell);
                 if ((x == COUNT / 2) != (y == COUNT / 2))
@@ -300,16 +338,19 @@ void MagnifierWindow::render() {
         // Two tones keep the grid legible on both light and dark pixels.
         SolidBrush dark(Color(140, 0, 0, 0)), light(Color(100, 255, 255, 255));
         for (int i = 1; i < COUNT; ++i) {
-            const int pos = i * cell_;
+            const int pos = edges[i];
             graphics.FillRectangle(&dark, pos - 1, 0, 1, width);
             graphics.FillRectangle(&dark, 0, pos - 1, width, 1);
             graphics.FillRectangle(&light, pos, 0, 1, width);
             graphics.FillRectangle(&light, 0, pos, width, 1);
         }
-        const int mid = COUNT / 2 * cell_;
+        // A three-pixel pen extends one pixel on either side of the inclusive path.
+        const int first = edges[COUNT / 2] + 1;
+        const int last = edges[COUNT / 2 + 1] - 2;
+        const Rect center(first, first, last - first, last - first);
         Pen outline(Color::Black, 3.0f), accent(Color(255, 203, 40), 1.0f);
-        graphics.DrawRectangle(&outline, mid, mid, cell_, cell_);
-        graphics.DrawRectangle(&accent, mid, mid, cell_, cell_);
+        graphics.DrawRectangle(&outline, center);
+        graphics.DrawRectangle(&accent, center);
     }
 
     BITMAPINFO info { };
@@ -331,8 +372,8 @@ void MagnifierWindow::render() {
         graphics.SetSmoothingMode(SmoothingModeAntiAlias8x8);
         graphics.SetPixelOffsetMode(PixelOffsetModeHalf);
         TextureBrush texture(&grid);
-        texture.TranslateTransform(static_cast<REAL>(cell_), static_cast<REAL>(cell_));
-        graphics.FillEllipse(&texture, cell_, cell_, width, width);
+        texture.TranslateTransform(static_cast<REAL>(margin_), static_cast<REAL>(margin_));
+        graphics.FillEllipse(&texture, margin_, margin_, width, width);
     }
 
     CDC dc;

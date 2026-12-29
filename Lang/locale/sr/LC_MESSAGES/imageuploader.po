@@ -1353,6 +1353,10 @@ msgstr "фасцикла за сачувавање усликавања:"
 msgid "Disable localization"
 msgstr "Избаци језик"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "Искључи сенке"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "Покажи инфо видеа на резултатну слику"
@@ -2214,6 +2218,10 @@ msgstr "Библиотеке:"
 msgid "Line"
 msgstr "Линија"
 
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "Дебљина оквира"
+
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
 msgstr "Line width"
@@ -2886,7 +2894,7 @@ msgstr "Округли правоугао"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
 msgid "Rounding radius"
-msgstr "Полупречник округлања"
+msgstr "Полупречник заобљења"
 
 #: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
 msgid "SFTP"
@@ -3233,6 +3241,10 @@ msgstr "Поставке су сачуване."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "Поставке..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "Сенка"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

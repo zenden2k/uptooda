@@ -14,6 +14,7 @@ public:
     DECLARE_WND_CLASS_EX(L"ImageEditor_Magnifier", 0, -1)
 
     BEGIN_MSG_MAP(MagnifierWindow)
+    MESSAGE_HANDLER(WM_CONTEXTMENU, onContextMenu)
     MESSAGE_HANDLER(WM_SETCURSOR, onSetCursor)
     MESSAGE_HANDLER(WM_LBUTTONDOWN, onMouse)
     MESSAGE_HANDLER(WM_LBUTTONUP, onMouse)
@@ -28,10 +29,10 @@ public:
     void finishDrawing();
 
 private:
-    static constexpr int COUNT = 9;
+    static constexpr int COUNT = 11;
     using Pixels = std::array<DWORD, COUNT * COUNT>;
     std::optional<Pixels> pixels_;
-    int cell_ = 0;
+    int margin_ = 0;
     CPoint grip_;
     std::optional<CPoint> offset_;
     CRect view_ { 0, 0, 0, 0 };
@@ -49,6 +50,7 @@ private:
     void prepareFrame();
 
     void render();
+    LRESULT onContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&);
     LRESULT onSetCursor(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT onMouse(UINT message, WPARAM, LPARAM lParam, BOOL&);
 };

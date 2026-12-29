@@ -1362,6 +1362,10 @@ msgstr "Папка для збереження знімків екрана:"
 msgid "Disable localization"
 msgstr "Вимкнути локалізацію"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "Вимкнути тіні"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "Відображати інформацію про відеофайл на зображенні"
@@ -2224,6 +2228,10 @@ msgstr "Бібліотеки:"
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "Лінія"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "Товщина межі"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
@@ -3246,6 +3254,10 @@ msgstr "Налаштування збережено."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "Налаштування..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "Тінь"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

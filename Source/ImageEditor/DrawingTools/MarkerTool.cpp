@@ -18,61 +18,11 @@
 
 #include "MarkerTool.h"
 
-#include "../Canvas.h"
-#include "../Document.h"
+#include "MarkerStroke.h"
 
 namespace ImageEditor {
 
-MarkerTool::MarkerTool(Canvas* canvas) : AbstractDrawingTool(canvas) {
-}
-
-void MarkerTool::beginDraw(int x, int y) {
-    stroke_.emplace(foregroundColor_, penSize_);
-    segments_.clear();
-    continueDraw(x, y, 0);
-}
-
-void MarkerTool::continueDraw(int x, int y, DWORD flags) {
-    if (!stroke_)
-        return;
-
-    horizontal_ = (flags & MK_CONTROL) != 0;
-    const RECT dirty = stroke_->addPoint(x, y, horizontal_);
-    const RECT bounds = { 0, 0, canvas_->getWidth(), canvas_->getHeigth() };
-    RECT clipped;
-    if (IntersectRect(&clipped, &dirty, &bounds)) {
-        segments_.markRect(clipped);
-        canvas_->updateView(clipped);
-    }
-}
-
-void MarkerTool::endDraw(int x, int y) {
-    continueDraw(x, y, horizontal_ ? MK_CONTROL : 0);
-    applyOperation();
-}
-
-bool MarkerTool::applyOperation() {
-    if (!stroke_)
-        return false;
-
-    // Preview the stroke on the canvas and blend it into the document only once.
-    canvas_->beginDocDrawing();
-    auto* document = canvas_->currentDocument();
-    stroke_->draw(*document->getGraphicsObject());
-    stroke_.reset();
-    document->addAffectedSegments(segments_);
-    canvas_->endDocDrawing();
-    canvas_->updateView(canvas_->drawingBounds());
-    return true;
-}
-
-void MarkerTool::render(Painter* gr) {
-    if (stroke_)
-        stroke_->draw(*gr);
-}
-
-CursorType MarkerTool::getCursor(int x, int y) {
-    return CursorType::ctBrush;
+MarkerTool::MarkerTool(Canvas* canvas) : BrushTool(canvas, MarkerStroke::OPACITY) {
 }
 
 }

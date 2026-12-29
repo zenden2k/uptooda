@@ -20,7 +20,6 @@
 
 #include "TextParamsWindow.h"
 
-#include <memory>
 #include <thread>
 #include <vector>
 
@@ -30,7 +29,8 @@
 #include "ImageEditor/Helpers/FontEnumerator.h"
 #include "resource.h"
 
-TextParamsWindow::TextParamsWindow() : fontSizeComboboxCustomEdit_(this), windowDc_(nullptr) { }
+TextParamsWindow::TextParamsWindow() : fontSizeComboboxCustomEdit_(this) {
+}
 
 TextParamsWindow::~TextParamsWindow() {
     if (fontEnumerationThread_.joinable()) {
@@ -39,8 +39,8 @@ TextParamsWindow::~TextParamsWindow() {
 }
 
 void TextParamsWindow::setFont(LOGFONT logFont) {
-    fontName_ = logFont.lfFaceName;
-    fontComboBox_.SelectString(-1, fontName_);
+    font_ = logFont;
+    selectCurrentFont();
     CClientDC dc(m_hWnd);
     SetDlgItemInt(IDC_FONTSIZECOMBO, MulDiv(-logFont.lfHeight, 72, GetDeviceCaps(dc, LOGPIXELSY)));
     TBBUTTONINFO bi;
@@ -84,30 +84,16 @@ void TextParamsWindow::setTextColor(Gdiplus::Color color) {
 }
 
 LOGFONT TextParamsWindow::getFont() const {
-    LOGFONT logFont;
-    memset(&logFont, 0, sizeof(logFont));
-    logFont.lfCharSet = DEFAULT_CHARSET;
-    CClientDC dc(m_hWnd);
-
-    int fontSelectedIndex = fontComboBox_.GetCurSel();
-    if (fontSelectedIndex != -1) {
-        logFont = fonts_[fontSelectedIndex];
-        int fontSize = GetDlgItemInt(IDC_FONTSIZECOMBO);
-        logFont.lfHeight = -MulDiv(fontSize, GetDeviceCaps(dc, LOGPIXELSY), 72);
-        TBBUTTONINFO bi;
-        memset(&bi, 0, sizeof(bi));
-        bi.cbSize = sizeof(bi);
-        bi.dwMask = TBIF_STATE;
-        textToolbar_.GetButtonInfo(IDC_BOLD, &bi);
-        logFont.lfWeight = bi.fsState & TBSTATE_CHECKED ? FW_BOLD : 0;
-        textToolbar_.GetButtonInfo(IDC_ITALIC, &bi);
-        logFont.lfItalic = bi.fsState & TBSTATE_CHECKED ? 1 : 0;
-        textToolbar_.GetButtonInfo(IDC_UNDERLINE, &bi);
-        logFont.lfUnderline = bi.fsState & TBSTATE_CHECKED ? 1 : 0;
-
-        /*lf.lfStrikeOut = ( (cf.dwEffects & CFE_STRIKEOUT) == CFE_STRIKEOUT);*/
+    LOGFONT result = font_;
+    const int size = GetDlgItemInt(IDC_FONTSIZECOMBO);
+    if (size > 0) {
+        CClientDC dc(m_hWnd);
+        result.lfHeight = -MulDiv(size, GetDeviceCaps(dc, LOGPIXELSY), 72);
     }
-    return logFont;
+    result.lfWeight = textToolbar_.IsButtonChecked(IDC_BOLD) ? FW_BOLD : FW_NORMAL;
+    result.lfItalic = textToolbar_.IsButtonChecked(IDC_ITALIC) != FALSE;
+    result.lfUnderline = textToolbar_.IsButtonChecked(IDC_UNDERLINE) != FALSE;
+    return result;
 }
 
 LRESULT TextParamsWindow::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
@@ -116,9 +102,13 @@ LRESULT TextParamsWindow::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
     fontSizeComboBox_.Attach(GetDlgItem(IDC_FONTSIZECOMBO));
 
     fontSizeComboboxCustomEdit_.SubclassWindow(fontSizeComboBox_.GetWindow(GW_CHILD));
-    windowDc_ = GetDC();
-    auto enumerator = std::make_shared<FontEnumerator>(windowDc_, fonts_, [this] { OnFontEnumerationFinished(); });
-    fontEnumerationThread_ = std::thread(&FontEnumerator::run, enumerator);
+    fontComboBox_.EnableWindow(FALSE);
+    fonts_.clear();
+    fontEnumerationThread_ = std::thread([window = m_hWnd, &fonts = fonts_] {
+        CClientDC dc(nullptr);
+        FontEnumerator enumerator(dc, fonts, [window] { ::PostMessage(window, TPWM_FONTSREADY, 0, 0); });
+        enumerator.run();
+    });
     GuiTools::AddComboBoxItems(m_hWnd, IDC_FONTSIZECOMBO, 19, _T("7"), _T("8"), _T("9"), _T("10"), _T("11"), _T("12"),
                                _T("13"), _T("14"), _T("15"), _T("16"), _T("18"), _T("20"), _T("22"), _T("24"), _T("26"),
                                _T("28"), _T("36"), _T("48"), _T("72"));
@@ -146,9 +136,8 @@ LRESULT TextParamsWindow::OnInitDialog(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 }
 
 LRESULT TextParamsWindow::OnDestroy(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM /*lParam*/, BOOL& /*bHandled*/) {
-    if (windowDc_) {
-        ReleaseDC(windowDc_);
-        windowDc_ = nullptr;
+    if (fontEnumerationThread_.joinable()) {
+        fontEnumerationThread_.join();
     }
     return 0;
 }
@@ -163,6 +152,16 @@ LRESULT TextParamsWindow::OnDpiChanged(UINT /*uMsg*/, WPARAM /*wParam*/, LPARAM 
 }
 
 LRESULT TextParamsWindow::OnFontSelChange(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
+    const int selected = fontComboBox_.GetCurSel();
+    if (selected == CB_ERR)
+        return 0;
+    const auto index = fontComboBox_.GetItemData(selected);
+    if (index >= fonts_.size())
+        return 0;
+    const auto& face = fonts_[index];
+    _tcscpy_s(font_.lfFaceName, face.lfFaceName);
+    font_.lfCharSet = face.lfCharSet;
+    font_.lfPitchAndFamily = face.lfPitchAndFamily;
     NotifyParent(CFM_FACE);
     return 0;
 }
@@ -219,17 +218,25 @@ LRESULT TextParamsWindow::OnTextColorClick(WORD, WORD, HWND, BOOL&) {
     return 0;
 }
 
-void TextParamsWindow::OnFontEnumerationFinished() {
-    if (!IsWindow()) {
-        return;
-    }
-    size_t fontCount = fonts_.size();
-    for (size_t i = 0; i < fontCount; i++) {
-        fontComboBox_.AddString(fonts_[i].lfFaceName);
-    }
-    fontComboBox_.SelectString(-1, fontName_);
+void TextParamsWindow::selectCurrentFont() {
+    fontComboBox_.SetCurSel(fontComboBox_.FindStringExact(-1, font_.lfFaceName));
 }
 
+LRESULT TextParamsWindow::onFontsReady(UINT, WPARAM, LPARAM, BOOL&) {
+    if (!fontEnumerationThread_.joinable())
+        return 0;
+
+    // The worker owns the vector until it finishes. Only the UI thread touches the combo box.
+    fontEnumerationThread_.join();
+    for (size_t i = 0; i < fonts_.size(); ++i) {
+        const int item = fontComboBox_.AddString(fonts_[i].lfFaceName);
+        if (item >= 0)
+            fontComboBox_.SetItemData(item, i);
+    }
+    selectCurrentFont();
+    fontComboBox_.EnableWindow(fontComboBox_.GetCount() > 0);
+    return 0;
+}
 
 void TextParamsWindow::createToolbar() {
     RECT toolbarRect;

@@ -1331,6 +1331,10 @@ msgstr "스크린샷 저장 디렉터리:"
 msgid "Disable localization"
 msgstr "비디오 정보에서 번역 비활성화"
 
+#: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:34
+msgid "Disable shadows"
+msgstr "그림자 비활성화"
+
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:56
 msgid "Display video file information on the resulting image"
 msgstr "결과 사진에 비디오 파일 정보 표시"
@@ -2187,6 +2191,10 @@ msgstr "라이브러리:"
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
 msgid "Line"
 msgstr "선"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
+msgid "Border thickness"
+msgstr "테두리 두께"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
 msgid "Line thickness"
@@ -3205,6 +3213,10 @@ msgstr "설정이 저장되었습니다."
 #: ../Source/Gui/Controls/ServerSelectorControl.cpp:94
 msgid "Settings..."
 msgstr "설정..."
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+msgid "Shadow"
+msgstr "그림자"
 
 #: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
 msgid "Shape"

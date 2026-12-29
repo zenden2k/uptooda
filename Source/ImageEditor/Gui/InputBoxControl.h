@@ -53,6 +53,7 @@ public:
     bool CreateD2DBitmapFromGdiplus(Gdiplus::Bitmap* gdipBitmap, Gdiplus::Rect sourceRect, ID2D1Bitmap** d2dBitmap);
     void render(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
                 Gdiplus::Rect layoutArea) override;
+    void renderCaret(Gdiplus::Graphics* graphics, const Gdiplus::Rect& layout);
     bool loadForEditing(const std::string& rawText, const LOGFONT& font, Gdiplus::Color color);
     void renderStoredText(Gdiplus::Graphics* graphics, Gdiplus::Bitmap* background, Gdiplus::Color bgColor,
                           Gdiplus::Rect layoutArea, const std::string& rawText, const LOGFONT& font,

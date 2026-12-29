@@ -31,6 +31,7 @@ LRESULT CImageEditorSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM 
     TRC(IDC_CLOSEIMAGEEDITORONCOPY, "Close the window after completing screenshot actions");
     TRC(IDC_SHOWMAGNIFIER, "Show magnifier");
     TRC(IDC_MAGNIFIERFOLLOWCURSOR, "Magnifier follows the cursor");
+    TRC(IDC_DISABLESHADOWS, "Disable shadows");
 
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWALTTABINIMAGEEDITOR, settings->ImageEditorSettings.AllowAltTab);
     GuiTools::SetCheck(m_hWnd, IDC_ALLOWFULLSCREENEDITORCHECK, settings->ImageEditorSettings.AllowEditingInFullscreen);
@@ -40,6 +41,7 @@ LRESULT CImageEditorSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM 
 
     GuiTools::SetCheck(m_hWnd, IDC_MAGNIFIERFOLLOWCURSOR, settings->ImageEditorSettings.MagnifierFollowsCursor);
     GetDlgItem(IDC_MAGNIFIERFOLLOWCURSOR).EnableWindow(settings->ImageEditorSettings.ShowMagnifier);
+    GuiTools::SetCheck(m_hWnd, IDC_DISABLESHADOWS, settings->ImageEditorSettings.DisableShadows);
     return 1; // Let the system set the focus
 }
 
@@ -57,6 +59,7 @@ bool CImageEditorSettingsPage::apply() {
         = GuiTools::GetCheck(m_hWnd, IDC_CLOSEIMAGEEDITORONCOPY);
     settings->ImageEditorSettings.ShowMagnifier = GuiTools::GetCheck(m_hWnd, IDC_SHOWMAGNIFIER);
     settings->ImageEditorSettings.MagnifierFollowsCursor = GuiTools::GetCheck(m_hWnd, IDC_MAGNIFIERFOLLOWCURSOR);
+    settings->ImageEditorSettings.DisableShadows = GuiTools::GetCheck(m_hWnd, IDC_DISABLESHADOWS);
 
     return true;
 }
