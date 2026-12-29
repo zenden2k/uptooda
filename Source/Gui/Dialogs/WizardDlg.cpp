@@ -1039,7 +1039,7 @@ LRESULT CWizardDlg::OnBnClickedAbout(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*
 
 void CWizardDlg::Exit()
 {
-    if (!Settings.SaveSettings()) {
+    if (!Settings.SaveSettings() && !closingForUpdate_) {
         LocalizedMessageBox(TR("Could not save the settings file. See the error log for details."), APP_NAME,
                             MB_ICONERROR);
     }
@@ -2723,7 +2723,49 @@ LRESULT CWizardDlg::OnAppCommand(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& 
     return 0;
 }
 
+bool CWizardDlg::canCloseForUpdate() {
+    if (closingForUpdate_ || CurPage != wpWelcomePage || isScreenRecorderRunning()) {
+        return false;
+    }
+
+    // Closing to the tray can leave files queued on the hidden main page.
+    auto* mainPage = getPage<CMainDlg>(wpMainPage);
+    if (mainPage && mainPage->fileList_.getFileCount() != 0) {
+        return false;
+    }
+
+    const bool canExit = floatWnd_ ? floatWnd_->canExitApp() : canExitApp();
+    if (!canExit) {
+        return false;
+    }
+
+    // Dialogs opened from the tray can have no owner and leave the wizard enabled.
+    return ::EnumThreadWindows(
+        ::GetCurrentThreadId(),
+        [](HWND window, LPARAM wizard) -> BOOL {
+            return window == reinterpret_cast<HWND>(wizard) || !::IsWindowVisible(window);
+        },
+        reinterpret_cast<LPARAM>(m_hWnd));
+}
+
+LRESULT CWizardDlg::onEndSession(UINT, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
+    if (!(lParam & ENDSESSION_CLOSEAPP)) {
+        bHandled = FALSE;
+        return 0;
+    }
+
+    // Restart Manager has committed the shutdown. WM_CLOSE would only hide the wizard in tray mode.
+    if (wParam && canCloseForUpdate()) {
+        closingForUpdate_ = true;
+        CloseDialog(0);
+    }
+    return 0;
+}
+
 LRESULT CWizardDlg::OnQueryEndSession(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled) {
+    if (lParam & ENDSESSION_CLOSEAPP) {
+        return canCloseForUpdate();
+    }
     if (lParam == 0) {
         // Computer is shutting down
         HWND exitBtn = GetDlgItem(IDCANCEL);
