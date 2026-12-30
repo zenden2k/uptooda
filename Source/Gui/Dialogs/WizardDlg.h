@@ -123,6 +123,7 @@ public:
         MESSAGE_HANDLER(MYWM_ENABLEDROPTARGET, OnEnableDropTarget)
         MESSAGE_HANDLER(WM_APPCOMMAND, OnAppCommand)
         MESSAGE_HANDLER(WM_QUERYENDSESSION, OnQueryEndSession)
+        MESSAGE_HANDLER(WM_ENDSESSION, onEndSession)
         MESSAGE_HANDLER(WM_DPICHANGED, OnDPICHanged)
         COMMAND_HANDLER(IDCANCEL, BN_CLICKED, OnClickedCancel)
         COMMAND_HANDLER(IDC_UPDATESLABEL, BN_CLICKED, OnUpdateClicked)
@@ -175,6 +176,7 @@ public:
     LRESULT OnBnClickedHelpbutton(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnTimer(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
     LRESULT OnAppCommand(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
+    LRESULT onEndSession(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
     LRESULT OnQueryEndSession(UINT uMsg, WPARAM wParam, LPARAM lParam, BOOL& bHandled);
 #ifdef IU_ENABLE_NETWORK_DEBUGGER
     LRESULT OnNetworkDebuggerClicked(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
@@ -320,6 +322,8 @@ public:
     bool canExitApp() const;
 
 protected:
+    bool canCloseForUpdate();
+    bool closingForUpdate_ = false;
     bool acceptsDragnDrop() const;
     void createIcons();
     CIcon windowIcon_;
