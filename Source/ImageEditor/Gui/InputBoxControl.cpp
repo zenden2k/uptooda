@@ -1442,8 +1442,8 @@ LRESULT InputBoxControl::OnContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&) {
 
     CMenu contextMenu;
     contextMenu.CreatePopupMenu();
-    contextMenu.AppendMenu(MF_STRING | (canUndo ? MF_ENABLED : MF_GRAYED), ID_EDIT_UNDO, TR("Undo"));
-    contextMenu.AppendMenu(MF_STRING | (canRedo ? MF_ENABLED : MF_GRAYED), ID_EDIT_REDO, TR("Redo"));
+    contextMenu.AppendMenu(MF_STRING | (canUndo ? MF_ENABLED : MF_GRAYED), ID_EDIT_UNDO, TR("Undo") + CString("\tCtrl+Z"));
+    contextMenu.AppendMenu(MF_STRING | (canRedo ? MF_ENABLED : MF_GRAYED), ID_EDIT_REDO, TR("Redo") + CString("\tCtrl+Y"));
 
     contextMenu.AppendMenu(MF_SEPARATOR);
 

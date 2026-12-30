@@ -330,7 +330,7 @@ void MagnifierWindow::render() {
                 const Rect cell(edges[x], edges[y], edges[x + 1] - edges[x], edges[y + 1] - edges[y]);
                 pixel.SetColor(Color((*pixels_)[y * COUNT + x]));
                 graphics.FillRectangle(&pixel, cell);
-                if ((x == COUNT / 2) != (y == COUNT / 2))
+                if (x == COUNT / 2 && y == COUNT / 2)
                     graphics.FillRectangle(&highlight, cell);
             }
         }
@@ -344,13 +344,16 @@ void MagnifierWindow::render() {
             graphics.FillRectangle(&light, pos, 0, 1, width);
             graphics.FillRectangle(&light, 0, pos, width, 1);
         }
-        // A three-pixel pen extends one pixel on either side of the inclusive path.
-        const int first = edges[COUNT / 2] + 1;
-        const int last = edges[COUNT / 2 + 1] - 2;
-        const Rect center(first, first, last - first, last - first);
-        Pen outline(Color::Black, 3.0f), accent(Color(255, 203, 40), 1.0f);
-        graphics.DrawRectangle(&outline, center);
-        graphics.DrawRectangle(&accent, center);
+
+        // Cover both pixels of each grid line around the center cell.
+        const int first = edges[COUNT / 2] - 1;
+        const int last = edges[COUNT / 2 + 1] - 1;
+        const int span = last - first + 2;
+        SolidBrush accent(Color(255, 203, 40));
+        for (int pos : { first, last }) {
+            graphics.FillRectangle(&accent, pos, first, 2, span);
+            graphics.FillRectangle(&accent, first, pos, span, 2);
+        }
     }
 
     BITMAPINFO info { };
