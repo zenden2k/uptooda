@@ -1,17 +1,19 @@
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 07:04+0300\n"
+"POT-Creation-Date: 2027-01-02 11:06+0300\n"
 "PO-Revision-Date: 2025-07-21 12:56+0000\n"
 "Last-Translator: Sergey Svistunov <zenden2k@gmail.com>\n"
-"Language-Team: Serbian <https://hosted.weblate.org/projects/image-uploader/image-uploader/sr/>\n"
+"Language-Team: Serbian <https://hosted.weblate.org/projects/image-uploader/"
+"image-uploader/sr/>\n"
 "Language: sr\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && "
+"n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 "X-Generator: Weblate 5.13-dev\n"
 
 #: ../Source/ScreenCapture/ScreenRecorder/AudioCodecs/Mp3AudioCodec.h:35
@@ -48,12 +50,39 @@ msgid ""
 "\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' "
 "extension)\n"
 msgstr ""
-"\"%1%\": сервер %2% не подржава ову врсту датотеке (%3% %4% са наставком "
-"'.%5%')\n"
+"\"%1%\": сервер %2% не подржава ову врсту датотеке (%3% %4% са наставком '."
+"%5%')\n"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:79
 msgid "\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n"
 msgstr "\"%1%\": сервер %2% не подржава овај тип фајла (%3% %4%)\n"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
+#, fuzzy
+#| msgid "Click on this message to view details..."
+msgid ""
+"%1%\n"
+"%2%\n"
+"Click on this message to view details..."
+msgstr "Кликнути овде да би видели детаље..."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#, fuzzy
+#| msgid "(the link has been copied to the clipboard)"
+msgid ""
+"%1%\n"
+"(the link has been copied to the clipboard)"
+msgstr "(веза је копирана у оставу)"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:121
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:336
+#, fuzzy
+#| msgid "Reason:"
+msgid ""
+"%1%\n"
+"Reason:\n"
+"%2%"
+msgstr "Причина:"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:663
 msgctxt "upload_settings_wizard_page.server_button"
@@ -178,12 +207,11 @@ msgstr "Пошаљи"
 msgid "(edited)"
 msgstr "(измењено)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1022
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1024
 msgid "(the code has been copied to the clipboard)"
 msgstr "(код је копиран у оставу)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:999
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1001
 msgid "(the link has been copied to the clipboard)"
 msgstr "(веза је копирана у оставу)"
 
@@ -209,7 +237,7 @@ msgstr "Профил са таквим називом већ постоји!"
 msgid "About %s"
 msgstr "О програму %s"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2896
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2938
 msgid "About..."
 msgstr "О..."
 
@@ -243,7 +271,7 @@ msgstr "Акција"
 msgid "Action: #%1%"
 msgstr "Дејство: #%1%"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:44
 msgid "Active connection"
 msgstr "Активна веза"
 
@@ -309,7 +337,7 @@ msgstr "Додај фасциклу..."
 msgid "Add images..."
 msgstr "Додај слике..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:28
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
 msgid "Add server"
 msgstr "Додати сервер"
 
@@ -329,7 +357,7 @@ msgstr "Додај текст слици"
 msgid "Add text to thumbnail"
 msgstr "Додати текст на миниатуру"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:642
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:643
 msgid "Add to Wizard"
 msgstr "Додај у чаробњак"
 
@@ -342,8 +370,8 @@ msgid "Add to favorites"
 msgstr "Додај у омиљене"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:538
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:988
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:990
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1020
 msgid "Add to the list"
 msgstr "Додати у листу"
 
@@ -355,7 +383,7 @@ msgstr "Додај превучене видео-датотеке на спис�
 msgid "Add watermark"
 msgstr "Додај жиг"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:45
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
 msgid "Adding a directory as a server"
 msgstr "Додавање директоријума као сервера"
 
@@ -380,22 +408,22 @@ msgid "Advice:"
 msgstr "Савет:"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:50
-msgid "Aero only (Windows Vista or later)"
-msgstr "Само Aero (Windows Vista или новије)"
+msgid "Aero only"
+msgstr "Само Aero"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:322
 msgid "Align center"
 msgstr "Центрирај"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:319
 msgid "Align left"
 msgstr "Поравнај улево"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:325
 msgid "Align right"
 msgstr "Поравнај удесно"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:52
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:53
 msgid "Alignment"
 msgstr "Поравнање"
 
@@ -415,26 +443,26 @@ msgstr ""
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:99
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:172
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:207
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:208
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:282
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:89
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:132
 #: ../Source/Gui/Dialogs/LogWindow.cpp:181
-#: ../Source/Gui/Dialogs/MainDlg.cpp:755
+#: ../Source/Gui/Dialogs/MainDlg.cpp:756
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:333
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1601
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1633
 msgid "All files"
 msgstr "Све датотеке"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:624
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:625
 msgid "All files have been successfully uploaded."
 msgstr "Све датотеке су успешно послате."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:177
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
@@ -500,7 +528,7 @@ msgstr "Опције изгледа"
 msgid "Apply"
 msgstr "Примени"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:410
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:470
 msgid "Apply crop"
 msgstr "Примени опсецање"
 
@@ -529,7 +557,7 @@ msgstr "Сигурно поставити и текст и лого на ист�
 msgid "Are you sure you want to quit?"
 msgstr "Сигурно затворити?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1094
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1124
 msgid "Arrow"
 msgstr "Стрелица"
 
@@ -573,7 +601,7 @@ msgstr "Аудио: %1%"
 msgid "Authenticated successfully."
 msgstr "Идентитет је потврђен."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
 msgid "Authentication:"
 msgstr "Потврда идентитета:"
 
@@ -607,7 +635,7 @@ msgstr "Ауто покажи извештај ако има грешке"
 msgid "Backend:"
 msgstr "Бекенд:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:32
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:33
 msgid "Background color"
 msgstr "Фонски бој"
 
@@ -634,19 +662,23 @@ msgstr "Бета-тестери:"
 msgid "Bitrate:"
 msgstr "Битрата:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:38
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:39
 msgid "Blur radius"
 msgstr "Радијус мутности"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:128
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:852
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1149
 msgid "Blurring rectangle"
 msgstr "Правоугаоник за замућење"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:301
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:308
 msgid "Bold"
 msgstr "Подебљано"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:85
+msgid "Border thickness"
+msgstr "Дебљина оквира"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:87
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:94
@@ -674,12 +706,12 @@ msgstr "Постави прозор испред ако је одабран ми
 msgid "Browse..."
 msgstr "Тражи..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1085
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1115
 msgid "Brush"
 msgstr "Четкица"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:32
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:41
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:58
@@ -702,7 +734,7 @@ msgstr "Четкица"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:411
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:471
 msgid "Cancel"
 msgstr "Поништи"
 
@@ -751,7 +783,7 @@ msgstr ""
 "Не може да се отвори фолдер '%1%'.\n"
 "%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:758
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:759
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:578
 #, c-format
 msgid ""
@@ -763,13 +795,13 @@ msgstr ""
 "%s.\n"
 " Можда је користи други програм."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
 msgstr "Зафиксирајте последњу регију"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
 msgid "Capture Rectangular Area"
 msgstr "Ухвати правоугаону зону"
@@ -778,13 +810,13 @@ msgstr "Ухвати правоугаону зону"
 msgid "Capture Rectangular Region"
 msgstr "Ухвати правоугаоник"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "Ухвати одабран објекат"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
 msgid "Capture Selected Window"
@@ -796,13 +828,13 @@ msgstr "Зафиксирајте изабрано прозоре"
 msgid "Capture cursor"
 msgstr "Зафиксирајте курсор"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "Ухвати актини прозор"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -817,7 +849,7 @@ msgid "Cascaded context menu"
 msgstr "Водопадни мени"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:175
 msgid "Center"
 msgstr "Центрирајте"
 
@@ -851,7 +883,7 @@ msgstr "Проверите анонимно"
 msgid "Check file types before upload"
 msgstr "Проверите типове фајлова пре преноса"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2893
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2935
 msgid "Check for Updates"
 msgstr "Провера ажурирања"
 
@@ -889,7 +921,7 @@ msgstr "Одабир фасцикле..."
 msgid "Choose media file"
 msgstr "Изаберите медијски фајл"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:614
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:615
 msgid "Choose monitor"
 msgstr "Изаберите монитор"
 
@@ -901,7 +933,7 @@ msgstr "Изаберите монитор"
 msgid "Choose more servers..."
 msgstr "Изаберите више сервера..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:210
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:211
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:92
 msgid "Choose program"
 msgstr "Изаберите програм"
@@ -980,10 +1012,6 @@ msgstr "Избриши фон прозора"
 msgid "Click \"Upload\" to start uploading."
 msgstr "Кликнути \"Слање\" за почетак слања."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
-msgid "Click on this message to view details..."
-msgstr "Кликнути овде да би видели детаље..."
-
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:122
 msgid "Clickable thumbnails"
 msgstr "Кликабилни миниатури"
@@ -1001,7 +1029,7 @@ msgstr "Кликабилни миниатури"
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:261
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1057
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1087
 msgid "Close"
 msgstr "Затвори"
 
@@ -1017,7 +1045,7 @@ msgstr "Тип кода:"
 msgid "Collecting files..."
 msgstr "Прикупљање слика..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
 msgid "Color chooser"
 msgstr "Избор боје"
 
@@ -1046,12 +1074,12 @@ msgctxt "settings.menu"
 msgid "Connection"
 msgstr "Сајт"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:94
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:256
 msgid "Connection name cannot be empty"
 msgstr "Име везе не може бити празно"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:30
 msgid "Connection name:"
 msgstr "Име везе:"
 
@@ -1061,8 +1089,8 @@ msgstr "Поставке везе"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:994
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:996
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1024
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1026
 msgid "Continue"
 msgstr "Напред"
 
@@ -1070,7 +1098,7 @@ msgstr "Напред"
 msgid "Contributors:"
 msgstr "Сарадници:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:53
 msgid "Convert UNC path \"\\\\\" to \"file://\""
 msgstr "Преузимање путање \"\\\\\" у \"file://\""
 
@@ -1086,11 +1114,11 @@ msgstr "Преузимање..."
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
 #: ../Source/Gui/Dialogs/MainDlg.cpp:233
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1058
 msgid "Copy"
 msgstr "Копирај"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
 msgctxt "editor.context_menu.copy"
 msgid "Copy"
 msgstr "Копирај"
@@ -1103,15 +1131,15 @@ msgstr "&Копирај и као ас"
 msgid "Copy URL of %1%->%2%"
 msgstr "Копирај URL од %1%->%2%"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:891
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:921
 msgid "Copy as a data URI"
 msgstr "Копирај у формату data:URI"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:892
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:922
 msgid "Copy as a data URI (HTML)"
 msgstr "Копирај у формату data:URI (html)"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:284
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:285
 msgid "Copy delete link"
 msgstr "Копирај везу за брисање"
 
@@ -1133,21 +1161,21 @@ msgid "Copy image"
 msgstr "Копирај слику"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:209
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:275
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:276
 msgid "Copy link"
 msgstr "Копирај везу"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:213
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:281
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:282
 msgid "Copy link to thumbnail"
 msgstr "Копирај везу за миниатуру"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:210
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:278
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:279
 msgid "Copy link to view page"
 msgstr "Копирај везу за преглед стране"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:634
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:635
 msgid "Copy to Clipboard"
 msgstr "Копирај у Оставу"
 
@@ -1157,12 +1185,12 @@ msgstr "Копирај у Оставу"
 msgid "Copy to clipboard"
 msgstr "Копирај у оставу"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 #, c-format
 msgid "Copy to clipboard (%s)"
 msgstr "Копирај у клипборд (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr "Копирај у клипборд и затвори (%s)"
@@ -1175,8 +1203,8 @@ msgstr "Копирај у клипборд:"
 msgid "Correct video aspect ratio"
 msgstr "Исправи однос ширине и висине видеа"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:118
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:333
 msgid "Could not add server."
 msgstr "Не може додати сервер."
 
@@ -1220,7 +1248,7 @@ msgstr "Не може прочитати пакет %s"
 msgid "Could not save the settings file. See the error log for details."
 msgstr "Не може да се сачувафајл са настройкама. Погледајте лог за детаље."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:973
 msgid "Could not upload screenshot :("
 msgstr "не могу да пошаљем усликавање:("
 
@@ -1265,11 +1293,11 @@ msgstr "Креирање нове претпоставке за миниатур
 msgid "Credentials and server settings"
 msgstr "Креденцијали и настройке сервера"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1082
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1112
 msgid "Crop"
 msgstr "Опсеци"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:595
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:596
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:168
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
@@ -1279,7 +1307,7 @@ msgstr "Тренутни монитор"
 msgid "Custom context menu items:"
 msgstr "Прилагођени елементи контекстног менија:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1451
 msgctxt "editor.context_menu.cut"
 msgid "Cut"
 msgstr "Исеци"
@@ -1320,7 +1348,7 @@ msgstr "чекање на сакривање прозора:"
 msgid "Delete"
 msgstr "Избриши"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1457
 msgctxt "editor.context_menu.delete"
 msgid "Delete"
 msgstr "Избриши"
@@ -1378,7 +1406,7 @@ msgstr "Ништа не уради"
 msgid "Dock options"
 msgstr "Усидри таблу са опцијама"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2895
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2937
 msgid "Documentation"
 msgstr "Документација"
 
@@ -1391,13 +1419,13 @@ msgstr "Немате налог? Претплатите се на %s сада!"
 msgid "Don't resize"
 msgstr "Не променити размера"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:102
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:263
 msgid "Download URL cannot be empty."
 msgstr "URL за преузимање не може бити празан."
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:36
 msgid "Download URL:"
 msgstr "Адреса за преузимање:"
 
@@ -1410,7 +1438,7 @@ msgstr "Преузето %s од %s (%d %%)"
 msgid "Downloading file %1%"
 msgstr "Преузимање фајла %1%"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:42
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:43
 msgid "Draw border"
 msgstr "Нацртај ивицу"
 
@@ -1449,8 +1477,8 @@ msgid "Edit login credentials..."
 msgstr "Измени логин и лозинку..."
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:825
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:165
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:855
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Ellipse"
 msgstr "Елипса"
 
@@ -1489,14 +1517,14 @@ msgid "Enter your text:"
 msgstr "Унос текста:"
 
 #: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:320
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:122
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:337
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:94
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:102
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:125
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:250
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:256
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:263
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:286
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:340
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:82
@@ -1568,11 +1596,6 @@ msgstr "Грешка при провери формата фајла"
 msgid "Error:"
 msgstr "Грешка:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:629
-#, c-format
-msgid "Errors: %d"
-msgstr "Грешке: %d"
-
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:279
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:88
 msgid "Executables"
@@ -1582,15 +1605,15 @@ msgstr "Покретљиве"
 msgid "Execute Squirrel script for each task (file)"
 msgstr "Извршавајте скрипту Squirrel за сваки задатак (фајл)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:672
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:285
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:673
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:524
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1931
 #: ../Source/Gui/Models/HotkeyList.cpp:91
 msgid "Exit"
 msgstr "Излаз"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:352
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
 msgid "Explicit"
 msgstr "Експлицитно"
 
@@ -1614,7 +1637,7 @@ msgstr "Екстрактовање фрејмова из видеа"
 msgid "FFmpeg executable path:"
 msgstr "Путања извршног фајла FFmpeg:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:46
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
 msgid "FTP"
 msgstr "FTP"
 
@@ -1641,7 +1664,7 @@ msgid "Fetching filesystem..."
 msgstr "Преузимање философског система..."
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:20
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:71
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:72
 msgid "File"
 msgstr "Датотека"
 
@@ -1720,29 +1743,31 @@ msgid "Filename: %1%"
 msgstr "Име: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:754
-msgid "Files"
-msgstr "Фајлови"
+#, fuzzy
+#| msgid "File %1%"
+msgid "Files *.%1%"
+msgstr "Датотека %1%"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:95
 msgid "Files total:"
 msgstr "Укупно фајлова:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:54
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:55
 msgid "Fill background"
 msgstr "Попуни позадину"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:178
 msgid "Filled arrow"
 msgstr "Испуњена стрелица"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:840
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:870
 msgid "Filled ellipse"
 msgstr "Испуњена елипса"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:838
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1103
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
 msgid "Filled rectangle"
 msgstr "Испуњени правоугаоник"
 
@@ -1756,11 +1781,11 @@ msgstr "Филтери"
 msgid "Finish"
 msgstr "Заврши"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:311
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:312
 msgid "Finish >"
 msgstr "Заврши >"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:543
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:544
 msgid "Finish Screen Recording"
 msgstr "Завршити записивање екрана"
 
@@ -1773,15 +1798,15 @@ msgstr "Завршено"
 msgid "Fit"
 msgstr "Прилагоди"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1842
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1888
 msgid "Flip horizontally"
 msgstr "Пресликај водоравно"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1843
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1889
 msgid "Flip vertically"
 msgstr "Пресликај усправно"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:167
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:170
 #, c-format
 msgid "Folder %s"
 msgstr "Фолдер %s"
@@ -1807,15 +1832,15 @@ msgstr "Име фасцикле:"
 msgid "Folder/album:"
 msgstr "Фолдер/албум:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:47
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
 msgid "Folder:"
 msgstr "Фолдер:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:48
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:49
 msgid "Font"
 msgstr "Фонт"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:59
 msgid "Font size:"
 msgstr "Величина шрифта:"
 
@@ -1825,7 +1850,7 @@ msgstr "Величина шрифта:"
 msgid "Font..."
 msgstr "Фонт..."
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:30
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:31
 msgid "Foreground color"
 msgstr "Боја предњег плана"
 
@@ -1857,7 +1882,7 @@ msgstr "Модел фрејмова"
 msgid "Frame rate:"
 msgstr "Фреквенција:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:586
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
@@ -1892,8 +1917,8 @@ msgstr "Генерирање слике..."
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:303
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:362
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:126
 msgid "Get color code..."
 msgstr "Добијање код боје..."
 
@@ -1959,6 +1984,12 @@ msgstr "Помоћ"
 msgid "Hide"
 msgstr "Сакриј"
 
+#: ../Source/ImageEditor/Gui/MagnifierWindow.cpp:238
+#, fuzzy
+#| msgid "Hide"
+msgid "Hide\t"
+msgstr "Сакриј"
+
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:696
 msgid "Hide blacklisted"
 msgstr "Сакриј блоирисане"
@@ -1967,12 +1998,12 @@ msgstr "Сакриј блоирисане"
 msgid "Hide options"
 msgstr "Сакриј опције"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
 msgid "Highlight"
 msgstr "Marker"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2878
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2920
 msgid "History"
 msgstr "Историја"
 
@@ -2016,7 +2047,7 @@ msgid "Image Downloader"
 msgstr "Преузимање слике"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:309
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:581
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:586
 msgid "Image Editor"
 msgstr "Редактор слика"
 
@@ -2025,11 +2056,11 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "Редактор слика"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1758
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1792
 msgid "Image Editor (%1%x%2%)"
 msgstr "Редактор слика (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1763
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1797
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr "Редактор слика - %1% (%2%x%3%)"
 
@@ -2085,12 +2116,12 @@ msgstr "Слике по низ:"
 msgid "Immediately begin uploading to the server"
 msgstr "Почети немедијутно са праћењем на сервер"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:356
 msgid "Implicit"
 msgstr "Имплицитно"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:262
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:572
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:573
 #: ../Source/Gui/Dialogs/MainDlg.cpp:74
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:539
@@ -2120,7 +2151,7 @@ msgstr "Информације о фајлу \"%s\" :"
 msgid "Information about the last video"
 msgstr "Инфо о задњој видео"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:58
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:61
 msgid "Initial value:"
 msgstr "Изворна вредност:"
 
@@ -2150,11 +2181,11 @@ msgstr ""
 "Невалидна веза: '%s'. Треба апсолутна веза, укључујући схему (http, https "
 "итд)"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:40
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:41
 msgid "Invert selection"
 msgstr "Инвертирај избор"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:303
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:310
 msgid "Italic"
 msgstr "Курзив"
 
@@ -2194,7 +2225,7 @@ msgstr "Последњи тип кода изабран"
 msgid "Launch program on Windows startup"
 msgstr "Покренути програм при почетку рада на Windows"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
 msgid "Left"
 msgstr "Лево"
 
@@ -2206,7 +2237,7 @@ msgstr "Двострани клик на лево тастуру:"
 msgid "Left button single-click:"
 msgstr "Леви један-клик:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1467
 msgid "Left to right"
 msgstr "Слева надесно"
 
@@ -2214,23 +2245,19 @@ msgstr "Слева надесно"
 msgid "Libraries:"
 msgstr "Библиотеке:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
 msgid "Line"
 msgstr "Линија"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
-msgid "Border thickness"
-msgstr "Дебљина оквира"
-
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:35
 msgid "Line thickness"
 msgstr "Line width"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:493
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:494
 msgid "Links"
 msgstr "Пајези"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:421
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:422
 #, c-format
 msgid "Links (%d)"
 msgstr "Пајези (%d)"
@@ -2271,7 +2298,7 @@ msgstr "Локално"
 msgid "Local hotkey:"
 msgstr "Локална пречица:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:494
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:495
 msgid "Log"
 msgstr "Лог"
 
@@ -2292,7 +2319,7 @@ msgstr "Улоговање..."
 msgid "Login"
 msgstr "Улоговање"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:33
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:21
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:206
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:251
@@ -2317,6 +2344,7 @@ msgid "MIME type"
 msgstr "Медијски тип"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+#: ../Source/ImageEditor/Gui/MagnifierWindow.cpp:236
 msgid "Magnifier follows the cursor"
 msgstr "Лупа прати курсор"
 
@@ -2337,7 +2365,7 @@ msgstr ""
 msgid "Middle button click:"
 msgstr "Средњи клик:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:599
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:600
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
 msgstr "Монитор"
@@ -2349,8 +2377,8 @@ msgstr "Монитор:"
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:302
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:361
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:125
 msgid "More colors..."
 msgstr "Болећи боје..."
 
@@ -2362,7 +2390,7 @@ msgstr "Мозаик"
 msgid "Mouse click handlers"
 msgstr "Руковање клика"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
 msgid "Move"
 msgstr "Помери"
 
@@ -2388,7 +2416,7 @@ msgid "Name:"
 msgstr "Име:"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:20
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2884
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2926
 msgid "Network Debugger"
 msgstr "Мрежни дебагер"
 
@@ -2409,7 +2437,7 @@ msgstr "Нови профил"
 msgid "Next >"
 msgstr "Даље >"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:350
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
 msgid "No"
 msgstr "Не"
 
@@ -2454,8 +2482,8 @@ msgid "Number of threads:"
 msgstr "Број тредова:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:271
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:36
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:33
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:42
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:57
@@ -2479,7 +2507,7 @@ msgstr "У реду"
 msgid "Older than 30 days"
 msgstr "Староје од 30 дана"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:179
 msgid "Open arrow"
 msgstr "Отворена стрелица"
 
@@ -2497,7 +2525,7 @@ msgstr "Отвори фасциклу са кадровима"
 msgid "Open in Web Browser"
 msgstr "отвори у претраживачу"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:638
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:639
 msgid "Open in Wizard"
 msgstr "Отвори у Визију"
 
@@ -2510,7 +2538,7 @@ msgstr "Отвори у спољашњем редактору"
 msgid "Open in folder"
 msgstr "отвори фасциклу"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:626
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:627
 msgid "Open in the editor"
 msgstr "Отвори у редактору"
 
@@ -2518,8 +2546,8 @@ msgstr "Отвори у редактору"
 msgid "Open screenshot in the editor"
 msgstr "Отвори скриншот у редактору"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2922
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
 msgstr "Отвори фолдер са скриншотима"
@@ -2545,8 +2573,8 @@ msgstr "Отвори са..."
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:609
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:611
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:672
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:674
 msgid "Options"
 msgstr "Опције"
 
@@ -2558,7 +2586,7 @@ msgstr "Општи битрејт: %1%"
 msgid "Parameters:"
 msgstr "Параметри:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:33
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:34
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:22
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:207
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:253
@@ -2566,12 +2594,12 @@ msgstr "Параметри:"
 msgid "Password:"
 msgstr "Лозинка:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:565
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:566
 #: ../Source/Gui/Dialogs/MainDlg.cpp:178 ../Source/Gui/Models/HotkeyList.cpp:84
 msgid "Paste"
 msgstr "Прилепи"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1455
 msgctxt "editor.context_menu.paste"
 msgid "Paste"
 msgstr "Прилепи"
@@ -2595,7 +2623,7 @@ msgid "Pause"
 msgstr "Пауза"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
 msgid "Pixelation"
 msgstr "Пикселација"
 
@@ -2650,12 +2678,12 @@ msgstr "Сачувати метаподаци (на пример EXIF)"
 msgid "Preset:"
 msgstr "Предназначенија:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1009
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Pressing this button while holding Shift will close the window."
 msgstr ""
 "Ако притиснете овај бутон док задржавате Shift, превод ће се затворити."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1008
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr ""
 "Ако притиснете овај бутон док задржавате Shift, превод ће остати отворен."
@@ -2669,15 +2697,15 @@ msgid "Preview Window"
 msgstr "Прегледно прозоре"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:219
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Print..."
 msgstr "Издајте..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:286
 msgid "Private key file doesn't exist."
 msgstr "Фајл са приватним кључем не постоји."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
 msgid "Private key file:"
 msgstr "Фајл са приватним кључем:"
 
@@ -2698,10 +2726,12 @@ msgstr "Обрада фасцикле:"
 #, c-format
 msgid ""
 "Profile \"%s\" not found.\n"
-"It may be caused by a configuration error or usage of multiple versions of the application on the same computer."
+"It may be caused by a configuration error or usage of multiple versions of "
+"the application on the same computer."
 msgstr ""
 "Профил \"%s\" не постоји.\n"
-"Може да се додати из конфигурације или коришћења више верзија апликације на истом рачунару."
+"Може да се додати из конфигурације или коришћења више верзија апликације на "
+"истом рачунару."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:40
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:51
@@ -2709,7 +2739,7 @@ msgstr ""
 msgid "Profile:"
 msgstr "Профил:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:92
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:93
 msgid "Progress:"
 msgstr "Напредак:"
 
@@ -2741,7 +2771,7 @@ msgstr "Квалитет:"
 msgid "Queued"
 msgstr "У реду"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:569
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:570
 #: ../Source/Gui/Models/HotkeyList.cpp:87
 msgid "Quickly upload an image from the clipboard"
 msgstr "Брзо слање слике из оставе"
@@ -2754,23 +2784,18 @@ msgstr "Поново праћење слика"
 msgid "Real-time (fastest)"
 msgstr "Реално време (брже)"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:120
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:335
-msgid "Reason:"
-msgstr "Причина:"
-
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1064
 msgid "Record"
 msgstr "Записивај"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:94
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:823
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
 msgid "Rectangle"
 msgstr "Прецизан превод"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1446
 msgid "Redo"
 msgstr "Поново"
 
@@ -2790,7 +2815,7 @@ msgstr "Сачувати наставке сервера фајлова у на�
 msgid "Remember image server's settings in wizard"
 msgstr "Сачувати наставке сервера слика у наставници"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:34
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
 msgid "Remote directory:"
 msgstr "Даљински директоријум:"
 
@@ -2843,7 +2868,7 @@ msgstr "Број понављања за фајл:"
 msgid "Retrieve thumbnails from the Internet"
 msgstr "Добијајте миниатури са интернета"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:268
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:269
 msgid "Retry"
 msgstr "Поново покушај"
 
@@ -2860,7 +2885,7 @@ msgstr "Поново учитај слике"
 msgid "Reupload images in the text while preserving the original markup"
 msgstr "Поново учитавање слика у тексту са сачувањем оригиналног формата"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
 msgid "Right"
 msgstr "Десно"
 
@@ -2868,35 +2893,35 @@ msgstr "Десно"
 msgid "Right button click:"
 msgstr "Десни клик:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1468
 msgid "Right to left"
 msgstr "Здесна налево"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1839
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1885
 msgid "Rotate clockwise (90°)"
 msgstr "Поворот у сату (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1840
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1886
 msgid "Rotate counterclockwise (-90°)"
 msgstr "Повор у супротној страни (-90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1081
 msgid "Rotate or flip"
 msgstr "Повор или отражење"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:115
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:824
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:839
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:166
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:854
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:171
 msgid "Rounded rectangle"
 msgstr "Округли правоугао"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:37
 msgid "Rounding radius"
 msgstr "Полупречник заобљења"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
 msgid "SFTP"
 msgstr "SFTP"
 
@@ -2906,11 +2931,11 @@ msgid "Same format as image"
 msgstr "Исти формат као слика"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:776
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1048
 msgid "Save"
 msgstr "Сачувај"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 #, c-format
 msgid "Save (%s)"
 msgstr "Сачувај (%s)"
@@ -2919,13 +2944,13 @@ msgstr "Сачувај (%s)"
 msgid "Save Profile"
 msgstr "Сачувај профил"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 #, c-format
 msgid "Save and close (%s)"
 msgstr "Сачувај и затвори (%s)"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:231
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:879
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:909
 msgid "Save as..."
 msgstr "Сачувај као..."
 
@@ -2933,7 +2958,7 @@ msgstr "Сачувај као..."
 msgid "Save as:"
 msgstr "Сачувај као:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1428
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1460
 msgid "Save changes?"
 msgstr "Сачувај промене?"
 
@@ -2996,7 +3021,7 @@ msgstr "Снимање екрана (заустави)"
 msgid "Screen Recording Window"
 msgstr "Прозор за снимање екрана"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
 msgstr "Снимање екрана..."
@@ -3006,12 +3031,12 @@ msgstr "Снимање екрана..."
 msgid "Screen recording backend: %s"
 msgstr "Модул за снимање екрана: %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
 #: ../Source/Gui/Dialogs/MainDlg.cpp:75 ../Source/Gui/Models/HotkeyList.cpp:68
 msgid "Screenshot"
 msgstr "Слика екрана"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:650
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:651
 msgid "Screenshot Action"
 msgstr "Акције усликавања"
 
@@ -3027,9 +3052,16 @@ msgstr "Скриншот је сачуван и копиран у клипбор
 msgid "Screenshot has been saved."
 msgstr "Скриншот је сачуван."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1030
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1031
 msgid "Screenshot was uploaded"
+msgstr "Ускликавање је послато"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1033
+#, fuzzy
+#| msgid "Screenshot was uploaded"
+msgid ""
+"Screenshot was uploaded\n"
+"%1%"
 msgstr "Ускликавање је послато"
 
 #: ../Source/Gui/Win7JumpList.cpp:227
@@ -3050,21 +3082,21 @@ msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr "Тражи по слици"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:911
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
 #, c-format
 msgid "Search by image (%s)"
 msgstr "Тражи по слици (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1069
 msgid "Search on %1% (%2%)"
 msgstr "Тражи на %1% (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1069
 msgid "Search on %1% and close (%2%)"
 msgstr "Тражи на %1% и затвори (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1342
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1068
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1374
 #, c-format
 msgid "Search on %s"
 msgstr "Тражи на %s"
@@ -3073,7 +3105,7 @@ msgstr "Тражи на %s"
 msgid "Searching for picture files..."
 msgstr "Тражење слика..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
 msgid "Secure connection:"
 msgstr "Безбедна веза:"
 
@@ -3081,7 +3113,7 @@ msgstr "Безбедна веза:"
 msgid "Seek to keyframes only"
 msgstr "Приликом премештања само на кључне фреймове"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1462
 msgid "Select All"
 msgstr "Изабери све"
 
@@ -3097,14 +3129,14 @@ msgstr "Изабери радњу:"
 msgid "Select all"
 msgstr "Изабери све"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:379
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:382
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:233
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:155
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:180
 msgid "Select folder"
 msgstr "Одабир фасцикле"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1584
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1616
 msgid "Select region"
 msgstr "Изабери регион"
 
@@ -3136,7 +3168,7 @@ msgstr "Појединачни кадрови"
 msgid "Server"
 msgstr "Сервер"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:30
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
 msgid "Server [:port]:"
 msgstr "Сервер [:port]:"
 
@@ -3149,7 +3181,7 @@ msgid "Server for other file types"
 msgstr "Сервер за друге типове фајлова"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:971
 msgid "Server for quick screenshot uploading"
 msgstr "Сервер за брз унос слика"
 
@@ -3170,11 +3202,11 @@ msgstr "Сервер за унос слика"
 msgid "Server information"
 msgstr "Информације о серверу"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:250
 msgid "Server name cannot be empty"
 msgstr "Име сервера не може бити празно"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:47
 msgid "Server name:"
 msgstr "Име сервера:"
 
@@ -3204,7 +3236,7 @@ msgctxt "server_information.server_type"
 msgid "Server type"
 msgstr "Тип сервера"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
 msgid "Server type:"
 msgstr "Тип сервера:"
 
@@ -3223,9 +3255,9 @@ msgid "Session total:"
 msgstr "Укупно за сесију:"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:195
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2877
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2919
 #: ../Source/Gui/Models/HotkeyList.cpp:83
 msgid "Settings"
 msgstr "Подешавања"
@@ -3242,11 +3274,11 @@ msgstr "Поставке су сачуване."
 msgid "Settings..."
 msgstr "Поставке..."
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:57
 msgid "Shadow"
 msgstr "Сенка"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:47
 msgid "Shape"
 msgstr "Форма"
 
@@ -3254,7 +3286,7 @@ msgstr "Форма"
 msgid "Shell context menu integration"
 msgstr "Интеграција контектуелног менија"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:948
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
 msgid "Short URL"
 msgstr "Кратка линија"
 
@@ -3276,7 +3308,7 @@ msgstr "Смањи линију користећи %s"
 msgid "Shorten URLs"
 msgstr "Смањи линије"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 #: ../Source/Gui/Models/HotkeyList.cpp:88
 msgid "Shorten a Link"
@@ -3286,7 +3318,7 @@ msgstr "Скрати везу"
 msgid "Shorten a link from the clipboard"
 msgstr "Скрати везу из оставе"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:465
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:466
 #, c-format
 msgid "Shortening URL \"%s\" using %s"
 msgstr "Смањивање линије \"%s\" користећи %s"
@@ -3301,7 +3333,7 @@ msgstr "Снимак изабраног региона..."
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:37
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:87
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2931
 msgid "Show Error Log"
 msgstr "Покажи грешке"
 
@@ -3313,7 +3345,7 @@ msgstr "Пrikaзати само фаворите"
 msgid "Show in default viewer"
 msgstr "Пrikaзати у подразумеваном прегледнику"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:271
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:272
 msgid "Show log for this file"
 msgstr "Пrikaзати дневник за ову датотеку"
 
@@ -3325,12 +3357,12 @@ msgstr "Прикажи лупу"
 msgid "Show options"
 msgstr "Прикажи опције"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
 #: ../Source/Gui/Models/HotkeyList.cpp:81
 msgid "Show program window"
 msgstr "Пrikaзати прозор програма"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:666
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:667
 msgid "Show results of last upload"
 msgstr "Пrikaзати резултате последњег праћења"
 
@@ -3381,7 +3413,7 @@ msgstr "Изворни код"
 msgid "Specify account..."
 msgstr "Унети налог..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1110
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1140
 msgid "Speech balloon"
 msgstr "Облачић за текст"
 
@@ -3389,7 +3421,7 @@ msgstr "Облачић за текст"
 msgid "Start"
 msgstr "Почетак"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:659
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
 msgstr "Почетак записивања"
@@ -3399,23 +3431,23 @@ msgid "Starting upload"
 msgstr "Приликом преноса"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:61
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:72
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:73
 msgid "Status"
 msgstr "Статус"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
 msgid "Step"
 msgstr "Корак"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:479
 #: ../Source/Gui/Dialogs/StatusDlg.cpp:81
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:722
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:723
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
 msgid "Stop"
 msgstr "Заустави"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:545
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:546
 msgid "Stop uploading"
 msgstr "Заустави слање"
 
@@ -3442,7 +3474,7 @@ msgstr "Боја удара:"
 msgid "Subtitles: %1%"
 msgstr "Титлови: %1%"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:309
 msgid "Success"
 msgstr "Успех"
 
@@ -3470,20 +3502,20 @@ msgstr "Табела"
 msgid "Table of clickable thumbnails"
 msgstr "Табела of clickable thumbnails"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
 msgid "Test connection"
 msgstr "Тест везе"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:309
 msgid "Test failed"
 msgstr "Тест неуспешан"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
 msgid "Text"
 msgstr "Текст"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:114
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:100
 msgid "Text Options"
 msgstr "Опције текста"
 
@@ -3491,8 +3523,8 @@ msgstr "Опције текста"
 msgid "Text Settings:"
 msgstr "Поставке текста:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:50
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:51
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:316
 msgid "Text color"
 msgstr "Боја текста"
 
@@ -3502,7 +3534,7 @@ msgstr "Боја текста"
 msgid "Text color:"
 msgstr "Боја текста:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1471
 msgid "Text direction"
 msgstr "Направа текста"
 
@@ -3537,8 +3569,8 @@ msgstr "Хватајмо хватајмо ауторе следећих отво
 msgid "Thanks to:"
 msgstr "Хватајмо хватајмо:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
 msgid "The download URL will look like this:"
 msgstr "Адреса за преузимање ће изгледати као:"
 
@@ -3615,8 +3647,8 @@ msgid ""
 "The limit of monitored external editors has been reached. Changes made in "
 "this editor will not be tracked."
 msgstr ""
-"Достигнут је највећи број спољних уређивача који се могу надгледати. Измене у"
-" овом уређивачу неће бити праћене."
+"Достигнут је највећи број спољних уређивача који се могу надгледати. Измене "
+"у овом уређивачу неће бити праћене."
 
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:203
 msgid "The short link has been copied to the clipboard!"
@@ -3628,7 +3660,7 @@ msgstr "Кратка веза је копирана у клипборд!"
 msgid "The user cancelled the operation."
 msgstr "Операција је отказано корисником."
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:628
 msgid "The user cancelled the upload."
 msgstr "Корисник је зауставио слање."
 
@@ -3650,7 +3682,7 @@ msgstr "Овај сервер не има ниједног наставака."
 msgid "Thread"
 msgstr "Нит"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:73
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:74
 msgid "Thumbnail"
 msgstr "Сличица"
 
@@ -3743,7 +3775,7 @@ msgstr "Мени треј иконе"
 msgid "Type"
 msgstr "Тип"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:44
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:45
 msgid "Type of arrow"
 msgstr "Тип стрелке"
 
@@ -3771,7 +3803,7 @@ msgstr "Адреса:"
 msgid "Unable to load picture"
 msgstr "Не могу да шаљем слику"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:953
 msgid "Unable to shorten the link..."
 msgstr "Не може да се смањи веза..."
 
@@ -3784,12 +3816,12 @@ msgstr "Не може да се направи екрански снимак!"
 msgid "Unable to unpack archive %s"
 msgstr "Не може да се отвори архив %s"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:305
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Underline"
 msgstr "Подвучено"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1163
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1445
 msgid "Undo"
 msgstr "Поново"
 
@@ -3847,8 +3879,10 @@ msgstr "Историја преноса"
 msgid "Upload Images"
 msgstr "Пренос слика"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
-msgid "Upload complete."
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:631
+#, fuzzy, c-format
+#| msgid "Upload complete."
+msgid "Upload complete. Errors: %d"
 msgstr "Слање је завршено."
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:76
@@ -3861,12 +3895,12 @@ msgid "Upload failed. Another retry (%d)..."
 msgstr "Погрешно слање. Други покушај (%d)..."
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:260
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:547
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:548
 #: ../Source/Gui/Models/HotkeyList.cpp:65
 msgid "Upload files"
 msgstr "Слање датотека"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:548
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:549
 #: ../Source/Gui/Models/HotkeyList.cpp:66
 msgid "Upload folder"
 msgstr "Шаљи фасциклу"
@@ -3880,7 +3914,7 @@ msgstr "Пошаљи слике"
 msgid "Upload images only"
 msgstr "Шаљи само слике"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:492
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:493
 msgid "Upload progress"
 msgstr "Прогрес преноса"
 
@@ -3893,13 +3927,13 @@ msgid "Upload speed limit per thread:"
 msgstr "Лимит брзине преноса по нити:"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:127
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1904
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1950
 #, c-format
 msgid "Upload to %s"
 msgstr "Пренос на %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:630
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1901
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:631
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1947
 msgid "Upload to Web"
 msgstr "Пошаљи на интернет"
 
@@ -3920,7 +3954,7 @@ msgstr "Слање слика на серверу"
 msgid "Uploading errors"
 msgstr "Грешке слања"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:881
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:882
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
 msgstr "Пренос фајла \"%1%\" на сервер \"%2%\"..."
 
@@ -3936,7 +3970,7 @@ msgstr "Пренос је покренут из тренута"
 msgid "Uploading module"
 msgstr "Модул слања"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:885
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:886
 msgid "Uploading screenshot"
 msgstr "Слање усликавања"
 
@@ -3947,7 +3981,8 @@ msgid ""
 "Sign up on the server and enter your account details in the program settings."
 msgstr ""
 "Слање на сервер '%s' није доступно без налога.\n"
-"Требате да се пријавите на серверу и да наведете детаље налога у поставке програма."
+"Требате да се пријавите на серверу и да наведете детаље налога у поставке "
+"програма."
 
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:57
 msgid "Use default thumbnail settings"
@@ -3989,7 +4024,7 @@ msgstr "Видео %s"
 
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:54
 msgid "Vertical interval:"
-msgstr "вертикални интервал:"
+msgstr "Вертикални интервал:"
 
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:148
 msgctxt "serverlist.servertype"
@@ -4043,7 +4078,7 @@ msgid "Video: %1%"
 msgstr "Видео: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:207
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:266
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:267
 msgid "View"
 msgstr "Изглед"
 
@@ -4060,8 +4095,8 @@ msgstr "Види инфо датотеке"
 msgid "View Mode"
 msgstr "Режим приkaza"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:952
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:972
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:954
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:974
 msgid "View log for details."
 msgstr "Приказ лога за детаље."
 
@@ -4085,7 +4120,7 @@ msgstr "Жиг"
 msgid "Watermark position:"
 msgstr "Смештај жига:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:49
 msgid "WebDAV"
 msgstr "WebDAV"
 
@@ -4102,8 +4137,8 @@ msgid ""
 "Welcome to the pictures publishing wizard, which will help you upload your "
 "images, photos, and video frames to the Internet!"
 msgstr ""
-"Добродошли у асистенту објављивања слика, који ће Вам помоћи у слању слика, и"
-" видео фрејмова на Интернету!"
+"Добродошли у асистенту објављивања слика, који ће Вам помоћи у слању слика, "
+"и видео фрејмова на Интернету!"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:43
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:51
@@ -4118,11 +4153,11 @@ msgstr "Прозор"
 msgid "Windows Explorer integration"
 msgstr "Интеграција 'Windows Explorer'-а"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2731
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2773
 msgid "Work in progress"
 msgstr "У раду"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:358
 msgid "Yes"
 msgstr "Да"
 
@@ -4163,7 +4198,7 @@ msgstr "Није изабран налог за сервер \"%s\""
 msgid "You have not selected an image server"
 msgstr "Немате изабран сервер за слике"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1125
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
 msgid "Zoom"
 msgstr "Увеличавање"
 
@@ -4317,6 +4352,13 @@ msgstr "ширина видео"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:196
 msgid "year"
 msgstr "година"
+
+#, c-format
+#~ msgid "Errors: %d"
+#~ msgstr "Грешке: %d"
+
+#~ msgid "Files"
+#~ msgstr "Фајлови"
 
 #~ msgid "Autorization parameters"
 #~ msgstr "Параметри дозволе"

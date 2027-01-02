@@ -16,7 +16,7 @@ constexpr float RIM_WIDTH = 6.0f;
 constexpr float FRAME_SCALE = 16.0f;
 
 int LensMargin(HWND editor) {
-    return MulDiv(14, DPIHelper::GetDpiForWindow(editor), USER_DEFAULT_SCREEN_DPI);
+    return MulDiv(14, static_cast<int>(DPIHelper::GetDpiForWindow(editor)), USER_DEFAULT_SCREEN_DPI);
 }
 
 CPoint Constrain(CPoint point, const CRect& bounds, int size) {
@@ -171,6 +171,26 @@ void MagnifierWindow::finishDrawing() {
     }
 }
 
+void MagnifierWindow::toggleMagnifier() {
+    bool isVisible = IsWindowVisible();
+    auto& settings = ServiceLocator::instance()->settings<WtlGuiSettings>()->ImageEditorSettings;
+    ShowWindow(isVisible ? SW_HIDE: SW_SHOWNOACTIVATE);
+    settings.ShowMagnifier = !isVisible;
+}
+
+void MagnifierWindow::setFollowCursor(bool followCursor) {
+    auto& settings = ServiceLocator::instance()->settings<WtlGuiSettings>()->ImageEditorSettings;
+    followCursor_ = followCursor;
+    settings.MagnifierFollowsCursor = followCursor_;
+    ModifyStyleEx(WS_EX_TRANSPARENT, followCursor_ ? WS_EX_TRANSPARENT : 0);
+    cursorArea_.SetRectEmpty();
+    place(view_, obstacles_[0], obstacles_[1], obstacles_[2], windowed_);
+}
+
+void MagnifierWindow::toggleFollowCursor() {
+    setFollowCursor(!followCursor_);
+}
+
 void MagnifierWindow::moveTo(CPoint target, bool dragging) {
     const int size = diameter();
     MONITORINFO info { sizeof(info) };
@@ -213,20 +233,17 @@ LRESULT MagnifierWindow::onContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&) {
     CMenu menu;
     menu.CreatePopupMenu();
     menu.AppendMenu(MF_STRING | (followCursor_ ? MF_CHECKED : MF_UNCHECKED), FOLLOW_CURSOR,
-                    TR("Magnifier follows the cursor"));
+                    TR("Magnifier follows the cursor") + CString(_T("\tCtrl+U")));
     menu.AppendMenu(MF_SEPARATOR);
-    menu.AppendMenu(MF_STRING, IDCLOSE, TR("Close"));
+    menu.AppendMenu(MF_STRING, IDCLOSE, TR("Hide\t") +  CString(_T("\tCtrl+M")));
+
     const UINT command = menu.TrackPopupMenu(TPM_RETURNCMD | TPM_RIGHTBUTTON, point.x, point.y, m_hWnd);
     auto& settings = ServiceLocator::instance()->settings<WtlGuiSettings>()->ImageEditorSettings;
     if (command == FOLLOW_CURSOR) {
-        followCursor_ = !followCursor_;
-        settings.MagnifierFollowsCursor = followCursor_;
-        ModifyStyleEx(WS_EX_TRANSPARENT, followCursor_ ? WS_EX_TRANSPARENT : 0);
-        cursorArea_.SetRectEmpty();
-        place(view_, obstacles_[0], obstacles_[1], obstacles_[2], windowed_);
+        toggleFollowCursor();
     } else if (command == IDCLOSE) {
         settings.ShowMagnifier = false;
-        DestroyWindow();
+        ShowWindow(SW_HIDE);
     }
     return 0;
 }
@@ -256,6 +273,10 @@ LRESULT MagnifierWindow::onMouse(UINT message, WPARAM, LPARAM lParam, BOOL&) {
         }
     }
     return 0;
+}
+
+LRESULT MagnifierWindow::onMouseActivate(UINT message, WPARAM, LPARAM lParam, BOOL&) {
+    return MA_NOACTIVATE;
 }
 
 void MagnifierWindow::sample(Gdiplus::Bitmap& image, POINT center) {

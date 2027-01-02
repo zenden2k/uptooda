@@ -44,10 +44,10 @@ LRESULT CScreenshotSettingsPage::OnInitDialog(UINT uMsg, WPARAM wParam, LPARAM l
     TRC(IDC_SCREENSHOTSAVINGPARAMS, "Saving parameters");
     TRC(IDC_FOREGROUNDWHENSHOOTING, "Bring the window to the foreground when selected with the mouse");
     TRC(IDC_ADDSHADOW, "Capture with shadow");
-    CString removeCornersText = TR("Clear transparent window corners") + CString(_T(" (Windows Vista/7)"));
+    CString removeCornersText = TR("Clear transparent window corners");
     SetDlgItemText(IDC_REMOVECORNERS, removeCornersText);
     TRC(IDC_REMOVEBACKGROUND, "Clear window's background");
-    TRC(IDC_AEROONLY, "Aero only (Windows Vista or later)");
+    TRC(IDC_AEROONLY, "Aero only");
     TRC(IDC_USEOLDREGIONSCREENSHOTMETHOD, "Use the old method for selecting a rectangular area");
     TRC(IDC_CAPTURECURSORCHECKBOX2, "Capture cursor");
     tooltipControl_.Create(m_hWnd);

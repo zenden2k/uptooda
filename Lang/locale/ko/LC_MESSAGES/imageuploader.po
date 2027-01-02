@@ -1,12 +1,13 @@
-#
+# 
 msgid ""
 msgstr ""
 "Project-Id-Version: imageuploader\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-27 07:04+0300\n"
+"POT-Creation-Date: 2027-01-02 11:06+0300\n"
 "PO-Revision-Date: 2025-08-24 20:38+0000\n"
 "Last-Translator: VenusGirl <VenusGirl@outlook.com>\n"
-"Language-Team: Korean <https://hosted.weblate.org/projects/image-uploader/image-uploader/ko/>\n"
+"Language-Team: Korean <https://hosted.weblate.org/projects/image-uploader/"
+"image-uploader/ko/>\n"
 "Language: ko\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
@@ -47,11 +48,40 @@ msgstr " (음성)"
 msgid ""
 "\"%1%\": server %2% doesn't support this type of file (%3% %4% with '.%5%' "
 "extension)\n"
-msgstr "\"%1%\": %2% 서버가 이 유형의 파일을 지원하지 않음 ('.%5%' 확장자의 %3% %4%)\n"
+msgstr ""
+"\"%1%\": %2% 서버가 이 유형의 파일을 지원하지 않음 ('.%5%' 확장자의 %3% "
+"%4%)\n"
 
 #: ../Source/Core/FileTypeCheckTask.cpp:79
 msgid "\"%1%\": server %2% doesn't support this type of file (%3% %4%)\n"
 msgstr "\"%1%\": %2% 서버가 이 유형의 파일을 지원하지 않음 (%3% %4%)\n"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
+#, fuzzy
+#| msgid "Click on this message to view details..."
+msgid ""
+"%1%\n"
+"%2%\n"
+"Click on this message to view details..."
+msgstr "세부 정보를 보려면 이 메세지 클릭..."
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
+#, fuzzy
+#| msgid "(the link has been copied to the clipboard)"
+msgid ""
+"%1%\n"
+"(the link has been copied to the clipboard)"
+msgstr "(링크가 클립보드에 복사되었습니다)"
+
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:121
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:336
+#, fuzzy
+#| msgid "Reason:"
+msgid ""
+"%1%\n"
+"Reason:\n"
+"%2%"
+msgstr "이유:"
 
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:663
 msgctxt "upload_settings_wizard_page.server_button"
@@ -160,12 +190,11 @@ msgstr "&업로드"
 msgid "(edited)"
 msgstr "(편집됨)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1022
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1024
 msgid "(the code has been copied to the clipboard)"
 msgstr "(코드가 클립보드에 복사되었습니다)"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:947
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:999
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1001
 msgid "(the link has been copied to the clipboard)"
 msgstr "(링크가 클립보드에 복사되었습니다)"
 
@@ -191,7 +220,7 @@ msgstr "해당 이름을 가진 프로필이 이미 존재합니다!"
 msgid "About %s"
 msgstr "%s 정보"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2896
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2938
 msgid "About..."
 msgstr "정보..."
 
@@ -225,7 +254,7 @@ msgstr "작업"
 msgid "Action: #%1%"
 msgstr "작업: #%1%"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:44
 msgid "Active connection"
 msgstr "활성 연결"
 
@@ -291,7 +320,7 @@ msgstr "폴더 추가..."
 msgid "Add images..."
 msgstr "이미지 추가..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:28
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
 msgid "Add server"
 msgstr "서버 추가"
 
@@ -311,7 +340,7 @@ msgstr "이미지에 텍스트 추가"
 msgid "Add text to thumbnail"
 msgstr "썸네일에 텍스트 추가"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:642
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:643
 msgid "Add to Wizard"
 msgstr "마법사에 추가"
 
@@ -324,8 +353,8 @@ msgid "Add to favorites"
 msgstr "즐겨찾기에 추가"
 
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:538
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:988
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:990
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1020
 msgid "Add to the list"
 msgstr "목록에 추가"
 
@@ -337,7 +366,7 @@ msgstr "끌어놓기 후 목록에 비디오 파일 추가"
 msgid "Add watermark"
 msgstr "워터마크 추가"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:45
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
 msgid "Adding a directory as a server"
 msgstr "디렉터리를 서버로 추가"
 
@@ -362,22 +391,22 @@ msgid "Advice:"
 msgstr "팁:"
 
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:50
-msgid "Aero only (Windows Vista or later)"
-msgstr "에어로 전용 (Windows Vista 이상)"
+msgid "Aero only"
+msgstr "에어로 전용"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:315
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:322
 msgid "Align center"
 msgstr "가운데 정렬"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:319
 msgid "Align left"
 msgstr "왼쪽 정렬"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:318
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:325
 msgid "Align right"
 msgstr "오른쪽 정렬"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:52
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:53
 msgid "Alignment"
 msgstr "정렬"
 
@@ -391,30 +420,32 @@ msgstr "모두"
 msgid ""
 "All account data will be deleted, including logins, passwords and other "
 "settings. The following server types' settings will also be deleted: %s."
-msgstr "아이디, 비밀번호 및 기타 설정을 포함한 모든 계정 데이터가 삭제됩니다. 다음 서버 유형의 설정도 삭제됩니다: %s."
+msgstr ""
+"아이디, 비밀번호 및 기타 설정을 포함한 모든 계정 데이터가 삭제됩니다. 다음 서"
+"버 유형의 설정도 삭제됩니다: %s."
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:99
 #: ../Source/Gui/Components/ParameterListAdapter.cpp:172
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:207
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:208
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:282
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:89
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:132
 #: ../Source/Gui/Dialogs/LogWindow.cpp:181
-#: ../Source/Gui/Dialogs/MainDlg.cpp:755
+#: ../Source/Gui/Dialogs/MainDlg.cpp:756
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:178
 #: ../Source/Gui/Dialogs/TransferSettingsPage.cpp:111
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:333
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1794
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:2085
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1601
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1633
 msgid "All files"
 msgstr "모든 파일"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:624
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:625
 msgid "All files have been successfully uploaded."
 msgstr "모든 파일이 성공적으로 업로드되었습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:593
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:594
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:177
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:80
 msgid "All monitors"
@@ -448,7 +479,8 @@ msgstr "해당 이름의 계정이 이미 존재합니다."
 msgid ""
 "An error occurred during screen recording. For details, please check the "
 "error log."
-msgstr "화면 녹화 중 오류가 발생했습니다. 자세한 내용은 오류 로그를 확인하세요."
+msgstr ""
+"화면 녹화 중 오류가 발생했습니다. 자세한 내용은 오류 로그를 확인하세요."
 
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:426
 msgid "An error occurred while extracting video frames."
@@ -480,7 +512,7 @@ msgstr "모양 옵션"
 msgid "Apply"
 msgstr "적용"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:410
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:470
 msgid "Apply crop"
 msgstr "자르기 적용"
 
@@ -509,7 +541,7 @@ msgstr "이미지에서 텍스트와 로고를 같은 위치에 배치하시겠�
 msgid "Are you sure you want to quit?"
 msgstr "프로그램을 종료하시겠습니까?"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1094
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1124
 msgid "Arrow"
 msgstr "화살표"
 
@@ -553,7 +585,7 @@ msgstr "오디오: %1%"
 msgid "Authenticated successfully."
 msgstr "인증 성공."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
 msgid "Authentication:"
 msgstr "인증:"
 
@@ -587,7 +619,7 @@ msgstr "오류 발생 시 로그 창 자동 표시"
 msgid "Backend:"
 msgstr "백엔드:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:32
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:33
 msgid "Background color"
 msgstr "배경 색상"
 
@@ -614,19 +646,23 @@ msgstr "베타 테스터:"
 msgid "Bitrate:"
 msgstr "비트레이트:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:38
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:39
 msgid "Blur radius"
 msgstr "블러 반경"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:128
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:852
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:882
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1149
 msgid "Blurring rectangle"
 msgstr "블러 사각형"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:301
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:308
 msgid "Bold"
 msgstr "굵게"
+
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:85
+msgid "Border thickness"
+msgstr "테두리 두께"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:87
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:94
@@ -654,12 +690,12 @@ msgstr "마우스로 선택 시 창을 맨 앞으로 가져오기"
 msgid "Browse..."
 msgstr "찾아보기..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1085
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1115
 msgid "Brush"
 msgstr "브러시"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:32
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:41
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:58
@@ -682,7 +718,7 @@ msgstr "브러시"
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:35
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:69
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:60
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:411
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:471
 msgid "Cancel"
 msgstr "취소"
 
@@ -731,7 +767,7 @@ msgstr ""
 "'%1%' 폴더를 열 수 없습니다.\n"
 "%2%"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:758
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:759
 #: ../Source/Gui/Dialogs/ScreenRecorderWindow.cpp:578
 #, c-format
 msgid ""
@@ -743,13 +779,13 @@ msgstr ""
 "%s.\n"
 "다른 프로그램에서 사용 중일 수 있습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:578
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:579
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:207
 #: ../Source/Gui/Models/HotkeyList.cpp:74
 msgid "Capture Last Region"
 msgstr "마지막 영역 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:576
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:577
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:201
 msgid "Capture Rectangular Area"
 msgstr "사각형 영역 캡처"
@@ -758,13 +794,13 @@ msgstr "사각형 영역 캡처"
 msgid "Capture Rectangular Region"
 msgstr "사각형 영역 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:584
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:204
 #: ../Source/Gui/Models/HotkeyList.cpp:72
 msgid "Capture Selected Object"
 msgstr "선택한 개체 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:583
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:203
 #: ../Source/Gui/Models/HotkeyList.cpp:73
 msgid "Capture Selected Window"
@@ -776,13 +812,13 @@ msgstr "선택한 창 캡처"
 msgid "Capture cursor"
 msgstr "커서 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:582
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:200
 #: ../Source/Gui/Models/HotkeyList.cpp:71 ../Source/Gui/Win7JumpList.cpp:251
 msgid "Capture the Active Window"
 msgstr "활성 창 캡처"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:580
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:581
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:199
 #: ../Source/Gui/Models/HotkeyList.cpp:70 ../Source/Gui/Win7JumpList.cpp:243
 msgid "Capture the Entire Screen"
@@ -797,7 +833,7 @@ msgid "Cascaded context menu"
 msgstr "계단식 컨텍스트 메뉴"
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:76
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:175
 msgid "Center"
 msgstr "가운데"
 
@@ -809,7 +845,9 @@ msgstr "변경"
 msgid ""
 "Change the image processing settings or choose another server to upload your "
 "image."
-msgstr "이미지 처리 설정을 변경하거나 다른 서버를 선택하여 이미지를 업로드할 수 있습니다."
+msgstr ""
+"이미지 처리 설정을 변경하거나 다른 서버를 선택하여 이미지를 업로드할 수 있습"
+"니다."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:43
 #: ../Source/Gui/Dialogs/UploadSettings.cpp:186
@@ -829,7 +867,7 @@ msgstr "익명으로 확인"
 msgid "Check file types before upload"
 msgstr "업로드 전 파일 유형 확인"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2893
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2935
 msgid "Check for Updates"
 msgstr "업데이트 확인"
 
@@ -867,7 +905,7 @@ msgstr "폴더 선택..."
 msgid "Choose media file"
 msgstr "미디어 파일 선택"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:614
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:615
 msgid "Choose monitor"
 msgstr "모니터 선택"
 
@@ -879,7 +917,7 @@ msgstr "모니터 선택"
 msgid "Choose more servers..."
 msgstr "더 많은 서버 선택..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:210
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:211
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:92
 msgid "Choose program"
 msgstr "프로그램 선택"
@@ -958,10 +996,6 @@ msgstr "창 배경 지우기"
 msgid "Click \"Upload\" to start uploading."
 msgstr "업로드를 시작하려면 \"업로드\" 버튼을 클릭하세요."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1028
-msgid "Click on this message to view details..."
-msgstr "세부 정보를 보려면 이 메세지 클릭..."
-
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:122
 msgid "Clickable thumbnails"
 msgstr "클릭 가능한 썸네일"
@@ -979,7 +1013,7 @@ msgstr "클릭 가능한 썸네일"
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:164
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:230
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:261
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1057
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1087
 msgid "Close"
 msgstr "닫기"
 
@@ -995,7 +1029,7 @@ msgstr "코드 유형:"
 msgid "Collecting files..."
 msgstr "파일 수집 중..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1159
 msgid "Color chooser"
 msgstr "색상 선택"
 
@@ -1024,12 +1058,12 @@ msgctxt "settings.menu"
 msgid "Connection"
 msgstr "연결"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:94
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:256
 msgid "Connection name cannot be empty"
 msgstr "연결 이름은 비워 둘 수 없습니다"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:29
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:30
 msgid "Connection name:"
 msgstr "연결 이름:"
 
@@ -1039,8 +1073,8 @@ msgstr "연결 설정"
 
 #: ../Source/Gui/Dialogs/FileFormatCheckErrorDlg.cpp:25
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:205
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:994
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:996
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1024
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1026
 msgid "Continue"
 msgstr "계속"
 
@@ -1048,7 +1082,7 @@ msgstr "계속"
 msgid "Contributors:"
 msgstr "기여자:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:53
 msgid "Convert UNC path \"\\\\\" to \"file://\""
 msgstr "UNC 경로 변환 \"\\\\\" -> \"file://\""
 
@@ -1064,11 +1098,11 @@ msgstr "변환 중..."
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:44
 #: ../Source/Gui/Dialogs/LogWindow.cpp:131
 #: ../Source/Gui/Dialogs/MainDlg.cpp:233
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1028
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1058
 msgid "Copy"
 msgstr "복사"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1438
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
 msgctxt "editor.context_menu.copy"
 msgid "Copy"
 msgstr "복사"
@@ -1081,15 +1115,15 @@ msgstr "&따로 복사"
 msgid "Copy URL of %1%->%2%"
 msgstr "%1%->%2%의 URL 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:891
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:921
 msgid "Copy as a data URI"
 msgstr "데이터:URI 형식으로 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:892
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:922
 msgid "Copy as a data URI (HTML)"
 msgstr "데이터:URI 형식으로 복사 (html)"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:284
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:285
 msgid "Copy delete link"
 msgstr "삭제 링크 복사"
 
@@ -1111,21 +1145,21 @@ msgid "Copy image"
 msgstr "이미지 복사"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:209
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:275
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:276
 msgid "Copy link"
 msgstr "링크 복사"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:213
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:281
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:282
 msgid "Copy link to thumbnail"
 msgstr "썸네일 링크 복사"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:210
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:278
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:279
 msgid "Copy link to view page"
 msgstr "페이지 보기 링크 복사"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:634
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:635
 msgid "Copy to Clipboard"
 msgstr "클립보드에 복사"
 
@@ -1135,12 +1169,12 @@ msgstr "클립보드에 복사"
 msgid "Copy to clipboard"
 msgstr "클립보드에 복사"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 #, c-format
 msgid "Copy to clipboard (%s)"
 msgstr "클립보드에 복사 (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1021
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
 #, c-format
 msgid "Copy to clipboard and close (%s)"
 msgstr "클립보드에 복사 및 닫기 (%s)"
@@ -1153,8 +1187,8 @@ msgstr "클립보드에 복사:"
 msgid "Correct video aspect ratio"
 msgstr "동영상 화면 비율 보정"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:117
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:332
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:118
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:333
 msgid "Could not add server."
 msgstr "서버를 추가할 수 없습니다."
 
@@ -1198,7 +1232,7 @@ msgstr "%s 패키지를 읽을 수 없습니다"
 msgid "Could not save the settings file. See the error log for details."
 msgstr "설정 파일을 저장할 수 없습니다. 자세한 내용은 오류 로그를 참조하세요."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:971
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:973
 msgid "Could not upload screenshot :("
 msgstr "스크린샷 업로드 불가 :("
 
@@ -1243,11 +1277,11 @@ msgstr "새 썸네일 사전 설정 만들기"
 msgid "Credentials and server settings"
 msgstr "자격 정보 및 서버 설정"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1082
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1112
 msgid "Crop"
 msgstr "자르기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:595
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:596
 #: ../Source/Gui/Dialogs/ScreenRecordingDlg.cpp:168
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:71
 msgid "Current monitor"
@@ -1257,7 +1291,7 @@ msgstr "현재 모니터"
 msgid "Custom context menu items:"
 msgstr "컨텍스트 메뉴 사용자 지정 항목:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1436
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1451
 msgctxt "editor.context_menu.cut"
 msgid "Cut"
 msgstr "잘라내기"
@@ -1298,7 +1332,7 @@ msgstr "창 숨길 때 지연:"
 msgid "Delete"
 msgstr "삭제"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1442
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1457
 msgctxt "editor.context_menu.delete"
 msgid "Delete"
 msgstr "삭제"
@@ -1356,7 +1390,7 @@ msgstr "아무것도 안 함"
 msgid "Dock options"
 msgstr "옵션 패널 고정"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2895
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2937
 msgid "Documentation"
 msgstr "도움말"
 
@@ -1369,13 +1403,13 @@ msgstr "계정이 없으신가요? 지금 바로 %s에 가입하세요!"
 msgid "Don't resize"
 msgstr "크기 조정 안 함"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:102
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:263
 msgid "Download URL cannot be empty."
 msgstr "다운로드 URL은 비워 둘 수 없습니다."
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:36
 msgid "Download URL:"
 msgstr "다운로드 URL:"
 
@@ -1388,7 +1422,7 @@ msgstr "%s/%s 다운로드됨 (%d %%)"
 msgid "Downloading file %1%"
 msgstr "파일 다운로드 중 %1%"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:42
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:43
 msgid "Draw border"
 msgstr "경계선 그리기"
 
@@ -1427,8 +1461,8 @@ msgid "Edit login credentials..."
 msgstr "로그인 자격 증명 편집..."
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:104
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:825
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:165
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:855
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:170
 msgid "Ellipse"
 msgstr "타원형"
 
@@ -1466,14 +1500,14 @@ msgid "Enter your text:"
 msgstr "텍스트 입력:"
 
 #: ../Source/Core/Upload/UploadTask.cpp:377 ../Source/Func/Common.cpp:320
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:93
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:101
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:122
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:255
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:262
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:337
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:94
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:102
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:125
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:250
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:256
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:263
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:286
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:340
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:69
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:74
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:82
@@ -1545,11 +1579,6 @@ msgstr "파일 형식 확인 중 오류 발생"
 msgid "Error:"
 msgstr "오류:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:629
-#, c-format
-msgid "Errors: %d"
-msgstr "오류: %d"
-
 #: ../Source/Gui/Dialogs/FFmpegSettingsPage.cpp:279
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:88
 msgid "Executables"
@@ -1559,15 +1588,15 @@ msgstr "실행 파일"
 msgid "Execute Squirrel script for each task (file)"
 msgstr "각 작업(파일)에 대한 스퀴럴(Squirrel) 스크립트 실행"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:284
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:672
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:285
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:673
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:524
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:1931
 #: ../Source/Gui/Models/HotkeyList.cpp:91
 msgid "Exit"
 msgstr "종료"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:352
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
 msgid "Explicit"
 msgstr "명시적"
 
@@ -1591,7 +1620,7 @@ msgstr "비디오에서 프레임 추출"
 msgid "FFmpeg executable path:"
 msgstr "FFmpeg 실행 파일 경로:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:46
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
 msgid "FTP"
 msgstr "FTP"
 
@@ -1618,7 +1647,7 @@ msgid "Fetching filesystem..."
 msgstr "파일 시스템을 가져오는 중..."
 
 #: ../Source/Gui/Controls/FileFormatErrorView.cpp:20
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:71
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:72
 msgid "File"
 msgstr "파일"
 
@@ -1697,29 +1726,31 @@ msgid "Filename: %1%"
 msgstr "파일 이름: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:754
-msgid "Files"
-msgstr "파일"
+#, fuzzy
+#| msgid "File %1%"
+msgid "Files *.%1%"
+msgstr "파일 %1%"
 
 #: ../Source/Gui/Dialogs/HistoryWindow.cpp:95
 msgid "Files total:"
 msgstr "파일 총계:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:54
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:55
 msgid "Fill background"
 msgstr "배경 채우기"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:178
 msgid "Filled arrow"
 msgstr "채워진 화살표"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:120
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:840
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:870
 msgid "Filled ellipse"
 msgstr "채워진 타원형"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:109
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:838
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1103
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:868
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
 msgid "Filled rectangle"
 msgstr "채워진 사각형"
 
@@ -1733,11 +1764,11 @@ msgstr "필터링"
 msgid "Finish"
 msgstr "완료"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:311
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:312
 msgid "Finish >"
 msgstr "완료 >"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:543
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:544
 msgid "Finish Screen Recording"
 msgstr "화면 녹화 완료"
 
@@ -1750,15 +1781,15 @@ msgstr "완료"
 msgid "Fit"
 msgstr "맞추기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1842
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1888
 msgid "Flip horizontally"
 msgstr "가로 뒤집기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1843
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1889
 msgid "Flip vertically"
 msgstr "세로 뒤집기"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:167
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:170
 #, c-format
 msgid "Folder %s"
 msgstr "%s 폴더"
@@ -1784,15 +1815,15 @@ msgstr "폴더 이름:"
 msgid "Folder/album:"
 msgstr "폴더/앨범:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:47
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:48
 msgid "Folder:"
 msgstr "폴더:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:48
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:49
 msgid "Font"
 msgstr "글꼴"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:59
 msgid "Font size:"
 msgstr "글꼴 크기:"
 
@@ -1802,7 +1833,7 @@ msgstr "글꼴 크기:"
 msgid "Font..."
 msgstr "글꼴..."
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:30
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:31
 msgid "Foreground color"
 msgstr "전경색"
 
@@ -1834,7 +1865,7 @@ msgstr "프레임 레이아웃"
 msgid "Frame rate:"
 msgstr "프레임 레이트:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:585
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:586
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:202
 #: ../Source/Gui/Models/HotkeyList.cpp:75
 msgid "Freehand Capture"
@@ -1869,8 +1900,8 @@ msgstr "이미지 생성 중..."
 #: ../Source/3rdpart/ColorButton.cpp:205
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:27
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:36
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:303
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:136
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:362
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:126
 msgid "Get color code..."
 msgstr "색상 코드 가져오기..."
 
@@ -1936,6 +1967,12 @@ msgstr "도움말"
 msgid "Hide"
 msgstr "숨기기"
 
+#: ../Source/ImageEditor/Gui/MagnifierWindow.cpp:238
+#, fuzzy
+#| msgid "Hide"
+msgid "Hide\t"
+msgstr "숨기기"
+
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:696
 msgid "Hide blacklisted"
 msgstr "블랙리스트 숨기기"
@@ -1944,12 +1981,12 @@ msgstr "블랙리스트 숨기기"
 msgid "Hide options"
 msgstr "옵션 숨기기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1089
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1119
 msgid "Highlight"
 msgstr "강조"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2878
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:671
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2920
 msgid "History"
 msgstr "작업 기록"
 
@@ -1993,7 +2030,7 @@ msgid "Image Downloader"
 msgstr "이미지 다운로더"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:309
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:581
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:586
 msgid "Image Editor"
 msgstr "이미지 편집기"
 
@@ -2002,11 +2039,11 @@ msgctxt "settings.menu"
 msgid "Image Editor"
 msgstr "이미지 편집기"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1758
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1792
 msgid "Image Editor (%1%x%2%)"
 msgstr "이미지 편집기  (%1%x%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1763
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1797
 msgid "Image Editor - %1% (%2%x%3%)"
 msgstr "이미지 편집기 - %1% (%2%x%3%)"
 
@@ -2062,12 +2099,12 @@ msgstr "문자열 당 이미지:"
 msgid "Immediately begin uploading to the server"
 msgstr "즉시 서버에 업로드 시작"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:356
 msgid "Implicit"
 msgstr "암묵적"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:262
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:572
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:573
 #: ../Source/Gui/Dialogs/MainDlg.cpp:74
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:341
 #: ../Source/Gui/Dialogs/WizardDlg.cpp:539
@@ -2097,7 +2134,7 @@ msgstr "\"%s\" 파일에 대한 정보 :"
 msgid "Information about the last video"
 msgstr "마지막 비디오에 대한 정보"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:58
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:61
 msgid "Initial value:"
 msgstr "초기 값:"
 
@@ -2123,13 +2160,14 @@ msgstr "언어 선택:"
 msgid ""
 "Invalid source URL: '%s'. Enter an absolute URL including the scheme (http, "
 "https, etc.)."
-msgstr "잘못된 소스 URL: '%s'. 구성표 (http, https 등)를 포함한 절대 URL이 필요합니다"
+msgstr ""
+"잘못된 소스 URL: '%s'. 구성표 (http, https 등)를 포함한 절대 URL이 필요합니다"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:40
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:41
 msgid "Invert selection"
 msgstr "선택 반전"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:303
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:310
 msgid "Italic"
 msgstr "기울임"
 
@@ -2168,7 +2206,7 @@ msgstr "마지막 선택한 코드 유형"
 msgid "Launch program on Windows startup"
 msgstr "Windows 시작 시 프로그램 실행"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:168
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:173
 msgid "Left"
 msgstr "왼쪽"
 
@@ -2180,7 +2218,7 @@ msgstr "왼쪽 버튼 두 번 클릭:"
 msgid "Left button single-click:"
 msgstr "왼쪽 버튼 한 번 클릭:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1452
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1467
 msgid "Left to right"
 msgstr "왼쪽에서 오른쪽으로"
 
@@ -2188,23 +2226,19 @@ msgstr "왼쪽에서 오른쪽으로"
 msgid "Libraries:"
 msgstr "라이브러리:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1091
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1121
 msgid "Line"
 msgstr "선"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:84
-msgid "Border thickness"
-msgstr "테두리 두께"
-
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:34
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:35
 msgid "Line thickness"
 msgstr "선 두께"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:493
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:494
 msgid "Links"
 msgstr "링크"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:421
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:422
 #, c-format
 msgid "Links (%d)"
 msgstr "링크 (%d)"
@@ -2245,7 +2279,7 @@ msgstr "로컬"
 msgid "Local hotkey:"
 msgstr "로컬 단축키:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:494
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:495
 msgid "Log"
 msgstr "로그"
 
@@ -2266,7 +2300,7 @@ msgstr "로그인 중..."
 msgid "Login"
 msgstr "로그인"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:32
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:33
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:21
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:206
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:251
@@ -2291,6 +2325,7 @@ msgid "MIME type"
 msgstr "마임 유형"
 
 #: ../Source/Gui/Dialogs/ImageEditorSettingsPage.cpp:33
+#: ../Source/ImageEditor/Gui/MagnifierWindow.cpp:236
 msgid "Magnifier follows the cursor"
 msgstr "돋보기가 커서를 따라 이동"
 
@@ -2311,7 +2346,7 @@ msgstr ""
 msgid "Middle button click:"
 msgstr "가운데 버튼 클릭:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:599
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:600
 #: ../Source/Gui/Dialogs/ScreenshotDlg.cpp:97
 msgid "Monitor"
 msgstr "모니터"
@@ -2323,8 +2358,8 @@ msgstr "모니터:"
 #: ../Source/3rdpart/ColorButton.cpp:204
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:26
 #: ../Source/ImageEditor/Gui/ColorsDelegate.cpp:35
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:302
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:135
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:361
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:125
 msgid "More colors..."
 msgstr "추가 색상.."
 
@@ -2336,7 +2371,7 @@ msgstr "모자이크"
 msgid "Mouse click handlers"
 msgstr "마우스 클릭 핸들러"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1076
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
 msgid "Move"
 msgstr "이동"
 
@@ -2362,7 +2397,7 @@ msgid "Name:"
 msgstr "이름:"
 
 #: ../Source/Gui/Dialogs/NetworkDebugDlg.cpp:20
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2884
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2926
 msgid "Network Debugger"
 msgstr "네트워크 디버거"
 
@@ -2383,7 +2418,7 @@ msgstr "새 프로필"
 msgid "Next >"
 msgstr "다음 >"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:350
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:353
 msgid "No"
 msgstr "아니오"
 
@@ -2428,8 +2463,8 @@ msgid "Number of threads:"
 msgstr "스레드 번호:"
 
 #: ../Source/Gui/Dialogs/AboutDlg.cpp:271
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:49
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:36
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:50
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:37
 #: ../Source/Gui/Dialogs/ClearHistoryDlg.cpp:33
 #: ../Source/Gui/Dialogs/ColorCodeDialog.cpp:42
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:57
@@ -2453,7 +2488,7 @@ msgstr "확인"
 msgid "Older than 30 days"
 msgstr "30일 이상"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:179
 msgid "Open arrow"
 msgstr "열린 화살표"
 
@@ -2471,7 +2506,7 @@ msgstr "프레임이 있는 폴더 열기"
 msgid "Open in Web Browser"
 msgstr "웹 브라우저에서 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:638
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:639
 msgid "Open in Wizard"
 msgstr "마법사에서 열기"
 
@@ -2484,7 +2519,7 @@ msgstr "외부 편집기에서 열기"
 msgid "Open in folder"
 msgstr "폴더에서 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:626
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:627
 msgid "Open in the editor"
 msgstr "편집기에서 열기"
 
@@ -2492,8 +2527,8 @@ msgstr "편집기에서 열기"
 msgid "Open screenshot in the editor"
 msgstr "편집기에서 스크린샷 열기"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2880
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:665
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2922
 #: ../Source/Gui/Models/HotkeyList.cpp:82
 msgid "Open screenshots folder"
 msgstr "스크린샷 폴더 열기"
@@ -2519,8 +2554,8 @@ msgstr "연결 프로그램..."
 #: ../Source/Gui/Dialogs/ResultsPanel.cpp:299
 #: ../Source/Gui/Dialogs/ServerListPopup.cpp:172
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:87
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:609
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:611
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:672
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:674
 msgid "Options"
 msgstr "옵션"
 
@@ -2532,7 +2567,7 @@ msgstr "전체 비트레이트: %1%"
 msgid "Parameters:"
 msgstr "매개 변수:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:33
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:34
 #: ../Source/Gui/Dialogs/ConnectionSettingsPage.cpp:22
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:207
 #: ../Source/Gui/Dialogs/QuickSetupDlg.cpp:253
@@ -2540,12 +2575,12 @@ msgstr "매개 변수:"
 msgid "Password:"
 msgstr "비밀번호:"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:565
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:566
 #: ../Source/Gui/Dialogs/MainDlg.cpp:178 ../Source/Gui/Models/HotkeyList.cpp:84
 msgid "Paste"
 msgstr "붙여넣기"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1440
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1455
 msgctxt "editor.context_menu.paste"
 msgid "Paste"
 msgstr "붙여넣기"
@@ -2569,7 +2604,7 @@ msgid "Pause"
 msgstr "일시 중지"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:133
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:883
 msgid "Pixelation"
 msgstr "픽셀화"
 
@@ -2624,11 +2659,11 @@ msgstr "메타데이터 보존 (예: EXIF)"
 msgid "Preset:"
 msgstr "사전 설정:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1009
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
 msgid "Pressing this button while holding Shift will close the window."
 msgstr "Shift를 누른 상태에서 이 버튼을 누르면 창이 닫힙니다."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1008
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
 msgid "Pressing this button while holding Shift will not close the window."
 msgstr "Shift를 누른 상태에서 이 버튼을 누르면 창이 닫히지 않습니다."
 
@@ -2641,15 +2676,15 @@ msgid "Preview Window"
 msgstr "미리보기 창"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:219
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1054
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1084
 msgid "Print..."
 msgstr "인쇄..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:285
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:286
 msgid "Private key file doesn't exist."
 msgstr "개인 키 파일이 존재하지 않습니다."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
 msgid "Private key file:"
 msgstr "개인 키 파일:"
 
@@ -2670,10 +2705,12 @@ msgstr "처리 폴더:"
 #, c-format
 msgid ""
 "Profile \"%s\" not found.\n"
-"It may be caused by a configuration error or usage of multiple versions of the application on the same computer."
+"It may be caused by a configuration error or usage of multiple versions of "
+"the application on the same computer."
 msgstr ""
 "\"%s\" 프로필을 찾을 수 없습니다.\n"
-"이는 구성 오류 또는 동일한 컴퓨터에서 여러 버전의 애플리케이션 사용으로 인해 발생할 수 있습니다."
+"이는 구성 오류 또는 동일한 컴퓨터에서 여러 버전의 애플리케이션 사용으로 인해 "
+"발생할 수 있습니다."
 
 #: ../Source/Gui/Dialogs/LogoSettings.cpp:40
 #: ../Source/Gui/Dialogs/UploadParamsDlg.cpp:51
@@ -2681,7 +2718,7 @@ msgstr ""
 msgid "Profile:"
 msgstr "프로필:"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:92
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:93
 msgid "Progress:"
 msgstr "진행:"
 
@@ -2713,7 +2750,7 @@ msgstr "품질:"
 msgid "Queued"
 msgstr "대기중"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:569
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:570
 #: ../Source/Gui/Models/HotkeyList.cpp:87
 msgid "Quickly upload an image from the clipboard"
 msgstr "클립보드에서 빠른 이미지 업로드"
@@ -2726,23 +2763,18 @@ msgstr "이미지 다시 업로드"
 msgid "Real-time (fastest)"
 msgstr "실시간 (가장 빠름)"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:120
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:335
-msgid "Reason:"
-msgstr "이유:"
-
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1033
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1034
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1063
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1064
 msgid "Record"
 msgstr "녹화"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:94
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:823
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1099
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:853
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1129
 msgid "Rectangle"
 msgstr "사각형"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1431
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1446
 msgid "Redo"
 msgstr "다시 실행"
 
@@ -2762,7 +2794,7 @@ msgstr "마법사의 파일 서버 설정 기억"
 msgid "Remember image server's settings in wizard"
 msgstr "마법사의 이미지 서버 설정 기억"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:34
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:35
 msgid "Remote directory:"
 msgstr "원격 디렉터리:"
 
@@ -2815,7 +2847,7 @@ msgstr "파일당 재시도 횟수:"
 msgid "Retrieve thumbnails from the Internet"
 msgstr "인터넷에서 썸네일 검색"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:268
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:269
 msgid "Retry"
 msgstr "재시도"
 
@@ -2832,7 +2864,7 @@ msgstr "이미지 다시 업로드"
 msgid "Reupload images in the text while preserving the original markup"
 msgstr "텍스트의 원본 마크업을 유지하면서 이미지 다시 업로드"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:169
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:174
 msgid "Right"
 msgstr "오른쪽"
 
@@ -2840,35 +2872,35 @@ msgstr "오른쪽"
 msgid "Right button click:"
 msgstr "오른쪽 버튼 클릭:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1453
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1468
 msgid "Right to left"
 msgstr "오른쪽에서 왼쪽으로"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1839
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1885
 msgid "Rotate clockwise (90°)"
 msgstr "시계 방향으로 회전 (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1840
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1886
 msgid "Rotate counterclockwise (-90°)"
 msgstr "반시계 방향으로 회전 (90°)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1051
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1081
 msgid "Rotate or flip"
 msgstr "회전 또는 뒤집기"
 
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:99
 #: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:115
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:824
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:839
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:166
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:854
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:869
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:171
 msgid "Rounded rectangle"
 msgstr "둥근 사각형"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:36
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:37
 msgid "Rounding radius"
 msgstr "둥글기 반경"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:47
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
 msgid "SFTP"
 msgstr "SFTP"
 
@@ -2878,11 +2910,11 @@ msgid "Same format as image"
 msgstr "이미지와 동일한 형식"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:776
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1018
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1048
 msgid "Save"
 msgstr "저장"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 #, c-format
 msgid "Save (%s)"
 msgstr "저장 (%s)"
@@ -2891,13 +2923,13 @@ msgstr "저장 (%s)"
 msgid "Save Profile"
 msgstr "프로필 저장"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1011
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1041
 #, c-format
 msgid "Save and close (%s)"
 msgstr "저장 및 닫기 (%s)"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:231
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:879
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:909
 msgid "Save as..."
 msgstr "따로 저장..."
 
@@ -2905,7 +2937,7 @@ msgstr "따로 저장..."
 msgid "Save as:"
 msgstr "따로 저장:"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1428
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1460
 msgid "Save changes?"
 msgstr "변경 사항을 저장하겠습니까?"
 
@@ -2968,7 +3000,7 @@ msgstr "화면 녹화 (중지)"
 msgid "Screen Recording Window"
 msgstr "화면 녹화 창"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:657
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:338 ../Source/Gui/Win7JumpList.cpp:267
 msgid "Screen Recording..."
 msgstr "화면 녹화..."
@@ -2978,12 +3010,12 @@ msgstr "화면 녹화..."
 msgid "Screen recording backend: %s"
 msgstr "화면 녹화 백엔드: %s"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:574
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:575
 #: ../Source/Gui/Dialogs/MainDlg.cpp:75 ../Source/Gui/Models/HotkeyList.cpp:68
 msgid "Screenshot"
 msgstr "스크린샷"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:650
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:651
 msgid "Screenshot Action"
 msgstr "스크린샷 작업"
 
@@ -2999,9 +3031,16 @@ msgstr "스크린샷이 저장되고 클립보드에 복사되었습니다."
 msgid "Screenshot has been saved."
 msgstr "스크린샷이 저장되었습니다."
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1029
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1030
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1031
 msgid "Screenshot was uploaded"
+msgstr "스크린샷이 업로드됨"
+
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:1033
+#, fuzzy
+#| msgid "Screenshot was uploaded"
+msgid ""
+"Screenshot was uploaded\n"
+"%1%"
 msgstr "스크린샷이 업로드됨"
 
 #: ../Source/Gui/Win7JumpList.cpp:227
@@ -3022,21 +3061,21 @@ msgctxt "server_information.server_type"
 msgid "Search by image"
 msgstr "이미지로 검색"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:911
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
 #, c-format
 msgid "Search by image (%s)"
 msgstr "이미지로 검색 (%s)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1069
 msgid "Search on %1% (%2%)"
 msgstr "%1%에서 검색 (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1039
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1069
 msgid "Search on %1% and close (%2%)"
 msgstr "%1%에서 검색 및 닫기 (%2%)"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1038
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1342
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1068
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1374
 #, c-format
 msgid "Search on %s"
 msgstr "%s에서 검색"
@@ -3045,7 +3084,7 @@ msgstr "%s에서 검색"
 msgid "Searching for picture files..."
 msgstr "사진 파일 검색 중..."
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:43
 msgid "Secure connection:"
 msgstr "보안 연결:"
 
@@ -3053,7 +3092,7 @@ msgstr "보안 연결:"
 msgid "Seek to keyframes only"
 msgstr "키프레임으로만 이동"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1447
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1462
 msgid "Select All"
 msgstr "모두 선택"
 
@@ -3069,14 +3108,14 @@ msgstr "작업 선택:"
 msgid "Select all"
 msgstr "모두 선택"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:379
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:382
 #: ../Source/Gui/Dialogs/ScreenRecordingSettingsPage.cpp:233
 #: ../Source/Gui/Dialogs/ScreenshotSettingsPage.cpp:155
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:180
 msgid "Select folder"
 msgstr "폴더 선택"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1584
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1616
 msgid "Select region"
 msgstr "영역 선택"
 
@@ -3108,7 +3147,7 @@ msgstr "개별 프레임"
 msgid "Server"
 msgstr "서버"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:30
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:31
 msgid "Server [:port]:"
 msgstr "서버 [:포트]:"
 
@@ -3121,7 +3160,7 @@ msgid "Server for other file types"
 msgstr "기타 파일 유형을 위한 서버"
 
 #: ../Source/Gui/Dialogs/DefaultServersSettings.cpp:76
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:941
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:971
 msgid "Server for quick screenshot uploading"
 msgstr "빠른 스크린샷 업로드를 위한 서버"
 
@@ -3142,11 +3181,11 @@ msgstr "이미지 업로드를 위한 서버"
 msgid "Server information"
 msgstr "서버 정보"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:249
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:250
 msgid "Server name cannot be empty"
 msgstr "서버의 이름은 비워둘 수 없습니다"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:46
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:47
 msgid "Server name:"
 msgstr "서버 이름:"
 
@@ -3176,7 +3215,7 @@ msgctxt "server_information.server_type"
 msgid "Server type"
 msgstr "서버 유형"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:40
 msgid "Server type:"
 msgstr "서버 유형:"
 
@@ -3195,9 +3234,9 @@ msgid "Session total:"
 msgstr "세션 총계:"
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:195
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:669
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:670
 #: ../Source/Gui/Dialogs/SettingsDlg.cpp:72
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2877
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2919
 #: ../Source/Gui/Models/HotkeyList.cpp:83
 msgid "Settings"
 msgstr "설정"
@@ -3214,11 +3253,11 @@ msgstr "설정이 저장되었습니다."
 msgid "Settings..."
 msgstr "설정..."
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:56
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:57
 msgid "Shadow"
 msgstr "그림자"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:46
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:47
 msgid "Shape"
 msgstr "형태"
 
@@ -3226,7 +3265,7 @@ msgstr "형태"
 msgid "Shell context menu integration"
 msgstr "셸 컨텍스트 메뉴(우-클릭 메뉴)에 통합"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:948
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:950
 msgid "Short URL"
 msgstr "단축 URL"
 
@@ -3248,7 +3287,7 @@ msgstr "%s 사용하여 URL 단축"
 msgid "Shorten URLs"
 msgstr "URL 단축"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:661
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:662
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:347
 #: ../Source/Gui/Models/HotkeyList.cpp:88
 msgid "Shorten a Link"
@@ -3258,7 +3297,7 @@ msgstr "링크 단축"
 msgid "Shorten a link from the clipboard"
 msgstr "클립보드에서 링크 단축"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:465
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:466
 #, c-format
 msgid "Shortening URL \"%s\" using %s"
 msgstr "%s 사용하여 URL \"%s\" 단축"
@@ -3273,7 +3312,7 @@ msgstr "선택한 영역의 스크린샷..."
 
 #: ../Source/Gui/Dialogs/GeneralSettings.cpp:37
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:87
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2889
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2931
 msgid "Show Error Log"
 msgstr "오류 로그 표시"
 
@@ -3285,7 +3324,7 @@ msgstr "즐겨찾기만 표시"
 msgid "Show in default viewer"
 msgstr "기본 뷰어에 표시"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:271
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:272
 msgid "Show log for this file"
 msgstr "이 파일에 대한 로그 표시"
 
@@ -3297,12 +3336,12 @@ msgstr "돋보기 표시"
 msgid "Show options"
 msgstr "옵션 표시"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:663
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:664
 #: ../Source/Gui/Models/HotkeyList.cpp:81
 msgid "Show program window"
 msgstr "프로그램 창 표시"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:666
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:667
 msgid "Show results of last upload"
 msgstr "마지막 업로드 결과 표시"
 
@@ -3353,7 +3392,7 @@ msgstr "소스 코드"
 msgid "Specify account..."
 msgstr "계정 지정..."
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1110
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1140
 msgid "Speech balloon"
 msgstr "말풍선"
 
@@ -3361,7 +3400,7 @@ msgstr "말풍선"
 msgid "Start"
 msgstr "시작"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:658
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:659
 #: ../Source/Gui/Dialogs/WelcomeDlg.cpp:339 ../Source/Gui/Win7JumpList.cpp:275
 msgid "Start Recording"
 msgstr "녹화 시작"
@@ -3371,23 +3410,23 @@ msgid "Starting upload"
 msgstr "업로드 시작 중"
 
 #: ../Source/Gui/Dialogs/UpdateDlg.cpp:61
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:72
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:73
 msgid "Status"
 msgstr "상태"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1114
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1144
 msgid "Step"
 msgstr "단계"
 
 #: ../Source/Gui/Dialogs/ImageReuploaderDlg.cpp:479
 #: ../Source/Gui/Dialogs/StatusDlg.cpp:81
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:722
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:723
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:80
 #: ../Source/Gui/Dialogs/VideoGrabberPage.cpp:175
 msgid "Stop"
 msgstr "중지"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:545
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:546
 msgid "Stop uploading"
 msgstr "업로드 중지"
 
@@ -3414,7 +3453,7 @@ msgstr "선 색상:"
 msgid "Subtitles: %1%"
 msgstr "자막: %1%"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:309
 msgid "Success"
 msgstr "성공"
 
@@ -3442,20 +3481,20 @@ msgstr "표"
 msgid "Table of clickable thumbnails"
 msgstr "클릭 가능한 썸네일 표"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:41
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:42
 msgid "Test connection"
 msgstr "테스트 연결"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:308
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:309
 msgid "Test failed"
 msgstr "테스트 실패"
 
 #: ../Source/Gui/Controls/NetworkDebugListView.cpp:26
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1106
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1136
 msgid "Text"
 msgstr "텍스트"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:114
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:100
 msgid "Text Options"
 msgstr "텍스트 옵션"
 
@@ -3463,8 +3502,8 @@ msgstr "텍스트 옵션"
 msgid "Text Settings:"
 msgstr "텍스트 설정:"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:50
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:309
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:51
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:316
 msgid "Text color"
 msgstr "글자 색상"
 
@@ -3474,7 +3513,7 @@ msgstr "글자 색상"
 msgid "Text color:"
 msgstr "택스트 색상:"
 
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1456
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1471
 msgid "Text direction"
 msgstr "글자 방향"
 
@@ -3509,8 +3548,8 @@ msgstr "다음의 오픈소스 라이브러리의 저자들께 감사드립니�
 msgid "Thanks to:"
 msgstr "감사드립니다:"
 
-#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:51
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:38
+#: ../Source/Gui/Dialogs/AddDirectoryServerDialog.cpp:52
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:39
 msgid "The download URL will look like this:"
 msgstr "다운로드 URL은 다음과 같습니다:"
 
@@ -3574,13 +3613,17 @@ msgstr "파일 이름 템플릿에는 금지된 문자가 포함되어 있습니
 msgid ""
 "The image editor does not support animated images. Editing this file will "
 "remove the animation. Do you want to continue?"
-msgstr "이미지 편집기는 애니메이션 이미지를 처리할 수 없습니다. 이 파일을 편집하면 애니메이션이 손실됩니다. 계속하시겠습니까?"
+msgstr ""
+"이미지 편집기는 애니메이션 이미지를 처리할 수 없습니다. 이 파일을 편집하면 애"
+"니메이션이 손실됩니다. 계속하시겠습니까?"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:450
 msgid ""
 "The limit of monitored external editors has been reached. Changes made in "
 "this editor will not be tracked."
-msgstr "외부 편집기 모니터링 제한이 초과되었습니다. 이 편집기에서 이루어진 변경 사항은 추적되지 않습니다."
+msgstr ""
+"외부 편집기 모니터링 제한이 초과되었습니다. 이 편집기에서 이루어진 변경 사항"
+"은 추적되지 않습니다."
 
 #: ../Source/Gui/Dialogs/ShortenUrlDlg.cpp:203
 msgid "The short link has been copied to the clipboard!"
@@ -3592,7 +3635,7 @@ msgstr "단축 링크가 클립보드에 복사되었습니다!"
 msgid "The user cancelled the operation."
 msgstr "사용자가 작업을 취소했습니다."
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:627
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:628
 msgid "The user cancelled the upload."
 msgstr "사용자가 파일 업로드를 취소했습니다."
 
@@ -3613,7 +3656,7 @@ msgstr "이 서버에는 설정이 없습니다."
 msgid "Thread"
 msgstr "스레드"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:73
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:74
 msgid "Thumbnail"
 msgstr "썸네일"
 
@@ -3706,7 +3749,7 @@ msgstr "트레이 아이콘 컨텍스트 메뉴"
 msgid "Type"
 msgstr "유형"
 
-#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:44
+#: ../Source/ImageEditor/Gui/OptionsPanel.cpp:45
 msgid "Type of arrow"
 msgstr "화살표 유형"
 
@@ -3734,7 +3777,7 @@ msgstr "URL:"
 msgid "Unable to load picture"
 msgstr "사진을 로드할 수 없습니다"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:951
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:953
 msgid "Unable to shorten the link..."
 msgstr "링크를 단축할 수 없습니다..."
 
@@ -3747,12 +3790,12 @@ msgstr "스크린샷을 만들 수 없습니다!"
 msgid "Unable to unpack archive %s"
 msgstr "%s 압축 파일을 풀 수 없습니다"
 
-#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:305
+#: ../Source/ImageEditor/Gui/TextParamsWindow.cpp:312
 msgid "Underline"
 msgstr "밑줄"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1133
-#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1430
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1163
+#: ../Source/ImageEditor/Gui/InputBoxControl.cpp:1445
 msgid "Undo"
 msgstr "실행 취소"
 
@@ -3810,8 +3853,10 @@ msgstr "업로드 내역"
 msgid "Upload Images"
 msgstr "이미지 업로드"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:630
-msgid "Upload complete."
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:631
+#, fuzzy, c-format
+#| msgid "Upload complete."
+msgid "Upload complete. Errors: %d"
 msgstr "업로드가 완료되었습니다."
 
 #: ../Source/Func/DefaultUploadErrorHandler.cpp:76
@@ -3824,12 +3869,12 @@ msgid "Upload failed. Another retry (%d)..."
 msgstr "업로드 실패! 다시 시도 (%d)..."
 
 #: ../Source/Core/Settings/WtlGuiSettings.cpp:260
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:547
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:548
 #: ../Source/Gui/Models/HotkeyList.cpp:65
 msgid "Upload files"
 msgstr "파일 업로드"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:548
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:549
 #: ../Source/Gui/Models/HotkeyList.cpp:66
 msgid "Upload folder"
 msgstr "폴더 업로드"
@@ -3843,7 +3888,7 @@ msgstr "이미지 업로드"
 msgid "Upload images only"
 msgstr "이미지만 업로드"
 
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:492
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:493
 msgid "Upload progress"
 msgstr "업로드 진행률"
 
@@ -3856,13 +3901,13 @@ msgid "Upload speed limit per thread:"
 msgstr "스레드당 업로드 속도 제한:"
 
 #: ../Source/Gui/Dialogs/ContextMenuItemDlg.cpp:127
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1904
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1950
 #, c-format
 msgid "Upload to %s"
 msgstr "%s에 업로드"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:630
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1901
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:631
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1947
 msgid "Upload to Web"
 msgstr "웹에 업로드"
 
@@ -3883,7 +3928,7 @@ msgstr "서버에 파일 업로드 중"
 msgid "Uploading errors"
 msgstr "업로드 오류 시 재시도"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:881
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:882
 msgid "Uploading file \"%1%\" to server \"%2%\"..."
 msgstr "파일 \"%1%\"을 서버 \"%2%\"로 업로드 중입니다..."
 
@@ -3899,7 +3944,7 @@ msgstr "업로드가 트레이에서 시작될 때"
 msgid "Uploading module"
 msgstr "업로드 모듈"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:885
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:886
 msgid "Uploading screenshot"
 msgstr "스크린샷 업로드 중"
 
@@ -4006,7 +4051,7 @@ msgid "Video: %1%"
 msgstr "비디오: %1%"
 
 #: ../Source/Gui/Dialogs/MainDlg.cpp:207
-#: ../Source/Gui/Dialogs/UploadDlg.cpp:266
+#: ../Source/Gui/Dialogs/UploadDlg.cpp:267
 msgid "View"
 msgstr "보기"
 
@@ -4023,8 +4068,8 @@ msgstr "미디어 파일 정보 보기"
 msgid "View Mode"
 msgstr "보기 모드"
 
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:952
-#: ../Source/Gui/Dialogs/FloatingWindow.cpp:972
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:954
+#: ../Source/Gui/Dialogs/FloatingWindow.cpp:974
 msgid "View log for details."
 msgstr "상세 로그를 봅니다."
 
@@ -4048,7 +4093,7 @@ msgstr "워터마크"
 msgid "Watermark position:"
 msgstr "워터마크 위치:"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:48
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:49
 msgid "WebDAV"
 msgstr "WebDAV"
 
@@ -4065,7 +4110,8 @@ msgid ""
 "Welcome to the pictures publishing wizard, which will help you upload your "
 "images, photos, and video frames to the Internet!"
 msgstr ""
-"사진 게시 마법사에 오신 것을 환영합니다. 이 마법사는 여러분의 이미지, 사진, 비디오 프레임을 인터넷에 업로드하는 데 도움을 드립니다!"
+"사진 게시 마법사에 오신 것을 환영합니다. 이 마법사는 여러분의 이미지, 사진, "
+"비디오 프레임을 인터넷에 업로드하는 데 도움을 드립니다!"
 
 #: ../Source/Gui/Dialogs/ThumbEditor.cpp:43
 #: ../Source/Gui/Dialogs/ThumbSettingsPage.cpp:51
@@ -4080,11 +4126,11 @@ msgstr "창"
 msgid "Windows Explorer integration"
 msgstr "Windows 탐색기 통합"
 
-#: ../Source/Gui/Dialogs/WizardDlg.cpp:2731
+#: ../Source/Gui/Dialogs/WizardDlg.cpp:2773
 msgid "Work in progress"
 msgstr "진행 중인 작업"
 
-#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:355
+#: ../Source/Gui/Dialogs/AddFtpServerDialog.cpp:358
 msgid "Yes"
 msgstr "예"
 
@@ -4125,7 +4171,7 @@ msgstr "\"%s\" 서버에 대한 계정을 선택하지 않았습니다"
 msgid "You have not selected an image server"
 msgstr "이미지 서버를 선택하지 않았습니다"
 
-#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1125
+#: ../Source/ImageEditor/Gui/ImageEditorWindow.cpp:1155
 msgid "Zoom"
 msgstr "확대"
 
@@ -4279,6 +4325,13 @@ msgstr "동영상 너비"
 #: ../Source/Gui/Dialogs/VideoGrabberSettingsPage.cpp:196
 msgid "year"
 msgstr "년"
+
+#, c-format
+#~ msgid "Errors: %d"
+#~ msgstr "오류: %d"
+
+#~ msgid "Files"
+#~ msgstr "파일"
 
 #~ msgid "Open containing folder"
 #~ msgstr "포함 폴더 열기"

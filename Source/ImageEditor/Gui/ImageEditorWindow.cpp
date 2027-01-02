@@ -417,6 +417,8 @@ ImageEditorWindow::DialogResult ImageEditorWindow::DoModal(HWND parent, HMONITOR
         { FVIRTKEY | FCONTROL, 'P', ID_PRINTIMAGE },
         { FVIRTKEY, VK_RETURN, IDOK },
         { FVIRTKEY, VK_DELETE, ID_DELETESELECTED },
+        { FVIRTKEY | FCONTROL, 'M', ID_TOGGLEMAGNIFIER },
+        { FVIRTKEY | FCONTROL, 'U', ID_MAGNIFIERFOLLOWSCURSOR },
     };
 
     if (displayMode_ == wdmFullscreen) {
@@ -2022,6 +2024,16 @@ LRESULT ImageEditorWindow::OnMoreActionsClicked(WORD /*wNotifyCode*/, WORD /*wID
 
 LRESULT ImageEditorWindow::OnRecordScreen(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/) {
     EndDialog(drRecordScreen);
+    return 0;
+}
+
+LRESULT ImageEditorWindow::OnMagnifierFollowsCursor(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled) {
+    magnifier_.toggleFollowCursor();
+    return 0;
+}
+
+LRESULT ImageEditorWindow::OnToggleMagnifier(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled) {
+    magnifier_.toggleMagnifier();
     return 0;
 }
 

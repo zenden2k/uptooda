@@ -19,6 +19,7 @@ public:
     MESSAGE_HANDLER(WM_LBUTTONDOWN, onMouse)
     MESSAGE_HANDLER(WM_LBUTTONUP, onMouse)
     MESSAGE_HANDLER(WM_MOUSEMOVE, onMouse)
+    MESSAGE_HANDLER(WM_MOUSEACTIVATE, onMouseActivate)
     END_MSG_MAP()
 
     void create(HWND editor, bool followCursor);
@@ -27,7 +28,9 @@ public:
     int diameter() const;
     void trackCursor(POINT cursor, bool drawing);
     void finishDrawing();
-
+    void toggleMagnifier();
+    void setFollowCursor(bool followCursor);
+    void toggleFollowCursor();
 private:
     static constexpr int COUNT = 11;
     using Pixels = std::array<DWORD, COUNT * COUNT>;
@@ -53,6 +56,7 @@ private:
     LRESULT onContextMenu(UINT, WPARAM, LPARAM lParam, BOOL&);
     LRESULT onSetCursor(UINT, WPARAM, LPARAM, BOOL&);
     LRESULT onMouse(UINT message, WPARAM, LPARAM lParam, BOOL&);
+    LRESULT onMouseActivate(UINT message, WPARAM, LPARAM lParam, BOOL&);
 };
 
 }

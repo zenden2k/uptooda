@@ -86,7 +86,9 @@ public:
         ID_SPEECHBALLOON,
         ID_STEPNUMBER,
         ID_MOVE,
-        ID_ZOOM
+        ID_ZOOM,
+        ID_TOGGLEMAGNIFIER,
+        ID_MAGNIFIERFOLLOWSCURSOR
     };
 
     enum DrawingToolHotkey {
@@ -209,6 +211,8 @@ public:
     COMMAND_ID_HANDLER(ID_FLIPVERTICAL, OnFlipVertical)
     COMMAND_ID_HANDLER(ID_FLIPHORIZONTAL, OnFlipHorizontal)
     COMMAND_ID_HANDLER(ID_MOREACTIONS, OnMoreActionsClicked)
+    COMMAND_ID_HANDLER(ID_TOGGLEMAGNIFIER, OnToggleMagnifier)
+    COMMAND_ID_HANDLER(ID_MAGNIFIERFOLLOWSCURSOR, OnMagnifierFollowsCursor)
 
     // MESSAGE_HANDLER( WM_ERASEBKGND, OnEraseBackground )
     COMMAND_ID_HANDLER(ID_RECORDSCREEN, OnRecordScreen)
@@ -271,6 +275,8 @@ private:
     LRESULT OnMoreActionsClicked(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     // LRESULT ReflectedCommandHandler(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnRecordScreen(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
+    LRESULT OnMagnifierFollowsCursor(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
+    LRESULT OnToggleMagnifier(WORD wNotifyCode, WORD wID, HWND hWndCtl, BOOL& bHandled);
     LRESULT OnClickedContinue(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
     LRESULT OnCancel(WORD /*wNotifyCode*/, WORD /*wID*/, HWND /*hWndCtl*/, BOOL& /*bHandled*/);
 

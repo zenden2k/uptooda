@@ -1,110 +1,91 @@
-const BASE_URL = "https://www.imagebam.com/";
+const BASE_URL = "https://imagebam.com/";
 
 function UploadFile(FileName, options) {
-    local name = ExtractFileName(FileName);
-    local mime = GetFileMimeType(name);
+    local name = options.getTask().getFileTask().getDisplayName();
+    local mime = GetFileMimeType(FileName);
 
-    nm.doGet(BASE_URL);
-
-    if (nm.responseCode() != 200) {
-        WriteLog("error", "[imagebam.com] Cannot obtain CSRF token");
-        return 0;
+    if (!nm.doGet(BASE_URL) || nm.responseCode() != 200) {
+        WriteLog("error", "[imagebam.com] Cannot load upload form (HTTP " + nm.responseCode() + ")");
+        return ResultCode.Failure;
     }
 
     local doc = Document(nm.responseBody());
-    local form = doc.find("form");
     local node = doc.find("meta[name=csrf-token]");
-    local csrfToken = "";
-    if (node.length()) {
-        csrfToken = node.attr("content");
-    } else {
+    if (!node.length() || node.attr("content") == "") {
         WriteLog("error", "[imagebam.com] Cannot find CSRF token");
-        return 0;
+        return ResultCode.Failure;
     }
+    local csrfToken = node.attr("content");
 
     nm.setUrl(BASE_URL + "upload/session");
     nm.setReferer(BASE_URL);
     nm.addQueryHeader("X-Requested-With", "XMLHttpRequest");
     nm.addQueryHeader("X-CSRF-TOKEN", csrfToken);
-	
     nm.addPostField("thumbnail_size", "2");
     nm.addPostField("content_type", "sfw");
     nm.addPostField("comments_enabled", "false");
-    
-    nm.doPost("");
 
-    if (nm.responseCode() != 200) {
-        WriteLog("error", "[imagebam.com] Cannot create upload session");
-        return 0;
+    if (!nm.doPost("") || nm.responseCode() != 200) {
+        WriteLog("error", "[imagebam.com] Cannot create upload session (HTTP " + nm.responseCode() + ")");
+        return ResultCode.Failure;
     }
 
-    local sJSON = nm.responseBody();
-    local t = ParseJSON(sJSON);
-    local data = null;
-    local session = "";
-    
-    if (t != null && "data" in t) {
-        data = t.data;
-        session = t.session;
-    } else {
-        WriteLog("error", "[imagebam.com] Invalid response (1)");
-        return 0;
+    local session = ParseJSON(nm.responseBody());
+    if (typeof session != "table" || !("data" in session) || typeof session.data != "string" || session.data == "" ||
+        !("session" in session) || typeof session.session != "string" || session.session == "") {
+        WriteLog("error", "[imagebam.com] Invalid upload session response");
+        return ResultCode.Failure;
     }
-    
+
     nm.setUrl(BASE_URL + "upload");
     nm.addQueryHeader("X-Requested-With", "XMLHttpRequest");
     nm.setReferer(BASE_URL);
-
-    nm.addPostField("data", data);
+    nm.addPostField("data", session.data);
     nm.addPostField("_token", csrfToken);
     nm.addPostFieldFile("files[0]", FileName, name, mime);
-    nm.doUploadMultipartData();
-
-    if (nm.responseCode() != 200) {
-        WriteLog("error", "[imagebam.com] Invalid response (2)");
-        return 0;
+    if (!nm.doUploadMultipartData() || nm.responseCode() != 200) {
+        WriteLog("error", "[imagebam.com] Upload failed (HTTP " + nm.responseCode() + ")");
+        return ResultCode.Failure;
     }
 
-    t = ParseJSON(nm.responseBody());
+    local upload = ParseJSON(nm.responseBody());
+    if (typeof upload != "table" || !("success" in upload) || !upload.success) {
+        WriteLog("error", "[imagebam.com] Server did not confirm the upload");
+        return ResultCode.Failure;
+    }
 
-    if ("success" in t) {
-        nm.doGet(t.success);
-        
-        if (nm.responseCode() != 200) {
-            WriteLog("error", "[imagebam.com] Invalid response (3)");
-            return 0;
-        } 
+    local resultUrl = BASE_URL + "upload/complete?session=" + nm.urlEncode(session.session);
+    if (!nm.doGet(resultUrl) || nm.responseCode() != 200) {
+        WriteLog("error", "[imagebam.com] Cannot load upload results (HTTP " + nm.responseCode() + ")");
+        return ResultCode.Failure;
+    }
 
-        local reg = CRegExp(BASE_URL + "view/([A-Za-z0-9]+)", "mi");
-                           
-        if (reg.match(nm.responseBody()) ) {
-            local viewUrl = reg.getMatch(0);
-            if (viewUrl != "") {
-                options.setViewUrl(viewUrl);
-                nm.doGet(viewUrl);
-                if (nm.responseCode() == 200) {
-                    doc = Document(nm.responseBody());
-                    node = doc.find(".main-image");
-                    if (node != null) {
-                        options.setDirectUrl(node.attr("src"));
-                    }
-                }
-            }
+    local results = nm.responseBody();
+    local view = CRegExp(@"(https://(?:www\.)?imagebam\.com/view/[a-z0-9]+)", "i");
+    if (!view.match(results)) {
+        WriteLog("error", "[imagebam.com] No image link in upload results");
+        return ResultCode.Failure;
+    }
 
-            local reg2 = CRegExp("\\[IMG\\](.+?)\\[/IMG\\]", "mi");
-            if (reg2.match(nm.responseBody())) {
-                options.setThumbUrl(reg2.getMatch(1));
-            }
-            local reg3 = CRegExp(BASE_URL + "([A-Za-z0-9]+)/delete/([a-z0-9]+)", "mi");
-            if (reg3.match(nm.responseBody())) {
-                options.setDeleteUrl(reg3.getMatch(0));
-            }
-            return 1;
-        } else {
-            WriteLog("error", "[imagebam.com] Could not find links");
+    local viewUrl = view.getMatch(1);
+    options.setViewUrl(viewUrl);
+    local thumb = CRegExp(@"\[IMG\](.+?)\[/IMG\]", "i");
+    if (thumb.match(results)) {
+        options.setThumbUrl(thumb.getMatch(1));
+    }
+    local removal = CRegExp(@"(https://(?:www\.)?imagebam\.com/[a-z0-9]+/delete/[a-z0-9]+)", "i");
+    if (removal.match(results)) {
+        options.setDeleteUrl(removal.getMatch(1));
+    }
+
+    // ImageBam sets this cookie on the SFW interstitial before showing the full image.
+    nm.addQueryHeader("Cookie", "sfw_inter=1");
+    if (nm.doGet(viewUrl) && nm.responseCode() == 200) {
+        doc = Document(nm.responseBody());
+        node = doc.find(".main-image");
+        if (node.length()) {
+            options.setDirectUrl(node.attr("src"));
         }
-    } else {
-        WriteLog("error", "[imagebam.com] Failed to upload");
     }
-    return 0;
+    return ResultCode.Success;
 }

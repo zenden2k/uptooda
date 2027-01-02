@@ -194,7 +194,6 @@ void CUploadSettings::TranslateUI()
     TRC(IDC_USESERVERTHUMBNAILS, "Use server-side thumbnails");
     TRC(IDC_WIDTHLABEL, "Thumbnail size:");
     TRC(IDC_ADDFILESIZE, "Add text to thumbnail");
-    TRC(IDC_PRESSUPLOADBUTTON, "Click \"Upload\" to start uploading.");
     TRC(IDC_FILESERVERGROUPBOX, "Server to host other file formats");
     TRC(IDC_SKIPANIMATEDCHECKBOX, "Skip animated");
     useServerThumbnailsTooltip_ = GuiTools::CreateToolTipForWindow(
